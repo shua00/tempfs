@@ -1,0 +1,1651 @@
+
+
+========== File: device_log.txt ==========
+12-09 17:34:55 | MAIN | 权限引导 Activity 创建，pid=10719
+12-09 17:35:03 | LIFECYCLE | event=SERVICE_CREATE pid=10719 processSession=6def3a40-67e9-4807-bb1f-5675683fc2a5 processStartWallMs=1796808903580 serviceInstance=f858f225-e020-4409-8526-dd80f080e155 serviceCreateElapsedMs=104938700 foregroundStarted=true
+12-09 17:35:03 | SERVICE | 🚀 后台启动初始化开始
+12-09 17:35:03 | SERVICE | ===== 启动自检 =====
+12-09 17:35:03 | LIFECYCLE | event=STARTUP_SELF_CHECK pid=10719 processSession=6def3a40-67e9-4807-bb1f-5675683fc2a5 processStartWallMs=1796808903580 serviceInstance=f858f225-e020-4409-8526-dd80f080e155 serviceCreateElapsedMs=104938700 build=20261209-1430-V2520
+12-09 17:35:03 | LIFECYCLE | event=SERVICE_START pid=10719 processSession=6def3a40-67e9-4807-bb1f-5675683fc2a5 processStartWallMs=1796808903580 serviceInstance=f858f225-e020-4409-8526-dd80f080e155 serviceCreateElapsedMs=104938700 startId=1 flags=0 action=null
+12-09 17:35:03 | SERVICE | [TS] 版本: 20261209-1430-V2520 (协议 v2)
+12-09 17:35:03 | WAKE_SOURCE | 🚩 当前服务启动源: 未知原因唤醒/冷启动
+12-09 17:35:03 | SERVICE | 设备: Xiaomi Redmi Note 8 | Android 15 (API 35) | ROM: BP1A.250505.005.D1 release-keys
+12-09 17:35:03 | SERVICE | 🔄 STICKY/无Action重启，触发兜底自愈
+12-09 17:35:03 | SERVICE | device_id: Redmi_Note_8_6d06
+12-09 17:35:03 | SERVICE | 安全补丁: 2025-07-01
+12-09 17:35:03 | SERVICE | 低内存设备: 否
+12-09 17:35:03 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-09 17:35:03 | SERVICE | ❌ 自愈心跳异常: path fingerprint is required
+12-09 17:35:03 | SERVICE | 权限: LOC=✅, BG_LOC=✅, NOTIF=✅, SMS=✅, ALARM=✅, OVERLAY=✅, ADMIN=❌
+12-09 17:35:03 | SERVICE | 电池: 白名单=✅ | 充电中=❌ | 电量=72% | 温度=28.0°C
+12-09 17:35:03 | SERVICE | 定位 provider: GPS=on, NETWORK=设置未启用(可能仍可用)
+12-09 17:35:03 | SERVICE | 网络: WIFI | SSID=JRDPTSYXM-5G | IP=192.168.1.32
+12-09 17:35:03 | SERVICE | 闹钟权限: 精确闹钟=✅
+12-09 17:35:03 | SERVICE | 老人模式: 🕶️ 无痕
+12-09 17:35:03 | SERVICE | ===================
+12-09 17:35:03 | SERVICE | 🔧 图标状态: 隐藏
+12-09 17:35:03 | LOCATION | 📡 已请求 FUSED_PROVIDER（单次）
+12-09 17:35:03 | LOCATION | 📡 已请求 GPS provider（单次）
+12-09 17:35:03 | NETWORK | ✅ 网络可用/发生切换，刷新默认网络信息
+12-09 17:35:03 | UDP | 🔓 MulticastLock 已获取
+12-09 17:35:03 | LOCATION | provider 状态: GPS=on, NETWORK=off | 全部: [passive, fused, gps] | 模式=coarse
+12-09 17:35:03 | LOCATION | 📡 已请求 FUSED_PROVIDER
+12-09 17:35:03 | LOCATION | ℹ️ NETWORK provider 不存在（Android 12+ 正常），使用 FUSED
+12-09 17:35:03 | JOB | ✅ 周期任务注册成功，间隔15分钟，jobId=10086
+12-09 17:35:03 | SERVICE | 后台启动初始化完成 elapsedMs=192
+12-09 17:35:03 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-09 17:35:03 | UDP | ✅ 监听已绑定 8888
+12-09 17:35:03 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-09 17:35:03 | LIFECYCLE | event=SERVICE_START pid=10719 processSession=6def3a40-67e9-4807-bb1f-5675683fc2a5 processStartWallMs=1796808903580 serviceInstance=f858f225-e020-4409-8526-dd80f080e155 serviceCreateElapsedMs=104938700 startId=2 flags=0 action=ACTION_JOB_WAKE_UP
+12-09 17:35:03 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-09 17:35:03 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-09 17:35:03 | JOB | 💓 JobScheduler 保底唤醒 (已运行 0 分钟)
+12-09 17:35:03 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi available [wlan0 192.168.1.32/24 bcast=192.168.1.255]
+12-09 17:35:03 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi available [wlan0 192.168.1.32/24 bcast=192.168.1.255]
+12-09 17:35:03 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=service startup [wlan0 192.168.1.32/24 bcast=192.168.1.255]
+12-09 17:35:04 | CHAT | P2P peer.hello TX challenge=f1b937f5 status=sent attempted=4 sent=4 mode=broadcast expectedPeer=any broadcast=192.168.1.255 ports=4 path=100|wlan0|[192.168.1.32/24, fe80::78aa:d4ff:fe88:f327/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 17:35:04 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.32 | 前缀=192.168.1.32/24
+12-09 17:35:06 | CHAT | P2P peer.challenge timeout challenge=f1b937f5 mode=broadcast expectedPeer=any expectedEndpoint=any path=100|wlan0|[192.168.1.32/24, fe80::78aa:d4ff:fe88:f327/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 17:35:08 | ACCESSIBILITY | ♿ 无障碍连接成功，已拉起 TrackingService
+12-09 17:35:08 | ACCESSIBILITY | 🐕 看门狗已启动（30分钟周期）
+12-09 17:35:08 | LIFECYCLE | event=SERVICE_START pid=10719 processSession=6def3a40-67e9-4807-bb1f-5675683fc2a5 processStartWallMs=1796808903580 serviceInstance=f858f225-e020-4409-8526-dd80f080e155 serviceCreateElapsedMs=104938700 startId=3 flags=0 action=ACTION_WAKE_BY_ACCESSIBILITY
+12-09 17:35:08 | WAKE_SOURCE | 🚩 当前服务启动源: ♿ [无障碍服务] 强力注入拉活
+12-09 17:35:08 | SERVICE | 📥 onStartCommand action=ACTION_WAKE_BY_ACCESSIBILITY
+12-09 17:35:08 | ACCESSIBILITY | ♿ 无障碍唤醒，执行自愈 (已运行 0 分钟)
+12-09 17:35:10 | ACCESSIBILITY | ✅ 无障碍已开启（从设置返回）
+12-09 17:35:10 | MAIN | TrackingService 启动请求提交 serviceOk=true elapsedMs=0
+12-09 17:35:10 | ICON | 后台执行桌面图标隐藏
+12-09 17:35:10 | MAIN | 权限引导结束，Activity 准备退出 serviceStarted=true
+12-09 17:35:10 | ICON | ✅ 桌面图标已隐藏
+12-09 17:36:07 | LOCATION | ⚠️ 60 秒内未获取到新定位，lastLocation=无
+12-09 17:36:07 | REPORT | 准备上报. 网络:WIFI | SSID:JRDPTSYXM-5G | IP:192.168.1.32 | 电量:71%
+12-09 17:36:10 | REPORT | ⚠️ 主动刷新定位超时 (耗时 3022ms, 旧值 无)，将使用旧值/空值上报
+12-09 17:36:12 | WIFI | 📡 扫描: 6 个热点
+12-09 17:36:12 | WIFI | 📡 扫描完成: 6 个热点
+12-09 17:36:14 | SERVICE | 🔧 图标状态: 隐藏
+12-09 17:36:14 | REPORT | ✅ 上报成功 无定位 (耗时 1298ms)
+12-09 17:40:54 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.32/24 bcast=192.168.1.255]
+12-09 17:40:55 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.32 | 前缀=192.168.1.32/24
+12-09 17:41:29 | LIFECYCLE | event=SERVICE_START pid=10719 processSession=6def3a40-67e9-4807-bb1f-5675683fc2a5 processStartWallMs=1796808903580 serviceInstance=f858f225-e020-4409-8526-dd80f080e155 serviceCreateElapsedMs=104938700 startId=4 flags=0 action=ACTION_ALARM_TRIGGER
+12-09 17:41:29 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [上报闹钟] 定时任务主动唤醒
+12-09 17:41:29 | SERVICE | 📥 onStartCommand action=ACTION_ALARM_TRIGGER
+12-09 17:41:29 | ALARM | ⏰ 定时上报闹钟被唤醒 (偏差 135008ms)
+12-09 17:41:29 | REPORT | 准备上报. 网络:WIFI | SSID:JRDPTSYXM-5G | IP:192.168.1.32 | 电量:71%
+12-09 17:41:32 | REPORT | ⚠️ 主动刷新定位超时 (耗时 3022ms, 旧值 无)，将使用旧值/空值上报
+12-09 17:41:35 | WIFI | 📡 扫描完成: 0 个热点（可能后台限制或附近无热点）
+12-09 17:41:36 | SERVICE | 🔧 图标状态: 隐藏
+12-09 17:41:36 | REPORT | ✅ 上报成功 无定位 (耗时 912ms)
+12-09 17:42:55 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.32/24 bcast=192.168.1.255]
+12-09 17:42:56 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.32 | 前缀=192.168.1.32/24
+12-09 17:43:53 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.32/24 bcast=192.168.1.255]
+12-09 17:43:54 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.32 | 前缀=192.168.1.32/24
+12-09 17:44:03 | MAIN | 权限引导 Activity 创建，pid=10719
+12-09 17:44:20 | ACCESSIBILITY | ✅ 无障碍服务已开启（跳过引导）
+12-09 17:44:20 | MAIN | TrackingService 启动请求提交 serviceOk=true elapsedMs=3
+12-09 17:44:20 | ICON | 后台执行桌面图标隐藏
+12-09 17:44:20 | ICON | ✅ 桌面图标已隐藏
+12-09 17:44:20 | MAIN | 权限引导结束，Activity 准备退出 serviceStarted=true
+12-09 17:44:20 | LIFECYCLE | event=SERVICE_START pid=10719 processSession=6def3a40-67e9-4807-bb1f-5675683fc2a5 processStartWallMs=1796808903580 serviceInstance=f858f225-e020-4409-8526-dd80f080e155 serviceCreateElapsedMs=104938700 startId=5 flags=0 action=null
+12-09 17:44:20 | WAKE_SOURCE | 🚩 当前服务启动源: 未知原因唤醒/冷启动
+12-09 17:44:20 | SERVICE | 🔄 STICKY/无Action重启，触发兜底自愈
+12-09 17:44:25 | MAIN | 权限引导 Activity 创建，pid=10719
+12-09 17:44:56 | LIFECYCLE | event=TASK_REMOVED pid=10719 processSession=6def3a40-67e9-4807-bb1f-5675683fc2a5 processStartWallMs=1796808903580 serviceInstance=f858f225-e020-4409-8526-dd80f080e155 serviceCreateElapsedMs=104938700 rootAction=null
+12-09 17:44:56 | SERVICE | ⚠️ 任务栈已被划掉，触发无痕防杀自救...
+12-09 17:44:58 | JOB | ⏰ JobService 收到系统调度，jobId=10087
+12-09 17:44:58 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10087
+12-09 17:44:58 | LIFECYCLE | event=SERVICE_START pid=10719 processSession=6def3a40-67e9-4807-bb1f-5675683fc2a5 processStartWallMs=1796808903580 serviceInstance=f858f225-e020-4409-8526-dd80f080e155 serviceCreateElapsedMs=104938700 startId=6 flags=0 action=ACTION_JOB_WAKE_UP
+12-09 17:44:58 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-09 17:44:58 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-09 17:44:58 | JOB | 💓 JobScheduler 保底唤醒 (已运行 9 分钟)
+12-09 17:45:01 | LIFECYCLE | event=SERVICE_START pid=10719 processSession=6def3a40-67e9-4807-bb1f-5675683fc2a5 processStartWallMs=1796808903580 serviceInstance=f858f225-e020-4409-8526-dd80f080e155 serviceCreateElapsedMs=104938700 startId=7 flags=0 action=null
+12-09 17:45:01 | WAKE_SOURCE | 🚩 当前服务启动源: 未知原因唤醒/冷启动
+12-09 17:45:01 | SERVICE | 🔄 STICKY/无Action重启，触发兜底自愈
+12-09 17:47:09 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.32/24 bcast=192.168.1.255]
+12-09 17:47:10 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.32 | 前缀=192.168.1.32/24
+12-09 17:48:42 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.32/24 bcast=192.168.1.255]
+12-09 17:48:43 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.32 | 前缀=192.168.1.32/24
+12-09 17:50:16 | LIFECYCLE | event=SERVICE_START pid=10719 processSession=6def3a40-67e9-4807-bb1f-5675683fc2a5 processStartWallMs=1796808903580 serviceInstance=f858f225-e020-4409-8526-dd80f080e155 serviceCreateElapsedMs=104938700 startId=8 flags=0 action=ACTION_ALARM_TRIGGER
+12-09 17:50:16 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [上报闹钟] 定时任务主动唤醒
+12-09 17:50:16 | SERVICE | 📥 onStartCommand action=ACTION_ALARM_TRIGGER
+12-09 17:50:16 | ALARM | ⏰ 定时上报闹钟被唤醒 (偏差 135008ms)
+12-09 17:50:16 | LIFECYCLE | event=SERVICE_START pid=10719 processSession=6def3a40-67e9-4807-bb1f-5675683fc2a5 processStartWallMs=1796808903580 serviceInstance=f858f225-e020-4409-8526-dd80f080e155 serviceCreateElapsedMs=104938700 startId=9 flags=0 action=ACTION_KEEP_ALIVE
+12-09 17:50:16 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-09 17:50:16 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-09 17:50:16 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 15 分钟)
+12-09 17:50:16 | MEMORY | 💾 内存占用: 5MB / 256MB
+12-09 17:50:16 | STORAGE | 💾 可用空间: 64757MB / 109757MB
+12-09 17:50:16 | TRAFFIC | 📶 累计流量: RX=2KB, TX=5KB
+12-09 17:50:16 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-09 17:50:16 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-09 17:50:16 | LIFECYCLE | event=SERVICE_START pid=10719 processSession=6def3a40-67e9-4807-bb1f-5675683fc2a5 processStartWallMs=1796808903580 serviceInstance=f858f225-e020-4409-8526-dd80f080e155 serviceCreateElapsedMs=104938700 startId=10 flags=0 action=ACTION_JOB_WAKE_UP
+12-09 17:50:16 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-09 17:50:16 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-09 17:50:16 | JOB | 💓 JobScheduler 保底唤醒 (已运行 15 分钟)
+12-09 17:50:16 | REPORT | 准备上报. 网络:WIFI | SSID:JRDPTSYXM-5G | IP:192.168.1.32 | 电量:70%
+12-09 17:50:19 | REPORT | ⚠️ 主动刷新定位超时 (耗时 3015ms, 旧值 无)，将使用旧值/空值上报
+12-09 17:50:21 | ALARM | ⏰ 内存级周期计时器触发上报
+12-09 17:50:21 | REPORT | ⏭ 已有上报任务在执行或排队，跳过重复触发
+12-09 17:50:22 | WIFI | 📡 扫描完成: 0 个热点（可能后台限制或附近无热点）
+12-09 17:50:23 | SERVICE | 🔧 图标状态: 隐藏
+12-09 17:50:23 | REPORT | ✅ 上报成功 无定位 (耗时 963ms)
+12-09 17:57:54 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.32/24 bcast=192.168.1.255]
+12-09 17:57:55 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.32 | 前缀=192.168.1.32/24
+12-09 18:13:08 | SENSOR | 检测到运动，触发强制上报
+12-09 18:13:08 | REPORT | 准备上报. 网络:WIFI | SSID:JRDPTSYXM-5G | IP:192.168.1.32 | 电量:69%
+12-09 18:13:08 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-09 18:13:08 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-09 18:13:08 | LIFECYCLE | event=SERVICE_START pid=10719 processSession=6def3a40-67e9-4807-bb1f-5675683fc2a5 processStartWallMs=1796808903580 serviceInstance=f858f225-e020-4409-8526-dd80f080e155 serviceCreateElapsedMs=104938700 startId=11 flags=0 action=ACTION_JOB_WAKE_UP
+12-09 18:13:08 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-09 18:13:08 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-09 18:13:08 | JOB | 💓 JobScheduler 保底唤醒 (已运行 38 分钟)
+12-09 18:13:11 | REPORT | ⚠️ 主动刷新定位超时 (耗时 3020ms, 旧值 无)，将使用旧值/空值上报
+12-09 18:13:14 | WIFI | 📡 扫描完成: 0 个热点（可能后台限制或附近无热点）
+12-09 18:13:15 | SERVICE | 🔧 图标状态: 隐藏
+12-09 18:13:15 | REPORT | ✅ 上报成功 无定位 (耗时 1408ms)
+12-09 18:14:38 | LIFECYCLE | event=SERVICE_START pid=10719 processSession=6def3a40-67e9-4807-bb1f-5675683fc2a5 processStartWallMs=1796808903580 serviceInstance=f858f225-e020-4409-8526-dd80f080e155 serviceCreateElapsedMs=104938700 startId=12 flags=0 action=ACTION_KEEP_ALIVE
+12-09 18:14:38 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-09 18:14:38 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-09 18:14:38 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 39 分钟)
+12-09 18:14:38 | MEMORY | 💾 内存占用: 6MB / 256MB
+12-09 18:14:38 | STORAGE | 💾 可用空间: 64757MB / 109757MB
+12-09 18:14:38 | TRAFFIC | 📶 累计流量: RX=5KB, TX=8KB
+12-09 18:15:03 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.32/24 bcast=192.168.1.255]
+12-09 18:15:04 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.32 | 前缀=192.168.1.32/24
+12-09 18:15:06 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.32/24 bcast=192.168.1.255]
+12-09 18:15:07 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.32 | 前缀=192.168.1.32/24
+12-09 18:15:09 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.32/24 bcast=192.168.1.255]
+12-09 18:15:10 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.32 | 前缀=192.168.1.32/24
+12-09 18:16:42 | NETWORK | ℹ️ 网络链路变化，重新检查当前默认网络
+12-09 18:16:42 | UDP | 主动重启 LAN UDP listener generation=1 reason=all-lan-paths-retired: Wi-Fi lost
+12-09 18:16:42 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=0 reason=Wi-Fi lost
+12-09 18:16:42 | NETWORK | Wi-Fi LAN socket generation advanced generation=2 reason=Wi-Fi lost
+12-09 18:16:42 | CHAT | LAN P2P peer 路由已失效，等待重新发现: Wi-Fi LAN path changed: Wi-Fi lost
+12-09 18:16:43 | UDP | ❌ 监听异常: recvfrom failed: EBADF (Bad file descriptor)
+12-09 18:16:43 | NETWORK | 旧 UDP listener 代际已失效，立即重建 Wi-Fi LAN socket oldGeneration=0 newGeneration=2
+12-09 18:16:43 | UDP | 🔓 MulticastLock 已获取
+12-09 18:16:43 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:16:43 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:16:44 | NETWORK | 网络状态更新: OFFLINE | IP=0.0.0.0 | 前缀=
+12-09 18:16:44 | REPORT | 准备上报. 网络:离线 | SSID:JRDPTSYXM-5G | IP:0.0.0.0 | 电量:69%
+12-09 18:16:47 | REPORT | ⚠️ 主动刷新定位超时 (耗时 3028ms, 旧值 无)，将使用旧值/空值上报
+12-09 18:16:47 | REPORT | ⚠️ 网络离线，排队等待网络恢复后补发
+12-09 18:16:47 | REPORT | 📥 离线排队一条上报（队列 1KB，共 1 条）
+12-09 18:16:48 | UDP | 🔓 MulticastLock 已获取
+12-09 18:16:48 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:16:48 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:16:50 | UDP | 🔓 MulticastLock 已获取
+12-09 18:16:50 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:16:50 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:16:53 | UDP | 🔓 MulticastLock 已获取
+12-09 18:16:53 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:16:53 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:16:55 | UDP | 🔓 MulticastLock 已获取
+12-09 18:16:55 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:16:55 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:16:58 | UDP | 🔓 MulticastLock 已获取
+12-09 18:16:58 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:16:58 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:17:00 | UDP | 🔓 MulticastLock 已获取
+12-09 18:17:00 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:17:00 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:17:03 | UDP | 🔓 MulticastLock 已获取
+12-09 18:17:03 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:17:03 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:17:05 | UDP | 🔓 MulticastLock 已获取
+12-09 18:17:05 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:17:05 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:17:08 | UDP | 🔓 MulticastLock 已获取
+12-09 18:17:08 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:17:08 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:17:10 | UDP | 🔓 MulticastLock 已获取
+12-09 18:17:10 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:17:10 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:17:13 | UDP | 🔓 MulticastLock 已获取
+12-09 18:17:13 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:17:13 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:17:15 | UDP | 🔓 MulticastLock 已获取
+12-09 18:17:15 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:17:15 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:17:18 | UDP | 🔓 MulticastLock 已获取
+12-09 18:17:18 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:17:18 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:17:20 | UDP | 🔓 MulticastLock 已获取
+12-09 18:17:20 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:17:20 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:17:23 | UDP | 🔓 MulticastLock 已获取
+12-09 18:17:23 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:17:23 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:17:25 | UDP | 🔓 MulticastLock 已获取
+12-09 18:17:25 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:17:25 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:17:29 | UDP | 🔓 MulticastLock 已获取
+12-09 18:17:29 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:17:29 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:17:30 | UDP | 🔓 MulticastLock 已获取
+12-09 18:17:30 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:17:30 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:17:34 | UDP | 🔓 MulticastLock 已获取
+12-09 18:17:34 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:17:34 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:17:35 | UDP | 🔓 MulticastLock 已获取
+12-09 18:17:35 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:17:35 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:17:39 | UDP | 🔓 MulticastLock 已获取
+12-09 18:17:39 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:17:39 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:17:40 | UDP | 🔓 MulticastLock 已获取
+12-09 18:17:40 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:17:40 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:19:25 | UDP | 🔓 MulticastLock 已获取
+12-09 18:19:25 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:19:25 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:19:27 | UDP | 🔓 MulticastLock 已获取
+12-09 18:19:27 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:19:27 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:19:30 | UDP | 🔓 MulticastLock 已获取
+12-09 18:19:30 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:19:30 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:19:32 | UDP | 🔓 MulticastLock 已获取
+12-09 18:19:32 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:19:32 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:19:35 | UDP | 🔓 MulticastLock 已获取
+12-09 18:19:35 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:19:35 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:20:24 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-09 18:20:24 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-09 18:20:24 | LIFECYCLE | event=SERVICE_START pid=10719 processSession=6def3a40-67e9-4807-bb1f-5675683fc2a5 processStartWallMs=1796808903580 serviceInstance=f858f225-e020-4409-8526-dd80f080e155 serviceCreateElapsedMs=104938700 startId=13 flags=0 action=ACTION_JOB_WAKE_UP
+12-09 18:20:24 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-09 18:20:24 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-09 18:20:24 | JOB | 💓 JobScheduler 保底唤醒 (已运行 45 分钟)
+12-09 18:20:24 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-09 18:20:24 | UDP | 🔓 MulticastLock 已获取
+12-09 18:20:24 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:20:24 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:23:11 | UDP | 🔓 MulticastLock 已获取
+12-09 18:23:11 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:23:11 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:23:14 | UDP | 🔓 MulticastLock 已获取
+12-09 18:23:14 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:23:14 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:23:15 | UDP | 🔓 MulticastLock 已获取
+12-09 18:23:15 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:23:15 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:23:16 | UDP | 🔓 MulticastLock 已获取
+12-09 18:23:16 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:23:16 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:23:19 | UDP | 🔓 MulticastLock 已获取
+12-09 18:23:19 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:23:19 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:23:20 | UDP | 🔓 MulticastLock 已获取
+12-09 18:23:20 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:23:20 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:25:52 | UDP | 🔓 MulticastLock 已获取
+12-09 18:25:52 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:25:52 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:25:55 | UDP | 🔓 MulticastLock 已获取
+12-09 18:25:55 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:25:55 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:25:56 | UDP | 🔓 MulticastLock 已获取
+12-09 18:25:56 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:25:56 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:25:57 | UDP | 🔓 MulticastLock 已获取
+12-09 18:25:57 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:25:57 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:26:00 | UDP | 🔓 MulticastLock 已获取
+12-09 18:26:00 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:26:00 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:26:01 | UDP | 🔓 MulticastLock 已获取
+12-09 18:26:01 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:26:01 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:26:28 | UDP | 🔓 MulticastLock 已获取
+12-09 18:26:28 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:26:28 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:28:34 | UDP | 🔓 MulticastLock 已获取
+12-09 18:28:34 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:28:34 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:28:35 | UDP | 🔓 MulticastLock 已获取
+12-09 18:28:35 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:28:35 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:28:36 | UDP | 🔓 MulticastLock 已获取
+12-09 18:28:36 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:28:36 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:28:39 | UDP | 🔓 MulticastLock 已获取
+12-09 18:28:39 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:28:39 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:28:40 | UDP | 🔓 MulticastLock 已获取
+12-09 18:28:40 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:28:40 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:28:41 | UDP | 🔓 MulticastLock 已获取
+12-09 18:28:41 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:28:41 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:29:36 | SENSOR | 检测到运动，触发强制上报
+12-09 18:29:36 | REPORT | 准备上报. 网络:离线 | SSID:JRDPTSYXM-5G | IP:0.0.0.0 | 电量:69%
+12-09 18:29:38 | UDP | 🔓 MulticastLock 已获取
+12-09 18:29:38 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:29:38 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:29:38 | UDP | 🔓 MulticastLock 已获取
+12-09 18:29:38 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:29:38 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:29:39 | REPORT | ⚠️ 主动刷新定位超时 (耗时 3015ms, 旧值 无)，将使用旧值/空值上报
+12-09 18:29:39 | REPORT | ⚠️ 网络离线，排队等待网络恢复后补发
+12-09 18:29:39 | REPORT | ♻️ 离线静止合并更新（队列 1KB，共 1 条）
+12-09 18:29:58 | LIFECYCLE | event=SERVICE_START pid=10719 processSession=6def3a40-67e9-4807-bb1f-5675683fc2a5 processStartWallMs=1796808903580 serviceInstance=f858f225-e020-4409-8526-dd80f080e155 serviceCreateElapsedMs=104938700 startId=14 flags=0 action=ACTION_KEEP_ALIVE
+12-09 18:29:58 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-09 18:29:58 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-09 18:29:58 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 54 分钟)
+12-09 18:29:58 | MEMORY | 💾 内存占用: 9MB / 256MB
+12-09 18:29:58 | STORAGE | 💾 可用空间: 64757MB / 109757MB
+12-09 18:29:58 | TRAFFIC | 📶 累计流量: RX=5KB, TX=8KB
+12-09 18:29:58 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-09 18:29:58 | UDP | 🔓 MulticastLock 已获取
+12-09 18:29:58 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:29:58 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:29:58 | UDP | 🔓 MulticastLock 已获取
+12-09 18:29:58 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:29:58 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:31:16 | UDP | 🔓 MulticastLock 已获取
+12-09 18:31:16 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:31:16 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:31:17 | UDP | 🔓 MulticastLock 已获取
+12-09 18:31:17 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:31:17 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:31:18 | UDP | 🔓 MulticastLock 已获取
+12-09 18:31:18 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:31:18 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:31:18 | UDP | 🔓 MulticastLock 已获取
+12-09 18:31:18 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:31:18 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:31:21 | UDP | 🔓 MulticastLock 已获取
+12-09 18:31:21 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:31:21 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:31:22 | UDP | 🔓 MulticastLock 已获取
+12-09 18:31:22 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:31:22 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:31:23 | UDP | 🔓 MulticastLock 已获取
+12-09 18:31:23 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:31:23 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:31:23 | UDP | 🔓 MulticastLock 已获取
+12-09 18:31:23 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:31:23 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:35:54 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-09 18:35:54 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-09 18:35:54 | LIFECYCLE | event=SERVICE_START pid=10719 processSession=6def3a40-67e9-4807-bb1f-5675683fc2a5 processStartWallMs=1796808903580 serviceInstance=f858f225-e020-4409-8526-dd80f080e155 serviceCreateElapsedMs=104938700 startId=15 flags=0 action=ACTION_JOB_WAKE_UP
+12-09 18:35:54 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-09 18:35:54 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-09 18:35:54 | JOB | 💓 JobScheduler 保底唤醒 (已运行 60 分钟)
+12-09 18:35:54 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-09 18:35:54 | UDP | 🔓 MulticastLock 已获取
+12-09 18:35:54 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:35:54 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:35:55 | UDP | 🔓 MulticastLock 已获取
+12-09 18:35:55 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:35:55 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:35:56 | UDP | 🔓 MulticastLock 已获取
+12-09 18:35:56 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:35:56 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:35:57 | UDP | 🔓 MulticastLock 已获取
+12-09 18:35:57 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:35:57 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:35:57 | UDP | 🔓 MulticastLock 已获取
+12-09 18:35:57 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:35:57 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:35:59 | UDP | 🔓 MulticastLock 已获取
+12-09 18:35:59 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:35:59 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:36:00 | UDP | 🔓 MulticastLock 已获取
+12-09 18:36:01 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:36:01 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:36:01 | UDP | 🔓 MulticastLock 已获取
+12-09 18:36:01 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:36:01 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:36:02 | UDP | 🔓 MulticastLock 已获取
+12-09 18:36:02 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:36:02 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:36:02 | UDP | 🔓 MulticastLock 已获取
+12-09 18:36:02 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:36:02 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:36:04 | UDP | 🔓 MulticastLock 已获取
+12-09 18:36:04 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:36:04 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:38:36 | UDP | 🔓 MulticastLock 已获取
+12-09 18:38:36 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:38:36 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:38:37 | UDP | 🔓 MulticastLock 已获取
+12-09 18:38:37 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:38:37 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:38:38 | UDP | 🔓 MulticastLock 已获取
+12-09 18:38:38 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:38:38 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:38:38 | UDP | 🔓 MulticastLock 已获取
+12-09 18:38:38 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:38:38 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:38:40 | UDP | 🔓 MulticastLock 已获取
+12-09 18:38:40 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:38:40 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:38:41 | UDP | 🔓 MulticastLock 已获取
+12-09 18:38:41 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:38:41 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:38:42 | UDP | 🔓 MulticastLock 已获取
+12-09 18:38:42 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:38:42 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:38:43 | UDP | 🔓 MulticastLock 已获取
+12-09 18:38:43 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:38:43 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:38:43 | UDP | 🔓 MulticastLock 已获取
+12-09 18:38:43 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:38:43 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:38:45 | UDP | 🔓 MulticastLock 已获取
+12-09 18:38:45 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:38:45 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:40:02 | UDP | 🔓 MulticastLock 已获取
+12-09 18:40:02 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:40:02 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:40:02 | UDP | 🔓 MulticastLock 已获取
+12-09 18:40:02 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:40:02 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:40:04 | UDP | 🔓 MulticastLock 已获取
+12-09 18:40:04 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:40:04 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:40:04 | UDP | 🔓 MulticastLock 已获取
+12-09 18:40:04 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:40:04 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:40:05 | UDP | 🔓 MulticastLock 已获取
+12-09 18:40:05 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:40:05 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:40:07 | UDP | 🔓 MulticastLock 已获取
+12-09 18:40:07 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:40:07 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:40:17 | UDP | 🔓 MulticastLock 已获取
+12-09 18:40:17 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:40:17 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:43:13 | UDP | 🔓 MulticastLock 已获取
+12-09 18:43:13 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:43:13 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:43:54 | UDP | 🔓 MulticastLock 已获取
+12-09 18:43:54 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:43:54 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:44:35 | UDP | 🔓 MulticastLock 已获取
+12-09 18:44:35 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:44:35 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:44:45 | SENSOR | 检测到运动，触发强制上报
+12-09 18:44:45 | REPORT | 准备上报. 网络:离线 | SSID:JRDPTSYXM-5G | IP:0.0.0.0 | 电量:69%
+12-09 18:44:45 | UDP | 🔓 MulticastLock 已获取
+12-09 18:44:45 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:44:45 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:44:47 | UDP | 🔓 MulticastLock 已获取
+12-09 18:44:47 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:44:47 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:44:48 | UDP | 🔓 MulticastLock 已获取
+12-09 18:44:48 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:44:48 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:44:48 | REPORT | ⚠️ 主动刷新定位超时 (耗时 3017ms, 旧值 无)，将使用旧值/空值上报
+12-09 18:44:48 | REPORT | ⚠️ 网络离线，排队等待网络恢复后补发
+12-09 18:44:48 | REPORT | 📥 离线排队一条上报（队列 1KB，共 2 条）
+12-09 18:45:27 | UDP | 🔓 MulticastLock 已获取
+12-09 18:45:27 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:45:27 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:45:37 | UDP | 🔓 MulticastLock 已获取
+12-09 18:45:37 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:45:37 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:45:56 | LIFECYCLE | event=SERVICE_START pid=10719 processSession=6def3a40-67e9-4807-bb1f-5675683fc2a5 processStartWallMs=1796808903580 serviceInstance=f858f225-e020-4409-8526-dd80f080e155 serviceCreateElapsedMs=104938700 startId=16 flags=0 action=ACTION_KEEP_ALIVE
+12-09 18:45:56 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-09 18:45:56 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-09 18:45:56 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 70 分钟)
+12-09 18:45:56 | MEMORY | 💾 内存占用: 12MB / 256MB
+12-09 18:45:56 | STORAGE | 💾 可用空间: 64757MB / 109757MB
+12-09 18:45:56 | TRAFFIC | 📶 累计流量: RX=5KB, TX=8KB
+12-09 18:45:56 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-09 18:45:56 | UDP | 🔓 MulticastLock 已获取
+12-09 18:45:56 | SERVICE | ⚠️ 自愈: 距上次成功上报 32 分钟，强制触发一次
+12-09 18:45:56 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:45:56 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:45:56 | REPORT | 准备上报. 网络:离线 | SSID:JRDPTSYXM-5G | IP:0.0.0.0 | 电量:69%
+12-09 18:45:57 | UDP | 🔓 MulticastLock 已获取
+12-09 18:45:57 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:45:57 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:45:58 | UDP | 🔓 MulticastLock 已获取
+12-09 18:45:58 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:45:58 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:45:59 | REPORT | ⚠️ 主动刷新定位超时 (耗时 3011ms, 旧值 无)，将使用旧值/空值上报
+12-09 18:45:59 | REPORT | ⚠️ 网络离线，排队等待网络恢复后补发
+12-09 18:45:59 | REPORT | ♻️ 离线静止合并更新（队列 1KB，共 2 条）
+12-09 18:46:46 | UDP | 🔓 MulticastLock 已获取
+12-09 18:46:46 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:46:46 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:47:14 | UDP | 🔓 MulticastLock 已获取
+12-09 18:47:14 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:47:14 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:47:26 | UDP | 🔓 MulticastLock 已获取
+12-09 18:47:26 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:47:26 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:47:27 | UDP | 🔓 MulticastLock 已获取
+12-09 18:47:27 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:47:27 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:47:29 | UDP | 🔓 MulticastLock 已获取
+12-09 18:47:29 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:47:29 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:47:31 | UDP | 🔓 MulticastLock 已获取
+12-09 18:47:31 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:47:31 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:47:31 | UDP | 🔓 MulticastLock 已获取
+12-09 18:47:31 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:47:31 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:47:31 | UDP | 🔓 MulticastLock 已获取
+12-09 18:47:31 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:47:31 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:47:32 | UDP | 🔓 MulticastLock 已获取
+12-09 18:47:32 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:47:32 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:47:34 | UDP | 🔓 MulticastLock 已获取
+12-09 18:47:34 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:47:34 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:47:36 | UDP | 🔓 MulticastLock 已获取
+12-09 18:47:36 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:47:36 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:47:36 | UDP | 🔓 MulticastLock 已获取
+12-09 18:47:36 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:47:36 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:47:36 | UDP | 🔓 MulticastLock 已获取
+12-09 18:47:36 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:47:36 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:47:37 | UDP | 🔓 MulticastLock 已获取
+12-09 18:47:37 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:47:37 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:47:39 | UDP | 🔓 MulticastLock 已获取
+12-09 18:47:39 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:47:39 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:47:41 | UDP | 🔓 MulticastLock 已获取
+12-09 18:47:41 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:47:41 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:47:41 | UDP | 🔓 MulticastLock 已获取
+12-09 18:47:41 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:47:41 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:47:41 | UDP | 🔓 MulticastLock 已获取
+12-09 18:47:41 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:47:41 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:47:42 | UDP | 🔓 MulticastLock 已获取
+12-09 18:47:42 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:47:42 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:47:44 | UDP | 🔓 MulticastLock 已获取
+12-09 18:47:44 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:47:44 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:47:46 | UDP | 🔓 MulticastLock 已获取
+12-09 18:47:46 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:47:46 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:47:46 | UDP | 🔓 MulticastLock 已获取
+12-09 18:47:46 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:47:46 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:47:46 | UDP | 🔓 MulticastLock 已获取
+12-09 18:47:46 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:47:46 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:47:47 | UDP | 🔓 MulticastLock 已获取
+12-09 18:47:47 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:47:47 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:47:49 | UDP | 🔓 MulticastLock 已获取
+12-09 18:47:49 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:47:49 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:47:51 | UDP | 🔓 MulticastLock 已获取
+12-09 18:47:51 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:47:51 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:47:51 | UDP | 🔓 MulticastLock 已获取
+12-09 18:47:51 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:47:51 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:47:51 | UDP | 🔓 MulticastLock 已获取
+12-09 18:47:51 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:47:51 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:47:52 | UDP | 🔓 MulticastLock 已获取
+12-09 18:47:52 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:47:52 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:47:54 | UDP | 🔓 MulticastLock 已获取
+12-09 18:47:54 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:47:54 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:48:35 | UDP | 🔓 MulticastLock 已获取
+12-09 18:48:35 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:48:35 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:48:35 | UDP | 🔓 MulticastLock 已获取
+12-09 18:48:35 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:48:35 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:48:36 | UDP | 🔓 MulticastLock 已获取
+12-09 18:48:36 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:48:36 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:48:37 | UDP | 🔓 MulticastLock 已获取
+12-09 18:48:37 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:48:37 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:48:38 | UDP | 🔓 MulticastLock 已获取
+12-09 18:48:38 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:48:38 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:48:40 | UDP | 🔓 MulticastLock 已获取
+12-09 18:48:40 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:48:40 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:48:40 | UDP | 🔓 MulticastLock 已获取
+12-09 18:48:40 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:48:40 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:48:41 | UDP | 🔓 MulticastLock 已获取
+12-09 18:48:41 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:48:41 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:48:42 | UDP | 🔓 MulticastLock 已获取
+12-09 18:48:42 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:48:42 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:48:43 | UDP | 🔓 MulticastLock 已获取
+12-09 18:48:43 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:48:43 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:00 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:00 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:00 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:00 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:00 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:00 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:03 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:03 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:03 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:03 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:03 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:03 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:05 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:05 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:05 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:07 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:07 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:07 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:07 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:07 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:07 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:08 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:08 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:08 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:08 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:08 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:08 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:10 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:10 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:10 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:12 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:12 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:12 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:12 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:12 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:12 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:13 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:13 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:13 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:13 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:13 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:13 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:15 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:15 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:15 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:17 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:17 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:17 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:17 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:17 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:17 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:18 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:18 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:18 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:18 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:18 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:18 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:20 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:20 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:20 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:22 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:22 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:22 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:22 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:22 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:22 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:23 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:23 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:23 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:23 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:23 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:23 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:25 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:25 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:25 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:27 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:27 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:27 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:27 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:27 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:27 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:28 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:28 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:28 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:28 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:28 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:28 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:30 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:30 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:30 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:32 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:32 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:32 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:32 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:32 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:32 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:33 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:33 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:33 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:33 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:33 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:33 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:35 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:35 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:35 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:37 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:37 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:37 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:37 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:37 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:37 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:38 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:38 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:38 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:38 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:38 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:38 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:40 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:40 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:40 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:42 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:42 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:42 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:42 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:42 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:42 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:43 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:43 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:43 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:43 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:43 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:43 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:45 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:45 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:45 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:47 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:47 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:47 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:47 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:47 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:47 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:48 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:48 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:48 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:48 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:48 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:49 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:50 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:50 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:50 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:52 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:52 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:52 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:52 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:52 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:52 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:53 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:53 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:53 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:54 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:54 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:54 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:55 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:55 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:55 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:57 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:57 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:57 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:57 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:57 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:57 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:58 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:58 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:58 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:49:59 | UDP | 🔓 MulticastLock 已获取
+12-09 18:49:59 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:49:59 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:00 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:00 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:00 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:02 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:02 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:02 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:02 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:02 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:02 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:03 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:03 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:03 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:04 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:04 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:04 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:05 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:05 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:05 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:07 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:07 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:07 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:07 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:07 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:07 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:08 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:08 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:08 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:09 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:09 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:09 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:10 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:10 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:10 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:12 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:12 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:12 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:12 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:12 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:12 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:13 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:13 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:13 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:14 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:14 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:14 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:15 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:15 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:15 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:17 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:17 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:17 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:17 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:17 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:17 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:18 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:18 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:18 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:19 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:19 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:19 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:20 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:20 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:20 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:22 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:22 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:22 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:22 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:22 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:22 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:23 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:23 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:23 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:24 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:24 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:24 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:25 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:25 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:25 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:27 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:27 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:27 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:27 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:27 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:27 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:28 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:28 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:28 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:29 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:29 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:29 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:30 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:30 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:30 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:32 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:32 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:32 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:32 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:32 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:32 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:32 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-09 18:50:32 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-09 18:50:32 | LIFECYCLE | event=SERVICE_START pid=10719 processSession=6def3a40-67e9-4807-bb1f-5675683fc2a5 processStartWallMs=1796808903580 serviceInstance=f858f225-e020-4409-8526-dd80f080e155 serviceCreateElapsedMs=104938700 startId=17 flags=0 action=ACTION_JOB_WAKE_UP
+12-09 18:50:32 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-09 18:50:32 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-09 18:50:32 | JOB | 💓 JobScheduler 保底唤醒 (已运行 75 分钟)
+12-09 18:50:32 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-09 18:50:32 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:32 | SERVICE | ⚠️ 自愈: 距上次成功上报 37 分钟，强制触发一次
+12-09 18:50:32 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:32 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:32 | REPORT | 准备上报. 网络:离线 | SSID:JRDPTSYXM-5G | IP:0.0.0.0 | 电量:69%
+12-09 18:50:33 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:33 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:33 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:34 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:34 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:34 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:35 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:35 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:35 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:35 | REPORT | ⚠️ 主动刷新定位超时 (耗时 3011ms, 旧值 无)，将使用旧值/空值上报
+12-09 18:50:35 | REPORT | ⚠️ 网络离线，排队等待网络恢复后补发
+12-09 18:50:35 | REPORT | ♻️ 离线静止合并更新（队列 1KB，共 2 条）
+12-09 18:50:37 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:37 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:37 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:37 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:37 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:37 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:37 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:37 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:37 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:38 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:38 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:38 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:39 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:39 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:39 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:40 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:40 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:40 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:42 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:42 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:42 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:42 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:42 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:42 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:42 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:42 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:42 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:43 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:43 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:43 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:44 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:44 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:44 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:45 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:45 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:45 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:47 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:47 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:47 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:47 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:47 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:47 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:47 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:47 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:47 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:48 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:48 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:48 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:49 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:49 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:49 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:50 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:50 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:50 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:52 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:52 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:52 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:52 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:52 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:52 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:52 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:52 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:52 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:53 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:53 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:53 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:54 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:54 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:54 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:55 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:55 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:55 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:57 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:57 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:57 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:57 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:57 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:57 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:57 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:58 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:58 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:58 | UDP | 🔓 MulticastLock 已获取
+12-09 18:50:58 | UDP | ❌ 监听异常: Primary ingress Lease became stale after publication
+12-09 18:50:58 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-09 18:50:59 | UDP | 🔓 MulticastLock 已获取
+12-09 18:51:54 | ACCESSIBILITY | ♿ 无障碍连接成功，已拉起 TrackingService
+12-09 18:51:54 | ACCESSIBILITY | 🐕 看门狗已启动（30分钟周期）
+12-09 18:51:54 | LIFECYCLE | event=SERVICE_CREATE pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 foregroundStarted=true
+12-09 18:51:54 | SERVICE | 🚀 后台启动初始化开始
+12-09 18:51:54 | SERVICE | ===== 启动自检 =====
+12-09 18:51:54 | LIFECYCLE | event=STARTUP_SELF_CHECK pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 build=20261209-1430-V2520
+12-09 18:51:54 | LIFECYCLE | event=SERVICE_START pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 startId=1 flags=0 action=ACTION_WAKE_BY_ACCESSIBILITY
+12-09 18:51:54 | WAKE_SOURCE | 🚩 当前服务启动源: ♿ [无障碍服务] 强力注入拉活
+12-09 18:51:54 | SERVICE | [TS] 版本: 20261209-1430-V2520 (协议 v2)
+12-09 18:51:54 | SERVICE | 📥 onStartCommand action=ACTION_WAKE_BY_ACCESSIBILITY
+12-09 18:51:54 | ACCESSIBILITY | ♿ 无障碍唤醒，执行自愈 (已运行 0 分钟)
+12-09 18:51:54 | SERVICE | 设备: Xiaomi Redmi Note 8 | Android 15 (API 35) | ROM: BP1A.250505.005.D1 release-keys
+12-09 18:51:54 | SERVICE | device_id: Redmi_Note_8_6d06
+12-09 18:51:54 | SERVICE | 安全补丁: 2025-07-01
+12-09 18:51:54 | SERVICE | 低内存设备: 否
+12-09 18:51:54 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-09 18:51:54 | SERVICE | ❌ 自愈心跳异常: path fingerprint is required
+12-09 18:51:54 | SERVICE | 权限: LOC=✅, BG_LOC=✅, NOTIF=✅, SMS=✅, ALARM=✅, OVERLAY=✅, ADMIN=❌
+12-09 18:51:54 | SERVICE | 电池: 白名单=✅ | 充电中=❌ | 电量=69% | 温度=28.0°C
+12-09 18:51:54 | SERVICE | 定位 provider: GPS=on, NETWORK=设置未启用(可能仍可用)
+12-09 18:51:54 | SERVICE | 网络: WIFI | SSID=CMCC-gyw1106-5G | IP=192.168.1.83
+12-09 18:51:54 | SERVICE | 闹钟权限: 精确闹钟=✅
+12-09 18:51:54 | SERVICE | 老人模式: 🕶️ 无痕
+12-09 18:51:54 | SERVICE | 离线队列: 1KB
+12-09 18:51:54 | SERVICE | ===================
+12-09 18:51:55 | SERVICE | 🔧 图标状态: 隐藏
+12-09 18:51:55 | LOCATION | 📡 已请求 FUSED_PROVIDER（单次）
+12-09 18:51:55 | LOCATION | 📡 已请求 GPS provider（单次）
+12-09 18:51:55 | BOOT | 📱 开机广播触发: android.intent.action.BOOT_COMPLETED
+12-09 18:51:55 | BOOT | ✅ [通道1] 已拉起 TrackingService
+12-09 18:51:55 | LIFECYCLE | event=SERVICE_START pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 startId=2 flags=0 action=null
+12-09 18:51:55 | WAKE_SOURCE | 🚩 当前服务启动源: 未知原因唤醒/冷启动
+12-09 18:51:55 | SERVICE | 🔄 STICKY/无Action重启，触发兜底自愈
+12-09 18:51:55 | NETWORK | ✅ 网络可用/发生切换，刷新默认网络信息
+12-09 18:51:55 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-09 18:51:55 | UDP | 🔓 MulticastLock 已获取
+12-09 18:51:55 | SERVICE | ⚠️ 自愈: 距上次成功上报 38 分钟，强制触发一次
+12-09 18:51:55 | UDP | ✅ 监听已绑定 8888
+12-09 18:51:55 | REPORT | 准备上报. 网络:WIFI | SSID:CMCC-gyw1106-5G | IP:192.168.1.83 | 电量:69%
+12-09 18:51:55 | UDP | 主动重启 LAN UDP listener generation=1 reason=primary-path-owner-upgrade: service startup
+12-09 18:51:55 | UDP | ❌ 监听异常: recvfrom failed: EBADF (Bad file descriptor)
+12-09 18:51:55 | NETWORK | 旧 UDP listener 代际已失效，立即重建 Wi-Fi LAN socket oldGeneration=0 newGeneration=1
+12-09 18:51:55 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi available [wlan0 192.168.1.83/24 bcast=192.168.1.255]
+12-09 18:51:55 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi available [wlan0 192.168.1.83/24 bcast=192.168.1.255]
+12-09 18:51:55 | UDP | 🔓 MulticastLock 已获取
+12-09 18:51:55 | LOCATION | provider 状态: GPS=on, NETWORK=off | 全部: [passive, fused, gps] | 模式=coarse
+12-09 18:51:55 | UDP | ✅ 监听已绑定 8888
+12-09 18:51:55 | LOCATION | 📡 已请求 FUSED_PROVIDER
+12-09 18:51:55 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=service startup [wlan0 192.168.1.83/24 bcast=192.168.1.255]
+12-09 18:51:55 | LOCATION | ℹ️ NETWORK provider 不存在（Android 12+ 正常），使用 FUSED
+12-09 18:51:55 | JOB | ℹ️ 周期任务已存在，跳过重复注册，jobId=10086
+12-09 18:51:55 | SERVICE | 后台启动初始化完成 elapsedMs=1249
+12-09 18:51:56 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.83 | 前缀=192.168.1.83/24
+12-09 18:51:56 | REPORT | ⏭ 离线补发正在进行，跳过重复触发
+12-09 18:51:56 | CHAT | P2P peer.hello TX challenge=8b9c3225 status=sent attempted=4 sent=4 mode=broadcast expectedPeer=any broadcast=192.168.1.255 ports=4 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 18:51:56 | CHAT | P2P peer route verified challenge=8b9c3225 peer=ZTE_A2023BH_0259 endpoint=192.168.1.6:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 18:51:56 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_0259 source=192.168.1.6:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 18:51:56 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_0259 target=192.168.1.6:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 18:51:56 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.83/24 bcast=192.168.1.255]
+12-09 18:51:57 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.83 | 前缀=192.168.1.83/24
+12-09 18:51:57 | REPORT | ⏭ 离线补发正在进行，跳过重复触发
+12-09 18:51:57 | SERVICE | 🔧 图标状态: 隐藏
+12-09 18:51:57 | REPORT | 📤 离线队列补发: 成功 2 条，清理损坏 0 条，精确移除 2 条，剩余 0 条
+12-09 18:51:58 | REPORT | ⚠️ 主动刷新定位超时 (耗时 3016ms, 旧值 无)，将使用旧值/空值上报
+12-09 18:52:01 | WIFI | 📡 扫描完成: 0 个热点（可能后台限制或附近无热点）
+12-09 18:52:03 | SERVICE | 🔧 图标状态: 隐藏
+12-09 18:52:03 | REPORT | ✅ 上报成功 无定位 (耗时 2132ms)
+12-09 18:54:10 | LOCATION | ⚠️ 60 秒内未获取到新定位，lastLocation=无
+12-09 18:54:10 | REPORT | 准备上报. 网络:WIFI | SSID:CMCC-gyw1106-5G | IP:192.168.1.83 | 电量:68%
+12-09 18:54:14 | REPORT | ⚠️ 主动刷新定位超时 (耗时 3020ms, 旧值 无)，将使用旧值/空值上报
+12-09 18:54:16 | WIFI | 📡 扫描: 10 个热点
+12-09 18:54:16 | WIFI | 📡 扫描完成: 10 个热点
+12-09 18:54:20 | SERVICE | 🔧 图标状态: 隐藏
+12-09 18:54:20 | REPORT | ✅ 上报成功 无定位 (耗时 3250ms)
+12-09 18:58:30 | LIFECYCLE | event=SERVICE_START pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 startId=3 flags=0 action=ACTION_ALARM_TRIGGER
+12-09 18:58:30 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [上报闹钟] 定时任务主动唤醒
+12-09 18:58:30 | SERVICE | 📥 onStartCommand action=ACTION_ALARM_TRIGGER
+12-09 18:58:30 | ALARM | ⏰ 定时上报闹钟被唤醒 (偏差 70225ms)
+12-09 18:58:30 | REPORT | 准备上报. 网络:WIFI | SSID:CMCC-gyw1106-5G | IP:192.168.1.83 | 电量:68%
+12-09 18:58:33 | REPORT | ⚠️ 主动刷新定位超时 (耗时 3014ms, 旧值 无)，将使用旧值/空值上报
+12-09 18:58:36 | WIFI | 📡 扫描: 11 个热点
+12-09 18:58:36 | WIFI | 📡 扫描完成: 11 个热点
+12-09 18:58:37 | SERVICE | 🔧 图标状态: 隐藏
+12-09 18:58:37 | REPORT | ✅ 上报成功 无定位 (耗时 1511ms)
+12-09 19:00:38 | SENSOR | 检测到运动，触发强制上报
+12-09 19:00:38 | REPORT | 准备上报. 网络:WIFI | SSID:CMCC-gyw1106-5G | IP:192.168.1.83 | 电量:68%
+12-09 19:00:41 | REPORT | ⚠️ 主动刷新定位超时 (耗时 3013ms, 旧值 无)，将使用旧值/空值上报
+12-09 19:00:44 | WIFI | 📡 扫描: 10 个热点
+12-09 19:00:44 | WIFI | 📡 扫描完成: 10 个热点
+12-09 19:00:46 | SERVICE | 🔧 图标状态: 隐藏
+12-09 19:00:46 | REPORT | ✅ 上报成功 无定位 (耗时 1718ms)
+12-09 19:06:09 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-09 19:06:09 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-09 19:06:09 | LIFECYCLE | event=SERVICE_START pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 startId=4 flags=0 action=ACTION_JOB_WAKE_UP
+12-09 19:06:09 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-09 19:06:09 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-09 19:06:09 | JOB | 💓 JobScheduler 保底唤醒 (已运行 14 分钟)
+12-09 19:07:35 | LIFECYCLE | event=SERVICE_START pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 startId=5 flags=0 action=ACTION_KEEP_ALIVE
+12-09 19:07:35 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-09 19:07:35 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-09 19:07:35 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 15 分钟)
+12-09 19:07:35 | MEMORY | 💾 内存占用: 3MB / 256MB
+12-09 19:08:51 | STORAGE | 💾 可用空间: 64742MB / 109757MB
+12-09 19:08:51 | TRAFFIC | 📶 累计流量: RX=8KB, TX=16KB
+12-09 19:20:00 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.83/24 bcast=192.168.1.255]
+12-09 19:20:00 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.83 | 前缀=192.168.1.83/24
+12-09 19:20:03 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-09 19:20:03 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-09 19:20:03 | LIFECYCLE | event=SERVICE_START pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 startId=6 flags=0 action=ACTION_JOB_WAKE_UP
+12-09 19:20:03 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-09 19:20:03 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-09 19:20:03 | JOB | 💓 JobScheduler 保底唤醒 (已运行 28 分钟)
+12-09 19:22:47 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.83/24 bcast=192.168.1.255]
+12-09 19:22:48 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.83 | 前缀=192.168.1.83/24
+12-09 19:24:36 | LIFECYCLE | event=SERVICE_START pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 startId=7 flags=0 action=ACTION_KEEP_ALIVE
+12-09 19:24:36 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-09 19:24:36 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-09 19:24:36 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 32 分钟)
+12-09 19:24:36 | MEMORY | 💾 内存占用: 3MB / 256MB
+12-09 19:24:36 | STORAGE | 💾 可用空间: 64742MB / 109757MB
+12-09 19:24:36 | TRAFFIC | 📶 累计流量: RX=8KB, TX=16KB
+12-09 19:31:54 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.83/24 bcast=192.168.1.255]
+12-09 19:31:55 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.83 | 前缀=192.168.1.83/24
+12-09 19:32:32 | LIFECYCLE | event=TASK_REMOVED pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 rootAction=android.intent.action.MAIN
+12-09 19:32:32 | SERVICE | ⚠️ 任务栈已被划掉，触发无痕防杀自救...
+12-09 19:32:37 | LIFECYCLE | event=SERVICE_START pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 startId=8 flags=0 action=null
+12-09 19:32:37 | WAKE_SOURCE | 🚩 当前服务启动源: 未知原因唤醒/冷启动
+12-09 19:32:37 | SERVICE | 🔄 STICKY/无Action重启，触发兜底自愈
+12-09 19:32:37 | SERVICE | ⚠️ 自愈: 距上次成功上报 31 分钟，强制触发一次
+12-09 19:32:37 | REPORT | 准备上报. 网络:WIFI | SSID:CMCC-gyw1106-5G | IP:192.168.1.83 | 电量:67%
+12-09 19:32:40 | REPORT | ⚠️ 主动刷新定位超时 (耗时 3016ms, 旧值 无)，将使用旧值/空值上报
+12-09 19:32:43 | WIFI | 📡 扫描完成: 0 个热点（可能后台限制或附近无热点）
+12-09 19:32:47 | SERVICE | 🔧 图标状态: 隐藏
+12-09 19:32:47 | REPORT | ✅ 上报成功 无定位 (耗时 1441ms)
+12-09 19:34:19 | JOB | ⏰ JobService 收到系统调度，jobId=10087
+12-09 19:34:19 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10087
+12-09 19:34:19 | LIFECYCLE | event=SERVICE_START pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 startId=9 flags=0 action=ACTION_JOB_WAKE_UP
+12-09 19:34:19 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-09 19:34:19 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-09 19:34:19 | JOB | 💓 JobScheduler 保底唤醒 (已运行 42 分钟)
+12-09 19:35:34 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-09 19:35:34 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-09 19:35:34 | LIFECYCLE | event=SERVICE_START pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 startId=10 flags=0 action=ACTION_JOB_WAKE_UP
+12-09 19:35:34 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-09 19:35:34 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-09 19:35:34 | JOB | 💓 JobScheduler 保底唤醒 (已运行 43 分钟)
+12-09 19:49:04 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_0259 source=192.168.1.6:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:49:04 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_0259 target=192.168.1.6:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:49:14 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_0259 source=192.168.1.6:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:49:14 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_0259 target=192.168.1.6:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:49:14 | CHAT | P2P peer.hello TX challenge=9350f879 status=sent attempted=1 sent=1 mode=directed expectedPeer=ZTE_A2023BH_0259 broadcast=192.168.1.6 ports=1 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 19:49:15 | CHAT | P2P peer route verified challenge=9350f879 peer=ZTE_A2023BH_0259 endpoint=192.168.1.6:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 19:49:28 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.83/24 bcast=192.168.1.255]
+12-09 19:49:29 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.83 | 前缀=192.168.1.83/24
+12-09 19:49:32 | LIFECYCLE | event=SERVICE_START pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 startId=11 flags=0 action=ACTION_SECRET_UNLOCK
+12-09 19:49:32 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_SECRET_UNLOCK
+12-09 19:49:32 | SERVICE | 📥 onStartCommand action=ACTION_SECRET_UNLOCK
+12-09 19:49:35 | LIFECYCLE | event=SERVICE_START pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 startId=12 flags=0 action=ACTION_SECRET_UNLOCK
+12-09 19:49:35 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_SECRET_UNLOCK
+12-09 19:49:35 | SERVICE | 📥 onStartCommand action=ACTION_SECRET_UNLOCK
+12-09 19:49:38 | LIFECYCLE | event=SERVICE_START pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 startId=13 flags=0 action=ACTION_RESET_NOTIFICATION
+12-09 19:49:38 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_RESET_NOTIFICATION
+12-09 19:49:38 | SERVICE | 📥 onStartCommand action=ACTION_RESET_NOTIFICATION
+12-09 19:49:45 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_0259 source=192.168.1.6:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:49:45 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_0259 target=192.168.1.6:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:49:48 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_0259 source=192.168.1.6:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:49:48 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_0259 target=192.168.1.6:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:50:08 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-09 19:50:08 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-09 19:50:08 | LIFECYCLE | event=SERVICE_START pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 startId=14 flags=0 action=ACTION_JOB_WAKE_UP
+12-09 19:50:08 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-09 19:50:08 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-09 19:50:08 | JOB | 💓 JobScheduler 保底唤醒 (已运行 58 分钟)
+12-09 19:50:12 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.83/24 bcast=192.168.1.255]
+12-09 19:50:12 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_0259 source=192.168.1.70:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:50:12 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_0259 target=192.168.1.70:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:50:13 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_0259 source=192.168.1.70:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:50:13 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_0259 target=192.168.1.70:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:50:13 | CHAT | P2P peer.hello TX challenge=9e1d1284 status=sent attempted=1 sent=1 mode=directed expectedPeer=ZTE_A2023BH_0259 broadcast=192.168.1.70 ports=1 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 19:50:13 | CHAT | P2P peer route verified challenge=9e1d1284 peer=ZTE_A2023BH_0259 endpoint=192.168.1.70:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 19:50:13 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.83 | 前缀=192.168.1.83/24
+12-09 19:50:28 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_0259 source=192.168.1.70:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:50:28 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_0259 target=192.168.1.70:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:50:29 | LIFECYCLE | event=SERVICE_START pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 startId=15 flags=0 action=ACTION_SEND_UDP_CHAT
+12-09 19:50:29 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_SEND_UDP_CHAT
+12-09 19:50:29 | SERVICE | 📥 onStartCommand action=ACTION_SEND_UDP_CHAT
+12-09 19:50:29 | CHAT | ⏱️ P2P 持久化排队耗时 0ms，落账耗时 5ms，即时发送排队耗时 0ms，开始发送 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:50:29 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:50:30 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:50:31 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:50:31 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-09 19:50:31 | CHAT | P2P peer.hello TX challenge=faa4a8d1 mode=message-discovery path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-09 19:50:31 | CHAT | P2P peer route verified challenge=faa4a8d1 peer=ZTE_A2023BH_0259 endpoint=192.168.1.70:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 19:50:31 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:50:32 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:50:32 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-09 19:50:32 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_0259 source=192.168.1.70:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:50:32 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_0259 target=192.168.1.70:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:50:32 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:50:35 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:50:35 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-09 19:50:35 | CHAT | P2P peer.hello TX challenge=e1ef31d5 mode=message-discovery path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-09 19:50:35 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:50:35 | CHAT | P2P peer route verified challenge=e1ef31d5 peer=ZTE_A2023BH_0259 endpoint=192.168.1.70:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 19:50:36 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:50:36 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-09 19:50:36 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:50:42 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_0259 source=192.168.1.70:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:50:42 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_0259 target=192.168.1.70:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:50:45 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:50:45 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-09 19:50:45 | CHAT | P2P peer.hello TX challenge=d3154d42 mode=message-discovery path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-09 19:50:45 | CHAT | P2P peer route verified challenge=d3154d42 peer=ZTE_A2023BH_0259 endpoint=192.168.1.70:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 19:50:45 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:50:46 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:50:46 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-09 19:50:46 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:50:51 | LIFECYCLE | event=SERVICE_START pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 startId=16 flags=0 action=ACTION_KEEP_ALIVE
+12-09 19:50:51 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-09 19:50:51 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-09 19:50:51 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 58 分钟)
+12-09 19:50:51 | MEMORY | 💾 内存占用: 9MB / 256MB
+12-09 19:50:51 | STORAGE | 💾 可用空间: 64741MB / 109757MB
+12-09 19:50:51 | TRAFFIC | 📶 累计流量: RX=16KB, TX=26KB
+12-09 19:51:06 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.83/24 bcast=192.168.1.255]
+12-09 19:51:07 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:51:07 | CHAT | P2P peer.hello TX challenge=b150e732 mode=message-discovery path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-09 19:51:07 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-09 19:51:07 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.83 | 前缀=192.168.1.83/24
+12-09 19:51:07 | CHAT | ℹ️ 同一 message_id 已在发送/补发，跳过并发副本: 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:51:07 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-09 19:51:07 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:51:09 | CHAT | P2P peer.challenge timeout challenge=b150e732 mode=message-discovery expectedPeer=any expectedEndpoint=any path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 19:51:26 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_0259 source=192.168.1.70:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:51:26 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_0259 target=192.168.1.70:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:52:32 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.83/24 bcast=192.168.1.255]
+12-09 19:52:33 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.83 | 前缀=192.168.1.83/24
+12-09 19:52:33 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:52:33 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-09 19:52:33 | CHAT | P2P peer.hello TX challenge=302bfa05 mode=message-discovery path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-09 19:52:33 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:52:35 | CHAT | P2P peer.challenge timeout challenge=302bfa05 mode=message-discovery expectedPeer=any expectedEndpoint=any path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 19:52:37 | LIFECYCLE | event=SERVICE_START pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 startId=17 flags=0 action=ACTION_SEND_UDP_CHAT
+12-09 19:52:37 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_SEND_UDP_CHAT
+12-09 19:52:37 | SERVICE | 📥 onStartCommand action=ACTION_SEND_UDP_CHAT
+12-09 19:52:37 | CHAT | ⏱️ P2P 持久化排队耗时 0ms，落账耗时 2ms，即时发送排队耗时 1ms，开始发送 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:52:37 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:52:37 | CHAT | ℹ️ 同一 message_id 已在发送/补发，跳过并发副本: ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:52:37 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:52:37 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->2
+12-09 19:52:37 | CHAT | P2P peer.hello TX challenge=554bdf0e mode=message-discovery path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-09 19:52:37 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:52:37 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:52:38 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:52:38 | CHAT | P2P peer.hello TX challenge=a68e1920 mode=message-discovery path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-09 19:52:38 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:52:38 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->2
+12-09 19:52:38 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:52:38 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:52:39 | CHAT | P2P peer.challenge timeout challenge=554bdf0e mode=message-discovery expectedPeer=any expectedEndpoint=any path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 19:52:41 | CHAT | P2P peer.challenge timeout challenge=a68e1920 mode=message-discovery expectedPeer=any expectedEndpoint=any path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 19:52:42 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:52:42 | CHAT | P2P peer.hello TX challenge=4f34459a mode=message-discovery path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-09 19:52:42 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:52:42 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->2
+12-09 19:52:42 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:52:42 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:52:45 | CHAT | P2P peer.challenge timeout challenge=4f34459a mode=message-discovery expectedPeer=any expectedEndpoint=any path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 19:52:52 | CHAT | P2P 已排队验证已保存目标路由 count=1 message=ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:52:52 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 0，待路径验证目标 1，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:52:52 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:52:52 | CHAT | P2P peer.hello TX challenge=ae758139 status=sent attempted=1 sent=1 mode=directed expectedPeer=ZTE_A2023BH_0259 broadcast=192.168.1.70 ports=1 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 19:52:52 | CHAT | P2P 已排队验证已保存目标路由 count=1 message=84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:52:52 | CHAT | P2P peer.hello TX challenge=e5341829 mode=message-discovery path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-09 19:52:52 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 0，待路径验证目标 1，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:52:52 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:52:52 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->2
+12-09 19:52:52 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:52:52 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:52:52 | CHAT | P2P peer route verified challenge=ae758139 peer=ZTE_A2023BH_0259 endpoint=192.168.1.70:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 19:52:53 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_0259 source=192.168.1.70:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:52:53 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_0259 target=192.168.1.70:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:52:53 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:52:53 | CHAT | P2P peer.hello TX challenge=38b88dcc mode=message-discovery path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-09 19:52:53 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:52:53 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->2
+12-09 19:52:53 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:52:53 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:52:53 | CHAT | P2P peer route verified challenge=38b88dcc peer=ZTE_A2023BH_0259 endpoint=192.168.1.70:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 19:52:54 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:52:54 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:52:54 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->2
+12-09 19:52:54 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:52:54 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:52:55 | CHAT | P2P peer.challenge timeout challenge=e5341829 mode=message-discovery expectedPeer=any expectedEndpoint=any path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 19:53:02 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:53:02 | CHAT | P2P peer.hello TX challenge=b5e965a1 mode=message-discovery path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-09 19:53:02 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:53:02 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->2
+12-09 19:53:02 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:53:02 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:53:05 | CHAT | P2P peer.challenge timeout challenge=b5e965a1 mode=message-discovery expectedPeer=any expectedEndpoint=any path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 19:53:13 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.83/24 bcast=192.168.1.255]
+12-09 19:53:13 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.83 | 前缀=192.168.1.83/24
+12-09 19:53:13 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:53:13 | CHAT | P2P peer.hello TX challenge=655c72f3 mode=message-discovery path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-09 19:53:13 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:53:13 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->2
+12-09 19:53:14 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:53:14 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:53:16 | CHAT | P2P peer.challenge timeout challenge=655c72f3 mode=message-discovery expectedPeer=any expectedEndpoint=any path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 19:53:30 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:53:30 | CHAT | P2P peer.hello TX challenge=702bf16d mode=message-discovery path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-09 19:53:30 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:53:30 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->2
+12-09 19:53:32 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:53:32 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:53:39 | CHAT | P2P peer.challenge timeout challenge=702bf16d mode=message-discovery expectedPeer=any expectedEndpoint=any path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 19:53:44 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_0259 source=192.168.1.70:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:53:44 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_0259 target=192.168.1.70:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:55:55 | CHAT | P2P 已排队验证已保存目标路由 count=1 message=ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:55:55 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 0，待路径验证目标 1，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:55:55 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:55:55 | CHAT | P2P peer.hello TX challenge=b42e00ff status=sent attempted=1 sent=1 mode=directed expectedPeer=ZTE_A2023BH_0259 broadcast=192.168.1.70 ports=1 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 19:55:55 | CHAT | P2P 已排队验证已保存目标路由 count=1 message=84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:55:55 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 0，待路径验证目标 1，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:55:55 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:55:55 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->2
+12-09 19:55:55 | CHAT | P2P peer.hello TX challenge=a602eb29 mode=message-discovery path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-09 19:55:56 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:55:56 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:55:56 | CHAT | P2P peer route verified challenge=b42e00ff peer=ZTE_A2023BH_0259 endpoint=192.168.1.70:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 19:55:56 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:55:56 | CHAT | P2P peer.hello TX challenge=5cffeb54 mode=message-discovery path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-09 19:55:56 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:55:56 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->2
+12-09 19:55:56 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:55:56 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:55:58 | CHAT | P2P peer.challenge timeout challenge=a602eb29 mode=message-discovery expectedPeer=any expectedEndpoint=any path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 19:55:59 | CHAT | P2P peer.challenge timeout challenge=5cffeb54 mode=message-discovery expectedPeer=any expectedEndpoint=any path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 19:56:20 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_0259 source=192.168.1.70:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:56:20 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_0259 target=192.168.1.70:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:56:30 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_0259 source=192.168.1.70:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:56:30 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_0259 target=192.168.1.70:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:56:44 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.83/24 bcast=192.168.1.255]
+12-09 19:56:45 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.83 | 前缀=192.168.1.83/24
+12-09 19:56:45 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:56:45 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:56:45 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->2
+12-09 19:56:45 | CHAT | P2P peer.hello TX challenge=ecf250fe mode=message-discovery path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-09 19:56:45 | CHAT | P2P peer route verified challenge=ecf250fe peer=ZTE_A2023BH_0259 endpoint=192.168.1.70:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 19:56:45 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:56:45 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:56:46 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:56:46 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:56:46 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->2
+12-09 19:56:46 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:56:46 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:56:49 | LIFECYCLE | event=SERVICE_START pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 startId=18 flags=0 action=ACTION_LAN_TRANSFER_FEATURE_TOGGLED
+12-09 19:56:49 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_LAN_TRANSFER_FEATURE_TOGGLED
+12-09 19:56:49 | SERVICE | 📥 onStartCommand action=ACTION_LAN_TRANSFER_FEATURE_TOGGLED
+12-09 19:56:49 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=feature toggle changed [wlan0 192.168.1.83/24 bcast=192.168.1.255]
+12-09 19:56:49 | LAN_TRANSFER | Pairing control host active on wlan0 address=192.168.1.83 port=38473 reason=feature toggle changed pathGeneration=1
+12-09 19:56:49 | LAN_TRANSFER | Discovery active path=wlan0 address=192.168.1.83 reason=feature toggle changed pathGeneration=1
+12-09 19:56:50 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_0259 source=192.168.1.70:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:56:50 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_0259 target=192.168.1.70:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:56:51 | LIFECYCLE | event=SERVICE_START pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 startId=19 flags=0 action=ACTION_LAN_TRANSFER_DISCOVERY_REFRESH
+12-09 19:56:51 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_LAN_TRANSFER_DISCOVERY_REFRESH
+12-09 19:56:51 | SERVICE | 📥 onStartCommand action=ACTION_LAN_TRANSFER_DISCOVERY_REFRESH
+12-09 19:56:51 | LIFECYCLE | event=SERVICE_START pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 startId=20 flags=0 action=ACTION_LAN_TRANSFER_PAIRING_QUERY
+12-09 19:56:51 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_LAN_TRANSFER_PAIRING_QUERY
+12-09 19:56:51 | SERVICE | 📥 onStartCommand action=ACTION_LAN_TRANSFER_PAIRING_QUERY
+12-09 19:56:51 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=user requested device refresh [wlan0 192.168.1.83/24 bcast=192.168.1.255]
+12-09 19:56:53 | LAN_TRANSFER | Discovery candidate accepted peer=ZTE_A2023BH_0259 endpoint=192.168.1.70:0 path=ANDROID_NETWORK|100|wlan0|192.168.1.83/24|192.168.1.255
+12-09 19:56:57 | LAN_TRANSFER | Discovery candidate accepted peer=ZTE_A2023BH_0259 endpoint=192.168.1.70:0 path=ANDROID_NETWORK|100|wlan0|192.168.1.83/24|192.168.1.255
+12-09 19:57:08 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:57:08 | CHAT | P2P peer.hello TX challenge=eea63aac mode=message-discovery path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-09 19:57:08 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:57:08 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->1
+12-09 19:57:08 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:57:08 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:57:10 | CHAT | P2P peer.challenge timeout challenge=eea63aac mode=message-discovery expectedPeer=any expectedEndpoint=any path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 19:57:19 | LAN_TRANSFER | Discovery candidate accepted peer=ZTE_A2023BH_0259 endpoint=192.168.1.70:0 path=ANDROID_NETWORK|100|wlan0|192.168.1.83/24|192.168.1.255
+12-09 19:57:19 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_0259 source=192.168.1.70:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:57:19 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_0259 target=192.168.1.70:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:57:19 | LAN_TRANSFER | Discovery candidate accepted peer=ZTE_A2023BH_0259 endpoint=192.168.1.70:0 path=ANDROID_NETWORK|100|wlan0|192.168.1.83/24|192.168.1.255
+12-09 19:57:23 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_0259 source=192.168.1.70:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:57:23 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_0259 target=192.168.1.70:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:57:33 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_0259 source=192.168.1.70:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:57:33 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_0259 target=192.168.1.70:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:57:35 | LAN_TRANSFER | Discovery candidate accepted peer=ZTE_A2023BH_0259 endpoint=192.168.1.70:0 path=ANDROID_NETWORK|100|wlan0|192.168.1.83/24|192.168.1.255
+12-09 19:57:47 | LAN_TRANSFER | Discovery candidate accepted peer=ZTE_A2023BH_0259 endpoint=192.168.1.6:0 path=ANDROID_NETWORK|100|wlan0|192.168.1.83/24|192.168.1.255
+12-09 19:57:47 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_0259 source=192.168.1.6:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:57:47 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_0259 target=192.168.1.6:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:57:47 | CHAT | P2P peer.hello TX challenge=7328a961 status=sent attempted=1 sent=1 mode=directed expectedPeer=ZTE_A2023BH_0259 broadcast=192.168.1.6 ports=1 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 19:57:47 | CHAT | P2P peer route verified challenge=7328a961 peer=ZTE_A2023BH_0259 endpoint=192.168.1.6:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 19:57:47 | CHAT | LAN 单设备恢复事件重新开启有限补发预算 peer=ZTE_A2023BH_0259 targets=2
+12-09 19:57:47 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:57:47 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:57:48 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->1
+12-09 19:57:48 | CHAT | P2P peer.hello TX challenge=8c172546 mode=message-discovery path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-09 19:57:48 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_0259 source=192.168.1.6:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:57:48 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_0259 target=192.168.1.6:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:57:48 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_0259 source=192.168.1.6:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:57:48 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_0259 target=192.168.1.6:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:57:48 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:57:48 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:57:48 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_0259 source=192.168.1.6:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:57:48 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_0259 target=192.168.1.6:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:57:48 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_0259 source=192.168.1.6:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:57:48 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_0259 target=192.168.1.6:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:57:49 | LAN_TRANSFER | Discovery candidate accepted peer=ZTE_A2023BH_0259 endpoint=192.168.1.6:0 path=ANDROID_NETWORK|100|wlan0|192.168.1.83/24|192.168.1.255
+12-09 19:57:50 | LAN_TRANSFER | Discovery candidate accepted peer=ZTE_A2023BH_0259 endpoint=192.168.1.6:0 path=ANDROID_NETWORK|100|wlan0|192.168.1.83/24|192.168.1.255
+12-09 19:57:50 | CHAT | P2P peer.challenge timeout challenge=8c172546 mode=message-discovery expectedPeer=any expectedEndpoint=any path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 19:57:51 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_0259 source=192.168.1.6:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:57:51 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_0259 target=192.168.1.6:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:57:53 | LAN_TRANSFER | Discovery candidate accepted peer=ZTE_A2023BH_0259 endpoint=192.168.1.6:0 path=ANDROID_NETWORK|100|wlan0|192.168.1.83/24|192.168.1.255
+12-09 19:57:55 | LAN_TRANSFER | Discovery candidate accepted peer=ZTE_A2023BH_0259 endpoint=192.168.1.6:0 path=ANDROID_NETWORK|100|wlan0|192.168.1.83/24|192.168.1.255
+12-09 19:57:56 | LAN_TRANSFER | Discovery candidate accepted peer=ZTE_A2023BH_0259 endpoint=192.168.1.6:0 path=ANDROID_NETWORK|100|wlan0|192.168.1.83/24|192.168.1.255
+12-09 19:57:58 | LIFECYCLE | event=SERVICE_START pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 startId=21 flags=0 action=ACTION_LAN_TRANSFER_DISCOVERY_REFRESH
+12-09 19:57:58 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_LAN_TRANSFER_DISCOVERY_REFRESH
+12-09 19:57:58 | SERVICE | 📥 onStartCommand action=ACTION_LAN_TRANSFER_DISCOVERY_REFRESH
+12-09 19:57:58 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=user requested device refresh [wlan0 192.168.1.83/24 bcast=192.168.1.255]
+12-09 19:57:59 | LIFECYCLE | event=SERVICE_START pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 startId=22 flags=0 action=ACTION_LAN_TRANSFER_DISCOVERY_REFRESH
+12-09 19:57:59 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_LAN_TRANSFER_DISCOVERY_REFRESH
+12-09 19:57:59 | SERVICE | 📥 onStartCommand action=ACTION_LAN_TRANSFER_DISCOVERY_REFRESH
+12-09 19:57:59 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=user requested device refresh [wlan0 192.168.1.83/24 bcast=192.168.1.255]
+12-09 19:58:00 | LIFECYCLE | event=SERVICE_START pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 startId=23 flags=0 action=ACTION_LAN_TRANSFER_DISCOVERY_REFRESH
+12-09 19:58:00 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_LAN_TRANSFER_DISCOVERY_REFRESH
+12-09 19:58:00 | SERVICE | 📥 onStartCommand action=ACTION_LAN_TRANSFER_DISCOVERY_REFRESH
+12-09 19:58:00 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=user requested device refresh [wlan0 192.168.1.83/24 bcast=192.168.1.255]
+12-09 19:58:00 | LIFECYCLE | event=SERVICE_START pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 startId=24 flags=0 action=ACTION_LAN_TRANSFER_DISCOVERY_REFRESH
+12-09 19:58:00 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_LAN_TRANSFER_DISCOVERY_REFRESH
+12-09 19:58:00 | SERVICE | 📥 onStartCommand action=ACTION_LAN_TRANSFER_DISCOVERY_REFRESH
+12-09 19:58:00 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=user requested device refresh [wlan0 192.168.1.83/24 bcast=192.168.1.255]
+12-09 19:58:00 | LIFECYCLE | event=SERVICE_START pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 startId=25 flags=0 action=ACTION_LAN_TRANSFER_DISCOVERY_REFRESH
+12-09 19:58:00 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_LAN_TRANSFER_DISCOVERY_REFRESH
+12-09 19:58:00 | SERVICE | 📥 onStartCommand action=ACTION_LAN_TRANSFER_DISCOVERY_REFRESH
+12-09 19:58:00 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=user requested device refresh [wlan0 192.168.1.83/24 bcast=192.168.1.255]
+12-09 19:58:00 | LIFECYCLE | event=SERVICE_START pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 startId=26 flags=0 action=ACTION_LAN_TRANSFER_DISCOVERY_REFRESH
+12-09 19:58:00 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_LAN_TRANSFER_DISCOVERY_REFRESH
+12-09 19:58:00 | SERVICE | 📥 onStartCommand action=ACTION_LAN_TRANSFER_DISCOVERY_REFRESH
+12-09 19:58:00 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=user requested device refresh [wlan0 192.168.1.83/24 bcast=192.168.1.255]
+12-09 19:58:00 | LIFECYCLE | event=SERVICE_START pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 startId=27 flags=0 action=ACTION_LAN_TRANSFER_DISCOVERY_REFRESH
+12-09 19:58:00 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_LAN_TRANSFER_DISCOVERY_REFRESH
+12-09 19:58:00 | SERVICE | 📥 onStartCommand action=ACTION_LAN_TRANSFER_DISCOVERY_REFRESH
+12-09 19:58:00 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=user requested device refresh [wlan0 192.168.1.83/24 bcast=192.168.1.255]
+12-09 19:58:01 | LIFECYCLE | event=SERVICE_START pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 startId=28 flags=0 action=ACTION_LAN_TRANSFER_DISCOVERY_REFRESH
+12-09 19:58:01 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_LAN_TRANSFER_DISCOVERY_REFRESH
+12-09 19:58:01 | SERVICE | 📥 onStartCommand action=ACTION_LAN_TRANSFER_DISCOVERY_REFRESH
+12-09 19:58:01 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=user requested device refresh [wlan0 192.168.1.83/24 bcast=192.168.1.255]
+12-09 19:58:01 | LIFECYCLE | event=SERVICE_START pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 startId=29 flags=0 action=ACTION_LAN_TRANSFER_DISCOVERY_REFRESH
+12-09 19:58:01 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_LAN_TRANSFER_DISCOVERY_REFRESH
+12-09 19:58:01 | SERVICE | 📥 onStartCommand action=ACTION_LAN_TRANSFER_DISCOVERY_REFRESH
+12-09 19:58:01 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=user requested device refresh [wlan0 192.168.1.83/24 bcast=192.168.1.255]
+12-09 19:58:01 | LIFECYCLE | event=SERVICE_START pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 startId=30 flags=0 action=ACTION_LAN_TRANSFER_DISCOVERY_REFRESH
+12-09 19:58:01 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_LAN_TRANSFER_DISCOVERY_REFRESH
+12-09 19:58:01 | SERVICE | 📥 onStartCommand action=ACTION_LAN_TRANSFER_DISCOVERY_REFRESH
+12-09 19:58:01 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=user requested device refresh [wlan0 192.168.1.83/24 bcast=192.168.1.255]
+12-09 19:58:03 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_0259 source=192.168.1.6:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:58:03 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_0259 target=192.168.1.6:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:58:05 | LAN_TRANSFER | Discovery candidate accepted peer=ZTE_A2023BH_0259 endpoint=192.168.1.6:0 path=ANDROID_NETWORK|100|wlan0|192.168.1.83/24|192.168.1.255
+12-09 19:58:08 | LIFECYCLE | event=SERVICE_START pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 startId=31 flags=0 action=ACTION_LAN_TRANSFER_PAIRING_START
+12-09 19:58:08 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_LAN_TRANSFER_PAIRING_START
+12-09 19:58:08 | SERVICE | 📥 onStartCommand action=ACTION_LAN_TRANSFER_PAIRING_START
+12-09 19:58:08 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:58:08 | CHAT | P2P peer.hello TX challenge=b531be69 mode=message-discovery path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-09 19:58:08 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-09 19:58:08 | CHAT | P2P peer route verified challenge=b531be69 peer=ZTE_A2023BH_0259 endpoint=192.168.1.6:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 19:58:08 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:58:08 | CHAT | LAN 单设备恢复事件重新开启有限补发预算 peer=ZTE_A2023BH_0259 targets=2
+12-09 19:58:08 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:58:08 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:58:08 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->2
+12-09 19:58:08 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:58:09 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:58:10 | LIFECYCLE | event=SERVICE_START pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 startId=32 flags=0 action=ACTION_LAN_TRANSFER_PAIRING_CANCEL
+12-09 19:58:10 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_LAN_TRANSFER_PAIRING_CANCEL
+12-09 19:58:10 | SERVICE | 📥 onStartCommand action=ACTION_LAN_TRANSFER_PAIRING_CANCEL
+12-09 19:58:12 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:58:12 | CHAT | P2P peer.hello TX challenge=561b2759 mode=message-discovery path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-09 19:58:12 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:58:12 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->2
+12-09 19:58:12 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:58:12 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:58:12 | CHAT | P2P peer route verified challenge=561b2759 peer=ZTE_A2023BH_0259 endpoint=192.168.1.6:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 19:58:13 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:58:13 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:58:13 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->2
+12-09 19:58:13 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:58:13 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:58:16 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:58:16 | CHAT | P2P peer.hello TX challenge=1e01ef51 mode=message-discovery path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-09 19:58:16 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:58:16 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->2
+12-09 19:58:16 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:58:16 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:58:16 | CHAT | P2P peer route verified challenge=1e01ef51 peer=ZTE_A2023BH_0259 endpoint=192.168.1.6:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 19:58:17 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:58:17 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:58:17 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->2
+12-09 19:58:17 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:58:17 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:58:20 | LAN_TRANSFER | Discovery candidate accepted peer=ZTE_A2023BH_0259 endpoint=192.168.1.6:0 path=ANDROID_NETWORK|100|wlan0|192.168.1.83/24|192.168.1.255
+12-09 19:58:24 | LIFECYCLE | event=SERVICE_START pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 startId=33 flags=0 action=ACTION_LAN_TRANSFER_PAIRING_CANCEL
+12-09 19:58:24 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_LAN_TRANSFER_PAIRING_CANCEL
+12-09 19:58:24 | SERVICE | 📥 onStartCommand action=ACTION_LAN_TRANSFER_PAIRING_CANCEL
+12-09 19:58:26 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:58:26 | CHAT | P2P peer.hello TX challenge=f4b85eba mode=message-discovery path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-09 19:58:26 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:58:26 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->2
+12-09 19:58:26 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:58:26 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:58:26 | CHAT | P2P peer route verified challenge=f4b85eba peer=ZTE_A2023BH_0259 endpoint=192.168.1.6:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 19:58:27 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:58:27 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:58:27 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->2
+12-09 19:58:27 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:58:27 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:58:28 | LIFECYCLE | event=SERVICE_START pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 startId=34 flags=0 action=ACTION_LAN_TRANSFER_PAIRING_START
+12-09 19:58:28 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_LAN_TRANSFER_PAIRING_START
+12-09 19:58:28 | SERVICE | 📥 onStartCommand action=ACTION_LAN_TRANSFER_PAIRING_START
+12-09 19:58:30 | LIFECYCLE | event=SERVICE_START pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 startId=35 flags=0 action=ACTION_LAN_TRANSFER_PAIRING_CANCEL
+12-09 19:58:30 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_LAN_TRANSFER_PAIRING_CANCEL
+12-09 19:58:30 | SERVICE | 📥 onStartCommand action=ACTION_LAN_TRANSFER_PAIRING_CANCEL
+12-09 19:58:45 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_0259 source=192.168.1.6:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:58:45 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_0259 target=192.168.1.6:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:58:45 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.83/24 bcast=192.168.1.255]
+12-09 19:58:46 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.83 | 前缀=192.168.1.83/24
+12-09 19:58:46 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:58:46 | CHAT | P2P peer.hello TX challenge=c2b0b383 mode=message-discovery path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-09 19:58:46 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:58:46 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->2
+12-09 19:58:46 | LIFECYCLE | event=SERVICE_START pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 startId=36 flags=0 action=ACTION_LAN_TRANSFER_DISCOVERY_REFRESH
+12-09 19:58:46 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_LAN_TRANSFER_DISCOVERY_REFRESH
+12-09 19:58:46 | SERVICE | 📥 onStartCommand action=ACTION_LAN_TRANSFER_DISCOVERY_REFRESH
+12-09 19:58:46 | LIFECYCLE | event=SERVICE_START pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 startId=37 flags=0 action=ACTION_LAN_TRANSFER_PAIRING_QUERY
+12-09 19:58:46 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_LAN_TRANSFER_PAIRING_QUERY
+12-09 19:58:46 | SERVICE | 📥 onStartCommand action=ACTION_LAN_TRANSFER_PAIRING_QUERY
+12-09 19:58:46 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=user requested device refresh [wlan0 192.168.1.83/24 bcast=192.168.1.255]
+12-09 19:58:46 | CHAT | P2P peer route verified challenge=c2b0b383 peer=ZTE_A2023BH_0259 endpoint=192.168.1.6:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 19:58:46 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:58:46 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:58:46 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:58:46 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:58:46 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->2
+12-09 19:58:46 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:58:46 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:58:47 | LIFECYCLE | event=SERVICE_START pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 startId=38 flags=0 action=ACTION_LAN_TRANSFER_DISCOVERY_REFRESH
+12-09 19:58:47 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_LAN_TRANSFER_DISCOVERY_REFRESH
+12-09 19:58:47 | SERVICE | 📥 onStartCommand action=ACTION_LAN_TRANSFER_DISCOVERY_REFRESH
+12-09 19:58:47 | LIFECYCLE | event=SERVICE_START pid=3671 processSession=4d8e2161-e57c-4805-bd09-c7d9a718d8b2 processStartWallMs=1796813514414 serviceInstance=9f049b29-607d-4b1f-af83-de81ed086fdb serviceCreateElapsedMs=46261 startId=39 flags=0 action=ACTION_LAN_TRANSFER_PAIRING_QUERY
+12-09 19:58:47 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_LAN_TRANSFER_PAIRING_QUERY
+12-09 19:58:47 | SERVICE | 📥 onStartCommand action=ACTION_LAN_TRANSFER_PAIRING_QUERY
+12-09 19:58:47 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=user requested device refresh [wlan0 192.168.1.83/24 bcast=192.168.1.255]
+12-09 19:58:47 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:58:47 | CHAT | P2P peer.hello TX challenge=a3e83c3d mode=message-discovery path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-09 19:58:47 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:58:47 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->2
+12-09 19:58:48 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:58:48 | CHAT | P2P peer route verified challenge=a3e83c3d peer=ZTE_A2023BH_0259 endpoint=192.168.1.6:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 19:58:48 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:58:48 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:58:48 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:58:48 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->2
+12-09 19:58:48 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:58:48 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:58:51 | LAN_TRANSFER | Discovery candidate accepted peer=ZTE_A2023BH_0259 endpoint=192.168.1.6:0 path=ANDROID_NETWORK|100|wlan0|192.168.1.83/24|192.168.1.255
+12-09 19:58:54 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:58:54 | CHAT | P2P peer.hello TX challenge=b5aebb88 mode=message-discovery path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-09 19:58:54 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:58:54 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->2
+12-09 19:58:54 | CHAT | P2P peer route verified challenge=b5aebb88 peer=ZTE_A2023BH_0259 endpoint=192.168.1.6:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 19:58:54 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:58:54 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:58:54 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:58:54 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:58:54 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->2
+12-09 19:58:55 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:58:55 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:58:57 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_0259 source=192.168.1.6:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:58:57 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_0259 target=192.168.1.6:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-09 19:58:57 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:58:57 | CHAT | P2P peer.hello TX challenge=d7dd4201 mode=message-discovery path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-09 19:58:57 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:58:57 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->2
+12-09 19:58:57 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:58:57 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:58:57 | CHAT | P2P peer route verified challenge=d7dd4201 peer=ZTE_A2023BH_0259 endpoint=192.168.1.6:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 19:58:58 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 19:58:58 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 19:58:58 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->2
+12-09 20:00:00 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 20:00:00 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 20:00:41 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 20:00:41 | CHAT | P2P peer.hello TX challenge=6d23a8c2 mode=message-discovery path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-09 20:00:41 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 20:00:41 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->2
+12-09 20:00:41 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 20:00:41 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 20:00:46 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 20:00:46 | CHAT | P2P peer.hello TX challenge=dd14610f mode=message-discovery path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-09 20:00:46 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 20:00:46 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->2
+12-09 20:00:47 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 20:00:47 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 20:00:49 | CHAT | P2P peer.challenge timeout challenge=6d23a8c2 mode=message-discovery expectedPeer=any expectedEndpoint=any path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 20:00:57 | CHAT | P2P peer.challenge timeout challenge=dd14610f mode=message-discovery expectedPeer=any expectedEndpoint=any path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 20:02:00 | CHAT | P2P 已排队验证已保存目标路由 count=1 message=84138665-100b-4efb-9538-1ce44159acc5
+12-09 20:02:00 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 0，待路径验证目标 1，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 20:02:00 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 84138665-100b-4efb-9538-1ce44159acc5
+12-09 20:02:00 | CHAT | P2P peer.hello TX challenge=c854da42 status=sent attempted=1 sent=1 mode=directed expectedPeer=ZTE_A2023BH_0259 broadcast=192.168.1.6 ports=1 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 20:02:00 | CHAT | P2P peer.hello TX challenge=39638331 mode=message-discovery path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-09 20:02:00 | CHAT | P2P 已排队验证已保存目标路由 count=1 message=ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 20:02:00 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 0，待路径验证目标 1，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 20:02:00 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 20:02:00 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->2
+12-09 20:02:01 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 20:02:01 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 20:02:01 | CHAT | P2P peer route verified challenge=c854da42 peer=ZTE_A2023BH_0259 endpoint=192.168.1.6:8888 path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 20:02:02 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 20:02:02 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 20:02:02 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->2
+12-09 20:02:02 | CHAT | P2P peer.hello TX challenge=75dfd5bc mode=message-discovery path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-09 20:02:04 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 84138665-100b-4efb-9538-1ce44159acc5
+12-09 20:02:04 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 ae96dbdf-816e-45f6-a40b-298cb921e477
+12-09 20:02:10 | CHAT | P2P peer.challenge timeout challenge=39638331 mode=message-discovery expectedPeer=any expectedEndpoint=any path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 20:02:13 | CHAT | P2P peer.challenge timeout challenge=75dfd5bc mode=message-discovery expectedPeer=any expectedEndpoint=any path=100|wlan0|[192.168.1.83/24, 240e:341:e105:47e0:460:b9ff:fe17:809a/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::460:b9ff:fe17:809a/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-09 20:02:19 | REPORT | 准备上报. 网络:WIFI | SSID:CMCC-gyw1106-5G | IP:192.168.1.83 | 电量:65%
+12-09 20:02:20 | LAN_TRANSFER | Discovery candidate accepted peer=ZTE_A2023BH_0259 endpoint=192.168.1.6:0 path=ANDROID_NETWORK|100|wlan0|192.168.1.83/24|192.168.1.255
+12-09 20:02:22 | REPORT | ⚠️ 主动刷新定位超时 (耗时 3021ms, 旧值 无)，将使用旧值/空值上报
+12-09 20:02:22 | WIFI | ⚠️ startScan 返回 false，尝试读缓存
+12-09 20:02:22 | WIFI | 📡 缓存降级: 10 个热点
+12-09 20:02:22 | REPORT | ✅ 上报成功 无定位 (耗时 38ms)
+12-09 20:03:35 | LAN_TRANSFER | Discovery candidate accepted peer=ZTE_A2023BH_0259 endpoint=192.168.1.6:0 path=ANDROID_NETWORK|100|wlan0|192.168.1.83/24|192.168.1.255
