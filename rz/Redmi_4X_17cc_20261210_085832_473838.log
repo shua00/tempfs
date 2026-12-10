@@ -1,0 +1,349 @@
+
+
+========== File: device_log.txt ==========
+12-10 07:07:57 | MAIN | 权限引导 Activity 创建，pid=10934
+12-10 07:07:59 | MAIN | 系统权限结果回调 requestCode=100 resultCount=4
+12-10 07:08:38 | MAIN | 权限引导 Activity 创建，pid=11036
+12-10 07:08:38 | MAIN | ♻️ Activity 重建，恢复状态 (ConfigChange=false)
+12-10 07:08:46 | LIFECYCLE | event=SERVICE_CREATE pid=11036 processSession=c2a5c473-8021-4f79-a058-489d2bfc1fd9 processStartWallMs=1796857726958 serviceInstance=304072d6-4519-40a3-9f35-aae5bd07e4ef serviceCreateElapsedMs=33341358 foregroundStarted=true
+12-10 07:08:46 | SERVICE | 🚀 后台启动初始化开始
+12-10 07:08:46 | SERVICE | ===== 启动自检 =====
+12-10 07:08:46 | LIFECYCLE | event=SERVICE_START pid=11036 processSession=c2a5c473-8021-4f79-a058-489d2bfc1fd9 processStartWallMs=1796857726958 serviceInstance=304072d6-4519-40a3-9f35-aae5bd07e4ef serviceCreateElapsedMs=33341358 startId=1 flags=0 action=null
+12-10 07:08:46 | LIFECYCLE | event=STARTUP_SELF_CHECK pid=11036 processSession=c2a5c473-8021-4f79-a058-489d2bfc1fd9 processStartWallMs=1796857726958 serviceInstance=304072d6-4519-40a3-9f35-aae5bd07e4ef serviceCreateElapsedMs=33341358 build=20261209-2343-V2520
+12-10 07:08:46 | WAKE_SOURCE | 🚩 当前服务启动源: 未知原因唤醒/冷启动
+12-10 07:08:46 | SERVICE | [TS] 版本: 20261209-2343-V2520 (协议 v2)
+12-10 07:08:46 | SERVICE | 🔄 STICKY/无Action重启，触发兜底自愈
+12-10 07:08:46 | SERVICE | 设备: Xiaomi Redmi 4X | Android 7.1.2 (API 25) | ROM: N2G47H
+12-10 07:08:46 | SERVICE | device_id: Redmi_4X_17cc
+12-10 07:08:46 | SERVICE | 安全补丁: 2018-10-01
+12-10 07:08:46 | SERVICE | 低内存设备: 否
+12-10 07:08:46 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-10 07:08:46 | SERVICE | 权限: LOC=✅, SMS=✅, OVERLAY=✅, ADMIN=❌
+12-10 07:08:46 | SERVICE | 电池: 白名单=✅ | 充电中=❌ | 电量=95% | 温度=30.7°C
+12-10 07:08:46 | SERVICE | 定位 provider: GPS=off, NETWORK=on
+12-10 07:08:47 | SERVICE | ❌ 自愈心跳异常: path fingerprint is required
+12-10 07:08:47 | SERVICE | 网络: WIFI | SSID=CMCC-gyw1106 | IP=192.168.1.42
+12-10 07:08:47 | SERVICE | 老人模式: 🕶️ 无痕
+12-10 07:08:47 | SERVICE | ===================
+12-10 07:08:47 | SERVICE | 🔧 图标状态: 隐藏
+12-10 07:08:47 | LOCATION | 📡 已请求 NETWORK provider（单次）
+12-10 07:08:47 | LOCATION | 📡 已请求 GPS_PROVIDER（单次）
+12-10 07:08:47 | NETWORK | ✅ 网络可用/发生切换，刷新默认网络信息
+12-10 07:08:47 | UDP | 🔓 MulticastLock 已获取
+12-10 07:08:47 | LOCATION | provider 状态: GPS=off, NETWORK=on | 全部: [passive, network] | 模式=coarse
+12-10 07:08:47 | UDP | ✅ 监听已绑定 8888
+12-10 07:08:47 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=hotspot/tethering event: android.net.conn.TETHER_STATE_CHANGED [wlan0 192.168.1.42/24 bcast=192.168.1.255]
+12-10 07:08:47 | JOB | ✅ 周期任务注册成功，间隔15分钟，jobId=10086
+12-10 07:08:47 | SERVICE | 后台启动初始化完成 elapsedMs=171
+12-10 07:08:47 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi available [wlan0 192.168.1.42/24 bcast=192.168.1.255]
+12-10 07:08:47 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=service startup [wlan0 192.168.1.42/24 bcast=192.168.1.255]
+12-10 07:08:47 | LOCATION | 📍 单次定位成功: provider=network, acc=30.0m
+12-10 07:08:47 | LOCATION | 📍 lat=39.07291, lng=115.916004, acc=30.0m, provider=network
+12-10 07:08:47 | REPORT | 准备上报. 网络:WIFI | SSID:CMCC-gyw1106 | IP:192.168.1.42 | 电量:95%
+12-10 07:08:47 | CHAT | P2P peer.hello TX challenge=55179e2c status=sent attempted=4 sent=4 mode=broadcast expectedPeer=any broadcast=192.168.1.255 ports=4 path=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0] generation=1
+12-10 07:08:47 | WIFI | 📡 扫描: 8 个热点
+12-10 07:08:47 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-10 07:08:47 | WIFI | 📡 扫描完成: 8 个热点
+12-10 07:08:47 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-10 07:08:47 | LIFECYCLE | event=SERVICE_START pid=11036 processSession=c2a5c473-8021-4f79-a058-489d2bfc1fd9 processStartWallMs=1796857726958 serviceInstance=304072d6-4519-40a3-9f35-aae5bd07e4ef serviceCreateElapsedMs=33341358 startId=2 flags=0 action=ACTION_JOB_WAKE_UP
+12-10 07:08:47 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-10 07:08:47 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-10 07:08:47 | JOB | 💓 JobScheduler 保底唤醒 (已运行 0 分钟)
+12-10 07:08:48 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.42 | 前缀=192.168.1.42/24
+12-10 07:08:49 | SERVICE | 🔧 图标状态: 隐藏
+12-10 07:08:49 | REPORT | ✅ 上报成功 lat=39.07291 lng=115.91600 acc=30m age=2s src=network (耗时 1387ms)
+12-10 07:08:49 | CHAT | P2P peer.challenge timeout challenge=55179e2c mode=broadcast expectedPeer=any expectedEndpoint=any path=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0] generation=1
+12-10 07:09:01 | ACCESSIBILITY | ♿ 无障碍连接成功，已拉起 TrackingService
+12-10 07:09:01 | ACCESSIBILITY | 🐕 看门狗已启动（30分钟周期）
+12-10 07:09:01 | LIFECYCLE | event=SERVICE_START pid=11036 processSession=c2a5c473-8021-4f79-a058-489d2bfc1fd9 processStartWallMs=1796857726958 serviceInstance=304072d6-4519-40a3-9f35-aae5bd07e4ef serviceCreateElapsedMs=33341358 startId=3 flags=0 action=ACTION_WAKE_BY_ACCESSIBILITY
+12-10 07:09:01 | WAKE_SOURCE | 🚩 当前服务启动源: ♿ [无障碍服务] 强力注入拉活
+12-10 07:09:01 | SERVICE | 📥 onStartCommand action=ACTION_WAKE_BY_ACCESSIBILITY
+12-10 07:09:01 | ACCESSIBILITY | ♿ 无障碍唤醒，执行自愈 (已运行 0 分钟)
+12-10 07:09:04 | ACCESSIBILITY | ✅ 无障碍已开启（从设置返回）
+12-10 07:09:04 | MAIN | TrackingService 启动请求提交 serviceOk=true elapsedMs=0
+12-10 07:09:04 | ICON | 后台执行桌面图标隐藏
+12-10 07:09:04 | MAIN | 权限引导结束，Activity 准备退出 serviceStarted=true
+12-10 07:09:04 | ICON | ✅ 桌面图标已隐藏
+12-10 07:09:28 | CHAT | P2P peer.hello RX peer=Redmi_Note_8_e1ee source=192.168.1.86:8888 path=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:29 | CHAT | P2P peer.ack TX peer=Redmi_Note_8_e1ee target=192.168.1.86:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:29 | CHAT | P2P peer.hello TX challenge=ce3569c0 status=sent attempted=1 sent=1 mode=directed expectedPeer=Redmi_Note_8_e1ee broadcast=192.168.1.86 ports=1 path=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0] generation=1
+12-10 07:09:29 | CHAT | P2P peer.hello RX peer=Redmi_Note_8_e1ee source=192.168.1.86:8888 path=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:29 | CHAT | P2P peer.ack TX peer=Redmi_Note_8_e1ee target=192.168.1.86:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:29 | CHAT | P2P peer route verified challenge=ce3569c0 peer=Redmi_Note_8_e1ee endpoint=192.168.1.86:8888 path=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0] generation=1
+12-10 07:09:29 | CHAT | P2P peer.hello RX peer=Redmi_Note_8_e1ee source=192.168.1.86:8888 path=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:29 | CHAT | P2P peer.ack TX peer=Redmi_Note_8_e1ee target=192.168.1.86:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:29 | CHAT | P2P RX durable message=3e913d4b-6101-4251-97c4-65ae2925fd0f sender=Redmi_Note_8_e1ee persisted=true ackPaths=1/1
+12-10 07:09:30 | CHAT | P2P peer.hello RX peer=Redmi_Note_8_e1ee source=192.168.1.86:8888 path=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:30 | CHAT | P2P peer.ack TX peer=Redmi_Note_8_e1ee target=192.168.1.86:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:39 | CHAT | P2P peer.hello RX peer=Redmi_Note_8_e1ee source=192.168.1.86:8888 path=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:39 | CHAT | P2P peer.ack TX peer=Redmi_Note_8_e1ee target=192.168.1.86:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:39 | CHAT | P2P peer.hello RX peer=Redmi_Note_8_e1ee source=192.168.1.86:8888 path=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:39 | CHAT | P2P peer.ack TX peer=Redmi_Note_8_e1ee target=192.168.1.86:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:40 | CHAT | P2P peer.hello RX peer=Redmi_Note_8_e1ee source=192.168.1.86:8888 path=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:40 | CHAT | P2P peer.ack TX peer=Redmi_Note_8_e1ee target=192.168.1.86:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:41 | CHAT | P2P peer.hello RX peer=Redmi_Note_8_e1ee source=192.168.1.86:8888 path=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:41 | CHAT | P2P peer.ack TX peer=Redmi_Note_8_e1ee target=192.168.1.86:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:41 | CHAT | P2P peer.hello RX peer=Redmi_Note_8_e1ee source=192.168.1.86:8888 path=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:41 | CHAT | P2P peer.ack TX peer=Redmi_Note_8_e1ee target=192.168.1.86:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:42 | CHAT | P2P peer.hello RX peer=Redmi_Note_8_e1ee source=192.168.1.86:8888 path=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:42 | CHAT | P2P peer.ack TX peer=Redmi_Note_8_e1ee target=192.168.1.86:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:43 | CHAT | P2P peer.hello RX peer=Redmi_Note_8_e1ee source=192.168.1.86:8888 path=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:43 | CHAT | P2P peer.ack TX peer=Redmi_Note_8_e1ee target=192.168.1.86:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:44 | CHAT | P2P peer.hello RX peer=Redmi_Note_8_e1ee source=192.168.1.86:8888 path=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:44 | CHAT | P2P peer.ack TX peer=Redmi_Note_8_e1ee target=192.168.1.86:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:44 | CHAT | P2P peer.hello RX peer=Redmi_Note_8_e1ee source=192.168.1.86:8888 path=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:44 | CHAT | P2P peer.ack TX peer=Redmi_Note_8_e1ee target=192.168.1.86:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:49 | CHAT | P2P peer.hello RX peer=Redmi_Note_8_e1ee source=192.168.1.86:8888 path=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:49 | CHAT | P2P peer.ack TX peer=Redmi_Note_8_e1ee target=192.168.1.86:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:54 | CHAT | P2P peer.hello RX peer=Redmi_Note_8_e1ee source=192.168.1.86:8888 path=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:54 | CHAT | P2P peer.ack TX peer=Redmi_Note_8_e1ee target=192.168.1.86:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:54 | CHAT | P2P peer.hello RX peer=Redmi_Note_8_e1ee source=192.168.1.86:8888 path=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:54 | CHAT | P2P peer.ack TX peer=Redmi_Note_8_e1ee target=192.168.1.86:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:55 | CHAT | P2P peer.hello RX peer=Redmi_Note_8_e1ee source=192.168.1.86:8888 path=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:55 | CHAT | P2P peer.ack TX peer=Redmi_Note_8_e1ee target=192.168.1.86:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:56 | CHAT | P2P peer.hello RX peer=Redmi_Note_8_e1ee source=192.168.1.86:8888 path=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:56 | CHAT | P2P peer.ack TX peer=Redmi_Note_8_e1ee target=192.168.1.86:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:56 | CHAT | P2P peer.hello RX peer=Redmi_Note_8_e1ee source=192.168.1.86:8888 path=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:56 | CHAT | P2P peer.ack TX peer=Redmi_Note_8_e1ee target=192.168.1.86:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:57 | LIFECYCLE | event=SERVICE_START pid=11036 processSession=c2a5c473-8021-4f79-a058-489d2bfc1fd9 processStartWallMs=1796857726958 serviceInstance=304072d6-4519-40a3-9f35-aae5bd07e4ef serviceCreateElapsedMs=33341358 startId=4 flags=0 action=ACTION_SECRET_UNLOCK
+12-10 07:09:57 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_SECRET_UNLOCK
+12-10 07:09:57 | SERVICE | 📥 onStartCommand action=ACTION_SECRET_UNLOCK
+12-10 07:09:57 | CHAT | P2P peer.hello RX peer=Redmi_Note_8_e1ee source=192.168.1.86:8888 path=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:57 | CHAT | P2P peer.ack TX peer=Redmi_Note_8_e1ee target=192.168.1.86:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:57 | CHAT | P2P peer.hello RX peer=Redmi_Note_8_e1ee source=192.168.1.86:8888 path=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:57 | CHAT | P2P peer.ack TX peer=Redmi_Note_8_e1ee target=192.168.1.86:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:58 | CHAT | P2P peer.hello RX peer=Redmi_Note_8_e1ee source=192.168.1.86:8888 path=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:58 | CHAT | P2P peer.ack TX peer=Redmi_Note_8_e1ee target=192.168.1.86:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:59 | CHAT | P2P peer.hello RX peer=Redmi_Note_8_e1ee source=192.168.1.86:8888 path=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:59 | CHAT | P2P peer.ack TX peer=Redmi_Note_8_e1ee target=192.168.1.86:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:59 | CHAT | P2P peer.hello RX peer=Redmi_Note_8_e1ee source=192.168.1.86:8888 path=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:09:59 | CHAT | P2P peer.ack TX peer=Redmi_Note_8_e1ee target=192.168.1.86:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:10:00 | CHAT | P2P peer.hello RX peer=Redmi_Note_8_e1ee source=192.168.1.86:8888 path=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:10:00 | CHAT | P2P peer.ack TX peer=Redmi_Note_8_e1ee target=192.168.1.86:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:10:02 | LIFECYCLE | event=SERVICE_START pid=11036 processSession=c2a5c473-8021-4f79-a058-489d2bfc1fd9 processStartWallMs=1796857726958 serviceInstance=304072d6-4519-40a3-9f35-aae5bd07e4ef serviceCreateElapsedMs=33341358 startId=5 flags=0 action=ACTION_SECRET_UNLOCK
+12-10 07:10:02 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_SECRET_UNLOCK
+12-10 07:10:02 | SERVICE | 📥 onStartCommand action=ACTION_SECRET_UNLOCK
+12-10 07:10:05 | LIFECYCLE | event=SERVICE_START pid=11036 processSession=c2a5c473-8021-4f79-a058-489d2bfc1fd9 processStartWallMs=1796857726958 serviceInstance=304072d6-4519-40a3-9f35-aae5bd07e4ef serviceCreateElapsedMs=33341358 startId=6 flags=0 action=ACTION_SECRET_UNLOCK
+12-10 07:10:05 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_SECRET_UNLOCK
+12-10 07:10:05 | SERVICE | 📥 onStartCommand action=ACTION_SECRET_UNLOCK
+12-10 07:10:05 | CHAT | P2P peer.hello RX peer=Redmi_Note_8_e1ee source=192.168.1.86:8888 path=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:10:05 | CHAT | P2P peer.ack TX peer=Redmi_Note_8_e1ee target=192.168.1.86:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:10:08 | LIFECYCLE | event=SERVICE_START pid=11036 processSession=c2a5c473-8021-4f79-a058-489d2bfc1fd9 processStartWallMs=1796857726958 serviceInstance=304072d6-4519-40a3-9f35-aae5bd07e4ef serviceCreateElapsedMs=33341358 startId=7 flags=0 action=ACTION_RESET_NOTIFICATION
+12-10 07:10:08 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_RESET_NOTIFICATION
+12-10 07:10:08 | SERVICE | 📥 onStartCommand action=ACTION_RESET_NOTIFICATION
+12-10 07:10:57 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.70:8888 path=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:10:57 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.70:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:10:57 | CHAT | P2P peer.hello TX challenge=efe9692f status=sent attempted=1 sent=1 mode=directed expectedPeer=ZTE_A2023BH_afba broadcast=192.168.1.70 ports=1 path=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0] generation=1
+12-10 07:10:57 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.70:8888 path=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:10:57 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.70:8888 ingressRole=UNICAST replyPath=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-10 07:10:57 | CHAT | P2P peer route verified challenge=efe9692f peer=ZTE_A2023BH_afba endpoint=192.168.1.70:8888 path=100|wlan0|[192.168.1.42/24, 240e:341:e105:47e0:2ec:aff:fe80:740c/64, 240e:341:e105:47e0:3c00:9f72:1ea6:67aa/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e105:47e0::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0] generation=1
+12-10 07:10:57 | CHAT | P2P RX durable message=12c0fd20-ed20-40e2-8a4d-e4193d8dc55f sender=ZTE_A2023BH_afba persisted=true ackPaths=1/1
+12-10 07:11:51 | LIFECYCLE | event=SERVICE_START pid=11036 processSession=c2a5c473-8021-4f79-a058-489d2bfc1fd9 processStartWallMs=1796857726958 serviceInstance=304072d6-4519-40a3-9f35-aae5bd07e4ef serviceCreateElapsedMs=33341358 startId=8 flags=0 action=ACTION_ALARM_TRIGGER
+12-10 07:11:51 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [上报闹钟] 定时任务主动唤醒
+12-10 07:11:51 | SERVICE | 📥 onStartCommand action=ACTION_ALARM_TRIGGER
+12-10 07:11:51 | ALARM | ⏰ 定时上报闹钟被唤醒 (偏差 1670ms)
+12-10 07:11:51 | REPORT | 准备上报. 网络:WIFI | SSID:CMCC-gyw1106 | IP:192.168.1.42 | 电量:95%
+12-10 07:11:51 | WIFI | 📡 扫描: 10 个热点
+12-10 07:11:51 | WIFI | 📡 扫描完成: 10 个热点
+12-10 07:11:52 | SERVICE | 🔧 图标状态: 隐藏
+12-10 07:11:52 | REPORT | ✅ 上报成功 lat=39.07292 lng=115.91599 acc=30m age=64s src=network (耗时 1198ms)
+12-10 07:16:11 | LIFECYCLE | event=SERVICE_START pid=11036 processSession=c2a5c473-8021-4f79-a058-489d2bfc1fd9 processStartWallMs=1796857726958 serviceInstance=304072d6-4519-40a3-9f35-aae5bd07e4ef serviceCreateElapsedMs=33341358 startId=9 flags=0 action=ACTION_ALARM_TRIGGER
+12-10 07:16:11 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [上报闹钟] 定时任务主动唤醒
+12-10 07:16:11 | SERVICE | 📥 onStartCommand action=ACTION_ALARM_TRIGGER
+12-10 07:16:11 | ALARM | ⏰ 定时上报闹钟被唤醒 (偏差 78420ms)
+12-10 07:16:11 | REPORT | 准备上报. 网络:WIFI | SSID:CMCC-gyw1106 | IP:192.168.1.42 | 电量:95%
+12-10 07:16:11 | WIFI | 📡 扫描: 8 个热点
+12-10 07:16:11 | WIFI | 📡 扫描完成: 8 个热点
+12-10 07:16:14 | SERVICE | 🔧 图标状态: 隐藏
+12-10 07:16:14 | REPORT | ✅ 上报成功 lat=39.07292 lng=115.91599 acc=30m age=325s src=network (耗时 2122ms)
+12-10 07:24:55 | LIFECYCLE | event=SERVICE_START pid=11036 processSession=c2a5c473-8021-4f79-a058-489d2bfc1fd9 processStartWallMs=1796857726958 serviceInstance=304072d6-4519-40a3-9f35-aae5bd07e4ef serviceCreateElapsedMs=33341358 startId=10 flags=0 action=ACTION_KEEP_ALIVE
+12-10 07:24:55 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-10 07:24:55 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-10 07:24:55 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 16 分钟)
+12-10 07:24:55 | MEMORY | 💾 内存占用: 10MB / 192MB
+12-10 07:24:55 | STORAGE | 💾 可用空间: 11446MB / 24560MB
+12-10 07:24:55 | TRAFFIC | 📶 累计流量: RX=16KB, TX=17KB
+12-10 07:24:55 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-10 07:24:55 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-10 07:24:55 | LIFECYCLE | event=SERVICE_START pid=11036 processSession=c2a5c473-8021-4f79-a058-489d2bfc1fd9 processStartWallMs=1796857726958 serviceInstance=304072d6-4519-40a3-9f35-aae5bd07e4ef serviceCreateElapsedMs=33341358 startId=11 flags=0 action=ACTION_JOB_WAKE_UP
+12-10 07:24:55 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-10 07:24:55 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-10 07:24:55 | JOB | 💓 JobScheduler 保底唤醒 (已运行 16 分钟)
+12-10 07:36:36 | SENSOR | 检测到运动，触发强制上报
+12-10 07:36:36 | REPORT | 准备上报. 网络:WIFI | SSID:CMCC-gyw1106 | IP:192.168.1.42 | 电量:95%
+12-10 07:36:37 | LOCATION | 📍 lat=39.072911, lng=115.915972, acc=30.0m, provider=network
+12-10 07:36:37 | REPORT | 🔎 主动刷新定位成功 (耗时 1876ms, provider=network, acc=30m)
+12-10 07:36:38 | WIFI | 📡 扫描: 10 个热点
+12-10 07:36:38 | WIFI | 📡 扫描完成: 10 个热点
+12-10 07:36:39 | SERVICE | 🔧 图标状态: 隐藏
+12-10 07:36:39 | REPORT | ✅ 上报成功 lat=39.07291 lng=115.91597 acc=30m age=1s src=network (耗时 1661ms)
+12-10 07:37:14 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.42/24 bcast=192.168.1.255]
+12-10 07:37:15 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.42 | 前缀=192.168.1.42/24
+12-10 07:37:20 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.42/24 bcast=192.168.1.255]
+12-10 07:37:21 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.42 | 前缀=192.168.1.42/24
+12-10 07:37:58 | NETWORK | ℹ️ 网络链路变化，重新检查当前默认网络
+12-10 07:37:59 | UDP | 主动重启 LAN UDP listener generation=1 reason=all-lan-paths-retired: Wi-Fi lost
+12-10 07:37:59 | UDP | ❌ 监听异常: Socket closed
+12-10 07:37:59 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=0 reason=Wi-Fi lost
+12-10 07:37:59 | NETWORK | 旧 UDP listener 代际已失效，立即重建 Wi-Fi LAN socket oldGeneration=0 newGeneration=1
+12-10 07:37:59 | NETWORK | Wi-Fi LAN socket generation advanced generation=2 reason=Wi-Fi lost
+12-10 07:37:59 | CHAT | LAN P2P peer 路由已失效，等待重新发现: Wi-Fi LAN path changed: Wi-Fi lost
+12-10 07:37:59 | UDP | ✅ 监听已绑定 8888
+12-10 07:38:00 | NETWORK | 网络状态更新: OFFLINE | IP=0.0.0.0 | 前缀=
+12-10 07:39:55 | LIFECYCLE | event=SERVICE_START pid=11036 processSession=c2a5c473-8021-4f79-a058-489d2bfc1fd9 processStartWallMs=1796857726958 serviceInstance=304072d6-4519-40a3-9f35-aae5bd07e4ef serviceCreateElapsedMs=33341358 startId=12 flags=0 action=ACTION_KEEP_ALIVE
+12-10 07:39:55 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-10 07:39:55 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-10 07:39:55 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 31 分钟)
+12-10 07:39:55 | MEMORY | 💾 内存占用: 11MB / 192MB
+12-10 07:39:55 | STORAGE | 💾 可用空间: 11443MB / 24560MB
+12-10 07:39:55 | TRAFFIC | 📶 累计流量: RX=17KB, TX=20KB
+12-10 07:39:55 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-10 07:39:55 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-10 07:39:55 | LIFECYCLE | event=SERVICE_START pid=11036 processSession=c2a5c473-8021-4f79-a058-489d2bfc1fd9 processStartWallMs=1796857726958 serviceInstance=304072d6-4519-40a3-9f35-aae5bd07e4ef serviceCreateElapsedMs=33341358 startId=13 flags=0 action=ACTION_JOB_WAKE_UP
+12-10 07:39:55 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-10 07:39:55 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-10 07:39:55 | JOB | 💓 JobScheduler 保底唤醒 (已运行 31 分钟)
+12-10 07:54:34 | SENSOR | 检测到运动，触发强制上报
+12-10 07:54:34 | REPORT | 准备上报. 网络:离线 | SSID:402 | IP:0.0.0.0 | 电量:95%
+12-10 07:54:37 | REPORT | ⚠️ 主动刷新定位超时 (耗时 3013ms, 旧值 1076s 前)，将使用旧值/空值上报
+12-10 07:54:37 | REPORT | ⚠️ 网络离线，排队等待网络恢复后补发
+12-10 07:54:37 | REPORT | 📥 离线排队一条上报（队列 1KB，共 1 条）
+12-10 07:54:57 | LIFECYCLE | event=SERVICE_START pid=11036 processSession=c2a5c473-8021-4f79-a058-489d2bfc1fd9 processStartWallMs=1796857726958 serviceInstance=304072d6-4519-40a3-9f35-aae5bd07e4ef serviceCreateElapsedMs=33341358 startId=14 flags=0 action=ACTION_KEEP_ALIVE
+12-10 07:54:57 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-10 07:54:57 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-10 07:54:57 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 46 分钟)
+12-10 07:54:57 | MEMORY | 💾 内存占用: 11MB / 192MB
+12-10 07:54:57 | STORAGE | 💾 可用空间: 11473MB / 24560MB
+12-10 07:54:57 | TRAFFIC | 📶 累计流量: RX=17KB, TX=20KB
+12-10 07:54:57 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-10 07:54:57 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-10 07:54:57 | LIFECYCLE | event=SERVICE_START pid=11036 processSession=c2a5c473-8021-4f79-a058-489d2bfc1fd9 processStartWallMs=1796857726958 serviceInstance=304072d6-4519-40a3-9f35-aae5bd07e4ef serviceCreateElapsedMs=33341358 startId=15 flags=0 action=ACTION_JOB_WAKE_UP
+12-10 07:54:57 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-10 07:54:57 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-10 07:54:57 | JOB | 💓 JobScheduler 保底唤醒 (已运行 46 分钟)
+12-10 08:08:48 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-10 08:08:48 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-10 08:08:48 | LIFECYCLE | event=SERVICE_START pid=11036 processSession=c2a5c473-8021-4f79-a058-489d2bfc1fd9 processStartWallMs=1796857726958 serviceInstance=304072d6-4519-40a3-9f35-aae5bd07e4ef serviceCreateElapsedMs=33341358 startId=16 flags=0 action=ACTION_JOB_WAKE_UP
+12-10 08:08:48 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-10 08:08:48 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-10 08:08:48 | JOB | 💓 JobScheduler 保底唤醒 (已运行 60 分钟)
+12-10 08:08:48 | SERVICE | ⚠️ 自愈: 距上次成功上报 32 分钟，强制触发一次
+12-10 08:08:48 | REPORT | 准备上报. 网络:离线 | SSID:402 | IP:0.0.0.0 | 电量:95%
+12-10 08:08:48 | REPORT | ⏭ 跳过定位刷新（旧值 32 分钟前），直接使用旧坐标
+12-10 08:08:48 | REPORT | ⚠️ 网络离线，排队等待网络恢复后补发
+12-10 08:08:48 | REPORT | ♻️ 离线静止合并更新（队列 1KB，共 1 条）
+12-10 08:12:50 | LIFECYCLE | event=SERVICE_START pid=11036 processSession=c2a5c473-8021-4f79-a058-489d2bfc1fd9 processStartWallMs=1796857726958 serviceInstance=304072d6-4519-40a3-9f35-aae5bd07e4ef serviceCreateElapsedMs=33341358 startId=17 flags=0 action=ACTION_KEEP_ALIVE
+12-10 08:12:50 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-10 08:12:50 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-10 08:12:50 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 64 分钟)
+12-10 08:12:50 | MEMORY | 💾 内存占用: 12MB / 192MB
+12-10 08:12:50 | STORAGE | 💾 可用空间: 11472MB / 24560MB
+12-10 08:12:50 | TRAFFIC | 📶 累计流量: RX=17KB, TX=20KB
+12-10 08:12:50 | SERVICE | ⚠️ 自愈: 距上次成功上报 36 分钟，强制触发一次
+12-10 08:12:50 | REPORT | 准备上报. 网络:离线 | SSID:402 | IP:0.0.0.0 | 电量:95%
+12-10 08:12:50 | REPORT | ⏭ 跳过定位刷新（旧值 36 分钟前），直接使用旧坐标
+12-10 08:12:50 | REPORT | ⚠️ 网络离线，排队等待网络恢复后补发
+12-10 08:12:50 | REPORT | ♻️ 离线静止合并更新（队列 1KB，共 1 条）
+12-10 08:15:48 | SENSOR | 检测到运动，触发强制上报
+12-10 08:15:48 | REPORT | 准备上报. 网络:离线 | SSID:402 | IP:0.0.0.0 | 电量:94%
+12-10 08:15:51 | REPORT | ⚠️ 主动刷新定位超时 (耗时 3011ms, 旧值 2350s 前)，将使用旧值/空值上报
+12-10 08:15:51 | REPORT | ⚠️ 网络离线，排队等待网络恢复后补发
+12-10 08:15:51 | REPORT | ♻️ 离线静止合并更新（队列 1KB，共 1 条）
+12-10 08:21:44 | NETWORK | ✅ 网络可用/发生切换，刷新默认网络信息
+12-10 08:21:45 | UDP | 主动重启 LAN UDP listener generation=3 reason=primary-path-owner-upgrade: Wi-Fi available
+12-10 08:21:45 | UDP | ❌ 监听异常: Socket closed
+12-10 08:21:45 | NETWORK | 旧 UDP listener 代际已失效，立即重建 Wi-Fi LAN socket oldGeneration=2 newGeneration=3
+12-10 08:21:45 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi available [wlan0 192.168.1.230/24 bcast=192.168.1.255]
+12-10 08:21:45 | NETWORK | Wi-Fi LAN socket generation advanced generation=4 reason=Wi-Fi available
+12-10 08:21:45 | CHAT | LAN P2P peer 路由已失效，等待重新发现: Wi-Fi LAN path changed: Wi-Fi available
+12-10 08:21:45 | UDP | 🔓 MulticastLock 已获取
+12-10 08:21:45 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi available [wlan0 192.168.1.230/24 bcast=192.168.1.255]
+12-10 08:21:45 | UDP | ✅ 监听已绑定 8888
+12-10 08:21:45 | CHAT | P2P peer.hello TX challenge=45e0b8ef status=sent attempted=4 sent=4 mode=broadcast expectedPeer=any broadcast=192.168.1.255 ports=4 path=101|wlan0|[192.168.1.230/24, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, fe80::/64 -> :: wlan0] generation=1
+12-10 08:21:45 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.230 | 前缀=192.168.1.230/24
+12-10 08:21:45 | REPORT | ⏭ 离线补发正在进行，跳过重复触发
+12-10 08:21:48 | CHAT | P2P peer.challenge timeout challenge=45e0b8ef mode=broadcast expectedPeer=any expectedEndpoint=any path=101|wlan0|[192.168.1.230/24, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, fe80::/64 -> :: wlan0] generation=1
+12-10 08:21:48 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.230/24 bcast=192.168.1.255]
+12-10 08:21:49 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.230 | 前缀=192.168.1.230/24
+12-10 08:21:49 | REPORT | ⏭ 离线补发正在进行，跳过重复触发
+12-10 08:21:49 | SERVICE | 🔧 图标状态: 隐藏
+12-10 08:21:49 | REPORT | 📤 离线队列补发: 成功 1 条，清理损坏 0 条，精确移除 1 条，剩余 0 条
+12-10 08:23:07 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.230/24 bcast=192.168.1.255]
+12-10 08:23:08 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.230 | 前缀=192.168.1.230/24
+12-10 08:23:29 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.230/24 bcast=192.168.1.255]
+12-10 08:23:29 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.230 | 前缀=192.168.1.230/24
+12-10 08:26:50 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.230/24 bcast=192.168.1.255]
+12-10 08:26:51 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.230 | 前缀=192.168.1.230/24
+12-10 08:27:18 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-10 08:27:18 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-10 08:27:18 | LIFECYCLE | event=SERVICE_START pid=11036 processSession=c2a5c473-8021-4f79-a058-489d2bfc1fd9 processStartWallMs=1796857726958 serviceInstance=304072d6-4519-40a3-9f35-aae5bd07e4ef serviceCreateElapsedMs=33341358 startId=18 flags=0 action=ACTION_JOB_WAKE_UP
+12-10 08:27:18 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-10 08:27:18 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-10 08:27:18 | JOB | 💓 JobScheduler 保底唤醒 (已运行 78 分钟)
+12-10 08:29:13 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.230/24 bcast=192.168.1.255]
+12-10 08:29:13 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.230 | 前缀=192.168.1.230/24
+12-10 08:29:14 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=101|wlan0|[192.168.1.230/24, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, fe80::/64 -> :: wlan0]
+12-10 08:29:14 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=101|wlan0|[192.168.1.230/24, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, fe80::/64 -> :: wlan0]
+12-10 08:29:14 | CHAT | P2P peer.hello TX challenge=eb1478ec status=sent attempted=1 sent=1 mode=directed expectedPeer=ZTE_A2023BH_afba broadcast=192.168.1.133 ports=1 path=101|wlan0|[192.168.1.230/24, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, fe80::/64 -> :: wlan0] generation=1
+12-10 08:29:14 | CHAT | P2P peer route verified challenge=eb1478ec peer=ZTE_A2023BH_afba endpoint=192.168.1.133:8888 path=101|wlan0|[192.168.1.230/24, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, fe80::/64 -> :: wlan0] generation=1
+12-10 08:29:15 | CHAT | P2P RX durable message=bd4797ba-4310-4c55-821e-77ead91880c4 sender=ZTE_A2023BH_afba persisted=true ackPaths=1/1
+12-10 08:29:24 | LIFECYCLE | event=SERVICE_START pid=11036 processSession=c2a5c473-8021-4f79-a058-489d2bfc1fd9 processStartWallMs=1796857726958 serviceInstance=304072d6-4519-40a3-9f35-aae5bd07e4ef serviceCreateElapsedMs=33341358 startId=19 flags=0 action=ACTION_SECRET_UNLOCK
+12-10 08:29:24 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_SECRET_UNLOCK
+12-10 08:29:24 | SERVICE | 📥 onStartCommand action=ACTION_SECRET_UNLOCK
+12-10 08:29:26 | LIFECYCLE | event=SERVICE_START pid=11036 processSession=c2a5c473-8021-4f79-a058-489d2bfc1fd9 processStartWallMs=1796857726958 serviceInstance=304072d6-4519-40a3-9f35-aae5bd07e4ef serviceCreateElapsedMs=33341358 startId=20 flags=0 action=ACTION_SECRET_UNLOCK
+12-10 08:29:26 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_SECRET_UNLOCK
+12-10 08:29:26 | SERVICE | 📥 onStartCommand action=ACTION_SECRET_UNLOCK
+12-10 08:29:29 | LIFECYCLE | event=SERVICE_START pid=11036 processSession=c2a5c473-8021-4f79-a058-489d2bfc1fd9 processStartWallMs=1796857726958 serviceInstance=304072d6-4519-40a3-9f35-aae5bd07e4ef serviceCreateElapsedMs=33341358 startId=21 flags=0 action=ACTION_RESET_NOTIFICATION
+12-10 08:29:29 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_RESET_NOTIFICATION
+12-10 08:29:29 | SERVICE | 📥 onStartCommand action=ACTION_RESET_NOTIFICATION
+12-10 08:29:32 | LIFECYCLE | event=SERVICE_START pid=11036 processSession=c2a5c473-8021-4f79-a058-489d2bfc1fd9 processStartWallMs=1796857726958 serviceInstance=304072d6-4519-40a3-9f35-aae5bd07e4ef serviceCreateElapsedMs=33341358 startId=22 flags=0 action=ACTION_KEEP_ALIVE
+12-10 08:29:32 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-10 08:29:32 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-10 08:29:32 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 80 分钟)
+12-10 08:29:32 | MEMORY | 💾 内存占用: 7MB / 192MB
+12-10 08:29:32 | STORAGE | 💾 可用空间: 11470MB / 24560MB
+12-10 08:29:32 | TRAFFIC | 📶 累计流量: RX=20KB, TX=24KB
+12-10 08:32:26 | SENSOR | 检测到运动，触发强制上报
+12-10 08:32:26 | REPORT | 准备上报. 网络:WIFI | SSID:JRDPTSYXM | IP:192.168.1.230 | 电量:94%
+12-10 08:32:27 | LOCATION | 📍 lat=39.00099, lng=115.95142, acc=30.0m, provider=network
+12-10 08:32:27 | REPORT | 🔎 主动刷新定位成功 (耗时 1370ms, provider=network, acc=30m)
+12-10 08:32:27 | WIFI | 📡 扫描: 6 个热点
+12-10 08:32:27 | WIFI | 📡 扫描完成: 6 个热点
+12-10 08:32:29 | SERVICE | 🔧 图标状态: 隐藏
+12-10 08:32:29 | REPORT | ✅ 上报成功 lat=39.00099 lng=115.95142 acc=30m age=1s src=network (耗时 1079ms)
+12-10 08:33:08 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.230/24 bcast=192.168.1.255]
+12-10 08:33:09 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.230 | 前缀=192.168.1.230/24
+12-10 08:33:11 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.230/24 bcast=192.168.1.255]
+12-10 08:33:12 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.230 | 前缀=192.168.1.230/24
+12-10 08:39:47 | LOCATION | 📍 lat=39.000869, lng=115.951424, acc=30.0m, provider=network
+12-10 08:39:55 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-10 08:39:55 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-10 08:39:55 | LIFECYCLE | event=SERVICE_START pid=11036 processSession=c2a5c473-8021-4f79-a058-489d2bfc1fd9 processStartWallMs=1796857726958 serviceInstance=304072d6-4519-40a3-9f35-aae5bd07e4ef serviceCreateElapsedMs=33341358 startId=23 flags=0 action=ACTION_JOB_WAKE_UP
+12-10 08:39:55 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-10 08:39:55 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-10 08:39:55 | JOB | 💓 JobScheduler 保底唤醒 (已运行 91 分钟)
+12-10 08:44:55 | LIFECYCLE | event=SERVICE_START pid=11036 processSession=c2a5c473-8021-4f79-a058-489d2bfc1fd9 processStartWallMs=1796857726958 serviceInstance=304072d6-4519-40a3-9f35-aae5bd07e4ef serviceCreateElapsedMs=33341358 startId=24 flags=0 action=ACTION_KEEP_ALIVE
+12-10 08:44:55 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-10 08:44:55 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-10 08:44:55 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 96 分钟)
+12-10 08:44:55 | MEMORY | 💾 内存占用: 8MB / 192MB
+12-10 08:44:55 | STORAGE | 💾 可用空间: 11468MB / 24560MB
+12-10 08:44:55 | TRAFFIC | 📶 累计流量: RX=21KB, TX=27KB
+12-10 08:46:14 | LOCATION | 📍 lat=39.000952, lng=115.951441, acc=30.0m, provider=network
+12-10 08:51:44 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.230/24 bcast=192.168.1.255]
+12-10 08:51:46 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.230 | 前缀=192.168.1.230/24
+12-10 08:53:09 | LOCATION | 📍 lat=39.000909, lng=115.951416, acc=30.0m, provider=network
+12-10 08:56:01 | REPORT | 准备上报. 网络:WIFI | SSID:JRDPTSYXM | IP:192.168.1.230 | 电量:92%
+12-10 08:56:02 | WIFI | 📡 扫描: 3 个热点
+12-10 08:56:02 | WIFI | 📡 扫描完成: 3 个热点
+12-10 08:56:02 | REPORT | ✅ 上报成功 lat=39.00091 lng=115.95142 acc=30m age=172s src=network (耗时 215ms)
+12-10 08:56:13 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-10 08:56:13 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-10 08:56:13 | LIFECYCLE | event=SERVICE_START pid=11036 processSession=c2a5c473-8021-4f79-a058-489d2bfc1fd9 processStartWallMs=1796857726958 serviceInstance=304072d6-4519-40a3-9f35-aae5bd07e4ef serviceCreateElapsedMs=33341358 startId=25 flags=0 action=ACTION_JOB_WAKE_UP
+12-10 08:56:13 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-10 08:56:13 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-10 08:56:13 | JOB | 💓 JobScheduler 保底唤醒 (已运行 107 分钟)
+12-10 08:57:23 | REPORT | 准备上报. 网络:WIFI | SSID:JRDPTSYXM | IP:192.168.1.230 | 电量:92%
+12-10 08:57:24 | WIFI | 📡 扫描: 3 个热点
+12-10 08:57:24 | WIFI | 📡 扫描完成: 3 个热点
+12-10 08:57:24 | REPORT | ✅ 上报成功 lat=39.00091 lng=115.95142 acc=30m age=254s src=network (耗时 87ms)

@@ -1,0 +1,784 @@
+
+
+========== File: device_log.txt ==========
+12-10 06:54:28 | MAIN | 权限引导 Activity 创建，pid=12704
+12-10 06:54:34 | MAIN | 系统权限结果回调 requestCode=100 resultCount=7
+12-10 06:55:40 | LIFECYCLE | event=SERVICE_CREATE pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 foregroundStarted=true
+12-10 06:55:40 | LIFECYCLE | event=SERVICE_START pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 startId=1 flags=0 action=null
+12-10 06:55:40 | WAKE_SOURCE | 🚩 当前服务启动源: 未知原因唤醒/冷启动
+12-10 06:55:40 | SERVICE | 🔄 STICKY/无Action重启，触发兜底自愈
+12-10 06:55:40 | SERVICE | 🚀 后台启动初始化开始
+12-10 06:55:40 | SERVICE | ===== 启动自检 =====
+12-10 06:55:40 | LIFECYCLE | event=STARTUP_SELF_CHECK pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 build=20261209-2343-V2520
+12-10 06:55:40 | SERVICE | [TS] 版本: 20261209-2343-V2520 (协议 v2)
+12-10 06:55:40 | SERVICE | 设备: Xiaomi Redmi Note 8 | Android 15 (API 35) | ROM: BP1A.250505.005.D1 release-keys
+12-10 06:55:40 | SERVICE | device_id: Redmi_Note_8_e1ee
+12-10 06:55:40 | SERVICE | 安全补丁: 2025-07-01
+12-10 06:55:40 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-10 06:55:40 | SERVICE | ❌ 自愈心跳异常: path fingerprint is required
+12-10 06:55:40 | SERVICE | 低内存设备: 否
+12-10 06:55:40 | SERVICE | 权限: LOC=✅, BG_LOC=✅, NOTIF=✅, SMS=✅, ALARM=✅, OVERLAY=✅, ADMIN=❌
+12-10 06:55:40 | SERVICE | 电池: 白名单=✅ | 充电中=❌ | 电量=56% | 温度=27.0°C
+12-10 06:55:40 | SERVICE | 定位 provider: GPS=on, NETWORK=设置未启用(可能仍可用)
+12-10 06:55:40 | SERVICE | 网络: WIFI | SSID=402 | IP=192.168.1.86
+12-10 06:55:40 | SERVICE | 闹钟权限: 精确闹钟=✅
+12-10 06:55:40 | SERVICE | 老人模式: 🕶️ 无痕
+12-10 06:55:40 | SERVICE | ===================
+12-10 06:55:40 | SERVICE | 🔧 图标状态: 隐藏
+12-10 06:55:40 | LOCATION | 📡 已请求 FUSED_PROVIDER（单次）
+12-10 06:55:40 | LOCATION | 📡 已请求 GPS_PROVIDER（单次）
+12-10 06:55:40 | NETWORK | ✅ 网络可用/发生切换，刷新默认网络信息
+12-10 06:55:40 | UDP | 🔓 MulticastLock 已获取
+12-10 06:55:40 | LOCATION | provider 状态: GPS=on, NETWORK=off | 全部: [passive, fused, gps] | 模式=coarse
+12-10 06:55:40 | LOCATION | 📡 已请求 FUSED_PROVIDER
+12-10 06:55:40 | LOCATION | ℹ️ NETWORK provider 不存在（Android 12+ 正常），使用 FUSED
+12-10 06:55:40 | UDP | ✅ 监听已绑定 8888
+12-10 06:55:40 | JOB | ✅ 周期任务注册成功，间隔15分钟，jobId=10086
+12-10 06:55:40 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi available [wlan0 192.168.1.86/24 bcast=192.168.1.255]
+12-10 06:55:40 | SERVICE | 后台启动初始化完成 elapsedMs=201
+12-10 06:55:40 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-10 06:55:40 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-10 06:55:40 | LIFECYCLE | event=SERVICE_START pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 startId=2 flags=0 action=ACTION_JOB_WAKE_UP
+12-10 06:55:40 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-10 06:55:40 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-10 06:55:40 | JOB | 💓 JobScheduler 保底唤醒 (已运行 0 分钟)
+12-10 06:55:40 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi available [wlan0 192.168.1.86/24 bcast=192.168.1.255]
+12-10 06:55:40 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=service startup [wlan0 192.168.1.86/24 bcast=192.168.1.255]
+12-10 06:55:40 | CHAT | P2P peer.hello TX challenge=25b62113 status=sent attempted=4 sent=4 mode=broadcast expectedPeer=any broadcast=192.168.1.255 ports=4 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 06:55:41 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.86 | 前缀=192.168.1.86/24
+12-10 06:55:41 | LIFECYCLE | event=TASK_REMOVED pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 rootAction=android.intent.action.MAIN
+12-10 06:55:41 | SERVICE | ⚠️ 任务栈已被划掉，触发无痕防杀自救...
+12-10 06:55:43 | CHAT | P2P peer.challenge timeout challenge=25b62113 mode=broadcast expectedPeer=any expectedEndpoint=any path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 06:55:43 | JOB | ⏰ JobService 收到系统调度，jobId=10087
+12-10 06:55:43 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10087
+12-10 06:55:43 | LIFECYCLE | event=SERVICE_START pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 startId=3 flags=0 action=ACTION_JOB_WAKE_UP
+12-10 06:55:43 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-10 06:55:43 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-10 06:55:43 | JOB | 💓 JobScheduler 保底唤醒 (已运行 0 分钟)
+12-10 06:55:46 | ACCESSIBILITY | ♿ 无障碍连接成功，已拉起 TrackingService
+12-10 06:55:46 | ACCESSIBILITY | 🐕 看门狗已启动（30分钟周期）
+12-10 06:55:46 | LIFECYCLE | event=SERVICE_START pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 startId=4 flags=0 action=ACTION_WAKE_BY_ACCESSIBILITY
+12-10 06:55:46 | WAKE_SOURCE | 🚩 当前服务启动源: ♿ [无障碍服务] 强力注入拉活
+12-10 06:55:46 | SERVICE | 📥 onStartCommand action=ACTION_WAKE_BY_ACCESSIBILITY
+12-10 06:55:46 | ACCESSIBILITY | ♿ 无障碍唤醒，执行自愈 (已运行 0 分钟)
+12-10 06:55:46 | LIFECYCLE | event=SERVICE_START pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 startId=5 flags=0 action=null
+12-10 06:55:46 | WAKE_SOURCE | 🚩 当前服务启动源: 未知原因唤醒/冷启动
+12-10 06:55:46 | SERVICE | 🔄 STICKY/无Action重启，触发兜底自愈
+12-10 06:56:28 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.70:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 06:56:28 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.70:8888 ingressRole=UNICAST replyPath=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 06:56:40 | LOCATION | ⚠️ 60 秒内未获取到新定位，lastLocation=无
+12-10 06:56:40 | REPORT | 准备上报. 网络:WIFI | SSID:402 | IP:192.168.1.86 | 电量:55%
+12-10 06:56:43 | REPORT | ⚠️ 主动刷新定位超时 (耗时 3029ms, 旧值 无)，将使用旧值/空值上报
+12-10 06:56:46 | WIFI | 📡 扫描: 9 个热点
+12-10 06:56:46 | WIFI | 📡 扫描完成: 9 个热点
+12-10 06:56:47 | SERVICE | 🔧 图标状态: 隐藏
+12-10 06:56:47 | REPORT | ✅ 上报成功 无定位 (耗时 1307ms)
+12-10 07:00:43 | LIFECYCLE | event=SERVICE_START pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 startId=6 flags=0 action=ACTION_ALARM_TRIGGER
+12-10 07:00:43 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [上报闹钟] 定时任务主动唤醒
+12-10 07:00:43 | SERVICE | 📥 onStartCommand action=ACTION_ALARM_TRIGGER
+12-10 07:00:43 | ALARM | ⏰ 定时上报闹钟被唤醒 (偏差 55756ms)
+12-10 07:00:43 | REPORT | 准备上报. 网络:WIFI | SSID:402 | IP:192.168.1.86 | 电量:55%
+12-10 07:00:46 | REPORT | ⚠️ 主动刷新定位超时 (耗时 3018ms, 旧值 无)，将使用旧值/空值上报
+12-10 07:00:49 | WIFI | 📡 扫描: 8 个热点
+12-10 07:00:49 | WIFI | 📡 扫描完成: 8 个热点
+12-10 07:00:50 | SERVICE | 🔧 图标状态: 隐藏
+12-10 07:00:50 | REPORT | ✅ 上报成功 无定位 (耗时 1345ms)
+12-10 07:01:48 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.86/24 bcast=192.168.1.255]
+12-10 07:01:49 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.86 | 前缀=192.168.1.86/24
+12-10 07:01:50 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.70:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 07:01:50 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.70:8888 ingressRole=UNICAST replyPath=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 07:01:50 | CHAT | P2P peer.hello TX challenge=ac69cdc6 status=sent attempted=1 sent=1 mode=directed expectedPeer=ZTE_A2023BH_afba broadcast=192.168.1.70 ports=1 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:01:50 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.70:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 07:01:50 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.70:8888 ingressRole=UNICAST replyPath=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 07:01:50 | CHAT | P2P peer route verified challenge=ac69cdc6 peer=ZTE_A2023BH_afba endpoint=192.168.1.70:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:01:50 | CHAT | P2P RX durable message=a0350d43-f078-4ce6-8fa6-2a5dd843efbe sender=ZTE_A2023BH_afba persisted=true ackPaths=1/1
+12-10 07:01:58 | LIFECYCLE | event=SERVICE_START pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 startId=7 flags=0 action=ACTION_SECRET_UNLOCK
+12-10 07:01:58 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_SECRET_UNLOCK
+12-10 07:01:58 | SERVICE | 📥 onStartCommand action=ACTION_SECRET_UNLOCK
+12-10 07:02:01 | LIFECYCLE | event=SERVICE_START pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 startId=8 flags=0 action=ACTION_SECRET_UNLOCK
+12-10 07:02:01 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_SECRET_UNLOCK
+12-10 07:02:01 | SERVICE | 📥 onStartCommand action=ACTION_SECRET_UNLOCK
+12-10 07:02:05 | LIFECYCLE | event=SERVICE_START pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 startId=9 flags=0 action=ACTION_SECRET_UNLOCK
+12-10 07:02:05 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_SECRET_UNLOCK
+12-10 07:02:05 | SERVICE | 📥 onStartCommand action=ACTION_SECRET_UNLOCK
+12-10 07:02:08 | LIFECYCLE | event=SERVICE_START pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 startId=10 flags=0 action=ACTION_SECRET_UNLOCK
+12-10 07:02:08 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_SECRET_UNLOCK
+12-10 07:02:08 | SERVICE | 📥 onStartCommand action=ACTION_SECRET_UNLOCK
+12-10 07:02:10 | LIFECYCLE | event=SERVICE_START pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 startId=11 flags=0 action=ACTION_SECRET_UNLOCK
+12-10 07:02:10 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_SECRET_UNLOCK
+12-10 07:02:10 | SERVICE | 📥 onStartCommand action=ACTION_SECRET_UNLOCK
+12-10 07:02:14 | LIFECYCLE | event=SERVICE_START pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 startId=12 flags=0 action=ACTION_RESET_NOTIFICATION
+12-10 07:02:14 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_RESET_NOTIFICATION
+12-10 07:02:14 | SERVICE | 📥 onStartCommand action=ACTION_RESET_NOTIFICATION
+12-10 07:02:20 | LIFECYCLE | event=SERVICE_START pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 startId=13 flags=0 action=ACTION_SEND_UDP_CHAT
+12-10 07:02:20 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_SEND_UDP_CHAT
+12-10 07:02:20 | SERVICE | 📥 onStartCommand action=ACTION_SEND_UDP_CHAT
+12-10 07:02:20 | CHAT | ⏱️ P2P 持久化排队耗时 1ms，落账耗时 6ms，即时发送排队耗时 0ms，开始发送 98d927d7-885f-4d35-a229-3cf753ba7732
+12-10 07:02:20 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 98d927d7-885f-4d35-a229-3cf753ba7732
+12-10 07:02:20 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/1，保留已验证路由并触发有界路由刷新，消息 98d927d7-885f-4d35-a229-3cf753ba7732
+12-10 07:02:20 | CHAT | P2P 最终 ACK 已落账；兼容队列清理已异步排队 message=98d927d7-885f-4d35-a229-3cf753ba7732 peer=ZTE_A2023BH_afba
+12-10 07:03:01 | CHAT | P2P peer.hello RX peer=Redmi_4X_17cc source=192.168.1.42:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 07:03:01 | CHAT | P2P peer.ack TX peer=Redmi_4X_17cc target=192.168.1.42:8888 ingressRole=UNICAST replyPath=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 07:03:01 | CHAT | P2P peer.hello TX challenge=42f46763 status=sent attempted=1 sent=1 mode=directed expectedPeer=Redmi_4X_17cc broadcast=192.168.1.42 ports=1 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:03:01 | CHAT | P2P peer route verified challenge=42f46763 peer=Redmi_4X_17cc endpoint=192.168.1.42:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:03:01 | CHAT | P2P peer.hello RX peer=Redmi_4X_17cc source=192.168.1.42:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 07:03:01 | CHAT | P2P peer.ack TX peer=Redmi_4X_17cc target=192.168.1.42:8888 ingressRole=UNICAST replyPath=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 07:03:02 | CHAT | P2P peer.hello RX peer=Redmi_4X_17cc source=192.168.1.42:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 07:03:02 | CHAT | P2P peer.ack TX peer=Redmi_4X_17cc target=192.168.1.42:8888 ingressRole=UNICAST replyPath=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 07:04:14 | LIFECYCLE | event=SERVICE_START pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 startId=14 flags=0 action=ACTION_ALARM_TRIGGER
+12-10 07:04:14 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [上报闹钟] 定时任务主动唤醒
+12-10 07:04:14 | SERVICE | 📥 onStartCommand action=ACTION_ALARM_TRIGGER
+12-10 07:04:14 | ALARM | ⏰ 定时上报闹钟被唤醒 (偏差 23874ms)
+12-10 07:04:14 | REPORT | 准备上报. 网络:WIFI | SSID:402 | IP:192.168.1.86 | 电量:55%
+12-10 07:04:17 | REPORT | ⚠️ 主动刷新定位超时 (耗时 3013ms, 旧值 无)，将使用旧值/空值上报
+12-10 07:04:20 | WIFI | 📡 扫描: 11 个热点
+12-10 07:04:20 | WIFI | 📡 扫描完成: 11 个热点
+12-10 07:04:21 | SERVICE | 🔧 图标状态: 隐藏
+12-10 07:04:21 | REPORT | ✅ 上报成功 无定位 (耗时 1671ms)
+12-10 07:09:19 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.86/24 bcast=192.168.1.255]
+12-10 07:09:20 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.86 | 前缀=192.168.1.86/24
+12-10 07:09:29 | LIFECYCLE | event=SERVICE_START pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 startId=15 flags=0 action=ACTION_SEND_UDP_CHAT
+12-10 07:09:29 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_SEND_UDP_CHAT
+12-10 07:09:29 | SERVICE | 📥 onStartCommand action=ACTION_SEND_UDP_CHAT
+12-10 07:09:29 | CHAT | ⏱️ P2P 持久化排队耗时 0ms，落账耗时 5ms，即时发送排队耗时 1ms，开始发送 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:29 | CHAT | P2P 已排队验证已保存目标路由 count=2 message=3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:29 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 2，已验证路径路由 0，待路径验证目标 2，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:29 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:29 | CHAT | P2P peer.hello TX challenge=74a3fdac status=sent attempted=1 sent=1 mode=directed expectedPeer=Redmi_4X_17cc broadcast=192.168.1.42 ports=1 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:29 | CHAT | P2P peer.hello TX challenge=9aa27744 status=sent attempted=1 sent=1 mode=directed expectedPeer=ZTE_A2023BH_afba broadcast=192.168.1.70 ports=1 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:29 | CHAT | P2P peer.hello TX challenge=ba634ead mode=message-discovery path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-10 07:09:29 | CHAT | P2P peer route verified challenge=ba634ead peer=Redmi_4X_17cc endpoint=192.168.1.42:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:29 | CHAT | P2P peer.hello RX peer=Redmi_4X_17cc source=192.168.1.42:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 07:09:29 | CHAT | P2P peer.ack TX peer=Redmi_4X_17cc target=192.168.1.42:8888 ingressRole=UNICAST replyPath=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 07:09:29 | CHAT | P2P peer route verified challenge=74a3fdac peer=Redmi_4X_17cc endpoint=192.168.1.42:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:29 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/2，保留已验证路由并触发有界路由刷新，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:30 | CHAT | P2P 已排队验证已保存目标路由 count=1 message=3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:30 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 2，已验证路径路由 1，待路径验证目标 1，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:30 | CHAT | P2P peer.hello TX challenge=d67f7a4c mode=message-discovery path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-10 07:09:30 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-10 07:09:30 | CHAT | ℹ️ 同一 message_id 已在发送/补发，跳过并发副本: 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:30 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-10 07:09:30 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/2，保留已验证路由并触发有界路由刷新，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:30 | CHAT | P2P peer route verified challenge=d67f7a4c peer=Redmi_4X_17cc endpoint=192.168.1.42:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:30 | CHAT | P2P 已排队验证已保存目标路由 count=1 message=3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:30 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 0，待路径验证目标 1，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:30 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:30 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-10 07:09:30 | CHAT | P2P peer.hello TX challenge=0d90ff12 mode=message-discovery path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-10 07:09:31 | CHAT | P2P peer route verified challenge=0d90ff12 peer=Redmi_4X_17cc endpoint=192.168.1.42:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:31 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 1/2，保留已验证路由并触发有界路由刷新，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:31 | CHAT | P2P 已排队验证已保存目标路由 count=1 message=3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:31 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 0，待路径验证目标 1，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:31 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:31 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-10 07:09:31 | CHAT | P2P peer.hello TX challenge=4d700ad6 mode=message-discovery path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-10 07:09:31 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 1/2，保留已验证路由并触发有界路由刷新，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:32 | CHAT | P2P peer.challenge timeout challenge=9aa27744 mode=directed expectedPeer=ZTE_A2023BH_afba expectedEndpoint=192.168.1.70:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:33 | CHAT | P2P peer.challenge timeout challenge=4d700ad6 mode=message-discovery expectedPeer=any expectedEndpoint=any path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:34 | CHAT | P2P 已排队验证已保存目标路由 count=1 message=3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:34 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 0，待路径验证目标 1，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:34 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:34 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-10 07:09:34 | CHAT | P2P peer.hello TX challenge=5c669fdc status=sent attempted=1 sent=1 mode=directed expectedPeer=ZTE_A2023BH_afba broadcast=192.168.1.70 ports=1 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:35 | CHAT | P2P peer.hello TX challenge=a284c4af mode=message-discovery path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-10 07:09:35 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 1/2，保留已验证路由并触发有界路由刷新，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:37 | CHAT | P2P peer.challenge timeout challenge=a284c4af mode=message-discovery expectedPeer=any expectedEndpoint=any path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:37 | CHAT | P2P peer.challenge timeout challenge=5c669fdc mode=directed expectedPeer=ZTE_A2023BH_afba expectedEndpoint=192.168.1.70:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:40 | CHAT | P2P 已排队验证已保存目标路由 count=1 message=3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:40 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 0，待路径验证目标 1，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:40 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:40 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-10 07:09:40 | CHAT | P2P peer.hello TX challenge=e8185704 status=sent attempted=1 sent=1 mode=directed expectedPeer=ZTE_A2023BH_afba broadcast=192.168.1.70 ports=1 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:40 | CHAT | P2P peer.hello TX challenge=d8904da7 mode=message-discovery path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-10 07:09:40 | CHAT | P2P peer route verified challenge=d8904da7 peer=Redmi_4X_17cc endpoint=192.168.1.42:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:40 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 1/2，保留已验证路由并触发有界路由刷新，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:40 | CHAT | P2P 已排队验证已保存目标路由 count=1 message=3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:40 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 0，待路径验证目标 1，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:40 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:40 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-10 07:09:40 | CHAT | P2P peer.hello TX challenge=13e7f25a mode=message-discovery path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-10 07:09:40 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.86/24 bcast=192.168.1.255]
+12-10 07:09:40 | CHAT | P2P peer route verified challenge=13e7f25a peer=Redmi_4X_17cc endpoint=192.168.1.42:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:40 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 1/2，保留已验证路由并触发有界路由刷新，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:41 | CHAT | P2P 已排队验证已保存目标路由 count=1 message=3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:41 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 0，待路径验证目标 1，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:41 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:41 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-10 07:09:41 | CHAT | P2P peer.hello TX challenge=89c1dfa0 mode=message-discovery path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-10 07:09:41 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 1/2，保留已验证路由并触发有界路由刷新，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:41 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.86 | 前缀=192.168.1.86/24
+12-10 07:09:41 | CHAT | P2P 已排队验证已保存目标路由 count=1 message=3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:41 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 0，待路径验证目标 1，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:41 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:41 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-10 07:09:41 | CHAT | P2P peer.hello TX challenge=9e3f9d3c mode=message-discovery path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-10 07:09:41 | CHAT | P2P peer route verified challenge=9e3f9d3c peer=Redmi_4X_17cc endpoint=192.168.1.42:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:41 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 1/2，保留已验证路由并触发有界路由刷新，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:41 | CHAT | P2P 已排队验证已保存目标路由 count=1 message=3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:41 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 0，待路径验证目标 1，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:41 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:41 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-10 07:09:41 | CHAT | P2P peer.hello TX challenge=a34f98b8 mode=message-discovery path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-10 07:09:42 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 1/2，保留已验证路由并触发有界路由刷新，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:42 | CHAT | P2P peer route verified challenge=a34f98b8 peer=Redmi_4X_17cc endpoint=192.168.1.42:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:42 | CHAT | P2P peer.challenge timeout challenge=e8185704 mode=directed expectedPeer=ZTE_A2023BH_afba expectedEndpoint=192.168.1.70:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:42 | CHAT | P2P 已排队验证已保存目标路由 count=1 message=3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:42 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 0，待路径验证目标 1，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:42 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:42 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-10 07:09:42 | CHAT | P2P peer.hello TX challenge=a89714c9 status=sent attempted=1 sent=1 mode=directed expectedPeer=ZTE_A2023BH_afba broadcast=192.168.1.70 ports=1 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:42 | CHAT | P2P peer.hello TX challenge=5c8821c5 mode=message-discovery path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-10 07:09:42 | CHAT | P2P peer route verified challenge=5c8821c5 peer=Redmi_4X_17cc endpoint=192.168.1.42:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:42 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 1/2，保留已验证路由并触发有界路由刷新，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:43 | CHAT | P2P 已排队验证已保存目标路由 count=1 message=3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:43 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 0，待路径验证目标 1，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:43 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:43 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-10 07:09:43 | CHAT | P2P peer.hello TX challenge=035f988b mode=message-discovery path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-10 07:09:43 | CHAT | P2P peer route verified challenge=035f988b peer=Redmi_4X_17cc endpoint=192.168.1.42:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:43 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 1/2，保留已验证路由并触发有界路由刷新，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:43 | CHAT | P2P peer.challenge timeout challenge=89c1dfa0 mode=message-discovery expectedPeer=any expectedEndpoint=any path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:43 | CHAT | P2P 已排队验证已保存目标路由 count=1 message=3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:43 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 0，待路径验证目标 1，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:43 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:43 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-10 07:09:43 | CHAT | P2P peer.hello TX challenge=5fb8b813 mode=message-discovery path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-10 07:09:43 | CHAT | P2P peer route verified challenge=5fb8b813 peer=Redmi_4X_17cc endpoint=192.168.1.42:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:44 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 1/2，保留已验证路由并触发有界路由刷新，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:44 | CHAT | P2P 已排队验证已保存目标路由 count=1 message=3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:44 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 0，待路径验证目标 1，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:44 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:44 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-10 07:09:44 | CHAT | P2P peer.hello TX challenge=90f57ff8 mode=message-discovery path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-10 07:09:44 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 1/2，保留已验证路由并触发有界路由刷新，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:45 | CHAT | P2P 已排队验证已保存目标路由 count=1 message=3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:45 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 0，待路径验证目标 1，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:45 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:45 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-10 07:09:45 | CHAT | P2P peer.hello TX challenge=e47d055d mode=message-discovery path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-10 07:09:45 | CHAT | P2P peer.challenge timeout challenge=a89714c9 mode=directed expectedPeer=ZTE_A2023BH_afba expectedEndpoint=192.168.1.70:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:45 | CHAT | P2P peer route verified challenge=e47d055d peer=Redmi_4X_17cc endpoint=192.168.1.42:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:45 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 1/2，保留已验证路由并触发有界路由刷新，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:45 | CHAT | P2P 已排队验证已保存目标路由 count=1 message=3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:45 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 0，待路径验证目标 1，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:45 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:45 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-10 07:09:45 | CHAT | P2P peer.hello TX challenge=c3ccf920 status=sent attempted=1 sent=1 mode=directed expectedPeer=ZTE_A2023BH_afba broadcast=192.168.1.70 ports=1 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:45 | CHAT | P2P peer.hello TX challenge=c965cc93 mode=message-discovery path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-10 07:09:45 | CHAT | P2P peer route verified challenge=c965cc93 peer=Redmi_4X_17cc endpoint=192.168.1.42:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:45 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 1/2，保留已验证路由并触发有界路由刷新，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:46 | CHAT | P2P 已排队验证已保存目标路由 count=1 message=3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:46 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 0，待路径验证目标 1，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:46 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:46 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-10 07:09:46 | CHAT | P2P peer.hello TX challenge=b651e647 mode=message-discovery path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-10 07:09:46 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 1/2，保留已验证路由并触发有界路由刷新，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:46 | CHAT | P2P peer.challenge timeout challenge=90f57ff8 mode=message-discovery expectedPeer=any expectedEndpoint=any path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:48 | CHAT | P2P peer.challenge timeout challenge=c3ccf920 mode=directed expectedPeer=ZTE_A2023BH_afba expectedEndpoint=192.168.1.70:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:48 | CHAT | P2P peer.challenge timeout challenge=b651e647 mode=message-discovery expectedPeer=any expectedEndpoint=any path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:50 | CHAT | P2P 已排队验证已保存目标路由 count=1 message=3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:50 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 0，待路径验证目标 1，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:50 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:50 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-10 07:09:50 | CHAT | P2P peer.hello TX challenge=627f90d9 status=sent attempted=1 sent=1 mode=directed expectedPeer=ZTE_A2023BH_afba broadcast=192.168.1.70 ports=1 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:50 | CHAT | P2P peer.hello TX challenge=bdfb5fdd mode=message-discovery path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-10 07:09:50 | CHAT | P2P peer route verified challenge=bdfb5fdd peer=Redmi_4X_17cc endpoint=192.168.1.42:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:50 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 1/2，保留已验证路由并触发有界路由刷新，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:50 | CHAT | P2P 已排队验证已保存目标路由 count=1 message=3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:50 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 0，待路径验证目标 1，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:50 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:50 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-10 07:09:50 | CHAT | P2P peer.hello TX challenge=a23d6f9d mode=message-discovery path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-10 07:09:50 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 1/2，保留已验证路由并触发有界路由刷新，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:52 | CHAT | P2P peer.challenge timeout challenge=627f90d9 mode=directed expectedPeer=ZTE_A2023BH_afba expectedEndpoint=192.168.1.70:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:53 | CHAT | P2P peer.challenge timeout challenge=a23d6f9d mode=message-discovery expectedPeer=any expectedEndpoint=any path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:55 | CHAT | P2P 已排队验证已保存目标路由 count=1 message=3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:55 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 0，待路径验证目标 1，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:55 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:55 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-10 07:09:55 | CHAT | P2P peer.hello TX challenge=199bb73a status=sent attempted=1 sent=1 mode=directed expectedPeer=ZTE_A2023BH_afba broadcast=192.168.1.70 ports=1 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:55 | CHAT | P2P peer.hello TX challenge=917e6604 mode=message-discovery path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-10 07:09:55 | CHAT | P2P peer route verified challenge=917e6604 peer=Redmi_4X_17cc endpoint=192.168.1.42:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:55 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 1/2，保留已验证路由并触发有界路由刷新，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:55 | CHAT | P2P 已排队验证已保存目标路由 count=1 message=3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:55 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 0，待路径验证目标 1，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:55 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:55 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-10 07:09:55 | CHAT | P2P peer.hello TX challenge=e4e50e3f mode=message-discovery path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-10 07:09:55 | CHAT | P2P peer route verified challenge=e4e50e3f peer=Redmi_4X_17cc endpoint=192.168.1.42:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:55 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 1/2，保留已验证路由并触发有界路由刷新，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:56 | CHAT | P2P 已排队验证已保存目标路由 count=1 message=3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:56 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 0，待路径验证目标 1，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:56 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:56 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-10 07:09:56 | CHAT | P2P peer.hello TX challenge=4f2b03ce mode=message-discovery path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-10 07:09:56 | CHAT | P2P peer route verified challenge=4f2b03ce peer=Redmi_4X_17cc endpoint=192.168.1.42:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:56 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 1/2，保留已验证路由并触发有界路由刷新，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:56 | CHAT | P2P 已排队验证已保存目标路由 count=1 message=3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:56 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 0，待路径验证目标 1，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:56 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:56 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-10 07:09:56 | CHAT | P2P peer.hello TX challenge=d4d65b8c mode=message-discovery path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-10 07:09:57 | CHAT | P2P peer route verified challenge=d4d65b8c peer=Redmi_4X_17cc endpoint=192.168.1.42:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:57 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 1/2，保留已验证路由并触发有界路由刷新，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:57 | CHAT | P2P 已排队验证已保存目标路由 count=1 message=3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:57 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 0，待路径验证目标 1，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:57 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:57 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-10 07:09:57 | CHAT | P2P peer.hello TX challenge=fe053363 mode=message-discovery path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-10 07:09:57 | CHAT | P2P peer.challenge timeout challenge=199bb73a mode=directed expectedPeer=ZTE_A2023BH_afba expectedEndpoint=192.168.1.70:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:57 | CHAT | P2P peer route verified challenge=fe053363 peer=Redmi_4X_17cc endpoint=192.168.1.42:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:57 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 1/2，保留已验证路由并触发有界路由刷新，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:58 | CHAT | P2P 已排队验证已保存目标路由 count=1 message=3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:58 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 0，待路径验证目标 1，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:58 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:58 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-10 07:09:58 | CHAT | P2P peer.hello TX challenge=a015077e status=sent attempted=1 sent=1 mode=directed expectedPeer=ZTE_A2023BH_afba broadcast=192.168.1.70 ports=1 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:58 | CHAT | P2P peer.hello TX challenge=a0b1a530 mode=message-discovery path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-10 07:09:58 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 1/2，保留已验证路由并触发有界路由刷新，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:58 | CHAT | P2P peer route verified challenge=a0b1a530 peer=Redmi_4X_17cc endpoint=192.168.1.42:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:58 | CHAT | P2P 已排队验证已保存目标路由 count=1 message=3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:58 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 0，待路径验证目标 1，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:58 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:58 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-10 07:09:58 | CHAT | P2P peer.hello TX challenge=6c99197c mode=message-discovery path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-10 07:09:58 | CHAT | P2P peer route verified challenge=6c99197c peer=Redmi_4X_17cc endpoint=192.168.1.42:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:58 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 1/2，保留已验证路由并触发有界路由刷新，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:59 | CHAT | P2P 已排队验证已保存目标路由 count=1 message=3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:59 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 0，待路径验证目标 1，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:59 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:59 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-10 07:09:59 | CHAT | P2P peer.hello TX challenge=0cecb489 mode=message-discovery path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-10 07:09:59 | CHAT | P2P peer route verified challenge=0cecb489 peer=Redmi_4X_17cc endpoint=192.168.1.42:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:09:59 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 1/2，保留已验证路由并触发有界路由刷新，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:59 | CHAT | P2P 已排队验证已保存目标路由 count=1 message=3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:59 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 0，待路径验证目标 1，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:59 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:09:59 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-10 07:09:59 | CHAT | P2P peer.hello TX challenge=2c051438 mode=message-discovery path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-10 07:10:00 | CHAT | ℹ️ 同一 message_id 已在发送/补发，跳过并发副本: 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:10:00 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-10 07:10:00 | CHAT | P2P peer route verified challenge=2c051438 peer=Redmi_4X_17cc endpoint=192.168.1.42:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:10:00 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 1/2，保留已验证路由并触发有界路由刷新，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:10:00 | CHAT | P2P 已排队验证已保存目标路由 count=1 message=3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:10:00 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 0，待路径验证目标 1，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:10:00 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:10:00 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-10 07:10:00 | CHAT | P2P peer.hello TX challenge=436af7cc mode=message-discovery path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-10 07:10:00 | CHAT | P2P peer.challenge timeout challenge=a015077e mode=directed expectedPeer=ZTE_A2023BH_afba expectedEndpoint=192.168.1.70:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:10:00 | CHAT | P2P peer route verified challenge=436af7cc peer=Redmi_4X_17cc endpoint=192.168.1.42:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:10:00 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 1/2，保留已验证路由并触发有界路由刷新，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:10:00 | CHAT | P2P 已排队验证已保存目标路由 count=1 message=3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:10:00 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 0，待路径验证目标 1，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:10:00 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:10:00 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-10 07:10:00 | CHAT | P2P peer.hello TX challenge=6822f48e status=sent attempted=1 sent=1 mode=directed expectedPeer=ZTE_A2023BH_afba broadcast=192.168.1.70 ports=1 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:10:01 | CHAT | P2P peer.hello TX challenge=b34ee280 mode=message-discovery path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-10 07:10:01 | CHAT | P2P peer route verified challenge=b34ee280 peer=Redmi_4X_17cc endpoint=192.168.1.42:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:10:01 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 1/2，保留已验证路由并触发有界路由刷新，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:10:06 | CHAT | P2P 已排队验证已保存目标路由 count=1 message=3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:10:06 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 0，待路径验证目标 1，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:10:06 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:10:06 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-10 07:10:06 | CHAT | P2P peer.hello TX challenge=499b0675 mode=message-discovery path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1 broadcastCount=1
+12-10 07:10:19 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 1/2，保留已验证路由并触发有界路由刷新，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:10:19 | CHAT | P2P peer route verified challenge=499b0675 peer=Redmi_4X_17cc endpoint=192.168.1.42:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:10:19 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.70:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 07:10:19 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.70:8888 ingressRole=UNICAST replyPath=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 07:10:19 | CHAT | P2P peer route verified challenge=2c051438 peer=ZTE_A2023BH_afba endpoint=192.168.1.70:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:10:19 | CHAT | P2P peer route verified challenge=436af7cc peer=ZTE_A2023BH_afba endpoint=192.168.1.70:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:10:19 | CHAT | P2P peer route verified challenge=b34ee280 peer=ZTE_A2023BH_afba endpoint=192.168.1.70:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:10:19 | CHAT | P2P peer route verified challenge=6822f48e peer=ZTE_A2023BH_afba endpoint=192.168.1.70:8888 path=103|wlan0|[192.168.1.86/24, 240e:341:e105:47e0:48c1:12ff:fe5b:6d60/64, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, fe80::48c1:12ff:fe5b:6d60/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:10:29 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 1，已验证路径路由 1，待路径验证目标 0，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:10:29 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-10 07:10:29 | CHAT | ℹ️ 同一 message_id 已在发送/补发，跳过并发副本: 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:10:29 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-10 07:10:29 | CHAT | ℹ️ 同一 message_id 已在发送/补发，跳过并发副本: 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:10:29 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-10 07:10:29 | CHAT | ℹ️ 同一 message_id 已在发送/补发，跳过并发副本: 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:10:29 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-10 07:10:30 | CHAT | P2P 最终 ACK 已落账；兼容队列清理已异步排队 message=3e913d4b-6101-4251-97c4-65ae2925fd0f peer=ZTE_A2023BH_afba
+12-10 07:10:30 | CHAT | ✅ P2P 固定目标全部持久化 ACK: 2/2，消息 3e913d4b-6101-4251-97c4-65ae2925fd0f
+12-10 07:10:32 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.86/24 bcast=192.168.1.255]
+12-10 07:10:33 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.86 | 前缀=192.168.1.86/24
+12-10 07:10:35 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.86/24 bcast=192.168.1.255]
+12-10 07:10:36 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.86 | 前缀=192.168.1.86/24
+12-10 07:10:41 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.86/24 bcast=192.168.1.255]
+12-10 07:10:42 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.86 | 前缀=192.168.1.86/24
+12-10 07:10:52 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-10 07:10:52 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-10 07:10:52 | LIFECYCLE | event=SERVICE_START pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 startId=16 flags=0 action=ACTION_JOB_WAKE_UP
+12-10 07:10:52 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-10 07:10:52 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-10 07:10:52 | JOB | 💓 JobScheduler 保底唤醒 (已运行 15 分钟)
+12-10 07:10:58 | CHAT | P2P RX durable message=12c0fd20-ed20-40e2-8a4d-e4193d8dc55f sender=ZTE_A2023BH_afba persisted=true ackPaths=1/1
+12-10 07:12:08 | LIFECYCLE | event=SERVICE_START pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 startId=17 flags=0 action=ACTION_KEEP_ALIVE
+12-10 07:12:08 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-10 07:12:08 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-10 07:12:08 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 16 分钟)
+12-10 07:12:08 | MEMORY | 💾 内存占用: 21MB / 256MB
+12-10 07:12:08 | STORAGE | 💾 可用空间: 64744MB / 109757MB
+12-10 07:12:08 | TRAFFIC | 📶 累计流量: RX=33KB, TX=65KB
+12-10 07:35:25 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.86/24 bcast=192.168.1.255]
+12-10 07:35:26 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.86 | 前缀=192.168.1.86/24
+12-10 07:35:27 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-10 07:35:27 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-10 07:35:27 | LIFECYCLE | event=SERVICE_START pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 startId=18 flags=0 action=ACTION_JOB_WAKE_UP
+12-10 07:35:27 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-10 07:35:27 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-10 07:35:27 | JOB | 💓 JobScheduler 保底唤醒 (已运行 39 分钟)
+12-10 07:35:27 | SERVICE | ⚠️ 自愈: 距上次成功上报 31 分钟，强制触发一次
+12-10 07:35:27 | REPORT | 准备上报. 网络:WIFI | SSID:402 | IP:192.168.1.86 | 电量:55%
+12-10 07:35:30 | REPORT | ⚠️ 主动刷新定位超时 (耗时 3017ms, 旧值 无)，将使用旧值/空值上报
+12-10 07:35:31 | LIFECYCLE | event=TASK_REMOVED pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 rootAction=null
+12-10 07:35:31 | SERVICE | ⚠️ 任务栈已被划掉，触发无痕防杀自救...
+12-10 07:35:31 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.86/24 bcast=192.168.1.255]
+12-10 07:35:32 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.86 | 前缀=192.168.1.86/24
+12-10 07:35:33 | JOB | ⏰ JobService 收到系统调度，jobId=10087
+12-10 07:35:33 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10087
+12-10 07:35:33 | LIFECYCLE | event=SERVICE_START pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 startId=19 flags=0 action=ACTION_JOB_WAKE_UP
+12-10 07:35:33 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-10 07:35:33 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-10 07:35:33 | JOB | 💓 JobScheduler 保底唤醒 (已运行 39 分钟)
+12-10 07:35:33 | SERVICE | ⚠️ 自愈: 距上次成功上报 31 分钟，强制触发一次
+12-10 07:35:33 | REPORT | ⏭ 已有上报任务在执行或排队，跳过重复触发
+12-10 07:35:33 | WIFI | 📡 扫描完成: 0 个热点（可能后台限制或附近无热点）
+12-10 07:35:34 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.86/24 bcast=192.168.1.255]
+12-10 07:35:34 | SERVICE | 🔧 图标状态: 隐藏
+12-10 07:35:34 | REPORT | ✅ 上报成功 无定位 (耗时 1312ms)
+12-10 07:35:35 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.86 | 前缀=192.168.1.86/24
+12-10 07:35:36 | LIFECYCLE | event=SERVICE_START pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 startId=20 flags=0 action=null
+12-10 07:35:36 | WAKE_SOURCE | 🚩 当前服务启动源: 未知原因唤醒/冷启动
+12-10 07:35:36 | SERVICE | 🔄 STICKY/无Action重启，触发兜底自愈
+12-10 07:35:37 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.86/24 bcast=192.168.1.255]
+12-10 07:35:38 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.86 | 前缀=192.168.1.86/24
+12-10 07:35:40 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.86/24 bcast=192.168.1.255]
+12-10 07:35:41 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.86 | 前缀=192.168.1.86/24
+12-10 07:35:43 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.86/24 bcast=192.168.1.255]
+12-10 07:35:44 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.86 | 前缀=192.168.1.86/24
+12-10 07:35:49 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.86/24 bcast=192.168.1.255]
+12-10 07:35:50 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.86 | 前缀=192.168.1.86/24
+12-10 07:35:52 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.86/24 bcast=192.168.1.255]
+12-10 07:35:53 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.86 | 前缀=192.168.1.86/24
+12-10 07:37:04 | SENSOR | 检测到运动，触发强制上报
+12-10 07:37:04 | REPORT | 准备上报. 网络:WIFI | SSID:402 | IP:192.168.1.86 | 电量:55%
+12-10 07:37:07 | REPORT | ⚠️ 主动刷新定位超时 (耗时 3017ms, 旧值 无)，将使用旧值/空值上报
+12-10 07:37:10 | WIFI | 📡 扫描: 7 个热点
+12-10 07:37:10 | WIFI | 📡 扫描完成: 7 个热点
+12-10 07:37:12 | SERVICE | 🔧 图标状态: 隐藏
+12-10 07:37:12 | REPORT | ✅ 上报成功 无定位 (耗时 1647ms)
+12-10 07:37:41 | LIFECYCLE | event=SERVICE_START pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 startId=21 flags=0 action=ACTION_KEEP_ALIVE
+12-10 07:37:41 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-10 07:37:41 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-10 07:37:41 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 42 分钟)
+12-10 07:37:41 | MEMORY | 💾 内存占用: 23MB / 256MB
+12-10 07:37:41 | STORAGE | 💾 可用空间: 64744MB / 109757MB
+12-10 07:37:41 | TRAFFIC | 📶 累计流量: RX=36KB, TX=69KB
+12-10 07:37:48 | NETWORK | ℹ️ 网络链路变化，重新检查当前默认网络
+12-10 07:37:48 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=0 reason=Wi-Fi lost
+12-10 07:37:48 | NETWORK | Wi-Fi LAN socket generation advanced generation=1 reason=Wi-Fi lost
+12-10 07:37:48 | CHAT | LAN P2P peer 路由已失效，等待重新发现: Wi-Fi LAN path changed: Wi-Fi lost
+12-10 07:37:48 | NETWORK | Wi-Fi LAN changed; closing old UDP socket for rebind generation=1
+12-10 07:37:48 | UDP | ❌ 监听异常: recvfrom failed: EBADF (Bad file descriptor)
+12-10 07:37:48 | NETWORK | 旧 UDP listener 代际已失效，立即重建 Wi-Fi LAN socket oldGeneration=0 newGeneration=1
+12-10 07:37:48 | UDP | ❌ 监听异常: Planned Network is no longer a non-VPN Wi-Fi LAN
+12-10 07:37:48 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-10 07:37:50 | NETWORK | 网络状态更新: OFFLINE | IP=0.0.0.0 | 前缀=
+12-10 07:37:50 | REPORT | 准备上报. 网络:离线 | SSID:402 | IP:0.0.0.0 | 电量:55%
+12-10 07:37:53 | REPORT | ⚠️ 主动刷新定位超时 (耗时 3027ms, 旧值 无)，将使用旧值/空值上报
+12-10 07:37:53 | REPORT | ⚠️ 网络离线，排队等待网络恢复后补发
+12-10 07:37:53 | REPORT | 📥 离线排队一条上报（队列 1KB，共 1 条）
+12-10 07:37:53 | UDP | ❌ 监听异常: Planned Network is no longer a non-VPN Wi-Fi LAN
+12-10 07:37:53 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-10 07:37:58 | UDP | ❌ 监听异常: Planned Network is no longer a non-VPN Wi-Fi LAN
+12-10 07:37:58 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-10 07:38:03 | UDP | ❌ 监听异常: Planned Network is no longer a non-VPN Wi-Fi LAN
+12-10 07:38:03 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-10 07:38:08 | UDP | ❌ 监听异常: Planned Network is no longer a non-VPN Wi-Fi LAN
+12-10 07:38:08 | UDP | 监听断开，将在 5 秒后尝试第 1 次重连...
+12-10 07:38:10 | NETWORK | ✅ 网络可用/发生切换，刷新默认网络信息
+12-10 07:38:10 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi available [wlan0 192.168.1.87/24 bcast=192.168.1.255]
+12-10 07:38:10 | NETWORK | Wi-Fi LAN socket generation advanced generation=2 reason=Wi-Fi available
+12-10 07:38:10 | CHAT | LAN P2P peer 路由已失效，等待重新发现: Wi-Fi LAN path changed: Wi-Fi available
+12-10 07:38:10 | UDP | 🔓 MulticastLock 已获取
+12-10 07:38:10 | UDP | ✅ 监听已绑定 8888
+12-10 07:38:10 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi available [wlan0 192.168.1.87/24 bcast=192.168.1.255]
+12-10 07:38:11 | CHAT | P2P peer.hello TX challenge=0449599a status=sent attempted=4 sent=4 mode=broadcast expectedPeer=any broadcast=192.168.1.255 ports=4 path=104|wlan0|[192.168.1.87/24, fe80::7427:40ff:fe94:18de/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:38:11 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.87/24 bcast=192.168.1.255]
+12-10 07:38:11 | NETWORK | Wi-Fi LAN socket generation advanced generation=3 reason=Wi-Fi capabilities changed
+12-10 07:38:11 | CHAT | LAN P2P peer 路由已失效，等待重新发现: Wi-Fi LAN path changed: Wi-Fi capabilities changed
+12-10 07:38:11 | NETWORK | Wi-Fi LAN changed; closing old UDP socket for rebind generation=3
+12-10 07:38:11 | UDP | ❌ 监听异常: recvfrom failed: EBADF (Bad file descriptor)
+12-10 07:38:11 | NETWORK | 旧 UDP listener 代际已失效，立即重建 Wi-Fi LAN socket oldGeneration=2 newGeneration=3
+12-10 07:38:11 | UDP | 🔓 MulticastLock 已获取
+12-10 07:38:11 | UDP | ✅ 监听已绑定 8888
+12-10 07:38:11 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi link properties changed [wlan0 192.168.1.87/24 bcast=192.168.1.255]
+12-10 07:38:11 | CHAT | P2P peer.hello TX challenge=137c8516 status=sent attempted=4 sent=4 mode=broadcast expectedPeer=any broadcast=192.168.1.255 ports=4 path=104|wlan0|[192.168.1.87/24, 240e:341:e105:47e0:513e:e1d4:f729:62cd/64, 240e:341:e105:47e0:7427:40ff:fe94:18de/64, fe80::7427:40ff:fe94:18de/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, 240e:341:e105:47e0::/64 -> :: wlan0 mtu 0, ::/0 -> fe80::1 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 07:38:12 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.87 | 前缀=192.168.1.87/24
+12-10 07:38:12 | SERVICE | 🔧 图标状态: 隐藏
+12-10 07:38:12 | REPORT | ⏭ 离线补发正在进行，跳过重复触发
+12-10 07:38:12 | REPORT | 📤 离线队列补发: 成功 1 条，清理损坏 0 条，精确移除 1 条，剩余 0 条
+12-10 07:38:35 | NETWORK | ℹ️ 网络链路变化，重新检查当前默认网络
+12-10 07:38:35 | UDP | 主动重启 LAN UDP listener generation=4 reason=all-lan-paths-retired: Wi-Fi lost
+12-10 07:38:35 | UDP | ❌ 监听异常: recvfrom failed: EBADF (Bad file descriptor)
+12-10 07:38:35 | NETWORK | 旧 UDP listener 代际已失效，立即重建 Wi-Fi LAN socket oldGeneration=3 newGeneration=4
+12-10 07:38:35 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=0 reason=Wi-Fi lost
+12-10 07:38:35 | NETWORK | Wi-Fi LAN socket generation advanced generation=5 reason=Wi-Fi lost
+12-10 07:38:35 | CHAT | LAN P2P peer 路由已失效，等待重新发现: Wi-Fi LAN path changed: Wi-Fi lost
+12-10 07:38:35 | UDP | ✅ 监听已绑定 8888
+12-10 07:38:37 | NETWORK | 网络状态更新: OFFLINE | IP=0.0.0.0 | 前缀=
+12-10 07:38:37 | REPORT | 准备上报. 网络:离线 | SSID:402 | IP:0.0.0.0 | 电量:55%
+12-10 07:38:40 | REPORT | ⚠️ 主动刷新定位超时 (耗时 3025ms, 旧值 无)，将使用旧值/空值上报
+12-10 07:38:40 | REPORT | ⚠️ 网络离线，排队等待网络恢复后补发
+12-10 07:38:40 | REPORT | 📥 离线排队一条上报（队列 1KB，共 1 条）
+12-10 07:41:26 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-10 07:41:26 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-10 07:41:26 | LIFECYCLE | event=SERVICE_START pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 startId=22 flags=0 action=ACTION_JOB_WAKE_UP
+12-10 07:41:26 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-10 07:41:26 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-10 07:41:26 | JOB | 💓 JobScheduler 保底唤醒 (已运行 45 分钟)
+12-10 07:54:42 | SENSOR | 检测到运动，触发强制上报
+12-10 07:54:42 | REPORT | 准备上报. 网络:离线 | SSID:402 | IP:0.0.0.0 | 电量:55%
+12-10 07:54:45 | REPORT | ⚠️ 主动刷新定位超时 (耗时 3015ms, 旧值 无)，将使用旧值/空值上报
+12-10 07:54:45 | REPORT | ⚠️ 网络离线，排队等待网络恢复后补发
+12-10 07:54:45 | REPORT | 📥 离线排队一条上报（队列 1KB，共 2 条）
+12-10 07:56:14 | LIFECYCLE | event=SERVICE_START pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 startId=23 flags=0 action=ACTION_KEEP_ALIVE
+12-10 07:56:14 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-10 07:56:14 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-10 07:56:14 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 60 分钟)
+12-10 07:56:14 | MEMORY | 💾 内存占用: 25MB / 256MB
+12-10 07:56:14 | STORAGE | 💾 可用空间: 64744MB / 109757MB
+12-10 07:56:14 | TRAFFIC | 📶 累计流量: RX=38KB, TX=74KB
+12-10 07:56:14 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-10 07:56:14 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-10 07:56:14 | LIFECYCLE | event=SERVICE_START pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 startId=24 flags=0 action=ACTION_JOB_WAKE_UP
+12-10 07:56:14 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-10 07:56:14 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-10 07:56:14 | JOB | 💓 JobScheduler 保底唤醒 (已运行 60 分钟)
+12-10 08:11:09 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-10 08:11:09 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-10 08:11:09 | LIFECYCLE | event=SERVICE_START pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 startId=25 flags=0 action=ACTION_JOB_WAKE_UP
+12-10 08:11:09 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-10 08:11:09 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-10 08:11:09 | JOB | 💓 JobScheduler 保底唤醒 (已运行 75 分钟)
+12-10 08:11:09 | SERVICE | ⚠️ 自愈: 距上次成功上报 32 分钟，强制触发一次
+12-10 08:11:09 | REPORT | 准备上报. 网络:离线 | SSID:402 | IP:0.0.0.0 | 电量:55%
+12-10 08:11:12 | REPORT | ⚠️ 主动刷新定位超时 (耗时 3013ms, 旧值 无)，将使用旧值/空值上报
+12-10 08:11:12 | REPORT | ⚠️ 网络离线，排队等待网络恢复后补发
+12-10 08:11:12 | REPORT | 📥 离线排队一条上报（队列 2KB，共 3 条）
+12-10 08:12:35 | LIFECYCLE | event=SERVICE_START pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 startId=26 flags=0 action=ACTION_KEEP_ALIVE
+12-10 08:12:35 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-10 08:12:35 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-10 08:12:35 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 76 分钟)
+12-10 08:12:35 | MEMORY | 💾 内存占用: 4MB / 256MB
+12-10 08:12:35 | STORAGE | 💾 可用空间: 64744MB / 109757MB
+12-10 08:12:35 | TRAFFIC | 📶 累计流量: RX=38KB, TX=74KB
+12-10 08:12:35 | SERVICE | ⚠️ 自愈: 距上次成功上报 34 分钟，强制触发一次
+12-10 08:12:35 | REPORT | 准备上报. 网络:离线 | SSID:402 | IP:0.0.0.0 | 电量:54%
+12-10 08:12:38 | REPORT | ⚠️ 主动刷新定位超时 (耗时 3020ms, 旧值 无)，将使用旧值/空值上报
+12-10 08:12:38 | REPORT | ⚠️ 网络离线，排队等待网络恢复后补发
+12-10 08:12:38 | REPORT | ♻️ 离线静止合并更新（队列 2KB，共 3 条）
+12-10 08:13:03 | SENSOR | 检测到运动，触发强制上报
+12-10 08:13:03 | REPORT | 准备上报. 网络:离线 | SSID:402 | IP:0.0.0.0 | 电量:54%
+12-10 08:13:06 | REPORT | ⚠️ 主动刷新定位超时 (耗时 3012ms, 旧值 无)，将使用旧值/空值上报
+12-10 08:13:06 | REPORT | ⚠️ 网络离线，排队等待网络恢复后补发
+12-10 08:13:06 | REPORT | ♻️ 离线静止合并更新（队列 2KB，共 3 条）
+12-10 08:26:07 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-10 08:26:07 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-10 08:26:07 | LIFECYCLE | event=SERVICE_START pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 startId=27 flags=0 action=ACTION_JOB_WAKE_UP
+12-10 08:26:07 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-10 08:26:07 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-10 08:26:07 | JOB | 💓 JobScheduler 保底唤醒 (已运行 90 分钟)
+12-10 08:26:07 | SERVICE | ⚠️ 自愈: 距上次成功上报 47 分钟，强制触发一次
+12-10 08:26:07 | REPORT | 准备上报. 网络:离线 | SSID:402 | IP:0.0.0.0 | 电量:54%
+12-10 08:26:09 | NETWORK | ✅ 网络可用/发生切换，刷新默认网络信息
+12-10 08:26:09 | UDP | 主动重启 LAN UDP listener generation=6 reason=primary-path-owner-upgrade: Wi-Fi available
+12-10 08:26:09 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi available [wlan0 192.168.1.159/24 bcast=192.168.1.255]
+12-10 08:26:10 | NETWORK | Wi-Fi LAN socket generation advanced generation=7 reason=Wi-Fi available
+12-10 08:26:10 | CHAT | LAN P2P peer 路由已失效，等待重新发现: Wi-Fi LAN path changed: Wi-Fi available
+12-10 08:26:10 | UDP | 主动重启 LAN UDP listener generation=8 reason=primary-path-owner-upgrade: Wi-Fi available
+12-10 08:26:10 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi available [wlan0 192.168.1.159/24 bcast=192.168.1.255]
+12-10 08:26:10 | UDP | ❌ 监听异常: recvfrom failed: EBADF (Bad file descriptor)
+12-10 08:26:10 | NETWORK | 旧 UDP listener 代际已失效，立即重建 Wi-Fi LAN socket oldGeneration=5 newGeneration=8
+12-10 08:26:10 | UDP | 🔓 MulticastLock 已获取
+12-10 08:26:10 | UDP | ✅ 监听已绑定 8888
+12-10 08:26:10 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.159/24 bcast=192.168.1.255]
+12-10 08:26:10 | REPORT | ⚠️ 主动刷新定位超时 (耗时 3017ms, 旧值 无)，将使用旧值/空值上报
+12-10 08:26:10 | REPORT | ⚠️ 网络离线，排队等待网络恢复后补发
+12-10 08:26:10 | REPORT | ♻️ 离线静止合并更新（队列 2KB，共 3 条）
+12-10 08:26:10 | CHAT | P2P peer.hello TX challenge=8c37ddbe status=sent attempted=4 sent=4 mode=broadcast expectedPeer=any broadcast=192.168.1.255 ports=4 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 08:26:10 | CHAT | P2P peer route verified challenge=8c37ddbe peer=ZTE_A2023BH_afba endpoint=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 08:26:10 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:26:10 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:26:10 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.159 | 前缀=192.168.1.159/24
+12-10 08:26:10 | REPORT | ⏭ 离线补发正在进行，跳过重复触发
+12-10 08:26:10 | SERVICE | 🔧 图标状态: 隐藏
+12-10 08:26:10 | REPORT | 📤 离线队列补发: 成功 3 条，清理损坏 0 条，精确移除 2 条，剩余 1 条
+12-10 08:26:10 | REPORT | ⏩ 离线队列仍有残留，3 秒后自动续跑下一批
+12-10 08:26:14 | SERVICE | 🔧 图标状态: 隐藏
+12-10 08:26:14 | REPORT | 📤 离线队列补发: 成功 1 条，清理损坏 0 条，精确移除 1 条，剩余 0 条
+12-10 08:28:23 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:24 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:24 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:24 | CHAT | P2P peer.hello peer queueMs=277 peer=ZTE_A2023BH_afba
+12-10 08:28:24 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:24 | CHAT | P2P inbox SQLite commit message=bd4797ba-4310-4c55-821e-77ead91880c4 dbMs=59 stored=true
+12-10 08:28:24 | CHAT | P2P peer.hello TX challenge=1f0a8439 status=sent attempted=1 sent=1 mode=directed expectedPeer=ZTE_A2023BH_afba broadcast=192.168.1.133 ports=1 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 08:28:24 | CHAT | P2P RX durable message=bd4797ba-4310-4c55-821e-77ead91880c4 sender=ZTE_A2023BH_afba persisted=true ackPaths=1/1
+12-10 08:28:25 | CHAT | P2P peer route verified challenge=1f0a8439 peer=ZTE_A2023BH_afba endpoint=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0] generation=1
+12-10 08:28:42 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.159/24 bcast=192.168.1.255]
+12-10 08:28:42 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.159 | 前缀=192.168.1.159/24
+12-10 08:28:44 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:44 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:44 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:44 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:45 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:45 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:45 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:45 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:46 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:46 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:46 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:46 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:47 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:47 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:47 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:47 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:48 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:48 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:48 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:48 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:49 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:49 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:49 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:49 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:50 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:50 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:50 | LIFECYCLE | event=SERVICE_START pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 startId=28 flags=0 action=ACTION_SECRET_UNLOCK
+12-10 08:28:50 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_SECRET_UNLOCK
+12-10 08:28:50 | SERVICE | 📥 onStartCommand action=ACTION_SECRET_UNLOCK
+12-10 08:28:50 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:50 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:51 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:51 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:51 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:51 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:52 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:52 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:53 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:53 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:53 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:53 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:53 | LIFECYCLE | event=SERVICE_START pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 startId=29 flags=0 action=ACTION_SECRET_UNLOCK
+12-10 08:28:53 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_SECRET_UNLOCK
+12-10 08:28:53 | SERVICE | 📥 onStartCommand action=ACTION_SECRET_UNLOCK
+12-10 08:28:54 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:54 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:54 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:54 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:54 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:54 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:55 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:55 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:55 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:55 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:56 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:56 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:56 | LIFECYCLE | event=SERVICE_START pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 startId=30 flags=0 action=ACTION_SECRET_UNLOCK
+12-10 08:28:56 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_SECRET_UNLOCK
+12-10 08:28:56 | SERVICE | 📥 onStartCommand action=ACTION_SECRET_UNLOCK
+12-10 08:28:56 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:56 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:57 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:57 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:57 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:57 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:58 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:58 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:58 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:58 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:59 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:59 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:59 | LIFECYCLE | event=SERVICE_START pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 startId=31 flags=0 action=ACTION_RESET_NOTIFICATION
+12-10 08:28:59 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_RESET_NOTIFICATION
+12-10 08:28:59 | SERVICE | 📥 onStartCommand action=ACTION_RESET_NOTIFICATION
+12-10 08:28:59 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:28:59 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:29:00 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:29:00 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:29:00 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:29:00 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:29:01 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:29:01 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:29:02 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:29:02 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:29:03 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:29:03 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:29:03 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:29:03 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:29:04 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:29:04 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:29:11 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:29:11 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:29:59 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_afba source=192.168.1.133:8888 path=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:29:59 | CHAT | P2P peer.hello peer queueMs=47543 peer=ZTE_A2023BH_afba
+12-10 08:29:59 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_afba target=192.168.1.133:8888 ingressRole=UNICAST replyPath=105|wlan0|[192.168.1.159/24, fe80::6c30:c1ff:fe37:cfff/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0, ff00::/8 -> :: wlan0 mtu 0]
+12-10 08:29:59 | SENSOR | 检测到运动，触发强制上报
+12-10 08:29:59 | REPORT | 准备上报. 网络:WIFI | SSID:JRDPTSYXM-5G | IP:192.168.1.159 | 电量:54%
+12-10 08:30:02 | REPORT | ⚠️ 主动刷新定位超时 (耗时 3014ms, 旧值 无)，将使用旧值/空值上报
+12-10 08:30:05 | WIFI | 📡 扫描: 9 个热点
+12-10 08:30:05 | WIFI | 📡 扫描完成: 9 个热点
+12-10 08:30:07 | SERVICE | 🔧 图标状态: 隐藏
+12-10 08:30:07 | REPORT | ✅ 上报成功 无定位 (耗时 2137ms)
+12-10 08:30:20 | LIFECYCLE | event=SERVICE_START pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 startId=32 flags=0 action=ACTION_KEEP_ALIVE
+12-10 08:30:20 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-10 08:30:20 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-10 08:30:20 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 94 分钟)
+12-10 08:30:20 | MEMORY | 💾 内存占用: 12MB / 256MB
+12-10 08:30:20 | STORAGE | 💾 可用空间: 64745MB / 109757MB
+12-10 08:30:20 | TRAFFIC | 📶 累计流量: RX=60KB, TX=97KB
+12-10 08:38:48 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.159/24 bcast=192.168.1.255]
+12-10 08:38:48 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.159 | 前缀=192.168.1.159/24
+12-10 08:56:28 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.159/24 bcast=192.168.1.255]
+12-10 08:56:28 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.159/24 bcast=192.168.1.255]
+12-10 08:56:29 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.159 | 前缀=192.168.1.159/24
+12-10 08:56:35 | LIFECYCLE | event=SERVICE_START pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 startId=33 flags=0 action=ACTION_KEEP_ALIVE
+12-10 08:56:35 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-10 08:56:35 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-10 08:56:35 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 120 分钟)
+12-10 08:56:35 | MEMORY | 💾 内存占用: 12MB / 256MB
+12-10 08:56:35 | STORAGE | 💾 可用空间: 64745MB / 109757MB
+12-10 08:56:35 | TRAFFIC | 📶 累计流量: RX=60KB, TX=97KB
+12-10 08:56:41 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.159/24 bcast=192.168.1.255]
+12-10 08:56:42 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.159 | 前缀=192.168.1.159/24
+12-10 08:56:42 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-10 08:56:42 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-10 08:56:42 | LIFECYCLE | event=SERVICE_START pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 startId=34 flags=0 action=ACTION_JOB_WAKE_UP
+12-10 08:56:42 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-10 08:56:42 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-10 08:56:42 | JOB | 💓 JobScheduler 保底唤醒 (已运行 121 分钟)
+12-10 08:56:42 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-10 08:56:42 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-10 08:56:42 | LIFECYCLE | event=SERVICE_START pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 startId=35 flags=0 action=ACTION_JOB_WAKE_UP
+12-10 08:56:42 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-10 08:56:42 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-10 08:56:42 | JOB | 💓 JobScheduler 保底唤醒 (已运行 121 分钟)
+12-10 08:56:47 | LIFECYCLE | event=TASK_REMOVED pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 rootAction=null
+12-10 08:56:47 | SERVICE | ⚠️ 任务栈已被划掉，触发无痕防杀自救...
+12-10 08:56:49 | JOB | ⏰ JobService 收到系统调度，jobId=10087
+12-10 08:56:49 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10087
+12-10 08:56:49 | LIFECYCLE | event=SERVICE_START pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 startId=36 flags=0 action=ACTION_JOB_WAKE_UP
+12-10 08:56:49 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-10 08:56:49 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-10 08:56:49 | JOB | 💓 JobScheduler 保底唤醒 (已运行 121 分钟)
+12-10 08:56:52 | LIFECYCLE | event=SERVICE_START pid=12704 processSession=34ebe748-f4fc-4728-acc0-a2c572595945 processStartWallMs=1796856940136 serviceInstance=46a52d4b-bcb8-4e77-af54-e2d6677e7614 serviceCreateElapsedMs=43471920 startId=37 flags=0 action=null
+12-10 08:56:52 | WAKE_SOURCE | 🚩 当前服务启动源: 未知原因唤醒/冷启动
+12-10 08:56:52 | SERVICE | 🔄 STICKY/无Action重启，触发兜底自愈
+12-10 08:57:36 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.159/24 bcast=192.168.1.255]
+12-10 08:57:37 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.159 | 前缀=192.168.1.159/24
+12-10 08:57:48 | REPORT | 准备上报. 网络:WIFI | SSID:JRDPTSYXM-5G | IP:192.168.1.159 | 电量:52%
+12-10 08:57:51 | LAN_TRANSFER | Local IPv4 LAN interface candidates count=1 reason=Wi-Fi capabilities changed [wlan0 192.168.1.159/24 bcast=192.168.1.255]
+12-10 08:57:51 | REPORT | ⚠️ 主动刷新定位超时 (耗时 3026ms, 旧值 无)，将使用旧值/空值上报
+12-10 08:57:52 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.159 | 前缀=192.168.1.159/24
+12-10 08:57:55 | WIFI | 📡 扫描完成: 0 个热点（可能后台限制或附近无热点）
+12-10 08:57:55 | REPORT | ✅ 上报成功 无定位 (耗时 167ms)
