@@ -1,0 +1,150 @@
+
+
+========== File: device_log.txt ==========
+12-10 18:44:16 | MAIN | 权限引导 Activity 创建，pid=16512
+12-10 18:44:35 | LIFECYCLE | event=SERVICE_CREATE pid=16512 processSession=c8a8e393-f680-42f4-84a9-76ec966c4dd8 processStartWallMs=1796899475678 serviceInstance=01860eb0-73df-47da-ae72-bfe0ddd7e5e4 serviceCreateElapsedMs=688478893 foregroundStarted=true
+12-10 18:44:35 | LIFECYCLE | event=SERVICE_START pid=16512 processSession=c8a8e393-f680-42f4-84a9-76ec966c4dd8 processStartWallMs=1796899475678 serviceInstance=01860eb0-73df-47da-ae72-bfe0ddd7e5e4 serviceCreateElapsedMs=688478893 startId=1 flags=0 action=null
+12-10 18:44:35 | SERVICE | 🚀 后台启动初始化开始
+12-10 18:44:35 | WAKE_SOURCE | 🚩 当前服务启动源: 未知原因唤醒/冷启动
+12-10 18:44:35 | SERVICE | 🔄 STICKY/无Action重启，触发兜底自愈
+12-10 18:44:35 | SERVICE | ===== 启动自检 =====
+12-10 18:44:35 | LIFECYCLE | event=STARTUP_SELF_CHECK pid=16512 processSession=c8a8e393-f680-42f4-84a9-76ec966c4dd8 processStartWallMs=1796899475678 serviceInstance=01860eb0-73df-47da-ae72-bfe0ddd7e5e4 serviceCreateElapsedMs=688478893 build=20261210-1833-V2520
+12-10 18:44:35 | SERVICE | [TS] 版本: 20261210-1833-V2520 (协议 v2)
+12-10 18:44:35 | SERVICE | 设备: ZTE ZTE A2023BH | Android 11 (API 30) | ROM: MyOS11.5.8_A2023BH_ZSS
+12-10 18:44:35 | SERVICE | device_id: ZTE_A2023BH_c19a
+12-10 18:44:35 | SERVICE | 安全补丁: 2022-10-01
+12-10 18:44:35 | SERVICE | 低内存设备: 否
+12-10 18:44:35 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-10 18:44:35 | UDP | ⏸ Listener start deferred: LAN Path Fingerprint is not ready
+12-10 18:44:35 | SERVICE | ⚠️ 自愈: networkCallback 为空，重新注册
+12-10 18:44:35 | SERVICE | 权限: LOC=✅, BG_LOC=✅, SMS=✅, OVERLAY=✅, ADMIN=❌
+12-10 18:44:35 | SERVICE | 电池: 白名单=✅ | 充电中=❌ | 电量=87% | 温度=31.9°C
+12-10 18:44:35 | SERVICE | 定位 provider: GPS=on, NETWORK=on
+12-10 18:44:35 | SERVICE | 网络: WIFI | SSID=JRDPTSYXM | IP=192.168.1.133
+12-10 18:44:35 | SERVICE | 老人模式: 🕶️ 无痕
+12-10 18:44:35 | SERVICE | ===================
+12-10 18:44:35 | NETWORK | ✅ 网络可用/发生切换，刷新默认网络信息
+12-10 18:44:35 | SERVICE | 🔧 图标状态: 隐藏
+12-10 18:44:35 | LOCATION | 📡 已请求 NETWORK provider（单次）
+12-10 18:44:35 | LOCATION | 📡 已请求 GPS_PROVIDER（单次）
+12-10 18:44:35 | UDP | LAN Path Plan ready; starting primary listener reason=Wi-Fi available
+12-10 18:44:35 | UDP | 🔓 MulticastLock 已获取
+12-10 18:44:35 | UDP | ✅ 监听已绑定 8888
+12-10 18:44:35 | LOCATION | provider 状态: GPS=on, NETWORK=on | 全部: [passive, network, gps] | 模式=coarse
+12-10 18:44:35 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-10 18:44:35 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-10 18:44:35 | JOB | ✅ 周期任务注册成功，间隔15分钟，jobId=10086
+12-10 18:44:35 | SERVICE | 后台启动初始化完成 elapsedMs=105
+12-10 18:44:35 | LIFECYCLE | event=SERVICE_START pid=16512 processSession=c8a8e393-f680-42f4-84a9-76ec966c4dd8 processStartWallMs=1796899475678 serviceInstance=01860eb0-73df-47da-ae72-bfe0ddd7e5e4 serviceCreateElapsedMs=688478893 startId=2 flags=0 action=ACTION_JOB_WAKE_UP
+12-10 18:44:35 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-10 18:44:35 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-10 18:44:35 | JOB | 💓 JobScheduler 保底唤醒 (已运行 0 分钟)
+12-10 18:44:35 | LOCATION | 📍 单次定位成功: provider=network, acc=15.0m
+12-10 18:44:35 | LOCATION | 📍 lat=39.000736, lng=115.95143, acc=15.0m, provider=network
+12-10 18:44:35 | REPORT | 准备上报. 网络:WIFI | SSID:JRDPTSYXM | IP:192.168.1.133 | 电量:87%
+12-10 18:44:36 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.133 | 前缀=192.168.1.133/24
+12-10 18:44:37 | WIFI | 📡 扫描: 6 个热点
+12-10 18:44:37 | WIFI | 📡 扫描完成: 6 个热点
+12-10 18:44:38 | SERVICE | 🔧 图标状态: 隐藏
+12-10 18:44:38 | REPORT | ✅ 上报成功 lat=39.00074 lng=115.95143 acc=15m age=2s src=network (耗时 857ms)
+12-10 18:44:44 | ACCESSIBILITY | ♿ 无障碍连接成功，已拉起 TrackingService
+12-10 18:44:44 | ACCESSIBILITY | 🐕 看门狗已启动（30分钟周期）
+12-10 18:44:44 | LIFECYCLE | event=SERVICE_START pid=16512 processSession=c8a8e393-f680-42f4-84a9-76ec966c4dd8 processStartWallMs=1796899475678 serviceInstance=01860eb0-73df-47da-ae72-bfe0ddd7e5e4 serviceCreateElapsedMs=688478893 startId=3 flags=0 action=ACTION_WAKE_BY_ACCESSIBILITY
+12-10 18:44:44 | WAKE_SOURCE | 🚩 当前服务启动源: ♿ [无障碍服务] 强力注入拉活
+12-10 18:44:44 | SERVICE | 📥 onStartCommand action=ACTION_WAKE_BY_ACCESSIBILITY
+12-10 18:44:44 | ACCESSIBILITY | ♿ 无障碍唤醒，执行自愈 (已运行 0 分钟)
+12-10 18:44:47 | ACCESSIBILITY | ✅ 无障碍已开启（从设置返回）
+12-10 18:44:47 | MAIN | TrackingService 启动请求提交 serviceOk=true elapsedMs=0
+12-10 18:44:47 | MAIN | 权限引导结束，Activity 准备退出 serviceStarted=true
+12-10 18:44:47 | ICON | 后台执行桌面图标隐藏
+12-10 18:44:47 | ICON | ✅ 桌面图标已隐藏
+12-10 18:44:53 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.133 | 前缀=192.168.1.133/24
+12-10 18:45:02 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.133 | 前缀=192.168.1.133/24
+12-10 18:45:11 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.133 | 前缀=192.168.1.133/24
+12-10 18:47:35 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.133 | 前缀=192.168.1.133/24
+12-10 18:47:37 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.133 | 前缀=192.168.1.133/24
+12-10 18:47:40 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.133 | 前缀=192.168.1.133/24
+12-10 18:47:43 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.133 | 前缀=192.168.1.133/24
+12-10 18:47:48 | ALARM | ⏰ 内存级周期计时器触发上报
+12-10 18:47:48 | REPORT | 准备上报. 网络:WIFI | SSID:JRDPTSYXM | IP:192.168.1.133 | 电量:87%
+12-10 18:47:49 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.133 | 前缀=192.168.1.133/24
+12-10 18:47:49 | WIFI | 📡 扫描: 7 个热点
+12-10 18:47:49 | WIFI | 📡 扫描完成: 7 个热点
+12-10 18:47:50 | SERVICE | 🔧 图标状态: 隐藏
+12-10 18:47:50 | REPORT | ✅ 上报成功 lat=39.00074 lng=115.95143 acc=15m age=194s src=network (耗时 1031ms)
+12-10 18:47:52 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.133 | 前缀=192.168.1.133/24
+12-10 18:47:58 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.133 | 前缀=192.168.1.133/24
+12-10 18:48:07 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.133 | 前缀=192.168.1.133/24
+12-10 18:48:10 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.133 | 前缀=192.168.1.133/24
+12-10 18:48:17 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.133 | 前缀=192.168.1.133/24
+12-10 18:48:20 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.133 | 前缀=192.168.1.133/24
+12-10 18:50:27 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.133 | 前缀=192.168.1.133/24
+12-10 18:50:41 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.133 | 前缀=192.168.1.133/24
+12-10 18:50:44 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.133 | 前缀=192.168.1.133/24
+12-10 18:50:47 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.133 | 前缀=192.168.1.133/24
+12-10 18:50:50 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.133 | 前缀=192.168.1.133/24
+12-10 18:50:50 | LIFECYCLE | event=SERVICE_START pid=16512 processSession=c8a8e393-f680-42f4-84a9-76ec966c4dd8 processStartWallMs=1796899475678 serviceInstance=01860eb0-73df-47da-ae72-bfe0ddd7e5e4 serviceCreateElapsedMs=688478893 startId=4 flags=0 action=ACTION_ALARM_TRIGGER
+12-10 18:50:50 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [上报闹钟] 定时任务主动唤醒
+12-10 18:50:50 | SERVICE | 📥 onStartCommand action=ACTION_ALARM_TRIGGER
+12-10 18:50:50 | ALARM | ⏰ 定时上报闹钟被唤醒 (偏差 22ms)
+12-10 18:50:50 | REPORT | 准备上报. 网络:WIFI | SSID:JRDPTSYXM | IP:192.168.1.133 | 电量:86%
+12-10 18:50:52 | WIFI | 📡 扫描: 6 个热点
+12-10 18:50:52 | WIFI | 📡 扫描完成: 6 个热点
+12-10 18:50:54 | SERVICE | 🔧 图标状态: 隐藏
+12-10 18:50:54 | REPORT | ✅ 上报成功 lat=39.00074 lng=115.95143 acc=15m age=378s src=network (耗时 1200ms)
+12-10 18:51:29 | LIFECYCLE | event=SERVICE_START pid=16512 processSession=c8a8e393-f680-42f4-84a9-76ec966c4dd8 processStartWallMs=1796899475678 serviceInstance=01860eb0-73df-47da-ae72-bfe0ddd7e5e4 serviceCreateElapsedMs=688478893 startId=5 flags=0 action=ACTION_SECRET_UNLOCK
+12-10 18:51:29 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_SECRET_UNLOCK
+12-10 18:51:29 | SERVICE | 📥 onStartCommand action=ACTION_SECRET_UNLOCK
+12-10 18:51:31 | LIFECYCLE | event=SERVICE_START pid=16512 processSession=c8a8e393-f680-42f4-84a9-76ec966c4dd8 processStartWallMs=1796899475678 serviceInstance=01860eb0-73df-47da-ae72-bfe0ddd7e5e4 serviceCreateElapsedMs=688478893 startId=6 flags=0 action=ACTION_SECRET_UNLOCK
+12-10 18:51:31 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_SECRET_UNLOCK
+12-10 18:51:31 | SERVICE | 📥 onStartCommand action=ACTION_SECRET_UNLOCK
+12-10 18:51:34 | LIFECYCLE | event=SERVICE_START pid=16512 processSession=c8a8e393-f680-42f4-84a9-76ec966c4dd8 processStartWallMs=1796899475678 serviceInstance=01860eb0-73df-47da-ae72-bfe0ddd7e5e4 serviceCreateElapsedMs=688478893 startId=7 flags=0 action=ACTION_RESET_NOTIFICATION
+12-10 18:51:34 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_RESET_NOTIFICATION
+12-10 18:51:34 | SERVICE | 📥 onStartCommand action=ACTION_RESET_NOTIFICATION
+12-10 18:51:39 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.133 | 前缀=192.168.1.133/24
+12-10 18:51:41 | LIFECYCLE | event=SERVICE_START pid=16512 processSession=c8a8e393-f680-42f4-84a9-76ec966c4dd8 processStartWallMs=1796899475678 serviceInstance=01860eb0-73df-47da-ae72-bfe0ddd7e5e4 serviceCreateElapsedMs=688478893 startId=8 flags=0 action=ACTION_SEND_UDP_CHAT
+12-10 18:51:41 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_SEND_UDP_CHAT
+12-10 18:51:41 | SERVICE | 📥 onStartCommand action=ACTION_SEND_UDP_CHAT
+12-10 18:51:41 | CHAT | ⏱️ P2P 持久化排队耗时 1ms，落账耗时 3ms，即时发送排队耗时 0ms，开始发送 19b5c917-7f2a-430a-8d41-272b319a9079
+12-10 18:51:41 | CHAT | P2P 首次发现窗口开始，限时 10000ms，消息 19b5c917-7f2a-430a-8d41-272b319a9079
+12-10 18:51:41 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 0，已验证路径路由 0，待路径验证目标 0，消息 19b5c917-7f2a-430a-8d41-272b319a9079
+12-10 18:51:41 | CHAT | ⚠️ P2P 广播失败 port=8888: LAN UDP dispatch context is stale
+12-10 18:51:41 | CHAT | ⚠️ P2P 广播失败 port=8887: LAN UDP dispatch context is stale
+12-10 18:51:41 | CHAT | ⚠️ P2P 广播失败 port=8889: LAN UDP dispatch context is stale
+12-10 18:51:41 | CHAT | ⚠️ P2P 广播失败 port=8890: LAN UDP dispatch context is stale
+12-10 18:51:41 | CHAT | ⚠️ P2P 广播暂未收到 ACK，消息保留待确认队列: 19b5c917-7f2a-430a-8d41-272b319a9079
+12-10 18:51:43 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 0，已验证路径路由 0，待路径验证目标 0，消息 19b5c917-7f2a-430a-8d41-272b319a9079
+12-10 18:51:43 | CHAT | ⚠️ P2P 广播失败 port=8888: LAN UDP dispatch context is stale
+12-10 18:51:43 | CHAT | ⚠️ P2P 广播失败 port=8887: LAN UDP dispatch context is stale
+12-10 18:51:43 | CHAT | ⚠️ P2P 广播失败 port=8889: LAN UDP dispatch context is stale
+12-10 18:51:43 | CHAT | ⚠️ P2P 广播失败 port=8890: LAN UDP dispatch context is stale
+12-10 18:51:43 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-10 18:51:43 | CHAT | ⚠️ P2P 广播暂未收到 ACK，消息保留待确认队列: 19b5c917-7f2a-430a-8d41-272b319a9079
+12-10 18:51:47 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 0，已验证路径路由 0，待路径验证目标 0，消息 19b5c917-7f2a-430a-8d41-272b319a9079
+12-10 18:51:47 | CHAT | ⚠️ P2P 广播失败 port=8888: LAN UDP dispatch context is stale
+12-10 18:51:47 | CHAT | ⚠️ P2P 广播失败 port=8887: LAN UDP dispatch context is stale
+12-10 18:51:47 | CHAT | ⚠️ P2P 广播失败 port=8889: LAN UDP dispatch context is stale
+12-10 18:51:47 | CHAT | ⚠️ P2P 广播失败 port=8890: LAN UDP dispatch context is stale
+12-10 18:51:47 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-10 18:51:47 | CHAT | ⚠️ P2P 广播暂未收到 ACK，消息保留待确认队列: 19b5c917-7f2a-430a-8d41-272b319a9079
+12-10 18:51:51 | CHAT | LAN discovery finalization settled messages=1
+12-10 18:51:51 | CHAT | ℹ️ 空目标消息已转 waiting_peers；SQLite 记录保留，停止自动重试: 19b5c917-7f2a-430a-8d41-272b319a9079
+12-10 18:51:57 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.133 | 前缀=192.168.1.133/24
+12-10 18:52:00 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.133 | 前缀=192.168.1.133/24
+12-10 18:52:12 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.133 | 前缀=192.168.1.133/24
+12-10 18:52:15 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.133 | 前缀=192.168.1.133/24
+12-10 18:52:18 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.133 | 前缀=192.168.1.133/24
+12-10 18:52:24 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.133 | 前缀=192.168.1.133/24
+12-10 18:52:27 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.133 | 前缀=192.168.1.133/24
+12-10 18:53:29 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.133 | 前缀=192.168.1.133/24
+12-10 18:53:36 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.133 | 前缀=192.168.1.133/24
+12-10 18:53:46 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.133 | 前缀=192.168.1.133/24
+12-10 18:54:56 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.133 | 前缀=192.168.1.133/24
+12-10 18:56:33 | REPORT | 准备上报. 网络:WIFI | SSID:JRDPTSYXM | IP:192.168.1.133 | 电量:85%
+12-10 18:56:34 | LOCATION | 📍 lat=39.000736, lng=115.95143, acc=15.0m, provider=network
+12-10 18:56:34 | REPORT | 🔎 主动刷新定位成功 (耗时 399ms, provider=network, acc=15m)
+12-10 18:56:34 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.133 | 前缀=192.168.1.133/24
+12-10 18:56:36 | WIFI | 📡 扫描: 9 个热点
+12-10 18:56:36 | WIFI | 📡 扫描完成: 9 个热点
+12-10 18:56:36 | REPORT | ✅ 上报成功 lat=39.00074 lng=115.95143 acc=15m age=1s src=network (耗时 92ms)
+12-10 18:56:46 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.133 | 前缀=192.168.1.133/24

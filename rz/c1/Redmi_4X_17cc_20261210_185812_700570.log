@@ -1,0 +1,118 @@
+
+
+========== File: device_log.txt ==========
+12-10 18:49:31 | MAIN | 权限引导 Activity 创建，pid=19999
+12-10 18:49:33 | MAIN | 系统权限结果回调 requestCode=100 resultCount=4
+12-10 18:50:02 | MAIN | 权限引导 Activity 创建，pid=20085
+12-10 18:50:02 | MAIN | ♻️ Activity 重建，恢复状态 (ConfigChange=false)
+12-10 18:50:07 | LIFECYCLE | event=SERVICE_CREATE pid=20085 processSession=67403591-9323-4868-94f3-6e7e6bf36a9e processStartWallMs=1796899807349 serviceInstance=8e264696-b5ca-4eb9-ae28-27e85354560e serviceCreateElapsedMs=75421753 foregroundStarted=true
+12-10 18:50:07 | LIFECYCLE | event=SERVICE_START pid=20085 processSession=67403591-9323-4868-94f3-6e7e6bf36a9e processStartWallMs=1796899807349 serviceInstance=8e264696-b5ca-4eb9-ae28-27e85354560e serviceCreateElapsedMs=75421753 startId=1 flags=0 action=null
+12-10 18:50:07 | SERVICE | 🚀 后台启动初始化开始
+12-10 18:50:07 | SERVICE | ===== 启动自检 =====
+12-10 18:50:07 | WAKE_SOURCE | 🚩 当前服务启动源: 未知原因唤醒/冷启动
+12-10 18:50:07 | SERVICE | 🔄 STICKY/无Action重启，触发兜底自愈
+12-10 18:50:07 | LIFECYCLE | event=STARTUP_SELF_CHECK pid=20085 processSession=67403591-9323-4868-94f3-6e7e6bf36a9e processStartWallMs=1796899807349 serviceInstance=8e264696-b5ca-4eb9-ae28-27e85354560e serviceCreateElapsedMs=75421753 build=20261210-1833-V2520
+12-10 18:50:07 | SERVICE | [TS] 版本: 20261210-1833-V2520 (协议 v2)
+12-10 18:50:07 | SERVICE | 设备: Xiaomi Redmi 4X | Android 7.1.2 (API 25) | ROM: N2G47H
+12-10 18:50:07 | SERVICE | device_id: Redmi_4X_17cc
+12-10 18:50:07 | SERVICE | 安全补丁: 2018-10-01
+12-10 18:50:07 | SERVICE | 低内存设备: 否
+12-10 18:50:07 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-10 18:50:07 | UDP | ⏸ Listener start deferred: LAN Path Fingerprint is not ready
+12-10 18:50:07 | SERVICE | ⚠️ 自愈: networkCallback 为空，重新注册
+12-10 18:50:07 | SERVICE | 权限: LOC=✅, SMS=✅, OVERLAY=✅, ADMIN=❌
+12-10 18:50:07 | NETWORK | ✅ 网络可用/发生切换，刷新默认网络信息
+12-10 18:50:07 | UDP | LAN Path Plan ready; starting primary listener reason=Wi-Fi available
+12-10 18:50:07 | UDP | ✅ 监听已绑定 8888
+12-10 18:50:07 | SERVICE | 电池: 白名单=✅ | 充电中=❌ | 电量=72% | 温度=31.5°C
+12-10 18:50:07 | SERVICE | 定位 provider: GPS=off, NETWORK=on
+12-10 18:50:07 | SERVICE | 网络: WIFI | SSID=JRDPTSYXM | IP=192.168.1.230
+12-10 18:50:07 | SERVICE | 老人模式: 🕶️ 无痕
+12-10 18:50:07 | SERVICE | ===================
+12-10 18:50:07 | SERVICE | 🔧 图标状态: 隐藏
+12-10 18:50:07 | LOCATION | 📡 已请求 NETWORK provider（单次）
+12-10 18:50:07 | LOCATION | 📡 已请求 GPS_PROVIDER（单次）
+12-10 18:50:07 | LOCATION | provider 状态: GPS=off, NETWORK=on | 全部: [passive, network] | 模式=coarse
+12-10 18:50:07 | JOB | ✅ 周期任务注册成功，间隔15分钟，jobId=10086
+12-10 18:50:07 | SERVICE | 后台启动初始化完成 elapsedMs=134
+12-10 18:50:07 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-10 18:50:07 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-10 18:50:07 | LIFECYCLE | event=SERVICE_START pid=20085 processSession=67403591-9323-4868-94f3-6e7e6bf36a9e processStartWallMs=1796899807349 serviceInstance=8e264696-b5ca-4eb9-ae28-27e85354560e serviceCreateElapsedMs=75421753 startId=2 flags=0 action=ACTION_JOB_WAKE_UP
+12-10 18:50:07 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-10 18:50:07 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-10 18:50:07 | JOB | 💓 JobScheduler 保底唤醒 (已运行 0 分钟)
+12-10 18:50:07 | LOCATION | 📍 单次定位成功: provider=network, acc=30.0m
+12-10 18:50:07 | LOCATION | 📍 lat=39.000896, lng=115.951383, acc=30.0m, provider=network
+12-10 18:50:07 | REPORT | 准备上报. 网络:WIFI | SSID:JRDPTSYXM | IP:192.168.1.230 | 电量:72%
+12-10 18:50:08 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.230 | 前缀=192.168.1.230/24
+12-10 18:50:08 | WIFI | 📡 扫描: 7 个热点
+12-10 18:50:08 | WIFI | 📡 扫描完成: 7 个热点
+12-10 18:50:13 | ACCESSIBILITY | ♿ 无障碍连接成功，已拉起 TrackingService
+12-10 18:50:13 | ACCESSIBILITY | 🐕 看门狗已启动（30分钟周期）
+12-10 18:50:13 | LIFECYCLE | event=SERVICE_START pid=20085 processSession=67403591-9323-4868-94f3-6e7e6bf36a9e processStartWallMs=1796899807349 serviceInstance=8e264696-b5ca-4eb9-ae28-27e85354560e serviceCreateElapsedMs=75421753 startId=3 flags=0 action=ACTION_WAKE_BY_ACCESSIBILITY
+12-10 18:50:13 | WAKE_SOURCE | 🚩 当前服务启动源: ♿ [无障碍服务] 强力注入拉活
+12-10 18:50:13 | SERVICE | 📥 onStartCommand action=ACTION_WAKE_BY_ACCESSIBILITY
+12-10 18:50:13 | ACCESSIBILITY | ♿ 无障碍唤醒，执行自愈 (已运行 0 分钟)
+12-10 18:50:15 | ACCESSIBILITY | ✅ 无障碍已开启（从设置返回）
+12-10 18:50:15 | MAIN | TrackingService 启动请求提交 serviceOk=true elapsedMs=0
+12-10 18:50:15 | ICON | 后台执行桌面图标隐藏
+12-10 18:50:15 | ICON | ✅ 桌面图标已隐藏
+12-10 18:50:15 | MAIN | 权限引导结束，Activity 准备退出 serviceStarted=true
+12-10 18:50:17 | REPORT | ❌ 上报异常: timeout
+12-10 18:50:17 | REPORT | 📥 离线排队一条上报（队列 1KB，共 1 条）
+12-10 18:53:09 | LIFECYCLE | event=SERVICE_START pid=20085 processSession=67403591-9323-4868-94f3-6e7e6bf36a9e processStartWallMs=1796899807349 serviceInstance=8e264696-b5ca-4eb9-ae28-27e85354560e serviceCreateElapsedMs=75421753 startId=4 flags=0 action=ACTION_SECRET_UNLOCK
+12-10 18:53:09 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_SECRET_UNLOCK
+12-10 18:53:09 | SERVICE | 📥 onStartCommand action=ACTION_SECRET_UNLOCK
+12-10 18:53:12 | LIFECYCLE | event=SERVICE_START pid=20085 processSession=67403591-9323-4868-94f3-6e7e6bf36a9e processStartWallMs=1796899807349 serviceInstance=8e264696-b5ca-4eb9-ae28-27e85354560e serviceCreateElapsedMs=75421753 startId=5 flags=0 action=ACTION_SECRET_UNLOCK
+12-10 18:53:12 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_SECRET_UNLOCK
+12-10 18:53:12 | SERVICE | 📥 onStartCommand action=ACTION_SECRET_UNLOCK
+12-10 18:53:14 | LIFECYCLE | event=SERVICE_START pid=20085 processSession=67403591-9323-4868-94f3-6e7e6bf36a9e processStartWallMs=1796899807349 serviceInstance=8e264696-b5ca-4eb9-ae28-27e85354560e serviceCreateElapsedMs=75421753 startId=6 flags=0 action=ACTION_RESET_NOTIFICATION
+12-10 18:53:14 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_RESET_NOTIFICATION
+12-10 18:53:14 | SERVICE | 📥 onStartCommand action=ACTION_RESET_NOTIFICATION
+12-10 18:53:18 | LIFECYCLE | event=SERVICE_START pid=20085 processSession=67403591-9323-4868-94f3-6e7e6bf36a9e processStartWallMs=1796899807349 serviceInstance=8e264696-b5ca-4eb9-ae28-27e85354560e serviceCreateElapsedMs=75421753 startId=7 flags=0 action=ACTION_SEND_UDP_CHAT
+12-10 18:53:18 | WAKE_SOURCE | 🚩 当前服务启动源: 📥 业务动作 Action: ACTION_SEND_UDP_CHAT
+12-10 18:53:18 | SERVICE | 📥 onStartCommand action=ACTION_SEND_UDP_CHAT
+12-10 18:53:18 | CHAT | ⏱️ P2P 持久化排队耗时 12ms，落账耗时 30ms，即时发送排队耗时 2ms，开始发送 10133368-23e5-4cb1-80be-64a0375daec2
+12-10 18:53:18 | CHAT | P2P 首次发现窗口开始，限时 10000ms，消息 10133368-23e5-4cb1-80be-64a0375daec2
+12-10 18:53:18 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 0，已验证路径路由 0，待路径验证目标 0，消息 10133368-23e5-4cb1-80be-64a0375daec2
+12-10 18:53:18 | CHAT | ⚠️ P2P 广播失败 port=8888: LAN UDP dispatch context is stale
+12-10 18:53:18 | CHAT | ⚠️ P2P 广播失败 port=8887: LAN UDP dispatch context is stale
+12-10 18:53:18 | CHAT | ⚠️ P2P 广播失败 port=8889: LAN UDP dispatch context is stale
+12-10 18:53:18 | CHAT | ⚠️ P2P 广播失败 port=8890: LAN UDP dispatch context is stale
+12-10 18:53:18 | CHAT | ⚠️ P2P 广播暂未收到 ACK，消息保留待确认队列: 10133368-23e5-4cb1-80be-64a0375daec2
+12-10 18:53:20 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 0，已验证路径路由 0，待路径验证目标 0，消息 10133368-23e5-4cb1-80be-64a0375daec2
+12-10 18:53:20 | CHAT | ⚠️ P2P 广播失败 port=8888: LAN UDP dispatch context is stale
+12-10 18:53:20 | CHAT | ⚠️ P2P 广播失败 port=8887: LAN UDP dispatch context is stale
+12-10 18:53:20 | CHAT | ⚠️ P2P 广播失败 port=8889: LAN UDP dispatch context is stale
+12-10 18:53:20 | CHAT | ⚠️ P2P 广播失败 port=8890: LAN UDP dispatch context is stale
+12-10 18:53:20 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-10 18:53:20 | CHAT | ⚠️ P2P 广播暂未收到 ACK，消息保留待确认队列: 10133368-23e5-4cb1-80be-64a0375daec2
+12-10 18:53:24 | CHAT | ⏱️ P2P UDP 开始发送，固定目标 0，已验证路径路由 0，待路径验证目标 0，消息 10133368-23e5-4cb1-80be-64a0375daec2
+12-10 18:53:24 | CHAT | ⚠️ P2P 广播失败 port=8888: LAN UDP dispatch context is stale
+12-10 18:53:24 | CHAT | ⚠️ P2P 广播失败 port=8887: LAN UDP dispatch context is stale
+12-10 18:53:24 | CHAT | ⚠️ P2P 广播失败 port=8889: LAN UDP dispatch context is stale
+12-10 18:53:24 | CHAT | ⚠️ P2P 广播失败 port=8890: LAN UDP dispatch context is stale
+12-10 18:53:24 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-10 18:53:24 | CHAT | ⚠️ P2P 广播暂未收到 ACK，消息保留待确认队列: 10133368-23e5-4cb1-80be-64a0375daec2
+12-10 18:53:28 | CHAT | LAN discovery finalization settled messages=1
+12-10 18:53:28 | CHAT | ℹ️ 空目标消息已转 waiting_peers；SQLite 记录保留，停止自动重试: 10133368-23e5-4cb1-80be-64a0375daec2
+12-10 18:53:56 | ALARM | ⏰ 内存级周期计时器触发上报
+12-10 18:53:56 | REPORT | 准备上报. 网络:WIFI | SSID:JRDPTSYXM | IP:192.168.1.230 | 电量:72%
+12-10 18:53:57 | WIFI | 📡 扫描: 6 个热点
+12-10 18:53:57 | WIFI | 📡 扫描完成: 6 个热点
+12-10 18:53:59 | SERVICE | 🔧 图标状态: 隐藏
+12-10 18:53:59 | REPORT | ✅ 上报成功 lat=39.00090 lng=115.95138 acc=30m age=231s src=network (耗时 1067ms)
+12-10 18:55:58 | REPORT | 准备上报. 网络:WIFI | SSID:JRDPTSYXM | IP:192.168.1.230 | 电量:71%
+12-10 18:55:59 | WIFI | 📡 扫描: 9 个热点
+12-10 18:55:59 | WIFI | 📡 扫描完成: 9 个热点
+12-10 18:55:59 | REPORT | ✅ 上报成功 lat=39.00091 lng=115.95140 acc=30m age=115s src=network (耗时 254ms)
+12-10 18:56:59 | LIFECYCLE | event=SERVICE_START pid=20085 processSession=67403591-9323-4868-94f3-6e7e6bf36a9e processStartWallMs=1796899807349 serviceInstance=8e264696-b5ca-4eb9-ae28-27e85354560e serviceCreateElapsedMs=75421753 startId=8 flags=0 action=ACTION_ALARM_TRIGGER
+12-10 18:56:59 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [上报闹钟] 定时任务主动唤醒
+12-10 18:56:59 | SERVICE | 📥 onStartCommand action=ACTION_ALARM_TRIGGER
+12-10 18:56:59 | ALARM | ⏰ 定时上报闹钟被唤醒 (偏差 11ms)
+12-10 18:56:59 | REPORT | 准备上报. 网络:WIFI | SSID:JRDPTSYXM | IP:192.168.1.230 | 电量:71%
+12-10 18:57:00 | WIFI | 📡 扫描: 8 个热点
+12-10 18:57:00 | WIFI | 📡 扫描完成: 8 个热点
+12-10 18:57:02 | SERVICE | 🔧 图标状态: 隐藏
+12-10 18:57:02 | REPORT | ✅ 上报成功 lat=39.00091 lng=115.95140 acc=30m age=178s src=network (耗时 2336ms)
+12-10 18:58:03 | LOCATION | 📍 lat=39.000887, lng=115.951407, acc=30.0m, provider=network
