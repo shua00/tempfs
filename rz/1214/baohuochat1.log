@@ -1,0 +1,388 @@
+https://github.com/shua00/tempfs/blob/main/rz/1213/3573/ZTE_A2023BH_4622_20261214_154516_587772.log；更新，又一次被杀后15:02短信自动救活了，先前都是先点开图标然后返回，再8866救活。
+思考了 2m 31s
+这份新日志有一个非常重要的发现：这次确实不是先打开桌面图标、再拨打 *8866 才恢复，而是收到一条普通短信后，应用自动恢复了 TrackingService。
+
+而且，触发恢复的短信并不是控制指令。
+1. 15:02 这次恢复的直接证据
+日志中的事件顺序非常清楚：
+时间	日志事件	含义
+13:01:48	最后一条 PID 16635 的活动记录	之后出现长时间日志空档
+15:02:21	SMS 收到短信，已尝试拉起 TrackingService	短信接收入口执行
+15:02:21	收到来自 10686400251201 的支付宝营销短信	普通短信，不是控制指令
+15:02:21	非指令短信，忽略	短信内容没有执行控制命令
+15:02:21	SERVICE_CREATE pid=23330	新进程中的服务创建
+15:02:21	ACTION_WAKE_BY_COMPONENT_SELF_HEAL	服务以组件自救动作启动
+15:02:21	UDP Listener 绑定 8888	LAN 监听恢复
+15:02:22	HELLO、Peer Route 验证成功	P2P 发现链路恢复
+这里有一个很关键的区别：
+
+短信内容被忽略，不代表短信接收事件没有产生副作用。 接收短信的组件先尝试拉起服务，随后才判断短信是不是控制指令。
+
+这说明普通短信广播在这次运行中，意外地充当了一个进程恢复触发器。
+2. 这不是偶然现象，而是代码中明确设计的保活机制
+我继续核对了 #3573 的实际源码，找到了直接原因。
+
+文件：SmsReceiver.java
+
+文件头甚至记录了这项功能的引入时间：
+
+2026-11-17 21:00（P0级保活修复：收到任意短信尝试拉活）
+
+其核心逻辑是：
+1. 收到 SMS_RECEIVED 广播。
+2. 不论短信内容是什么，立即构造 TrackingService 启动 Intent。
+3. 设置 ACTION_WAKE_BY_COMPONENT_SELF_HEAL。
+4. Android 8 及以上调用 startForegroundService()。
+5. 随后才异步解析短信内容，判断是否为有效指令。
+因此，普通短信也能触发服务启动。
+
+代码位置：SmsReceiver.java（#3573 源码）
+
+这不是 #3573 网络监听改动意外产生的副作用，而是此前就已经存在的主动设计。
+3. 之前几条短信也验证了这个机制
+新日志还补充了三个很重要的对照样本：
+时间	收到短信	处理结果
+09:38:21	招商银行	尝试拉起服务，非指令忽略
+10:31:37	爱企查	尝试拉起服务，非指令忽略
+11:53:29	中国移动	尝试拉起服务，非指令忽略
+15:02:21	支付宝	尝试拉起服务，非指令忽略，随后创建新进程
+前三次时应用进程仍然存在，所以没有新的 SERVICE_CREATE。
+
+第四次时，情况不同：原进程已经不再产生日志，于是短信接收器启动了新的进程。
+
+这四条记录构成了非常有价值的对照证据。
+4. 还发现一个日志标记错误
+这里有一个值得修正的地方。
+
+TrackingService 将：
+
+ACTION_WAKE_BY_COMPONENT_SELF_HEAL
+
+解释为：
+[组件自救] 侧滑销毁瞬间就地复活
+
+但我检查了调用代码：
+- SmsReceiver 明确使用了这个 Action。
+- TrackingService.onTaskRemoved() 并没有使用这个 Action，而是通过 AlarmManager 和 JobScheduler 分别安排恢复。
+- TrackingService 对这个 Action 的处理是调用 scheduleSelfHeal("component")。
+也就是说，15:02 日志里的“侧滑销毁瞬间就地复活”实际上是短信触发的。
+
+这会严重影响我们今后分析日志：可能把短信恢复错误地认定成任务划掉后的恢复。
+
+相关源码：
+- TrackingService.java
+- 短信 Receiver 注册配置
+5. 这次恢复后，服务确实持续运行了
+已观察到持续恢复
+新进程 pid=23330：
+- 15:02:21 创建 TrackingService；
+- 15:02:21 重新绑定 UDP 8888；
+- 15:02:22 与 server2、rescue2 完成 Peer Route 验证；
+- 15:18:39 JobScheduler 再次正常唤醒；
+- 15:34:05 Alarm 保活再次触发；
+- 日志持续记录到 15:44 以后。
+因此，这不是只有一次短暂启动，而是恢复后至少持续运行了约 42 分钟。
+
+另外，15:02 的启动自检显示 SMS、定位、后台定位等权限正常。恢复过程没有出现重新进入设置页面授权无障碍的记录。这说明短信恢复路径不依赖先执行 *8866 的 Activity 权限引导流程。
+6. 进程究竟什么时候被杀？
+新日志将时间范围进一步缩小：
+- 原 PID 4627 最后一次可见活动：13:01:48。
+- 新 PID 23330 创建：15:02:21。
+- 两者相隔：2 小时 33 秒。
+- 整份新日志有 8 次 SERVICE_CREATE，仍然没有任何 SERVICE_DESTROY。
+但我们仍然不能把 13:01:48 当成精确死亡时间。它只是最后一条可见活动记录。真正的进程退出时间和退出原因还没有系统证据。
+7. 现在应当如何调整保活设计？
+这次发现让我对项目现有保活机制有了新的认识：
+恢复入口	当前作用	本次证据
+JobScheduler	定时恢复	正常运行期间多次触发
+AlarmManager	周期保活	正常运行期间多次触发
+Accessibility	辅助唤醒	此次短信恢复不依赖它
+*8866	人工恢复入口	之前使用过
+SMS_RECEIVED	任意短信触发服务启动	本次实际救活 PID 23330
+我认为 SMS_RECEIVED 是目前已经通过真机运行验证的一个重要恢复通道，不能随意删除。
+
+但也有两个问题需要处理：
+1. 所有短信都会尝试启动前台服务，普通短信也会触发，不仅仅是受信任的控制短信。
+2. 短信恢复和任务划掉恢复共用同一个 Action，导致唤醒来源被错误记录。
+尤其是第二点，应该修正，否则今后我们无法准确判断究竟是哪个机制救活了进程。
+
+我的建议是下一批专门做一次保活恢复链审计：
+- 区分短信、Alarm、Job、Accessibility、任务划掉和系统 Sticky 重启的真实来源；
+- 核对所有恢复入口在进程不存在时是否能真正创建前台服务；
+- 核对服务已存在时重复触发是否产生不必要的自愈任务；
+- 增加 Android 11 ApplicationExitInfo 诊断，尽可能取得真实进程退出原因；
+- 为每个恢复入口增加自动化测试。
+本轮没有修改代码或操作设备。
+
+最重要的结论：这次不是用户手动救活，而是普通短信成功触发了应用自己的静态广播恢复机制。它证明我们已经有一条不依赖 *8866 和无障碍服务的恢复通道，但还没有解决进程为什么会消失的问题。 
+
+是的，短信保活恢复是本来就设计的，同意下一批专门做一次保活恢复链审计
+思考了 7m 57s
+同意。这一批正式转入 TrackingService 保活恢复链专项审计。
+
+我会把短信保活作为既有设计保留，而不是把它当成需要删除的异常行为。15:02 普通短信成功恢复进程，是一条真实的现场证据。我们要解决的是：进程死亡后，各恢复入口是否可靠、是否真正完成初始化，以及不同入口是否会相互竞争或造成错误恢复。
+
+本批范围包括短信、AlarmManager、JobScheduler、Accessibility、onTaskRemoved()、START_STICKY、系统重启，以及 *8866 人工恢复。
+
+同时沿用此前已经确定的约束：
+- 在测试分支审计和验证，不直接修改生产运行代码。
+- 保留正常运行时隐藏图标的策略；初始化未真正成功前不能提前隐藏。
+- 保留 *8866 的无障碍授权引导语义。
+- *#*#5678#*#* 是老人模式切换入口，不把它误当成幂等恢复入口。
+- 不增加 15 分钟 Job 的执行频率，不用常驻轮询代替事件驱动。
+- 不安装 APK、不操作 ZTE、不合并生产、不部署。
+第一轮源码审计：先纠正一个重要版本边界
+我已经把审计基准锁定为 #3573 实际构建提交 522961e，而不是直接拿生产分支当前代码代替它。
+
+这很重要：#3573 的 TrackingService 已经包含一套启动阶段持久化机制：
+- startup_stage_v1
+- startup_outcome
+- startupReady
+- recordStartupStage()
+- recordStartupTerminal()
+- retryFailedStartupInitialization()
+因此，不能把此前生产分支上看到的旧版启动逻辑，直接套用到 #3573 的现场运行。
+
+这套机制说明 #3573 已经尝试解决初始化中断后无法恢复的问题。但我发现了两个值得重点验证的缺口：
+1. 隐藏图标发生得太早。 初始化执行到 ICON_VISIBILITY 阶段就隐藏图标，而网络观察、LAN Listener、定位更新、电池监听、最终 Job 注册和 READY 门禁还没有完成。这不符合此前确定的“初始化真正成功后再隐藏”约束。
+2. 恢复检查可能与启动线程并发。 onCreate() 启动初始化工作线程；短信、Job、Accessibility 等入口随后又会触发 selfHeal()。如果启动线程仍在执行，恢复检查并不一定等待它完成，而可能同时检查或补注册网络回调、定位和 Listener。这里需要专门审计并发边界，不能仅凭 selfHealInFlight 就认定已经防重入——它只保护自愈检查之间，不天然保护自愈检查与初始化工作线程之间。
+这两点比简单增加保活频率更值得优先处理。
+2. 完整恢复入口审计
+以下是 #3573 实际源码中的恢复链，而不是设计文档中的预期行为。
+恢复入口	实际启动方式	是否执行自愈	审计结论
+SMS_RECEIVED	静态 SmsReceiver 启动前台服务	是	真机已验证
+15 分钟 Alarm	ACTION_KEEP_ALIVE	是	有效，但与 Job 有重复唤醒
+6 小时 Heartbeat	ACTION_HEARTBEAT	否，主要恢复 Listener、刷新配置	不是完整自愈
+上报 Alarm	ACTION_ALARM_TRIGGER	否，主要执行上报	不能替代保活
+JobScheduler 周期任务	ACTION_JOB_WAKE_UP	是	有效，但启动失败后的处理不足
+onTaskRemoved Alarm	无 Action 的前台服务 PendingIntent	是，走 null Action 分支	恢复来源无法准确识别
+onTaskRemoved Job	Job ID 10087	是	有效性受启动失败处理影响
+Accessibility	onServiceConnected()	是	有条件有效，不是独立进程保活
+START_STICKY	Android 传入 null Intent	是	系统决定是否及何时重启
+BOOT_COMPLETED	BootReceiver 启动服务	通过 null Action 间接自愈	主通道直接启动，失败后降级 Job
+*8866	DialerReceiver 打开 MainActivity	Activity 流程启动服务	人工恢复入口，不是自动拉活
+另外还有两个辅助入口：
+- PowerConnectedReceiver：源码注释已经明确，Android 8+ 后台隐式广播限制使它不能作为进程被杀后的可靠恢复通道。
+- LegacyNetworkReceiver：仅 Android 7.0 以下使用，ZTE Android 11 不走这条路径。
+特别说明：三种 Alarm 不是同一种保活
+这部分很容易在日志中混淆：
+1. ACTION_KEEP_ALIVE：15 分钟周期保活，执行 selfHeal() 并重新安排下一次保活 Alarm。
+2. ACTION_HEARTBEAT：6 小时心跳，恢复 Listener、刷新配置并重新安排心跳。
+3. ACTION_ALARM_TRIGGER：上报闹钟，主要执行 sendReport()。
+只有第一种明确执行完整的 selfHeal() 检查。不能看到 Alarm 被触发，就认为它一定完成了服务恢复。
+3. 找到三个重要的实际缺陷
+P0：初始化与自愈没有统一生命周期门禁
+这是我认为最值得优先修复的问题。
+
+#3573 的执行顺序是：
+onCreate()
+  └─ startStartupInitializationWorker()
+       └─ 后台执行完整初始化
+
+onStartCommand()
+  └─ ACTION_WAKE_BY_COMPONENT_SELF_HEAL
+       └─ scheduleSelfHeal()
+            └─ selfHeal()
+selfHeal() 的判断是：
+if (!startupReady && retryFailedStartupInitialization()) {
+    return;
+}
+问题在于：
+- 如果初始化已经失败且工作线程退出，它可以启动完整初始化重试。
+- 如果初始化仍在运行，retryFailedStartupInitialization() 返回 false。
+- 但 selfHeal() 随后仍然继续执行。
+这意味着它可能在启动线程尚未完成时，同时：
+- 检查并注册 NetworkCallback；
+- 检查并启动定位更新；
+- 检查并重建 UDP Listener；
+- 触发网络状态刷新。
+这些工作与初始化线程拥有部分相同资源。
+
+现有 selfHealInFlight 只能防止多个自愈任务彼此并发，不能防止自愈线程与 Startup Worker 并发。
+
+这不是纯理论问题。15:02 的日志已经出现了对应的执行交错：
+时间	事件
+15:02:21	新 PID 23330 创建
+15:02:21	SMS 触发组件自救
+15:02:21	自愈检查发现没有 LAN Path
+15:02:21	自愈检查尝试重新注册 Network Observer
+15:02:21	初始化线程仍在运行
+15:02:21	网络 Path、UDP Listener 开始恢复
+15:02:21	初始化完成，耗时 124ms
+需要修复
+我的判断是：恢复入口应该先进入统一的 Startup/Recovery 协调门禁。如果完整初始化正在执行，自愈检查不能再并行执行相同的资源注册工作；应该等待当前初始化完成，再按最终状态决定是否需要一次合并检查。
+P0：桌面图标隐藏早于真正初始化成功
+这个问题有两处。
+
+第一处：TrackingService
+
+#3573 的启动线程在 ICON_VISIBILITY 阶段执行：
+handleIconVisibility(true);
+但后续还有：
+- 单次定位请求；
+- NetworkCallback 注册；
+- 热点观察者注册；
+- LAN Path 和 Listener 初始化；
+- 持续定位更新；
+- 电池监听；
+- 最终 Job 注册；
+- READY 门禁。
+也就是说，图标隐藏发生时，初始化还远未完成。
+
+第二处：MainActivity
+
+finishWithToast() 调用 startTrackingServiceOnly() 后，只要 startForegroundService() 请求提交成功，就异步隐藏图标。
+
+它并没有等待 TrackingService 真正进入 READY。
+
+这意味着即使服务启动请求被系统接受，之后初始化失败，图标也可能已经隐藏。
+
+这与此前确定的项目约束不一致。
+
+正确的所有权应该是：
+- MainActivity 负责发起启动请求和权限引导。
+- TrackingService 负责判断初始化是否真正成功。
+- 只有 TrackingService 发布 READY 后，才执行图标隐藏。
+- 初始化失败或中断时保留图标隐藏前的恢复状态，不允许提前完成隐藏。
+保留正常运行时隐藏图标的策略，不需要取消图标隐藏功能。
+P1：恢复来源存在系统性的错误归类
+这已经直接影响我们对真机日志的判断。
+实际来源	目前日志表现
+普通短信	组件自救 / 侧滑销毁瞬间就地复活
+onTaskRemoved Alarm	null Action，容易被记录为 Sticky/未知唤醒
+BOOT_COMPLETED	null Action，容易被记录为 Sticky/未知唤醒
+MainActivity 正常启动	null Action
+*8866 人工恢复	Activity 有 recoveryMode=true，但服务启动仍是 null Action
+Job ID 10086 周期任务	ACTION_JOB_WAKE_UP
+Job ID 10087 任务划掉兜底	同样是 ACTION_JOB_WAKE_UP
+Accessibility 连接与看门狗	同样是 ACTION_WAKE_BY_ACCESSIBILITY
+其中短信这一项尤其明确：
+
+SmsReceiver 使用 ACTION_WAKE_BY_COMPONENT_SELF_HEAL，而 logWakeSource() 把这个 Action 解释为侧滑销毁恢复。
+
+所以，15:02 的短信恢复在服务日志中被错误标记了。
+
+以后我们必须能够准确区分：
+- SMS
+- ALARM_KEEPALIVE
+- ALARM_TASK_REMOVED
+- JOB_PERIODIC
+- JOB_TASK_REMOVED
+- ACCESSIBILITY_CONNECTED
+- ACCESSIBILITY_WATCHDOG
+- BOOT_COMPLETED
+- STICKY_RESTART
+- DIALER_8866
+- MAIN_ACTIVITY
+建议通过明确的 Action 和来源字段实现，而不是继续依赖模糊的默认 Action。
+4. 其他恢复机制的风险
+JobScheduler：提交请求不等于恢复成功
+KeepAliveJobService.onStartJob()：
+1. 尝试启动 TrackingService；
+2. 捕获异常并记录；
+3. 无论启动成功与否，最终都返回 false。
+这表示本次 Job 被认为已经完成。
+
+如果启动服务时发生异常：
+- 周期 Job 仍有下一次周期执行机会；
+- 但 onTaskRemoved 创建的一次性 Job ID 10087，本次失败后没有明确的重试保障。
+此外，startForegroundService() 返回只代表启动请求提交，不代表 TrackingService 已经完成初始化。
+
+当前日志里的：
+
+已提交 TrackingService 启动请求
+
+比“服务恢复成功”准确，但还缺少后续 READY 结果的关联。
+Accessibility：不能当作独立于主进程的保活器
+MyAccessibilityService 与 TrackingService 没有配置独立进程，默认在同一个应用进程中。
+
+30 分钟看门狗通过主线程 Handler 执行。
+
+因此：
+- TrackingService 运行异常，但应用进程仍在时，看门狗可能发现服务缺失并拉起。
+- 整个应用进程被系统杀死时，Handler 和看门狗也同时消失。
+- 无障碍服务如果被系统重新绑定，onServiceConnected() 会再次触发启动请求。
+- 如果授权被关闭，则不能依赖该通道。
+还有一点：它只检查 getRunningServices() 是否存在 TrackingService，并不检查 startupReady 或实际 Listener 健康状态。
+
+所以它只能检测服务是否存在，不能证明服务真正可用。
+START_STICKY：有恢复能力，但不保证恢复时效
+#3573 所有主要 onStartCommand() 路径最终返回 START_STICKY。
+
+这符合保留系统自动重启能力的方向，但不能保证：
+- 一定会重启；
+- 一定在几分钟内重启；
+- force-stop 后仍然能够重启；
+- OEM 后台冻结后一定及时恢复。
+它应当是恢复体系的一部分，而不能被当成可靠的定时唤醒器。
+系统进程退出原因仍然缺少证据
+我没有在本次检查的 #3573 恢复代码中找到 ApplicationExitInfo 的读取和持久化实现。
+
+ZTE 是 Android 11 / API 30，已经具备通过 ActivityManager.getHistoricalProcessExitReasons() 获取历史进程退出信息的系统 API。
+
+因此下一步应该补上：
+- 上次进程退出时间；
+- ApplicationExitInfo 的退出原因；
+- 退出描述；
+- PSS/RSS 相关内存数据；
+- 上次启动阶段和最终状态；
+- 是否发生 ANR、Crash 或低内存退出。
+这样才能把“可能被 MyOS 杀死”推进到有系统依据的判断。
+
+onTrimMemory 和 onLowMemory 继续作为内存压力证据记录，但不能代替进程退出原因。
+5. 自动化测试覆盖情况
+#3573 并不是完全没有启动恢复测试。实际上，已有一组有价值的测试：
+- startupReadyBelongsToItsServiceInstanceAndIsClearedOnDestroy
+- startupReadyRequiresSuccessfulForegroundPromotion
+- startupRecoveryRetriesOnlyTerminalIncompleteInitialization
+- startupRecoveryDecisionMatrixCoversB01ThroughB11
+- startupStateOwnershipRejectsLateOlderInstanceWrites
+- staleServiceCannotPublishReadyOrStartAnotherWorker
+- injectedStartupStageFailureIsPersistedAndRetryable
+这些测试覆盖了：
+- 初始化阶段失败；
+- READY 状态所有权；
+- 旧实例不能覆盖新实例状态；
+- 终态失败后可以重试；
+- 防止重复创建初始化工作线程。
+但还没有闭合真正的恢复链。
+验收项目	当前证据
+Startup 阶段失败后重试	已有单测
+多 Service 实例隔离	已有单测
+SMS Receiver 真正启动新进程	真机日志，未形成完整自动化测试
+Job 启动失败后恢复	缺少关键测试
+Alarm 的不同唤醒来源	缺少关键测试
+Accessibility 与 Startup 并发	缺少关键测试
+Startup 与 selfHeal 资源注册竞争	缺少关键测试
+图标只在 READY 后隐藏	缺少关键测试
+onTaskRemoved Alarm 与 Sticky 来源区分	缺少关键测试
+BOOT_COMPLETED 启动链	缺少关键测试
+Android 进程死亡原因读取	缺少实现和测试
+所以，之前的启动阶段故障注入测试只能证明一部分恢复决策正确，不能证明整个恢复系统可靠。
+6. 本批审计最终结论
+最值得优先处理的三个问题
+1. 初始化与自愈并发
+   
+   现场日志已经观察到并发交错，需要建立统一的生命周期门禁。
+2. READY 之前隐藏图标
+   
+   TrackingService 和 MainActivity 两处都可能提前隐藏，必须统一为 READY 后执行。
+3. 唤醒来源不可追踪
+   
+   SMS、任务划掉、系统 Sticky、开机和人工恢复被混淆，必须修正。
+其他问题包括 Job 一次性恢复失败后的重试缺口、Accessibility 的进程依赖，以及系统退出原因诊断不足。
+
+这次审计没有发现足够证据证明 #3573 的代码主动杀死了 TrackingService，也没有证据证明 MyOS 一定是因为内存压力才杀死它。 但是，已经找到了恢复机制自身的几个确定缺陷。它们会使进程即使成功复活，也可能出现初始化重复、恢复来源误判或恢复不完整。
+7. 下一批实施顺序
+我建议将审计结果收敛成一个修复批次，不再拆成多个平行工作：
+1. 统一 Startup 与 selfHeal 的执行门禁，避免初始化线程和自愈线程竞争。
+2. 将图标隐藏收敛到 READY 成功之后，保留原有隐藏策略。
+3. 为每种恢复来源建立明确标识，保留短信任意内容触发保活的原有行为。
+4. 补上 Job 一次性恢复失败的有界重试与状态记录，不增加周期频率。
+5. 加入 Android 11 ApplicationExitInfo 只读诊断。
+6. 增加真实生产调用路径的服务级测试，覆盖恢复来源、并发、失败重试和 READY 门禁。
+测试仍然在独立候选分支进行，所有适用 CI 完成后再判断是否具备下一阶段资格。
+
+本批状态：源码与日志审计完成；未修改代码、未推送提交、未运行 APK、未操作 ZTE、未合并生产。
+
+下一批就可以开始实施这三个 P0 问题和恢复链测试，不需要再重复做一次源码盘点。
