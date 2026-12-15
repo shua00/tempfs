@@ -1,0 +1,531 @@
+
+
+========== File: device_log.txt ==========
+12-15 22:02:32 | MAIN | 权限引导 Activity 创建，pid=11094 recoveryMode=false
+12-15 22:02:34 | MAIN | 系统权限结果回调 requestCode=100 resultCount=4
+12-15 22:03:03 | MAIN | 权限引导 Activity 创建，pid=11185 recoveryMode=false
+12-15 22:03:04 | MAIN | ♻️ Activity 重建，恢复状态 (ConfigChange=false)
+12-15 22:03:10 | DEVICE_ADMIN | 设备管理页面返回 resultCode=0
+12-15 22:03:10 | DEVICE_ADMIN | 设备管理返回处理 source=activity-result active=false
+12-15 22:03:12 | LIFECYCLE | event=SERVICE_CREATE pid=11185 processSession=45c9cab5-098d-4d85-8b5b-c704a39e4c65 processStartWallMs=1797343392882 serviceInstance=75e0e52c-6e7d-42db-b4b7-dc135dc474e0 serviceCreateElapsedMs=4795614 foregroundStarted=true
+12-15 22:03:12 | SERVICE | 🚀 后台启动初始化开始
+12-15 22:03:12 | LIFECYCLE | event=SERVICE_START pid=11185 processSession=45c9cab5-098d-4d85-8b5b-c704a39e4c65 processStartWallMs=1797343392882 serviceInstance=75e0e52c-6e7d-42db-b4b7-dc135dc474e0 serviceCreateElapsedMs=4795614 startId=1 flags=0 action=ACTION_MAIN_ACTIVITY_START
+12-15 22:03:12 | WAKE_SOURCE | 🚩 当前服务启动源: MAIN_ACTIVITY
+12-15 22:03:12 | SERVICE | 📥 onStartCommand action=ACTION_MAIN_ACTIVITY_START
+12-15 22:03:12 | SERVICE | ===== 启动自检 =====
+12-15 22:03:12 | LIFECYCLE | event=STARTUP_SELF_CHECK pid=11185 processSession=45c9cab5-098d-4d85-8b5b-c704a39e4c65 processStartWallMs=1797343392882 serviceInstance=75e0e52c-6e7d-42db-b4b7-dc135dc474e0 serviceCreateElapsedMs=4795614 build=20261215-2154-V2520
+12-15 22:03:12 | SERVICE | [TS] 版本: 20261215-2154-V2520 (协议 v2)
+12-15 22:03:12 | SERVICE | 设备: Xiaomi Redmi 4X | Android 7.1.2 (API 25) | ROM: N2G47H
+12-15 22:03:12 | SERVICE | device_id: Redmi_4X_17cc
+12-15 22:03:12 | SERVICE | 安全补丁: 2018-10-01
+12-15 22:03:12 | SERVICE | 低内存设备: 否
+12-15 22:03:12 | SERVICE | 权限: LOC=✅, SMS=✅, OVERLAY=✅, ADMIN=❌
+12-15 22:03:12 | SERVICE | 电池: 白名单=✅ | 充电中=✅ | 电量=38% | 温度=30.5°C
+12-15 22:03:12 | SERVICE | 定位 provider: GPS=off, NETWORK=on
+12-15 22:03:12 | SERVICE | 网络: WIFI | SSID=402 | IP=192.168.1.42
+12-15 22:03:12 | SERVICE | 老人模式: 🕶️ 无痕
+12-15 22:03:12 | SERVICE | ===================
+12-15 22:03:13 | LOCATION | 📡 已请求 NETWORK provider（单次）
+12-15 22:03:13 | LOCATION | 📡 已请求 GPS_PROVIDER（单次）
+12-15 22:03:13 | NETWORK | ✅ 网络可用/发生切换，刷新默认网络信息
+12-15 22:03:13 | UDP | LAN Path Plan ready; starting primary listener reason=service startup
+12-15 22:03:13 | UDP | 🔓 MulticastLock 已获取
+12-15 22:03:13 | LOCATION | provider 状态: GPS=off, NETWORK=on | 全部: [passive, network] | 模式=coarse
+12-15 22:03:13 | UDP | ✅ 监听已绑定 8888
+12-15 22:03:13 | JOB | ✅ 周期任务注册成功，间隔15分钟，jobId=10086
+12-15 22:03:13 | SERVICE | 🔧 图标状态: 隐藏
+12-15 22:03:13 | SERVICE | 后台启动初始化完成 elapsedMs=223
+12-15 22:03:13 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-15 22:03:13 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-15 22:03:13 | LIFECYCLE | event=SERVICE_START pid=11185 processSession=45c9cab5-098d-4d85-8b5b-c704a39e4c65 processStartWallMs=1797343392882 serviceInstance=75e0e52c-6e7d-42db-b4b7-dc135dc474e0 serviceCreateElapsedMs=4795614 startId=2 flags=0 action=ACTION_JOB_PERIODIC_WAKE_UP
+12-15 22:03:13 | WAKE_SOURCE | 🚩 当前服务启动源: JOB_PERIODIC
+12-15 22:03:13 | SERVICE | 📥 onStartCommand action=ACTION_JOB_PERIODIC_WAKE_UP
+12-15 22:03:13 | JOB | 💓 JobScheduler periodic 唤醒 (已运行 0 分钟)
+12-15 22:03:13 | CHAT | P2P peer.hello TX challenge=efcd1118 status=sent attempted=4 sent=4 mode=broadcast expectedPeer=any broadcast=192.168.1.255 ports=4 path=ANDROID_NETWORK|104|wlan0|192.168.1.42/24|192.168.1.255 generation=1
+12-15 22:03:13 | LOCATION | 📍 单次定位成功: provider=network, acc=30.0m
+12-15 22:03:13 | LOCATION | 📍 lat=39.072876, lng=115.915936, acc=30.0m, provider=network
+12-15 22:03:13 | REPORT | 准备上报. 网络:WIFI | SSID:402 | IP:192.168.1.42 | 电量:38%
+12-15 22:03:13 | WIFI | 📡 扫描: 8 个热点
+12-15 22:03:13 | WIFI | 📡 扫描完成: 8 个热点
+12-15 22:03:15 | CHAT | P2P peer.challenge timeout challenge=efcd1118 mode=broadcast expectedPeer=any expectedEndpoint=any path=ANDROID_NETWORK|104|wlan0|192.168.1.42/24|192.168.1.255 generation=1
+12-15 22:03:15 | SERVICE | 🔧 图标状态: 隐藏
+12-15 22:03:15 | REPORT | ✅ 上报成功 lat=39.07288 lng=115.91594 acc=30m age=2s src=network (耗时 2237ms)
+12-15 22:03:18 | ACCESSIBILITY | ♿ 无障碍连接成功，已拉起 TrackingService
+12-15 22:03:18 | ACCESSIBILITY | 🐕 看门狗已启动（30分钟周期）
+12-15 22:03:18 | LIFECYCLE | event=SERVICE_START pid=11185 processSession=45c9cab5-098d-4d85-8b5b-c704a39e4c65 processStartWallMs=1797343392882 serviceInstance=75e0e52c-6e7d-42db-b4b7-dc135dc474e0 serviceCreateElapsedMs=4795614 startId=3 flags=0 action=ACTION_WAKE_BY_ACCESSIBILITY_CONNECTED
+12-15 22:03:18 | WAKE_SOURCE | 🚩 当前服务启动源: ACCESSIBILITY_CONNECTED
+12-15 22:03:18 | SERVICE | 📥 onStartCommand action=ACTION_WAKE_BY_ACCESSIBILITY_CONNECTED
+12-15 22:03:18 | ACCESSIBILITY | ♿ 无障碍唤醒 source=accessibility-connected (已运行 0 分钟)
+12-15 22:03:21 | ACCESSIBILITY | ✅ 无障碍已开启（从设置返回）
+12-15 22:03:21 | MAIN | TrackingService 启动请求提交 serviceOk=true elapsedMs=0
+12-15 22:03:21 | MAIN | 权限引导结束，Activity 准备退出 serviceStarted=true
+12-15 22:04:25 | NETWORK | ℹ️ 网络链路变化，重新检查当前默认网络
+12-15 22:04:26 | UDP | 主动重启 LAN UDP listener generation=1 reason=all-lan-paths-retired: [Wi-Fi lost, default network environment changed: network lost]
+12-15 22:04:26 | UDP | ❌ 监听异常: Socket closed
+12-15 22:04:26 | NETWORK | 旧 UDP listener 代际已失效，立即重建 Wi-Fi LAN socket oldGeneration=0 newGeneration=1
+12-15 22:04:26 | NETWORK | ✅ 网络可用/发生切换，刷新默认网络信息
+12-15 22:04:26 | NETWORK | Wi-Fi LAN fingerprint changed old=NO_WIFI new=105|wlan0|[192.168.1.42/24, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, fe80::/64 -> :: wlan0]
+12-15 22:04:26 | NETWORK | Wi-Fi LAN socket generation advanced generation=2 reason=[Wi-Fi available, default network environment changed: network available/switch]
+12-15 22:04:26 | CHAT | LAN P2P peer 路由已失效，等待重新发现: Wi-Fi LAN path changed: [Wi-Fi available, default network environment changed: network available/switch]
+12-15 22:04:26 | UDP | 🔓 MulticastLock 已获取
+12-15 22:04:27 | UDP | ✅ 监听已绑定 8888
+12-15 22:04:27 | CHAT | P2P peer.hello TX challenge=1faa166d status=sent attempted=4 sent=4 mode=broadcast expectedPeer=any broadcast=192.168.1.255 ports=4 path=ANDROID_NETWORK|105|wlan0|192.168.1.42/24|192.168.1.255 generation=1
+12-15 22:04:27 | NETWORK | Wi-Fi LAN fingerprint changed old=105|wlan0|[192.168.1.42/24, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, fe80::/64 -> :: wlan0] new=105|wlan0|[192.168.1.42/24, 240e:341:e104:7e10:2ec:aff:fe80:740c/64, 240e:341:e104:7e10:31d9:7ecb:6022:b0bd/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e104:7e10::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-15 22:04:27 | NETWORK | Wi-Fi LAN socket generation advanced generation=3 reason=[default network environment changed: network capabilities changed, default network environment changed: link properties changed, Wi-Fi link properties changed]
+12-15 22:04:27 | CHAT | LAN P2P peer 路由已失效，等待重新发现: Wi-Fi LAN path changed: [default network environment changed: network capabilities changed, default network environment changed: link properties changed, Wi-Fi link properties changed]
+12-15 22:04:27 | NETWORK | Wi-Fi LAN changed; closing old UDP socket for rebind generation=3
+12-15 22:04:27 | CHAT | P2P peer.challenge stage_failed challenge=1faa166d stage=ingress_before_store peer=rescue2-98212556f6dd43ea9ab8ad1380a0a32b reason=stale_context path=ANDROID_NETWORK|105|wlan0|192.168.1.42/24|192.168.1.255 generation=1
+12-15 22:04:27 | NETWORK | 旧 UDP listener 代际已失效，立即重建 Wi-Fi LAN socket oldGeneration=2 newGeneration=3
+12-15 22:04:27 | UDP | 🔓 MulticastLock 已获取
+12-15 22:04:27 | CHAT | P2P peer.hello RX peer=rescue2-98212556f6dd43ea9ab8ad1380a0a32b source=192.168.1.21:8889 path=ANDROID_NETWORK|105|wlan0|192.168.1.42/24|192.168.1.255
+12-15 22:04:27 | UDP | ✅ 监听已绑定 8888
+12-15 22:04:27 | CHAT | P2P peer.hello TX challenge=f55d162f status=sent attempted=4 sent=4 mode=broadcast expectedPeer=any broadcast=192.168.1.255 ports=4 path=ANDROID_NETWORK|105|wlan0|192.168.1.42/24|192.168.1.255 generation=1
+12-15 22:04:27 | CHAT | P2P peer.hello RX peer=rescue2-98212556f6dd43ea9ab8ad1380a0a32b source=192.168.1.21:8889 path=ANDROID_NETWORK|105|wlan0|192.168.1.42/24|192.168.1.255
+12-15 22:04:27 | CHAT | P2P peer route verified challenge=f55d162f peer=rescue2-98212556f6dd43ea9ab8ad1380a0a32b endpoint=192.168.1.21:8889 path=ANDROID_NETWORK|105|wlan0|192.168.1.42/24|192.168.1.255 generation=1 compatibilityMarker=committed
+12-15 22:04:27 | CHAT | P2P peer.ack TX peer=rescue2-98212556f6dd43ea9ab8ad1380a0a32b target=192.168.1.21:8889 ingressRole=UNICAST replyPath=ANDROID_NETWORK|105|wlan0|192.168.1.42/24|192.168.1.255
+12-15 22:04:28 | CHAT | P2P peer.hello RX peer=Redmi_Note_8_f76e source=192.168.1.106:8888 path=ANDROID_NETWORK|105|wlan0|192.168.1.42/24|192.168.1.255
+12-15 22:04:28 | CHAT | P2P peer.ack TX peer=Redmi_Note_8_f76e target=192.168.1.106:8888 ingressRole=UNICAST replyPath=ANDROID_NETWORK|105|wlan0|192.168.1.42/24|192.168.1.255
+12-15 22:04:28 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_74fe source=192.168.1.8:8888 path=ANDROID_NETWORK|105|wlan0|192.168.1.42/24|192.168.1.255
+12-15 22:04:28 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_74fe target=192.168.1.8:8888 ingressRole=UNICAST replyPath=ANDROID_NETWORK|105|wlan0|192.168.1.42/24|192.168.1.255
+12-15 22:04:28 | CHAT | P2P peer route verified challenge=f55d162f peer=ZTE_A2023BH_74fe endpoint=192.168.1.8:8888 path=ANDROID_NETWORK|105|wlan0|192.168.1.42/24|192.168.1.255 generation=1 compatibilityMarker=committed
+12-15 22:04:28 | NETWORK | 网络有效状态变化: WIFI | IP=192.168.1.42 | 前缀=192.168.1.42/24 | generation=5
+12-15 22:04:28 | REPORT | 准备上报. 网络:WIFI | SSID:CMCC-gyw1106 | IP:192.168.1.42 | 电量:38%
+12-15 22:04:28 | WIFI | 📡 扫描: 10 个热点
+12-15 22:04:28 | WIFI | 📡 扫描完成: 10 个热点
+12-15 22:04:30 | SERVICE | 🔧 图标状态: 隐藏
+12-15 22:04:30 | REPORT | ✅ 上报成功 lat=39.07287 lng=115.91591 acc=30m age=16s src=network (耗时 1672ms)
+12-15 22:05:44 | NETWORK | ℹ️ 网络链路变化，重新检查当前默认网络
+12-15 22:05:44 | UDP | 主动重启 LAN UDP listener generation=4 reason=all-lan-paths-retired: [Wi-Fi lost, default network environment changed: network lost]
+12-15 22:05:44 | UDP | ❌ 监听异常: Socket closed
+12-15 22:05:44 | NETWORK | 旧 UDP listener 代际已失效，立即重建 Wi-Fi LAN socket oldGeneration=3 newGeneration=4
+12-15 22:05:45 | NETWORK | 网络有效状态变化: OFFLINE | IP= | 前缀= | generation=6
+12-15 22:05:45 | REPORT | 准备上报. 网络:离线 | SSID:CMCC-gyw1106 | IP:0.0.0.0 | 电量:38%
+12-15 22:05:45 | REPORT | ⚠️ 网络离线，排队等待网络恢复后补发
+12-15 22:05:45 | REPORT | 📥 离线排队一条上报（队列 1KB，共 1 条）
+12-15 22:06:14 | NETWORK | ✅ 网络可用/发生切换，刷新默认网络信息
+12-15 22:06:15 | NETWORK | Wi-Fi LAN fingerprint changed old=NO_WIFI new=106|wlan0|[192.168.1.42/24, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, fe80::/64 -> :: wlan0]
+12-15 22:06:15 | NETWORK | Wi-Fi LAN socket generation advanced generation=5 reason=[Wi-Fi available]
+12-15 22:06:15 | CHAT | LAN P2P peer 路由已失效，等待重新发现: Wi-Fi LAN path changed: [Wi-Fi available]
+12-15 22:06:15 | UDP | 🔓 MulticastLock 已获取
+12-15 22:06:15 | UDP | ✅ 监听已绑定 8888
+12-15 22:06:15 | CHAT | P2P peer.hello TX challenge=0c74ebc0 status=sent attempted=4 sent=4 mode=broadcast expectedPeer=any broadcast=192.168.1.255 ports=4 path=ANDROID_NETWORK|106|wlan0|192.168.1.42/24|192.168.1.255 generation=1
+12-15 22:06:15 | CHAT | P2P peer.hello RX peer=rescue2-98212556f6dd43ea9ab8ad1380a0a32b source=192.168.1.21:8889 path=ANDROID_NETWORK|106|wlan0|192.168.1.42/24|192.168.1.255
+12-15 22:06:15 | CHAT | P2P peer route verified challenge=0c74ebc0 peer=rescue2-98212556f6dd43ea9ab8ad1380a0a32b endpoint=192.168.1.21:8889 path=ANDROID_NETWORK|106|wlan0|192.168.1.42/24|192.168.1.255 generation=1 compatibilityMarker=committed
+12-15 22:06:15 | CHAT | P2P peer.ack TX peer=rescue2-98212556f6dd43ea9ab8ad1380a0a32b target=192.168.1.21:8889 ingressRole=UNICAST replyPath=ANDROID_NETWORK|106|wlan0|192.168.1.42/24|192.168.1.255
+12-15 22:06:15 | CHAT | P2P peer route verified challenge=0c74ebc0 peer=Redmi_Note_8_f76e endpoint=192.168.1.106:8888 path=ANDROID_NETWORK|106|wlan0|192.168.1.42/24|192.168.1.255 generation=1 compatibilityMarker=committed
+12-15 22:06:15 | NETWORK | Wi-Fi LAN fingerprint changed old=106|wlan0|[192.168.1.42/24, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, fe80::/64 -> :: wlan0] new=106|wlan0|[192.168.1.42/24, 240e:341:e104:7e10:2ec:aff:fe80:740c/64, 240e:341:e104:7e10:892e:7863:a4ce:41cc/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e104:7e10::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-15 22:06:15 | NETWORK | Wi-Fi LAN socket generation advanced generation=6 reason=[default network environment changed: link properties changed, Wi-Fi link properties changed]
+12-15 22:06:15 | CHAT | LAN P2P peer 路由已失效，等待重新发现: Wi-Fi LAN path changed: [default network environment changed: link properties changed, Wi-Fi link properties changed]
+12-15 22:06:15 | NETWORK | Wi-Fi LAN changed; closing old UDP socket for rebind generation=6
+12-15 22:06:15 | UDP | ❌ 监听异常: Socket closed
+12-15 22:06:15 | NETWORK | 旧 UDP listener 代际已失效，立即重建 Wi-Fi LAN socket oldGeneration=5 newGeneration=6
+12-15 22:06:15 | UDP | 🔓 MulticastLock 已获取
+12-15 22:06:15 | UDP | ✅ 监听已绑定 8888
+12-15 22:06:15 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_74fe source=192.168.1.8:8888 path=ANDROID_NETWORK|106|wlan0|192.168.1.42/24|192.168.1.255
+12-15 22:06:15 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_74fe target=192.168.1.8:8888 ingressRole=UNICAST replyPath=ANDROID_NETWORK|106|wlan0|192.168.1.42/24|192.168.1.255
+12-15 22:06:15 | CHAT | P2P peer.hello TX challenge=3eb885a5 status=sent attempted=4 sent=4 mode=broadcast expectedPeer=any broadcast=192.168.1.255 ports=4 path=ANDROID_NETWORK|106|wlan0|192.168.1.42/24|192.168.1.255 generation=1
+12-15 22:06:16 | CHAT | P2P peer.hello RX peer=rescue2-98212556f6dd43ea9ab8ad1380a0a32b source=192.168.1.21:8889 path=ANDROID_NETWORK|106|wlan0|192.168.1.42/24|192.168.1.255
+12-15 22:06:16 | CHAT | P2P peer route verified challenge=3eb885a5 peer=rescue2-98212556f6dd43ea9ab8ad1380a0a32b endpoint=192.168.1.21:8889 path=ANDROID_NETWORK|106|wlan0|192.168.1.42/24|192.168.1.255 generation=1 compatibilityMarker=committed
+12-15 22:06:16 | CHAT | P2P peer.ack TX peer=rescue2-98212556f6dd43ea9ab8ad1380a0a32b target=192.168.1.21:8889 ingressRole=UNICAST replyPath=ANDROID_NETWORK|106|wlan0|192.168.1.42/24|192.168.1.255
+12-15 22:06:16 | CHAT | P2P peer route verified challenge=3eb885a5 peer=Redmi_Note_8_f76e endpoint=192.168.1.106:8888 path=ANDROID_NETWORK|106|wlan0|192.168.1.42/24|192.168.1.255 generation=1 compatibilityMarker=committed
+12-15 22:06:16 | NETWORK | 网络有效状态变化: WIFI | IP=192.168.1.42 | 前缀=192.168.1.42/24 | generation=10
+12-15 22:06:16 | REPORT | ⏭ 离线补发正在进行，跳过重复触发
+12-15 22:06:16 | REPORT | 准备上报. 网络:WIFI | SSID:CMCC-gyw1106 | IP:192.168.1.42 | 电量:38%
+12-15 22:06:16 | WIFI | 📡 扫描: 11 个热点
+12-15 22:06:16 | WIFI | 📡 扫描完成: 11 个热点
+12-15 22:06:16 | SERVICE | 🔧 图标状态: 隐藏
+12-15 22:06:16 | REPORT | 📤 离线队列补发: 成功 1 条，清理损坏 0 条，精确移除 1 条，剩余 0 条
+12-15 22:06:19 | SERVICE | 🔧 图标状态: 隐藏
+12-15 22:06:19 | REPORT | ✅ 上报成功 lat=39.07288 lng=115.91594 acc=30m age=64s src=network (耗时 2412ms)
+12-15 22:07:11 | NETWORK | ℹ️ 网络链路变化，重新检查当前默认网络
+12-15 22:07:11 | UDP | 主动重启 LAN UDP listener generation=7 reason=all-lan-paths-retired: [Wi-Fi lost, default network environment changed: network lost]
+12-15 22:07:11 | UDP | ❌ 监听异常: Socket closed
+12-15 22:07:11 | NETWORK | 旧 UDP listener 代际已失效，立即重建 Wi-Fi LAN socket oldGeneration=6 newGeneration=7
+12-15 22:07:12 | NETWORK | ✅ 网络可用/发生切换，刷新默认网络信息
+12-15 22:07:12 | NETWORK | Wi-Fi LAN fingerprint changed old=NO_WIFI new=107|wlan0|[192.168.1.42/24, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, fe80::/64 -> :: wlan0]
+12-15 22:07:12 | NETWORK | Wi-Fi LAN socket generation advanced generation=8 reason=[Wi-Fi available, default network environment changed: network available/switch]
+12-15 22:07:12 | CHAT | LAN P2P peer 路由已失效，等待重新发现: Wi-Fi LAN path changed: [Wi-Fi available, default network environment changed: network available/switch]
+12-15 22:07:12 | UDP | 🔓 MulticastLock 已获取
+12-15 22:07:12 | UDP | ✅ 监听已绑定 8888
+12-15 22:07:12 | CHAT | P2P peer.hello TX challenge=42960848 status=sent attempted=4 sent=4 mode=broadcast expectedPeer=any broadcast=192.168.1.255 ports=4 path=ANDROID_NETWORK|107|wlan0|192.168.1.42/24|192.168.1.255 generation=1
+12-15 22:07:12 | NETWORK | Wi-Fi LAN fingerprint changed old=107|wlan0|[192.168.1.42/24, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, fe80::/64 -> :: wlan0] new=107|wlan0|[192.168.1.42/24, 240e:341:e104:7e10:2ec:aff:fe80:740c/64, 240e:341:e104:7e10:892e:7863:a4ce:41cc/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e104:7e10::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-15 22:07:12 | NETWORK | Wi-Fi LAN socket generation advanced generation=9 reason=[default network environment changed: link properties changed, Wi-Fi link properties changed]
+12-15 22:07:12 | CHAT | LAN P2P peer 路由已失效，等待重新发现: Wi-Fi LAN path changed: [default network environment changed: link properties changed, Wi-Fi link properties changed]
+12-15 22:07:12 | NETWORK | Wi-Fi LAN changed; closing old UDP socket for rebind generation=9
+12-15 22:07:12 | UDP | ❌ 监听异常: Socket closed
+12-15 22:07:12 | NETWORK | 旧 UDP listener 代际已失效，立即重建 Wi-Fi LAN socket oldGeneration=8 newGeneration=9
+12-15 22:07:12 | UDP | 🔓 MulticastLock 已获取
+12-15 22:07:12 | UDP | ✅ 监听已绑定 8888
+12-15 22:07:13 | CHAT | P2P peer.hello TX challenge=c9fdb011 status=sent attempted=4 sent=4 mode=broadcast expectedPeer=any broadcast=192.168.1.255 ports=4 path=ANDROID_NETWORK|107|wlan0|192.168.1.42/24|192.168.1.255 generation=1
+12-15 22:07:13 | NETWORK | 网络有效状态变化: WIFI | IP=192.168.1.42 | 前缀=192.168.1.42/24 | generation=14
+12-15 22:07:13 | REPORT | 准备上报. 网络:WIFI | SSID:402 | IP:192.168.1.42 | 电量:39%
+12-15 22:07:14 | WIFI | 📡 扫描: 12 个热点
+12-15 22:07:14 | WIFI | 📡 扫描完成: 12 个热点
+12-15 22:07:15 | SERVICE | 🔧 图标状态: 隐藏
+12-15 22:07:15 | REPORT | ✅ 上报成功 lat=39.07288 lng=115.91594 acc=30m age=121s src=network (耗时 1403ms)
+12-15 22:07:15 | CHAT | P2P peer.challenge timeout challenge=c9fdb011 mode=broadcast expectedPeer=any expectedEndpoint=any path=ANDROID_NETWORK|107|wlan0|192.168.1.42/24|192.168.1.255 generation=1
+12-15 22:08:07 | NETWORK | ℹ️ 网络链路变化，重新检查当前默认网络
+12-15 22:08:07 | UDP | 主动重启 LAN UDP listener generation=10 reason=all-lan-paths-retired: [Wi-Fi lost, default network environment changed: network lost]
+12-15 22:08:07 | UDP | ❌ 监听异常: Socket closed
+12-15 22:08:07 | NETWORK | 旧 UDP listener 代际已失效，立即重建 Wi-Fi LAN socket oldGeneration=9 newGeneration=10
+12-15 22:08:08 | NETWORK | ✅ 网络可用/发生切换，刷新默认网络信息
+12-15 22:08:08 | NETWORK | Wi-Fi LAN fingerprint changed old=NO_WIFI new=108|wlan0|[192.168.1.42/24, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, fe80::/64 -> :: wlan0]
+12-15 22:08:08 | NETWORK | Wi-Fi LAN socket generation advanced generation=11 reason=[Wi-Fi available, default network environment changed: network available/switch]
+12-15 22:08:08 | CHAT | LAN P2P peer 路由已失效，等待重新发现: Wi-Fi LAN path changed: [Wi-Fi available, default network environment changed: network available/switch]
+12-15 22:08:08 | UDP | 🔓 MulticastLock 已获取
+12-15 22:08:08 | UDP | ✅ 监听已绑定 8888
+12-15 22:08:08 | CHAT | P2P peer.hello TX challenge=0f333594 status=sent attempted=4 sent=4 mode=broadcast expectedPeer=any broadcast=192.168.1.255 ports=4 path=ANDROID_NETWORK|108|wlan0|192.168.1.42/24|192.168.1.255 generation=1
+12-15 22:08:08 | NETWORK | Wi-Fi LAN fingerprint changed old=108|wlan0|[192.168.1.42/24, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, fe80::/64 -> :: wlan0] new=108|wlan0|[192.168.1.42/24, 240e:341:e104:7e10:2ec:aff:fe80:740c/64, 240e:341:e104:7e10:892e:7863:a4ce:41cc/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e104:7e10::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-15 22:08:08 | NETWORK | Wi-Fi LAN socket generation advanced generation=12 reason=[default network environment changed: link properties changed, Wi-Fi link properties changed]
+12-15 22:08:08 | CHAT | LAN P2P peer 路由已失效，等待重新发现: Wi-Fi LAN path changed: [default network environment changed: link properties changed, Wi-Fi link properties changed]
+12-15 22:08:08 | NETWORK | Wi-Fi LAN changed; closing old UDP socket for rebind generation=12
+12-15 22:08:08 | UDP | ❌ 监听异常: Socket closed
+12-15 22:08:08 | NETWORK | 旧 UDP listener 代际已失效，立即重建 Wi-Fi LAN socket oldGeneration=11 newGeneration=12
+12-15 22:08:08 | UDP | 🔓 MulticastLock 已获取
+12-15 22:08:08 | UDP | ✅ 监听已绑定 8888
+12-15 22:08:08 | CHAT | P2P peer.hello RX peer=rescue2-98212556f6dd43ea9ab8ad1380a0a32b source=192.168.1.21:8889 path=ANDROID_NETWORK|108|wlan0|192.168.1.42/24|192.168.1.255
+12-15 22:08:08 | CHAT | P2P peer.ack TX peer=rescue2-98212556f6dd43ea9ab8ad1380a0a32b target=192.168.1.21:8889 ingressRole=UNICAST replyPath=ANDROID_NETWORK|108|wlan0|192.168.1.42/24|192.168.1.255
+12-15 22:08:08 | CHAT | P2P peer.hello RX peer=Redmi_Note_8_f76e source=192.168.1.106:8888 path=ANDROID_NETWORK|108|wlan0|192.168.1.42/24|192.168.1.255
+12-15 22:08:08 | CHAT | P2P peer.ack TX peer=Redmi_Note_8_f76e target=192.168.1.106:8888 ingressRole=UNICAST replyPath=ANDROID_NETWORK|108|wlan0|192.168.1.42/24|192.168.1.255
+12-15 22:08:08 | CHAT | P2P peer.hello TX challenge=1444a5d8 status=sent attempted=4 sent=4 mode=broadcast expectedPeer=any broadcast=192.168.1.255 ports=4 path=ANDROID_NETWORK|108|wlan0|192.168.1.42/24|192.168.1.255 generation=1
+12-15 22:08:08 | CHAT | P2P peer route verified challenge=1444a5d8 peer=rescue2-98212556f6dd43ea9ab8ad1380a0a32b endpoint=192.168.1.21:8889 path=ANDROID_NETWORK|108|wlan0|192.168.1.42/24|192.168.1.255 generation=1 compatibilityMarker=committed
+12-15 22:08:08 | CHAT | P2P peer.hello RX peer=rescue2-98212556f6dd43ea9ab8ad1380a0a32b source=192.168.1.21:8889 path=ANDROID_NETWORK|108|wlan0|192.168.1.42/24|192.168.1.255
+12-15 22:08:08 | CHAT | P2P peer.ack TX peer=rescue2-98212556f6dd43ea9ab8ad1380a0a32b target=192.168.1.21:8889 ingressRole=UNICAST replyPath=ANDROID_NETWORK|108|wlan0|192.168.1.42/24|192.168.1.255
+12-15 22:08:08 | CHAT | P2P peer route verified challenge=1444a5d8 peer=Redmi_Note_8_f76e endpoint=192.168.1.106:8888 path=ANDROID_NETWORK|108|wlan0|192.168.1.42/24|192.168.1.255 generation=1 compatibilityMarker=committed
+12-15 22:08:09 | NETWORK | 网络有效状态变化: WIFI | IP=192.168.1.42 | 前缀=192.168.1.42/24 | generation=20
+12-15 22:08:09 | REPORT | 准备上报. 网络:WIFI | SSID:CMCC-gyw1106 | IP:192.168.1.42 | 电量:39%
+12-15 22:08:10 | WIFI | 📡 扫描: 11 个热点
+12-15 22:08:10 | WIFI | 📡 扫描完成: 11 个热点
+12-15 22:08:13 | SERVICE | 🔧 图标状态: 隐藏
+12-15 22:08:13 | REPORT | ✅ 上报成功 lat=39.07288 lng=115.91593 acc=30m age=59s src=network (耗时 2217ms)
+12-15 22:08:14 | LOCATION | 📍 lat=39.072878, lng=115.915932, acc=30.0m, provider=network
+12-15 22:08:44 | REPORT | 准备上报. 网络:WIFI | SSID:CMCC-gyw1106 | IP:192.168.1.42 | 电量:39%
+12-15 22:08:45 | WIFI | 📡 扫描: 12 个热点
+12-15 22:08:45 | WIFI | 📡 扫描完成: 12 个热点
+12-15 22:08:45 | REPORT | ✅ 上报成功 lat=39.07288 lng=115.91593 acc=30m age=31s src=network (耗时 210ms)
+12-15 22:09:10 | UPLOAD_LOG | 📤 baseUrl=[http://192.168.1.21:9090/api/report] (tempUrl=[http://192.168.1.21:9090/api/report])
+12-15 22:09:10 | UPLOAD_LOG | 📤 开始上传 1 个日志文件: 25KB → 压缩后 3KB → http://192.168.1.21:9090/api/upload_log
+12-15 22:09:11 | UPLOAD_LOG | ✅ 上传成功 (耗时 100ms): {"status":"ok"}
+12-15 22:14:13 | LOCATION | 📍 lat=39.072874, lng=115.915967, acc=30.0m, provider=network
+12-15 22:19:14 | LOCATION | 📍 lat=39.072891, lng=115.915982, acc=30.0m, provider=network
+12-15 22:19:54 | LIFECYCLE | event=SERVICE_START pid=11185 processSession=45c9cab5-098d-4d85-8b5b-c704a39e4c65 processStartWallMs=1797343392882 serviceInstance=75e0e52c-6e7d-42db-b4b7-dc135dc474e0 serviceCreateElapsedMs=4795614 startId=4 flags=0 action=ACTION_KEEP_ALIVE
+12-15 22:19:54 | WAKE_SOURCE | 🚩 当前服务启动源: ALARM_KEEPALIVE
+12-15 22:19:54 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-15 22:19:54 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 16 分钟)
+12-15 22:19:54 | MEMORY | 💾 内存占用: 5MB / 192MB
+12-15 22:19:54 | STORAGE | 💾 可用空间: 11337MB / 24560MB
+12-15 22:19:54 | TRAFFIC | 📶 累计流量: RX=21KB, TX=39KB
+12-15 22:19:54 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-15 22:19:54 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-15 22:19:54 | LIFECYCLE | event=SERVICE_START pid=11185 processSession=45c9cab5-098d-4d85-8b5b-c704a39e4c65 processStartWallMs=1797343392882 serviceInstance=75e0e52c-6e7d-42db-b4b7-dc135dc474e0 serviceCreateElapsedMs=4795614 startId=5 flags=0 action=ACTION_JOB_PERIODIC_WAKE_UP
+12-15 22:19:54 | WAKE_SOURCE | 🚩 当前服务启动源: JOB_PERIODIC
+12-15 22:19:54 | SERVICE | 📥 onStartCommand action=ACTION_JOB_PERIODIC_WAKE_UP
+12-15 22:19:54 | JOB | 💓 JobScheduler periodic 唤醒 (已运行 16 分钟)
+12-15 22:24:15 | LOCATION | 📍 lat=39.072877, lng=115.915964, acc=30.0m, provider=network
+12-15 22:29:16 | LOCATION | 📍 lat=39.072866, lng=115.915955, acc=30.0m, provider=network
+12-15 22:33:45 | LIFECYCLE | event=SERVICE_START pid=11185 processSession=45c9cab5-098d-4d85-8b5b-c704a39e4c65 processStartWallMs=1797343392882 serviceInstance=75e0e52c-6e7d-42db-b4b7-dc135dc474e0 serviceCreateElapsedMs=4795614 startId=6 flags=0 action=ACTION_SECRET_UNLOCK
+12-15 22:33:45 | WAKE_SOURCE | 🚩 当前服务启动源: BUSINESS_ACTION:ACTION_SECRET_UNLOCK
+12-15 22:33:45 | SERVICE | 📥 onStartCommand action=ACTION_SECRET_UNLOCK
+12-15 22:33:48 | LIFECYCLE | event=SERVICE_START pid=11185 processSession=45c9cab5-098d-4d85-8b5b-c704a39e4c65 processStartWallMs=1797343392882 serviceInstance=75e0e52c-6e7d-42db-b4b7-dc135dc474e0 serviceCreateElapsedMs=4795614 startId=7 flags=0 action=ACTION_SECRET_UNLOCK
+12-15 22:33:48 | WAKE_SOURCE | 🚩 当前服务启动源: BUSINESS_ACTION:ACTION_SECRET_UNLOCK
+12-15 22:33:48 | SERVICE | 📥 onStartCommand action=ACTION_SECRET_UNLOCK
+12-15 22:33:51 | LIFECYCLE | event=SERVICE_START pid=11185 processSession=45c9cab5-098d-4d85-8b5b-c704a39e4c65 processStartWallMs=1797343392882 serviceInstance=75e0e52c-6e7d-42db-b4b7-dc135dc474e0 serviceCreateElapsedMs=4795614 startId=8 flags=0 action=ACTION_RESET_NOTIFICATION
+12-15 22:33:51 | WAKE_SOURCE | 🚩 当前服务启动源: BUSINESS_ACTION:ACTION_RESET_NOTIFICATION
+12-15 22:33:51 | SERVICE | 📥 onStartCommand action=ACTION_RESET_NOTIFICATION
+12-15 22:34:06 | LIFECYCLE | event=SERVICE_START pid=11185 processSession=45c9cab5-098d-4d85-8b5b-c704a39e4c65 processStartWallMs=1797343392882 serviceInstance=75e0e52c-6e7d-42db-b4b7-dc135dc474e0 serviceCreateElapsedMs=4795614 startId=9 flags=0 action=ACTION_SEND_UDP_CHAT
+12-15 22:34:06 | WAKE_SOURCE | 🚩 当前服务启动源: BUSINESS_ACTION:ACTION_SEND_UDP_CHAT
+12-15 22:34:06 | SERVICE | 📥 onStartCommand action=ACTION_SEND_UDP_CHAT
+12-15 22:34:07 | CHAT | ⏱️ P2P 持久化排队耗时 13ms，落账耗时 70ms，即时发送排队耗时 1ms，开始发送 2976e76e-38d7-492d-b6a6-ffef9cfad816
+12-15 22:34:07 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=3，快照中已 ACK=0，待 ACK 目标=3，待 ACK 目标中已验证路径路由=0，待 ACK 目标中可用发送端点=0，待路径验证目标（无可用发送端点）=3，消息 2976e76e-38d7-492d-b6a6-ffef9cfad816
+12-15 22:34:07 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 2976e76e-38d7-492d-b6a6-ffef9cfad816
+12-15 22:34:07 | CHAT | P2P peer.hello TX challenge=fc22d4f7 mode=message-discovery reason=route-missing routeAgeMs=-1 retryAttempts=0 path=ANDROID_NETWORK|108|wlan0|192.168.1.42/24|192.168.1.255 generation=1 broadcastCount=1 secondaryPathCount=0
+12-15 22:34:07 | CHAT | P2P peer.hello RX peer=rescue2-98212556f6dd43ea9ab8ad1380a0a32b source=192.168.1.21:8889 path=ANDROID_NETWORK|108|wlan0|192.168.1.42/24|192.168.1.255
+12-15 22:34:07 | CHAT | P2P peer route verified challenge=fc22d4f7 peer=rescue2-98212556f6dd43ea9ab8ad1380a0a32b endpoint=192.168.1.21:8889 path=ANDROID_NETWORK|108|wlan0|192.168.1.42/24|192.168.1.255 generation=1 compatibilityMarker=committed
+12-15 22:34:07 | CHAT | P2P peer.ack TX peer=rescue2-98212556f6dd43ea9ab8ad1380a0a32b target=192.168.1.21:8889 ingressRole=UNICAST replyPath=ANDROID_NETWORK|108|wlan0|192.168.1.42/24|192.168.1.255
+12-15 22:34:07 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/3，保留已验证路由并触发有界路由刷新，消息 2976e76e-38d7-492d-b6a6-ffef9cfad816
+12-15 22:34:07 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_74fe source=192.168.1.8:8888 path=ANDROID_NETWORK|108|wlan0|192.168.1.42/24|192.168.1.255
+12-15 22:34:07 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_74fe target=192.168.1.8:8888 ingressRole=UNICAST replyPath=ANDROID_NETWORK|108|wlan0|192.168.1.42/24|192.168.1.255
+12-15 22:34:07 | CHAT | P2P peer route verified challenge=fc22d4f7 peer=ZTE_A2023BH_74fe endpoint=192.168.1.8:8888 path=ANDROID_NETWORK|108|wlan0|192.168.1.42/24|192.168.1.255 generation=1 compatibilityMarker=not-committed
+12-15 22:34:07 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=3，快照中已 ACK=0，待 ACK 目标=3，待 ACK 目标中已验证路径路由=2，待 ACK 目标中可用发送端点=2，待路径验证目标（无可用发送端点）=1，消息 2976e76e-38d7-492d-b6a6-ffef9cfad816
+12-15 22:34:07 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-15 22:34:07 | CHAT | P2P chat.ack RX message=2976e76e-38d7-492d-b6a6-ffef9cfad816 peer=ZTE_A2023BH_74fe source=192.168.1.8:8888 path=ANDROID_NETWORK|108|wlan0|192.168.1.42/24|192.168.1.255 listenerGeneration=1 resourceLeaseId=9 receiptCaptured=true
+12-15 22:34:07 | CHAT | P2P chat.ack RX message=2976e76e-38d7-492d-b6a6-ffef9cfad816 peer=rescue2-98212556f6dd43ea9ab8ad1380a0a32b source=192.168.1.21:8889 path=ANDROID_NETWORK|108|wlan0|192.168.1.42/24|192.168.1.255 listenerGeneration=1 resourceLeaseId=9 receiptCaptured=true
+12-15 22:34:07 | CHAT | P2P chat.ack persisted message=2976e76e-38d7-492d-b6a6-ffef9cfad816 peer=ZTE_A2023BH_74fe receiptAdmitted=true routeMatch=true persistedEndpointMatch=false discoveryPending=false path=ANDROID_NETWORK|108|wlan0|192.168.1.42/24|192.168.1.255 listenerGeneration=1 resourceLeaseId=9 queueMs=8 persistMs=9
+12-15 22:34:07 | CHAT | P2P chat.ack persisted message=2976e76e-38d7-492d-b6a6-ffef9cfad816 peer=rescue2-98212556f6dd43ea9ab8ad1380a0a32b receiptAdmitted=true routeMatch=true persistedEndpointMatch=false discoveryPending=false path=ANDROID_NETWORK|108|wlan0|192.168.1.42/24|192.168.1.255 listenerGeneration=1 resourceLeaseId=9 queueMs=15 persistMs=5
+12-15 22:34:07 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_74fe source=192.168.1.8:8888 path=ANDROID_NETWORK|108|wlan0|192.168.1.42/24|192.168.1.255
+12-15 22:34:07 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_74fe target=192.168.1.8:8888 ingressRole=UNICAST replyPath=ANDROID_NETWORK|108|wlan0|192.168.1.42/24|192.168.1.255
+12-15 22:34:07 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 2/3，保留已验证路由并触发有界路由刷新，消息 2976e76e-38d7-492d-b6a6-ffef9cfad816
+12-15 22:34:09 | CHAT | P2P discovery window closed; peer backoff recorded message=2976e76e-38d7-492d-b6a6-ffef9cfad816 pendingTargets=1 missingRoutes=1
+12-15 22:34:41 | LOCATION | 📍 lat=39.072877, lng=115.91597, acc=30.0m, provider=network
+12-15 22:34:42 | LIFECYCLE | event=SERVICE_START pid=11185 processSession=45c9cab5-098d-4d85-8b5b-c704a39e4c65 processStartWallMs=1797343392882 serviceInstance=75e0e52c-6e7d-42db-b4b7-dc135dc474e0 serviceCreateElapsedMs=4795614 startId=10 flags=0 action=ACTION_SEND_UDP_CHAT
+12-15 22:34:42 | WAKE_SOURCE | 🚩 当前服务启动源: BUSINESS_ACTION:ACTION_SEND_UDP_CHAT
+12-15 22:34:42 | SERVICE | 📥 onStartCommand action=ACTION_SEND_UDP_CHAT
+12-15 22:34:42 | CHAT | ⏱️ P2P 持久化排队耗时 0ms，落账耗时 11ms，即时发送排队耗时 0ms，开始发送 c75653f0-e76e-4114-9d75-912a588182f2
+12-15 22:34:42 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=3，快照中已 ACK=0，待 ACK 目标=3，待 ACK 目标中已验证路径路由=2，待 ACK 目标中可用发送端点=2，待路径验证目标（无可用发送端点）=1，消息 c75653f0-e76e-4114-9d75-912a588182f2
+12-15 22:34:42 | CHAT | P2P chat.ack RX message=c75653f0-e76e-4114-9d75-912a588182f2 peer=rescue2-98212556f6dd43ea9ab8ad1380a0a32b source=192.168.1.21:8889 path=ANDROID_NETWORK|108|wlan0|192.168.1.42/24|192.168.1.255 listenerGeneration=1 resourceLeaseId=9 receiptCaptured=true
+12-15 22:34:42 | CHAT | P2P chat.ack persisted message=c75653f0-e76e-4114-9d75-912a588182f2 peer=rescue2-98212556f6dd43ea9ab8ad1380a0a32b receiptAdmitted=true routeMatch=true persistedEndpointMatch=false discoveryPending=false path=ANDROID_NETWORK|108|wlan0|192.168.1.42/24|192.168.1.255 listenerGeneration=1 resourceLeaseId=9 queueMs=9 persistMs=9
+12-15 22:34:42 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 1/3，保留已验证路由并触发有界路由刷新，消息 c75653f0-e76e-4114-9d75-912a588182f2
+12-15 22:34:42 | CHAT | P2P chat.ack RX message=c75653f0-e76e-4114-9d75-912a588182f2 peer=ZTE_A2023BH_74fe source=192.168.1.8:8888 path=ANDROID_NETWORK|108|wlan0|192.168.1.42/24|192.168.1.255 listenerGeneration=1 resourceLeaseId=9 receiptCaptured=true
+12-15 22:34:42 | CHAT | P2P chat.ack persisted message=c75653f0-e76e-4114-9d75-912a588182f2 peer=ZTE_A2023BH_74fe receiptAdmitted=true routeMatch=true persistedEndpointMatch=false discoveryPending=false path=ANDROID_NETWORK|108|wlan0|192.168.1.42/24|192.168.1.255 listenerGeneration=1 resourceLeaseId=9 queueMs=10 persistMs=7
+12-15 22:35:03 | NETWORK | ℹ️ 网络链路变化，重新检查当前默认网络
+12-15 22:35:03 | UDP | 主动重启 LAN UDP listener generation=13 reason=all-lan-paths-retired: [Wi-Fi lost, default network environment changed: network lost]
+12-15 22:35:03 | UDP | ❌ 监听异常: Socket closed
+12-15 22:35:03 | NETWORK | 旧 UDP listener 代际已失效，立即重建 Wi-Fi LAN socket oldGeneration=12 newGeneration=13
+12-15 22:35:04 | NETWORK | ✅ 网络可用/发生切换，刷新默认网络信息
+12-15 22:35:04 | NETWORK | Wi-Fi LAN fingerprint changed old=NO_WIFI new=109|wlan0|[192.168.1.42/24, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, fe80::/64 -> :: wlan0]
+12-15 22:35:04 | NETWORK | Wi-Fi LAN socket generation advanced generation=14 reason=[default network environment changed: network capabilities changed, Wi-Fi available, default network environment changed: network available/switch]
+12-15 22:35:04 | CHAT | LAN P2P peer 路由已失效，等待重新发现: Wi-Fi LAN path changed: [default network environment changed: network capabilities changed, Wi-Fi available, default network environment changed: network available/switch]
+12-15 22:35:04 | UDP | 🔓 MulticastLock 已获取
+12-15 22:35:04 | UDP | ✅ 监听已绑定 8888
+12-15 22:35:04 | CHAT | P2P peer.hello TX challenge=ddb40419 status=sent attempted=4 sent=4 mode=broadcast expectedPeer=any broadcast=192.168.1.255 ports=4 path=ANDROID_NETWORK|109|wlan0|192.168.1.42/24|192.168.1.255 generation=1
+12-15 22:35:04 | NETWORK | Wi-Fi LAN fingerprint changed old=109|wlan0|[192.168.1.42/24, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, fe80::/64 -> :: wlan0] new=109|wlan0|[192.168.1.42/24, 240e:341:e104:7e10:2ec:aff:fe80:740c/64, 240e:341:e104:7e10:892e:7863:a4ce:41cc/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e104:7e10::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-15 22:35:04 | NETWORK | Wi-Fi LAN socket generation advanced generation=15 reason=[default network environment changed: link properties changed, Wi-Fi link properties changed]
+12-15 22:35:04 | CHAT | LAN P2P peer 路由已失效，等待重新发现: Wi-Fi LAN path changed: [default network environment changed: link properties changed, Wi-Fi link properties changed]
+12-15 22:35:04 | NETWORK | Wi-Fi LAN changed; closing old UDP socket for rebind generation=15
+12-15 22:35:04 | UDP | ❌ 监听异常: Socket closed
+12-15 22:35:04 | NETWORK | 旧 UDP listener 代际已失效，立即重建 Wi-Fi LAN socket oldGeneration=14 newGeneration=15
+12-15 22:35:04 | UDP | 🔓 MulticastLock 已获取
+12-15 22:35:04 | UDP | ✅ 监听已绑定 8888
+12-15 22:35:05 | CHAT | P2P peer.hello TX challenge=17b216a1 status=sent attempted=4 sent=4 mode=broadcast expectedPeer=any broadcast=192.168.1.255 ports=4 path=ANDROID_NETWORK|109|wlan0|192.168.1.42/24|192.168.1.255 generation=1
+12-15 22:35:05 | LIFECYCLE | event=SERVICE_START pid=11185 processSession=45c9cab5-098d-4d85-8b5b-c704a39e4c65 processStartWallMs=1797343392882 serviceInstance=75e0e52c-6e7d-42db-b4b7-dc135dc474e0 serviceCreateElapsedMs=4795614 startId=11 flags=0 action=ACTION_KEEP_ALIVE
+12-15 22:35:05 | WAKE_SOURCE | 🚩 当前服务启动源: ALARM_KEEPALIVE
+12-15 22:35:05 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-15 22:35:05 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 31 分钟)
+12-15 22:35:05 | MEMORY | 💾 内存占用: 11MB / 192MB
+12-15 22:35:05 | STORAGE | 💾 可用空间: 11334MB / 24560MB
+12-15 22:35:05 | TRAFFIC | 📶 累计流量: RX=25KB, TX=47KB
+12-15 22:35:05 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-15 22:35:05 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-15 22:35:05 | LIFECYCLE | event=SERVICE_START pid=11185 processSession=45c9cab5-098d-4d85-8b5b-c704a39e4c65 processStartWallMs=1797343392882 serviceInstance=75e0e52c-6e7d-42db-b4b7-dc135dc474e0 serviceCreateElapsedMs=4795614 startId=12 flags=0 action=ACTION_JOB_PERIODIC_WAKE_UP
+12-15 22:35:05 | WAKE_SOURCE | 🚩 当前服务启动源: JOB_PERIODIC
+12-15 22:35:05 | SERVICE | 📥 onStartCommand action=ACTION_JOB_PERIODIC_WAKE_UP
+12-15 22:35:05 | JOB | 💓 JobScheduler periodic 唤醒 (已运行 31 分钟)
+12-15 22:35:05 | NETWORK | 网络有效状态变化: WIFI | IP=192.168.1.42 | 前缀=192.168.1.42/24 | generation=26
+12-15 22:35:05 | REPORT | 准备上报. 网络:WIFI | SSID:402 | IP:192.168.1.42 | 电量:44%
+12-15 22:35:05 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=3，快照中已 ACK=2，待 ACK 目标=1，待 ACK 目标中已验证路径路由=0，待 ACK 目标中可用发送端点=0，待路径验证目标（无可用发送端点）=1，消息 2976e76e-38d7-492d-b6a6-ffef9cfad816
+12-15 22:35:05 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 2976e76e-38d7-492d-b6a6-ffef9cfad816
+12-15 22:35:05 | CHAT | P2P peer.hello TX challenge=c8470d0c mode=message-discovery reason=route-missing routeAgeMs=-1 retryAttempts=0 path=ANDROID_NETWORK|109|wlan0|192.168.1.42/24|192.168.1.255 generation=1 broadcastCount=1 secondaryPathCount=0
+12-15 22:35:05 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=3，快照中已 ACK=2，待 ACK 目标=1，待 ACK 目标中已验证路径路由=0，待 ACK 目标中可用发送端点=0，待路径验证目标（无可用发送端点）=1，消息 c75653f0-e76e-4114-9d75-912a588182f2
+12-15 22:35:05 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: c75653f0-e76e-4114-9d75-912a588182f2
+12-15 22:35:05 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->2
+12-15 22:35:05 | CHAT | ℹ️ 同一 message_id 已在发送/补发，跳过并发副本: 2976e76e-38d7-492d-b6a6-ffef9cfad816
+12-15 22:35:05 | CHAT | ℹ️ 同一 message_id 已在发送/补发，跳过并发副本: c75653f0-e76e-4114-9d75-912a588182f2
+12-15 22:35:05 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->2
+12-15 22:35:05 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 2/3，保留已验证路由并触发有界路由刷新，消息 2976e76e-38d7-492d-b6a6-ffef9cfad816
+12-15 22:35:05 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 2/3，保留已验证路由并触发有界路由刷新，消息 c75653f0-e76e-4114-9d75-912a588182f2
+12-15 22:35:06 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=3，快照中已 ACK=2，待 ACK 目标=1，待 ACK 目标中已验证路径路由=0，待 ACK 目标中可用发送端点=0，待路径验证目标（无可用发送端点）=1，消息 2976e76e-38d7-492d-b6a6-ffef9cfad816
+12-15 22:35:06 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 2976e76e-38d7-492d-b6a6-ffef9cfad816
+12-15 22:35:06 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=3，快照中已 ACK=2，待 ACK 目标=1，待 ACK 目标中已验证路径路由=0，待 ACK 目标中可用发送端点=0，待路径验证目标（无可用发送端点）=1，消息 c75653f0-e76e-4114-9d75-912a588182f2
+12-15 22:35:06 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: c75653f0-e76e-4114-9d75-912a588182f2
+12-15 22:35:06 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->2
+12-15 22:35:06 | WIFI | 📡 扫描: 12 个热点
+12-15 22:35:06 | WIFI | 📡 扫描完成: 12 个热点
+12-15 22:35:06 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 2/3，保留已验证路由并触发有界路由刷新，消息 2976e76e-38d7-492d-b6a6-ffef9cfad816
+12-15 22:35:06 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 2/3，保留已验证路由并触发有界路由刷新，消息 c75653f0-e76e-4114-9d75-912a588182f2
+12-15 22:35:07 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=3，快照中已 ACK=2，待 ACK 目标=1，待 ACK 目标中已验证路径路由=0，待 ACK 目标中可用发送端点=0，待路径验证目标（无可用发送端点）=1，消息 2976e76e-38d7-492d-b6a6-ffef9cfad816
+12-15 22:35:07 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 2976e76e-38d7-492d-b6a6-ffef9cfad816
+12-15 22:35:07 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=3，快照中已 ACK=2，待 ACK 目标=1，待 ACK 目标中已验证路径路由=0，待 ACK 目标中可用发送端点=0，待路径验证目标（无可用发送端点）=1，消息 c75653f0-e76e-4114-9d75-912a588182f2
+12-15 22:35:07 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: c75653f0-e76e-4114-9d75-912a588182f2
+12-15 22:35:07 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->2
+12-15 22:35:07 | SERVICE | 🔧 图标状态: 隐藏
+12-15 22:35:07 | REPORT | ✅ 上报成功 lat=39.07288 lng=115.91597 acc=30m age=25s src=network (耗时 1301ms)
+12-15 22:35:07 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 2/3，保留已验证路由并触发有界路由刷新，消息 2976e76e-38d7-492d-b6a6-ffef9cfad816
+12-15 22:35:07 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 2/3，保留已验证路由并触发有界路由刷新，消息 c75653f0-e76e-4114-9d75-912a588182f2
+12-15 22:35:07 | CHAT | P2P peer.challenge timeout challenge=17b216a1 mode=broadcast expectedPeer=any expectedEndpoint=any path=ANDROID_NETWORK|109|wlan0|192.168.1.42/24|192.168.1.255 generation=1
+12-15 22:35:08 | CHAT | P2P peer.challenge timeout challenge=c8470d0c mode=message-discovery expectedPeer=any expectedEndpoint=any path=ANDROID_NETWORK|109|wlan0|192.168.1.42/24|192.168.1.255 generation=1
+12-15 22:35:08 | CHAT | P2P discovery window closed; peer backoff recorded message=2976e76e-38d7-492d-b6a6-ffef9cfad816 pendingTargets=1 missingRoutes=1
+12-15 22:35:16 | LIFECYCLE | event=SERVICE_START pid=11185 processSession=45c9cab5-098d-4d85-8b5b-c704a39e4c65 processStartWallMs=1797343392882 serviceInstance=75e0e52c-6e7d-42db-b4b7-dc135dc474e0 serviceCreateElapsedMs=4795614 startId=13 flags=0 action=ACTION_SEND_UDP_CHAT
+12-15 22:35:16 | WAKE_SOURCE | 🚩 当前服务启动源: BUSINESS_ACTION:ACTION_SEND_UDP_CHAT
+12-15 22:35:16 | SERVICE | 📥 onStartCommand action=ACTION_SEND_UDP_CHAT
+12-15 22:35:16 | CHAT | ⏱️ P2P 持久化排队耗时 0ms，落账耗时 13ms，即时发送排队耗时 0ms，开始发送 a0ac7352-d821-46a2-9ea2-68e9e77238d7
+12-15 22:35:16 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=3，快照中已 ACK=0，待 ACK 目标=3，待 ACK 目标中已验证路径路由=0，待 ACK 目标中可用发送端点=0，待路径验证目标（无可用发送端点）=3，消息 a0ac7352-d821-46a2-9ea2-68e9e77238d7
+12-15 22:35:16 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: a0ac7352-d821-46a2-9ea2-68e9e77238d7
+12-15 22:35:17 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/3，保留已验证路由并触发有界路由刷新，消息 a0ac7352-d821-46a2-9ea2-68e9e77238d7
+12-15 22:36:07 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=3，快照中已 ACK=2，待 ACK 目标=1，待 ACK 目标中已验证路径路由=0，待 ACK 目标中可用发送端点=0，待路径验证目标（无可用发送端点）=1，消息 2976e76e-38d7-492d-b6a6-ffef9cfad816
+12-15 22:36:07 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 2976e76e-38d7-492d-b6a6-ffef9cfad816
+12-15 22:36:07 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=3，快照中已 ACK=2，待 ACK 目标=1，待 ACK 目标中已验证路径路由=0，待 ACK 目标中可用发送端点=0，待路径验证目标（无可用发送端点）=1，消息 c75653f0-e76e-4114-9d75-912a588182f2
+12-15 22:36:07 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: c75653f0-e76e-4114-9d75-912a588182f2
+12-15 22:36:07 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=3，快照中已 ACK=0，待 ACK 目标=3，待 ACK 目标中已验证路径路由=0，待 ACK 目标中可用发送端点=0，待路径验证目标（无可用发送端点）=3，消息 a0ac7352-d821-46a2-9ea2-68e9e77238d7
+12-15 22:36:07 | CHAT | P2P peer.hello TX challenge=a6ffe525 mode=message-discovery reason=route-missing routeAgeMs=-1 retryAttempts=0 path=ANDROID_NETWORK|109|wlan0|192.168.1.42/24|192.168.1.255 generation=1 broadcastCount=1 secondaryPathCount=0
+12-15 22:36:07 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: a0ac7352-d821-46a2-9ea2-68e9e77238d7
+12-15 22:36:07 | CHAT | LAN SQLite Outbox 补发批次 1，处理 3 条，待确认账本变化 3->3
+12-15 22:36:07 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 2/3，保留已验证路由并触发有界路由刷新，消息 2976e76e-38d7-492d-b6a6-ffef9cfad816
+12-15 22:36:07 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 2/3，保留已验证路由并触发有界路由刷新，消息 c75653f0-e76e-4114-9d75-912a588182f2
+12-15 22:36:07 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/3，保留已验证路由并触发有界路由刷新，消息 a0ac7352-d821-46a2-9ea2-68e9e77238d7
+12-15 22:36:10 | CHAT | P2P peer.challenge timeout challenge=a6ffe525 mode=message-discovery expectedPeer=any expectedEndpoint=any path=ANDROID_NETWORK|109|wlan0|192.168.1.42/24|192.168.1.255 generation=1
+12-15 22:36:10 | CHAT | P2P discovery window closed; peer backoff recorded message=a0ac7352-d821-46a2-9ea2-68e9e77238d7 pendingTargets=3 missingRoutes=3
+12-15 22:37:07 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=3，快照中已 ACK=2，待 ACK 目标=1，待 ACK 目标中已验证路径路由=0，待 ACK 目标中可用发送端点=0，待路径验证目标（无可用发送端点）=1，消息 2976e76e-38d7-492d-b6a6-ffef9cfad816
+12-15 22:37:07 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 2976e76e-38d7-492d-b6a6-ffef9cfad816
+12-15 22:37:07 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=3，快照中已 ACK=2，待 ACK 目标=1，待 ACK 目标中已验证路径路由=0，待 ACK 目标中可用发送端点=0，待路径验证目标（无可用发送端点）=1，消息 c75653f0-e76e-4114-9d75-912a588182f2
+12-15 22:37:07 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: c75653f0-e76e-4114-9d75-912a588182f2
+12-15 22:37:07 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=3，快照中已 ACK=0，待 ACK 目标=3，待 ACK 目标中已验证路径路由=0，待 ACK 目标中可用发送端点=0，待路径验证目标（无可用发送端点）=3，消息 a0ac7352-d821-46a2-9ea2-68e9e77238d7
+12-15 22:37:07 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: a0ac7352-d821-46a2-9ea2-68e9e77238d7
+12-15 22:37:07 | CHAT | LAN SQLite Outbox 补发批次 1，处理 3 条，待确认账本变化 3->3
+12-15 22:37:07 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 2/3，保留已验证路由并触发有界路由刷新，消息 2976e76e-38d7-492d-b6a6-ffef9cfad816
+12-15 22:37:07 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 2/3，保留已验证路由并触发有界路由刷新，消息 c75653f0-e76e-4114-9d75-912a588182f2
+12-15 22:37:07 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/3，保留已验证路由并触发有界路由刷新，消息 a0ac7352-d821-46a2-9ea2-68e9e77238d7
+12-15 22:38:07 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=3，快照中已 ACK=2，待 ACK 目标=1，待 ACK 目标中已验证路径路由=0，待 ACK 目标中可用发送端点=0，待路径验证目标（无可用发送端点）=1，消息 2976e76e-38d7-492d-b6a6-ffef9cfad816
+12-15 22:38:07 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 2976e76e-38d7-492d-b6a6-ffef9cfad816
+12-15 22:38:07 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=3，快照中已 ACK=2，待 ACK 目标=1，待 ACK 目标中已验证路径路由=0，待 ACK 目标中可用发送端点=0，待路径验证目标（无可用发送端点）=1，消息 c75653f0-e76e-4114-9d75-912a588182f2
+12-15 22:38:07 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: c75653f0-e76e-4114-9d75-912a588182f2
+12-15 22:38:07 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=3，快照中已 ACK=0，待 ACK 目标=3，待 ACK 目标中已验证路径路由=0，待 ACK 目标中可用发送端点=0，待路径验证目标（无可用发送端点）=3，消息 a0ac7352-d821-46a2-9ea2-68e9e77238d7
+12-15 22:38:07 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: a0ac7352-d821-46a2-9ea2-68e9e77238d7
+12-15 22:38:07 | CHAT | P2P peer.hello TX challenge=300e86ac mode=message-discovery reason=route-missing routeAgeMs=-1 retryAttempts=0 path=ANDROID_NETWORK|109|wlan0|192.168.1.42/24|192.168.1.255 generation=1 broadcastCount=1 secondaryPathCount=0
+12-15 22:38:07 | CHAT | LAN SQLite Outbox 补发批次 1，处理 3 条，待确认账本变化 3->3
+12-15 22:38:07 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 2/3，保留已验证路由并触发有界路由刷新，消息 2976e76e-38d7-492d-b6a6-ffef9cfad816
+12-15 22:38:07 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 2/3，保留已验证路由并触发有界路由刷新，消息 c75653f0-e76e-4114-9d75-912a588182f2
+12-15 22:38:07 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/3，保留已验证路由并触发有界路由刷新，消息 a0ac7352-d821-46a2-9ea2-68e9e77238d7
+12-15 22:38:10 | CHAT | P2P peer.challenge timeout challenge=300e86ac mode=message-discovery expectedPeer=any expectedEndpoint=any path=ANDROID_NETWORK|109|wlan0|192.168.1.42/24|192.168.1.255 generation=1
+12-15 22:38:10 | CHAT | P2P discovery window closed; peer backoff recorded message=a0ac7352-d821-46a2-9ea2-68e9e77238d7 pendingTargets=3 missingRoutes=3
+12-15 22:38:34 | LIFECYCLE | event=SERVICE_START pid=11185 processSession=45c9cab5-098d-4d85-8b5b-c704a39e4c65 processStartWallMs=1797343392882 serviceInstance=75e0e52c-6e7d-42db-b4b7-dc135dc474e0 serviceCreateElapsedMs=4795614 startId=14 flags=0 action=ACTION_SEND_UDP_CHAT
+12-15 22:38:34 | WAKE_SOURCE | 🚩 当前服务启动源: BUSINESS_ACTION:ACTION_SEND_UDP_CHAT
+12-15 22:38:34 | SERVICE | 📥 onStartCommand action=ACTION_SEND_UDP_CHAT
+12-15 22:38:34 | CHAT | ⏱️ P2P 持久化排队耗时 0ms，落账耗时 24ms，即时发送排队耗时 0ms，开始发送 f76ca954-f06f-494d-a921-7a1609375196
+12-15 22:38:34 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=3，快照中已 ACK=0，待 ACK 目标=3，待 ACK 目标中已验证路径路由=0，待 ACK 目标中可用发送端点=0，待路径验证目标（无可用发送端点）=3，消息 f76ca954-f06f-494d-a921-7a1609375196
+12-15 22:38:34 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: f76ca954-f06f-494d-a921-7a1609375196
+12-15 22:38:34 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/3，保留已验证路由并触发有界路由刷新，消息 f76ca954-f06f-494d-a921-7a1609375196
+12-15 22:39:07 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=3，快照中已 ACK=2，待 ACK 目标=1，待 ACK 目标中已验证路径路由=0，待 ACK 目标中可用发送端点=0，待路径验证目标（无可用发送端点）=1，消息 2976e76e-38d7-492d-b6a6-ffef9cfad816
+12-15 22:39:07 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 2976e76e-38d7-492d-b6a6-ffef9cfad816
+12-15 22:39:07 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=3，快照中已 ACK=2，待 ACK 目标=1，待 ACK 目标中已验证路径路由=0，待 ACK 目标中可用发送端点=0，待路径验证目标（无可用发送端点）=1，消息 c75653f0-e76e-4114-9d75-912a588182f2
+12-15 22:39:07 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: c75653f0-e76e-4114-9d75-912a588182f2
+12-15 22:39:07 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=3，快照中已 ACK=0，待 ACK 目标=3，待 ACK 目标中已验证路径路由=0，待 ACK 目标中可用发送端点=0，待路径验证目标（无可用发送端点）=3，消息 a0ac7352-d821-46a2-9ea2-68e9e77238d7
+12-15 22:39:07 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: a0ac7352-d821-46a2-9ea2-68e9e77238d7
+12-15 22:39:07 | CHAT | LAN SQLite Outbox 补发批次 1，处理 3 条，待确认账本变化 4->4
+12-15 22:39:07 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=3，快照中已 ACK=0，待 ACK 目标=3，待 ACK 目标中已验证路径路由=0，待 ACK 目标中可用发送端点=0，待路径验证目标（无可用发送端点）=3，消息 f76ca954-f06f-494d-a921-7a1609375196
+12-15 22:39:07 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: f76ca954-f06f-494d-a921-7a1609375196
+12-15 22:39:07 | CHAT | LAN SQLite Outbox 补发批次 2，处理 1 条，待确认账本变化 4->4
+12-15 22:39:08 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 2/3，保留已验证路由并触发有界路由刷新，消息 2976e76e-38d7-492d-b6a6-ffef9cfad816
+12-15 22:39:08 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 2/3，保留已验证路由并触发有界路由刷新，消息 c75653f0-e76e-4114-9d75-912a588182f2
+12-15 22:39:08 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/3，保留已验证路由并触发有界路由刷新，消息 a0ac7352-d821-46a2-9ea2-68e9e77238d7
+12-15 22:39:08 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/3，保留已验证路由并触发有界路由刷新，消息 f76ca954-f06f-494d-a921-7a1609375196
+12-15 22:43:10 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=3，快照中已 ACK=2，待 ACK 目标=1，待 ACK 目标中已验证路径路由=0，待 ACK 目标中可用发送端点=0，待路径验证目标（无可用发送端点）=1，消息 2976e76e-38d7-492d-b6a6-ffef9cfad816
+12-15 22:43:10 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 2976e76e-38d7-492d-b6a6-ffef9cfad816
+12-15 22:43:10 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=3，快照中已 ACK=2，待 ACK 目标=1，待 ACK 目标中已验证路径路由=0，待 ACK 目标中可用发送端点=0，待路径验证目标（无可用发送端点）=1，消息 c75653f0-e76e-4114-9d75-912a588182f2
+12-15 22:43:10 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: c75653f0-e76e-4114-9d75-912a588182f2
+12-15 22:43:10 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=3，快照中已 ACK=0，待 ACK 目标=3，待 ACK 目标中已验证路径路由=0，待 ACK 目标中可用发送端点=0，待路径验证目标（无可用发送端点）=3，消息 a0ac7352-d821-46a2-9ea2-68e9e77238d7
+12-15 22:43:10 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: a0ac7352-d821-46a2-9ea2-68e9e77238d7
+12-15 22:43:10 | CHAT | LAN SQLite Outbox 补发批次 1，处理 3 条，待确认账本变化 4->4
+12-15 22:43:10 | CHAT | P2P peer.hello TX challenge=e36ffeb4 mode=message-discovery reason=route-missing routeAgeMs=-1 retryAttempts=0 path=ANDROID_NETWORK|109|wlan0|192.168.1.42/24|192.168.1.255 generation=1 broadcastCount=1 secondaryPathCount=0
+12-15 22:43:10 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=3，快照中已 ACK=0，待 ACK 目标=3，待 ACK 目标中已验证路径路由=0，待 ACK 目标中可用发送端点=0，待路径验证目标（无可用发送端点）=3，消息 f76ca954-f06f-494d-a921-7a1609375196
+12-15 22:43:10 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: f76ca954-f06f-494d-a921-7a1609375196
+12-15 22:43:10 | CHAT | LAN SQLite Outbox 补发批次 2，处理 1 条，待确认账本变化 4->4
+12-15 22:43:10 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 2/3，保留已验证路由并触发有界路由刷新，消息 2976e76e-38d7-492d-b6a6-ffef9cfad816
+12-15 22:43:10 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 2/3，保留已验证路由并触发有界路由刷新，消息 c75653f0-e76e-4114-9d75-912a588182f2
+12-15 22:43:10 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/3，保留已验证路由并触发有界路由刷新，消息 a0ac7352-d821-46a2-9ea2-68e9e77238d7
+12-15 22:43:10 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/3，保留已验证路由并触发有界路由刷新，消息 f76ca954-f06f-494d-a921-7a1609375196
+12-15 22:43:12 | CHAT | P2P peer.challenge timeout challenge=e36ffeb4 mode=message-discovery expectedPeer=any expectedEndpoint=any path=ANDROID_NETWORK|109|wlan0|192.168.1.42/24|192.168.1.255 generation=1
+12-15 22:43:12 | CHAT | P2P discovery window closed; peer backoff recorded message=a0ac7352-d821-46a2-9ea2-68e9e77238d7 pendingTargets=3 missingRoutes=3
+12-15 22:44:10 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=3，快照中已 ACK=2，待 ACK 目标=1，待 ACK 目标中已验证路径路由=0，待 ACK 目标中可用发送端点=0，待路径验证目标（无可用发送端点）=1，消息 2976e76e-38d7-492d-b6a6-ffef9cfad816
+12-15 22:44:10 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: 2976e76e-38d7-492d-b6a6-ffef9cfad816
+12-15 22:44:10 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=3，快照中已 ACK=2，待 ACK 目标=1，待 ACK 目标中已验证路径路由=0，待 ACK 目标中可用发送端点=0，待路径验证目标（无可用发送端点）=1，消息 c75653f0-e76e-4114-9d75-912a588182f2
+12-15 22:44:10 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: c75653f0-e76e-4114-9d75-912a588182f2
+12-15 22:44:10 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=3，快照中已 ACK=0，待 ACK 目标=3，待 ACK 目标中已验证路径路由=0，待 ACK 目标中可用发送端点=0，待路径验证目标（无可用发送端点）=3，消息 a0ac7352-d821-46a2-9ea2-68e9e77238d7
+12-15 22:44:10 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: a0ac7352-d821-46a2-9ea2-68e9e77238d7
+12-15 22:44:10 | CHAT | LAN SQLite Outbox 补发批次 1，处理 3 条，待确认账本变化 4->4
+12-15 22:44:10 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=3，快照中已 ACK=0，待 ACK 目标=3，待 ACK 目标中已验证路径路由=0，待 ACK 目标中可用发送端点=0，待路径验证目标（无可用发送端点）=3，消息 f76ca954-f06f-494d-a921-7a1609375196
+12-15 22:44:10 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: f76ca954-f06f-494d-a921-7a1609375196
+12-15 22:44:10 | CHAT | LAN SQLite Outbox 补发批次 2，处理 1 条，待确认账本变化 4->4
+12-15 22:44:10 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 2/3，保留已验证路由并触发有界路由刷新，消息 2976e76e-38d7-492d-b6a6-ffef9cfad816
+12-15 22:44:10 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 2/3，保留已验证路由并触发有界路由刷新，消息 c75653f0-e76e-4114-9d75-912a588182f2
+12-15 22:44:10 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/3，保留已验证路由并触发有界路由刷新，消息 a0ac7352-d821-46a2-9ea2-68e9e77238d7
+12-15 22:44:10 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/3，保留已验证路由并触发有界路由刷新，消息 f76ca954-f06f-494d-a921-7a1609375196
+12-15 22:44:37 | LOCATION | 📍 lat=39.072898, lng=115.915985, acc=30.0m, provider=network
+12-15 22:47:40 | REPORT | 准备上报. 网络:WIFI | SSID:402 | IP:192.168.1.42 | 电量:47%
+12-15 22:47:41 | WIFI | 📡 扫描: 10 个热点
+12-15 22:47:41 | WIFI | 📡 扫描完成: 10 个热点
+12-15 22:47:49 | REPORT | ❌ 上报异常: connect timed out
+12-15 22:47:53 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_74fe source=192.168.1.8:8888 path=ANDROID_NETWORK|109|wlan0|192.168.1.42/24|192.168.1.255
+12-15 22:47:53 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_74fe target=192.168.1.8:8888 ingressRole=UNICAST replyPath=ANDROID_NETWORK|109|wlan0|192.168.1.42/24|192.168.1.255
+12-15 22:47:53 | CHAT | P2P peer.hello TX challenge=2ccb7488 status=sent attempted=1 sent=1 mode=directed expectedPeer=ZTE_A2023BH_74fe broadcast=192.168.1.8 ports=1 path=ANDROID_NETWORK|109|wlan0|192.168.1.42/24|192.168.1.255 generation=1
+12-15 22:47:56 | CHAT | P2P peer.challenge timeout challenge=2ccb7488 mode=directed expectedPeer=ZTE_A2023BH_74fe expectedEndpoint=192.168.1.8:8888 path=ANDROID_NETWORK|109|wlan0|192.168.1.42/24|192.168.1.255 generation=1
+12-15 22:49:38 | NETWORK | ℹ️ 网络链路变化，重新检查当前默认网络
+12-15 22:49:38 | UDP | 主动重启 LAN UDP listener generation=16 reason=all-lan-paths-retired: [Wi-Fi lost, default network environment changed: network lost]
+12-15 22:49:38 | UDP | ❌ 监听异常: Socket closed
+12-15 22:49:38 | NETWORK | 旧 UDP listener 代际已失效，立即重建 Wi-Fi LAN socket oldGeneration=15 newGeneration=16
+12-15 22:49:39 | NETWORK | ✅ 网络可用/发生切换，刷新默认网络信息
+12-15 22:49:39 | NETWORK | Wi-Fi LAN fingerprint changed old=NO_WIFI new=110|wlan0|[192.168.1.42/24, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, fe80::/64 -> :: wlan0]
+12-15 22:49:39 | NETWORK | Wi-Fi LAN socket generation advanced generation=17 reason=[Wi-Fi available, default network environment changed: network available/switch]
+12-15 22:49:39 | CHAT | LAN P2P peer 路由已失效，等待重新发现: Wi-Fi LAN path changed: [Wi-Fi available, default network environment changed: network available/switch]
+12-15 22:49:39 | UDP | 🔓 MulticastLock 已获取
+12-15 22:49:39 | UDP | ✅ 监听已绑定 8888
+12-15 22:49:39 | CHAT | P2P peer.hello TX challenge=92755acc status=sent attempted=4 sent=4 mode=broadcast expectedPeer=any broadcast=192.168.1.255 ports=4 path=ANDROID_NETWORK|110|wlan0|192.168.1.42/24|192.168.1.255 generation=1
+12-15 22:49:39 | NETWORK | Wi-Fi LAN fingerprint changed old=110|wlan0|[192.168.1.42/24, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, fe80::/64 -> :: wlan0] new=110|wlan0|[192.168.1.42/24, 240e:341:e104:7e10:2ec:aff:fe80:740c/64, 240e:341:e104:7e10:892e:7863:a4ce:41cc/64, fe80::2ec:aff:fe80:740c/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0, 192.168.1.0/24 -> 0.0.0.0 wlan0, 240e:341:e104:7e10::/64 -> :: wlan0, ::/0 -> fe80::1 wlan0, fe80::/64 -> :: wlan0]
+12-15 22:49:39 | NETWORK | Wi-Fi LAN socket generation advanced generation=18 reason=[default network environment changed: link properties changed, Wi-Fi link properties changed]
+12-15 22:49:39 | CHAT | LAN P2P peer 路由已失效，等待重新发现: Wi-Fi LAN path changed: [default network environment changed: link properties changed, Wi-Fi link properties changed]
+12-15 22:49:39 | NETWORK | Wi-Fi LAN changed; closing old UDP socket for rebind generation=18
+12-15 22:49:39 | UDP | ❌ 监听异常: Socket closed
+12-15 22:49:39 | NETWORK | 旧 UDP listener 代际已失效，立即重建 Wi-Fi LAN socket oldGeneration=17 newGeneration=18
+12-15 22:49:39 | UDP | 🔓 MulticastLock 已获取
+12-15 22:49:39 | UDP | ✅ 监听已绑定 8888
+12-15 22:49:40 | CHAT | P2P peer.hello TX challenge=465ed3d1 status=sent attempted=4 sent=4 mode=broadcast expectedPeer=any broadcast=192.168.1.255 ports=4 path=ANDROID_NETWORK|110|wlan0|192.168.1.42/24|192.168.1.255 generation=1
+12-15 22:49:40 | CHAT | P2P peer route verified challenge=465ed3d1 peer=rescue2-98212556f6dd43ea9ab8ad1380a0a32b endpoint=192.168.1.21:8889 path=ANDROID_NETWORK|110|wlan0|192.168.1.42/24|192.168.1.255 generation=1 compatibilityMarker=committed
+12-15 22:49:40 | CHAT | P2P peer.hello RX peer=rescue2-98212556f6dd43ea9ab8ad1380a0a32b source=192.168.1.21:8889 path=ANDROID_NETWORK|110|wlan0|192.168.1.42/24|192.168.1.255
+12-15 22:49:40 | CHAT | P2P peer.ack TX peer=rescue2-98212556f6dd43ea9ab8ad1380a0a32b target=192.168.1.21:8889 ingressRole=UNICAST replyPath=ANDROID_NETWORK|110|wlan0|192.168.1.42/24|192.168.1.255
+12-15 22:49:40 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-15 22:49:40 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-15 22:49:40 | LIFECYCLE | event=SERVICE_START pid=11185 processSession=45c9cab5-098d-4d85-8b5b-c704a39e4c65 processStartWallMs=1797343392882 serviceInstance=75e0e52c-6e7d-42db-b4b7-dc135dc474e0 serviceCreateElapsedMs=4795614 startId=15 flags=0 action=ACTION_JOB_PERIODIC_WAKE_UP
+12-15 22:49:40 | WAKE_SOURCE | 🚩 当前服务启动源: JOB_PERIODIC
+12-15 22:49:40 | SERVICE | 📥 onStartCommand action=ACTION_JOB_PERIODIC_WAKE_UP
+12-15 22:49:40 | JOB | 💓 JobScheduler periodic 唤醒 (已运行 46 分钟)
+12-15 22:49:40 | CHAT | P2P peer route verified challenge=465ed3d1 peer=Redmi_Note_8_f76e endpoint=192.168.1.106:8888 path=ANDROID_NETWORK|110|wlan0|192.168.1.42/24|192.168.1.255 generation=1 compatibilityMarker=committed
+12-15 22:49:40 | CHAT | P2P peer.hello RX peer=Redmi_Note_8_f76e source=192.168.1.106:8888 path=ANDROID_NETWORK|110|wlan0|192.168.1.42/24|192.168.1.255
+12-15 22:49:40 | CHAT | P2P peer.ack TX peer=Redmi_Note_8_f76e target=192.168.1.106:8888 ingressRole=UNICAST replyPath=ANDROID_NETWORK|110|wlan0|192.168.1.42/24|192.168.1.255
+12-15 22:49:40 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=3，快照中已 ACK=0，待 ACK 目标=3，待 ACK 目标中已验证路径路由=2，待 ACK 目标中可用发送端点=2，待路径验证目标（无可用发送端点）=1，消息 a0ac7352-d821-46a2-9ea2-68e9e77238d7
+12-15 22:49:40 | CHAT | P2P peer.hello TX challenge=25d1852a mode=message-discovery reason=route-missing routeAgeMs=-1 retryAttempts=0 path=ANDROID_NETWORK|110|wlan0|192.168.1.42/24|192.168.1.255 generation=1 broadcastCount=1 secondaryPathCount=0
+12-15 22:49:40 | NETWORK | 网络有效状态变化: WIFI | IP=192.168.1.42 | 前缀=192.168.1.42/24 | generation=32
+12-15 22:49:40 | LOCATION | 📍 lat=39.072871, lng=115.915962, acc=30.0m, provider=network
+12-15 22:49:40 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=3，快照中已 ACK=0，待 ACK 目标=3，待 ACK 目标中已验证路径路由=2，待 ACK 目标中可用发送端点=2，待路径验证目标（无可用发送端点）=1，消息 f76ca954-f06f-494d-a921-7a1609375196
+12-15 22:49:40 | REPORT | 准备上报. 网络:WIFI | SSID:CMCC-gyw1106 | IP:192.168.1.42 | 电量:47%
+12-15 22:49:40 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->4
+12-15 22:49:40 | CHAT | P2P chat.ack RX message=a0ac7352-d821-46a2-9ea2-68e9e77238d7 peer=rescue2-98212556f6dd43ea9ab8ad1380a0a32b source=192.168.1.21:8889 path=ANDROID_NETWORK|110|wlan0|192.168.1.42/24|192.168.1.255 listenerGeneration=1 resourceLeaseId=13 receiptCaptured=true
+12-15 22:49:40 | CHAT | P2P chat.ack persisted message=a0ac7352-d821-46a2-9ea2-68e9e77238d7 peer=rescue2-98212556f6dd43ea9ab8ad1380a0a32b receiptAdmitted=true routeMatch=true persistedEndpointMatch=false discoveryPending=false path=ANDROID_NETWORK|110|wlan0|192.168.1.42/24|192.168.1.255 listenerGeneration=1 resourceLeaseId=13 queueMs=4 persistMs=10
+12-15 22:49:40 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=3，快照中已 ACK=2，待 ACK 目标=1，待 ACK 目标中已验证路径路由=1，待 ACK 目标中可用发送端点=1，待路径验证目标（无可用发送端点）=0，消息 2976e76e-38d7-492d-b6a6-ffef9cfad816
+12-15 22:49:40 | CHAT | P2P chat.ack RX message=f76ca954-f06f-494d-a921-7a1609375196 peer=rescue2-98212556f6dd43ea9ab8ad1380a0a32b source=192.168.1.21:8889 path=ANDROID_NETWORK|110|wlan0|192.168.1.42/24|192.168.1.255 listenerGeneration=1 resourceLeaseId=13 receiptCaptured=true
+12-15 22:49:40 | CHAT | P2P chat.ack persisted message=f76ca954-f06f-494d-a921-7a1609375196 peer=rescue2-98212556f6dd43ea9ab8ad1380a0a32b receiptAdmitted=true routeMatch=true persistedEndpointMatch=false discoveryPending=false path=ANDROID_NETWORK|110|wlan0|192.168.1.42/24|192.168.1.255 listenerGeneration=1 resourceLeaseId=13 queueMs=10 persistMs=12
+12-15 22:49:40 | CHAT | P2P chat.ack RX message=a0ac7352-d821-46a2-9ea2-68e9e77238d7 peer=Redmi_Note_8_f76e source=192.168.1.106:8888 path=ANDROID_NETWORK|110|wlan0|192.168.1.42/24|192.168.1.255 listenerGeneration=1 resourceLeaseId=13 receiptCaptured=true
+12-15 22:49:40 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=3，快照中已 ACK=2，待 ACK 目标=1，待 ACK 目标中已验证路径路由=1，待 ACK 目标中可用发送端点=1，待路径验证目标（无可用发送端点）=0，消息 c75653f0-e76e-4114-9d75-912a588182f2
+12-15 22:49:40 | WIFI | 📡 扫描: 10 个热点
+12-15 22:49:40 | WIFI | 📡 扫描完成: 10 个热点
+12-15 22:49:40 | CHAT | P2P chat.ack persisted message=a0ac7352-d821-46a2-9ea2-68e9e77238d7 peer=Redmi_Note_8_f76e receiptAdmitted=true routeMatch=true persistedEndpointMatch=false discoveryPending=false path=ANDROID_NETWORK|110|wlan0|192.168.1.42/24|192.168.1.255 listenerGeneration=1 resourceLeaseId=13 queueMs=14 persistMs=19
+12-15 22:49:40 | CHAT | P2P chat.ack RX message=f76ca954-f06f-494d-a921-7a1609375196 peer=Redmi_Note_8_f76e source=192.168.1.106:8888 path=ANDROID_NETWORK|110|wlan0|192.168.1.42/24|192.168.1.255 listenerGeneration=1 resourceLeaseId=13 receiptCaptured=true
+12-15 22:49:40 | CHAT | P2P peer.hello RX peer=rescue2-98212556f6dd43ea9ab8ad1380a0a32b source=192.168.1.21:8889 path=ANDROID_NETWORK|110|wlan0|192.168.1.42/24|192.168.1.255
+12-15 22:49:40 | CHAT | P2P chat.ack RX message=2976e76e-38d7-492d-b6a6-ffef9cfad816 peer=Redmi_Note_8_f76e source=192.168.1.106:8888 path=ANDROID_NETWORK|110|wlan0|192.168.1.42/24|192.168.1.255 listenerGeneration=1 resourceLeaseId=13 receiptCaptured=true
+12-15 22:49:40 | CHAT | P2P peer route verified challenge=25d1852a peer=rescue2-98212556f6dd43ea9ab8ad1380a0a32b endpoint=192.168.1.21:8889 path=ANDROID_NETWORK|110|wlan0|192.168.1.42/24|192.168.1.255 generation=1 compatibilityMarker=committed
+12-15 22:49:40 | CHAT | P2P peer.ack TX peer=rescue2-98212556f6dd43ea9ab8ad1380a0a32b target=192.168.1.21:8889 ingressRole=UNICAST replyPath=ANDROID_NETWORK|110|wlan0|192.168.1.42/24|192.168.1.255
+12-15 22:49:40 | CHAT | P2P chat.ack persisted message=f76ca954-f06f-494d-a921-7a1609375196 peer=Redmi_Note_8_f76e receiptAdmitted=true routeMatch=true persistedEndpointMatch=false discoveryPending=false path=ANDROID_NETWORK|110|wlan0|192.168.1.42/24|192.168.1.255 listenerGeneration=1 resourceLeaseId=13 queueMs=34 persistMs=19
+12-15 22:49:40 | CHAT | ℹ️ 同一 message_id 已在发送/补发，跳过并发副本: a0ac7352-d821-46a2-9ea2-68e9e77238d7
+12-15 22:49:40 | CHAT | P2P chat.ack persisted message=2976e76e-38d7-492d-b6a6-ffef9cfad816 peer=Redmi_Note_8_f76e receiptAdmitted=true routeMatch=true persistedEndpointMatch=false discoveryPending=false path=ANDROID_NETWORK|110|wlan0|192.168.1.42/24|192.168.1.255 listenerGeneration=1 resourceLeaseId=13 queueMs=40 persistMs=9
+12-15 22:49:40 | CHAT | P2P 最终 ACK 已落账；兼容队列清理已异步排队 message=2976e76e-38d7-492d-b6a6-ffef9cfad816 peer=Redmi_Note_8_f76e
+12-15 22:49:40 | CHAT | LAN SQLite Outbox 补发批次 1，处理 3 条，待确认账本变化 4->3
+12-15 22:49:40 | CHAT | ℹ️ 同一 message_id 已在发送/补发，跳过并发副本: f76ca954-f06f-494d-a921-7a1609375196
+12-15 22:49:40 | CHAT | LAN SQLite Outbox 补发批次 2，处理 1 条，待确认账本变化 4->3
+12-15 22:49:40 | CHAT | ℹ️ 同一 message_id 已在发送/补发，跳过并发副本: c75653f0-e76e-4114-9d75-912a588182f2
+12-15 22:49:40 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->3
+12-15 22:49:40 | CHAT | P2P chat.ack RX message=c75653f0-e76e-4114-9d75-912a588182f2 peer=Redmi_Note_8_f76e source=192.168.1.106:8888 path=ANDROID_NETWORK|110|wlan0|192.168.1.42/24|192.168.1.255 listenerGeneration=1 resourceLeaseId=13 receiptCaptured=true
+12-15 22:49:40 | CHAT | P2P chat.ack persisted message=c75653f0-e76e-4114-9d75-912a588182f2 peer=Redmi_Note_8_f76e receiptAdmitted=true routeMatch=true persistedEndpointMatch=false discoveryPending=false path=ANDROID_NETWORK|110|wlan0|192.168.1.42/24|192.168.1.255 listenerGeneration=1 resourceLeaseId=13 queueMs=4 persistMs=5
+12-15 22:49:40 | CHAT | P2P 最终 ACK 已落账；兼容队列清理已异步排队 message=c75653f0-e76e-4114-9d75-912a588182f2 peer=Redmi_Note_8_f76e
+12-15 22:49:40 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 2/3，保留已验证路由并触发有界路由刷新，消息 a0ac7352-d821-46a2-9ea2-68e9e77238d7
+12-15 22:49:40 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 2/3，保留已验证路由并触发有界路由刷新，消息 f76ca954-f06f-494d-a921-7a1609375196
+12-15 22:49:40 | CHAT | ✅ P2P 固定目标全部持久化 ACK: 3/3，消息 2976e76e-38d7-492d-b6a6-ffef9cfad816
+12-15 22:49:40 | CHAT | ✅ P2P 固定目标全部持久化 ACK: 3/3，消息 c75653f0-e76e-4114-9d75-912a588182f2
+12-15 22:49:41 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=3，快照中已 ACK=2，待 ACK 目标=1，待 ACK 目标中已验证路径路由=0，待 ACK 目标中可用发送端点=0，待路径验证目标（无可用发送端点）=1，消息 a0ac7352-d821-46a2-9ea2-68e9e77238d7
+12-15 22:49:41 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: a0ac7352-d821-46a2-9ea2-68e9e77238d7
+12-15 22:49:41 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=3，快照中已 ACK=2，待 ACK 目标=1，待 ACK 目标中已验证路径路由=0，待 ACK 目标中可用发送端点=0，待路径验证目标（无可用发送端点）=1，消息 f76ca954-f06f-494d-a921-7a1609375196
+12-15 22:49:41 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: f76ca954-f06f-494d-a921-7a1609375196
+12-15 22:49:41 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->2
+12-15 22:49:41 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 2/3，保留已验证路由并触发有界路由刷新，消息 a0ac7352-d821-46a2-9ea2-68e9e77238d7
+12-15 22:49:41 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 2/3，保留已验证路由并触发有界路由刷新，消息 f76ca954-f06f-494d-a921-7a1609375196
+12-15 22:49:42 | SERVICE | 🔧 图标状态: 隐藏
+12-15 22:49:42 | REPORT | ✅ 上报成功 lat=39.07287 lng=115.91596 acc=30m age=2s src=network (耗时 1227ms)
+12-15 22:49:43 | CHAT | P2P discovery window closed; peer backoff recorded message=a0ac7352-d821-46a2-9ea2-68e9e77238d7 pendingTargets=1 missingRoutes=1
+12-15 22:50:05 | LIFECYCLE | event=SERVICE_START pid=11185 processSession=45c9cab5-098d-4d85-8b5b-c704a39e4c65 processStartWallMs=1797343392882 serviceInstance=75e0e52c-6e7d-42db-b4b7-dc135dc474e0 serviceCreateElapsedMs=4795614 startId=16 flags=0 action=ACTION_KEEP_ALIVE
+12-15 22:50:05 | WAKE_SOURCE | 🚩 当前服务启动源: ALARM_KEEPALIVE
+12-15 22:50:05 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-15 22:50:05 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 46 分钟)
+12-15 22:50:05 | MEMORY | 💾 内存占用: 9MB / 192MB
+12-15 22:50:05 | STORAGE | 💾 可用空间: 11327MB / 24560MB
+12-15 22:50:05 | TRAFFIC | 📶 累计流量: RX=35KB, TX=67KB
+12-15 22:50:06 | REPORT | 准备上报. 网络:WIFI | SSID:CMCC-gyw1106 | IP:192.168.1.42 | 电量:47%
+12-15 22:50:07 | WIFI | 📡 扫描: 10 个热点
+12-15 22:50:07 | WIFI | 📡 扫描完成: 10 个热点
+12-15 22:50:07 | REPORT | ✅ 上报成功 lat=39.07287 lng=115.91596 acc=30m age=27s src=network (耗时 33ms)
