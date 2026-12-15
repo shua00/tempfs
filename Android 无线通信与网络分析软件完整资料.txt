@@ -1,0 +1,1292 @@
+Android 无线通信与网络分析软件完整资料
+
+Cellular-Z、专业竞品、开源软件及通信研究工具箱
+
+整理范围：
+
+1. Cellular-Z 功能介绍
+2. 同类商业软件及竞品
+3. 专业通信工程测试软件
+4. Wi-Fi 无线网络分析软件
+5. GPS、路测及数据分析
+6. 开源 Android 应用
+7. 开源软件组合
+8. Android 手机硬件与基带限制
+9. 手机端与电脑端联合分析体系
+
+==================================================
+第一部分：Cellular-Z 是什么？是否强大？
+
+Cellular-Z 是一款功能比较全面的 Android 无线网络检测工具。
+
+它的定位更接近于手机端无线网络综合检测仪，而不是专业通信工程师使用的完整网络优化平台。
+
+主要优势是把蜂窝网络、Wi-Fi、GPS、设备信息和路测功能整合在一个 App 里。
+
+一、主要功能
+
+1. 4G/5G 网络
+   
+   - 查看当前服务小区
+   - 查看网络类型
+   - 查看蜂窝网络信息
+
+2. 信号质量
+   
+   - RSRP
+   - RSRQ
+   - SINR
+   - 其他系统能够提供的信号指标
+
+3. 基站信息
+   
+   - PCI
+   - TAC
+   - 频段
+   - 邻区信息
+
+4. 双卡监测
+   
+   - 查看双 SIM 网络状态
+   - 比较不同 SIM 卡的网络情况
+
+5. Wi-Fi 分析
+   
+   - 2.4GHz
+   - 5GHz
+   - Wi-Fi 信道
+   - 附近 Wi-Fi 网络
+
+6. GPS
+   
+   - 卫星状态
+   - 定位信息
+   - NMEA
+
+7. 路测
+   
+   - 信号轨迹
+   - 室内覆盖测试
+
+8. 网络测速
+   
+   - 下载速度
+   - 上传速度
+   - 延迟
+
+评价：
+
+Cellular-Z 的优势是功能全面，适合普通用户和进阶用户进行综合检测。
+
+但它不是完整的基带诊断平台，不能读取所有基站和手机基带内部参数。
+
+==================================================
+第二部分：Cellular-Z 的主要竞品
+
+一、NetMonster
+
+定位：专业蜂窝网络监测工具。
+
+主要功能：
+
+- 4G/5G 小区实时监测
+- 邻区信息
+- 频段信息
+- PCI
+- 信号指标
+- 基站记录
+- 地图
+- 数据导出
+- 双 SIM 支持
+
+特点：
+
+专注蜂窝网络，适合研究 4G/5G 网络状态。
+
+官网：
+https://www.netmonster.app/
+
+二、Network Cell Info Lite
+
+定位：手机信号监测及基站可视化。
+
+主要功能：
+
+- 实时信号仪表盘
+- 基站位置可视化
+- 信号历史记录
+- 路测
+- 数据导出
+
+特点：
+
+适合监测家里、办公室和户外的信号质量。
+
+三、CellMapper
+
+定位：全球蜂窝基站数据库及地图。
+
+主要功能：
+
+- 全球蜂窝基站地图
+- 4G/5G 基站信息
+- 基站频段
+- 小区信息
+- 基站扇区覆盖情况
+- 用户众包网络覆盖地图
+
+特点：
+
+如果想研究附近有哪些基站、运营商覆盖如何，非常值得使用。
+
+官网：
+https://www.cellmapper.net/
+
+四、G-NetTrack Lite / Pro
+
+定位：专业移动网络路测工具。
+
+主要功能：
+
+- 2G/3G/4G/5G 网络测试
+- 服务小区监测
+- 邻区监测
+- 室内路测
+- 信号变化图表
+- GPS 轨迹
+- 数据日志和导出
+
+特点：
+
+更接近通信工程中的路测工具。
+
+官网：
+https://www.gyokovsolutions.com/
+
+五、WiFi Analyzer
+
+定位：Wi-Fi 专用分析工具。
+
+主要功能：
+
+- 2.4GHz 信道分析
+- 5GHz 信道分析
+- Wi-Fi 干扰分析
+- AP 信号强度比较
+- 路由器信道优化参考
+
+==================================================
+第三部分：专业蜂窝网络分析软件
+
+一、Network Signal Guru（NSG）
+
+定位：高级射频和基带分析工具。
+
+主要功能：
+
+- 5G NR SA / NSA
+- 4G LTE-A
+- RRC 信令分析
+- Layer 2 / Layer 3 信令分析
+- LTE/NR 频段锁定
+- 载波聚合分析
+- VoLTE
+- VoNR
+- 基带诊断
+- 协议数据记录
+
+突出价值：
+
+可以深入手机基带和通信协议层，而不是仅仅显示 Android 系统公开的信号信息。
+
+重要限制：
+
+- 高级功能通常需要 Root。
+- 需要芯片诊断接口。
+- 需要适配具体手机型号。
+- Qualcomm、MediaTek、Exynos 等平台支持条件不同。
+
+官网：
+https://www.qtrun.com/
+
+二、HiCellTek Monitor
+
+定位：专业 5G 网络监测和信令分析工具。
+
+主要功能：
+
+- 5G NR SA / NSA 实时监测
+- RRC 信令
+- NAS 信令
+- IMS 信令
+- UE Capability
+- CA 组合解析
+- MIMO
+- MCS
+- BLER
+- GNSS 路测
+- 室内步测
+- QMDL
+- PCAP
+- CSV 数据导出
+- 桌面端日志回放与分析
+
+特点：
+
+定位接近专业通信工程测试平台。
+
+此前介绍的官方 Pro 价格起点为 249 欧元/月/设备，购买前应核实当前价格和许可条件。
+
+限制：
+
+- 官方说明要求 Android 10 以上。
+- 需要支持 DIAG 接口的 Qualcomm Snapdragon 手机。
+- 具体功能依赖设备适配。
+
+官网：
+https://hicelltek.com/
+
+三、NetMonster
+
+定位：日常蜂窝网络实时监测。
+
+主要功能：
+
+- 4G/5G 小区信息
+- 服务小区
+- 邻区记录
+- PCI
+- EARFCN
+- NR-ARFCN
+- 信号强度
+- 信号质量
+- 基站位置估算
+- 双 SIM 监测
+
+特点：
+
+无需为了普通监测而 Root，使用门槛相对较低。
+
+四、CellMapper
+
+定位：基站地图和数据库。
+
+主要功能：
+
+- 全球运营商基站数据库
+- 4G/5G 基站位置
+- PCI
+- 频段
+- 小区数据
+- 基站扇区覆盖可视化
+- 用户实测数据贡献
+
+特点：
+
+强项是地图和基站数据库，而不是基带协议解码。
+
+五、G-NetTrack Pro
+
+定位：移动通信路测工具。
+
+主要功能：
+
+- 2G/3G/4G/5G 测量
+- 服务小区记录
+- 邻区记录
+- GPS 路测
+- 信号变化记录
+- 测试日志
+- 数据导出
+
+特点：
+
+适合拿着手机在城市里走动或开车，记录不同地点的信号表现。
+
+==================================================
+第四部分：蜂窝网络软件能力比较
+
+软件：
+NSG、HiCellTek、NetMonster、CellMapper、G-NetTrack。
+
+能力比较：
+
+1. 4G/5G 信息
+   
+   - NSG：强
+   - HiCellTek：很强
+   - NetMonster：强
+   - CellMapper：强
+   - G-NetTrack：强
+
+2. SA/NSA
+   
+   - NSG：支持
+   - HiCellTek：支持
+   - NetMonster：视机型
+   - CellMapper：视机型
+   - G-NetTrack：视机型
+
+3. 邻区分析
+   
+   - NSG：强
+   - HiCellTek：很强
+   - NetMonster：强
+   - CellMapper：有
+   - G-NetTrack：强
+
+4. RRC/NAS 解码
+   
+   - NSG：支持
+   - HiCellTek：支持
+   - NetMonster：无
+   - CellMapper：无
+   - G-NetTrack：非完整解码
+
+5. 基带深度信息
+   
+   - NSG：强
+   - HiCellTek：很强
+   - NetMonster：有限
+   - CellMapper：有限
+   - G-NetTrack：有限
+
+6. CA 分析
+   
+   - NSG：支持
+   - HiCellTek：支持
+   - NetMonster：有限
+   - CellMapper：有限
+   - G-NetTrack：有限
+
+7. 基站地图
+   
+   - NSG：有
+   - HiCellTek：有
+   - NetMonster：有
+   - CellMapper：很强
+   - G-NetTrack：有
+
+8. GPS 路测
+   
+   - NSG：有
+   - HiCellTek：很强
+   - NetMonster：有
+   - CellMapper：有
+   - G-NetTrack：很强
+
+注意：
+
+上述强弱属于功能定位评价，不是统一实验室测试结果。具体能力取决于手机芯片、固件、Android 版本和软件许可。
+
+==================================================
+第五部分：专业通信工程软件
+
+一、Keysight Nemo Handy
+
+定位：企业级手持无线网络测试。
+
+主要功能：
+
+- 5G NR SA/NSA
+- LTE
+- LTE-A
+- CA
+- Wi-Fi
+- Wi-Fi 6
+- 语音质量 POLQA
+- iPerf
+- TWAMP
+- HTTP
+- FTP
+- 视频 QoE
+- 室内测量
+- 小区锁定
+
+可以配合 Nemo Analyze 进行后处理。
+
+官网：
+https://www.keysight.com/
+
+二、Rohde & Schwarz QualiPoc Android
+
+定位：专业移动网络质量测试。
+
+主要功能：
+
+- 实时 L3 信令解码
+- IP Trace
+- 语音质量测试
+- 数据 QoS
+- 视频流质量测试
+- 小区锁定
+- 频段锁定
+- VoLTE
+- OTT 通话质量分析
+- 配合专业扫频仪
+
+官网：
+https://www.rohde-schwarz.com/
+
+三、Accuver XCAL
+
+定位：专业网络路测及优化。
+
+主要功能：
+
+- 4G/5G 网络路测
+- 无线信令分析
+- KPI 分析
+- 网络优化
+- 覆盖评估
+- 数据采集
+- 后处理
+
+官网：
+https://www.accuver.com/
+
+这些商业软件涉及商业授权、兼容终端、测试套餐和配套分析系统。
+
+它们不是下载一个普通 Android App 就能获得完整功能。
+
+==================================================
+第六部分：Wi-Fi 无线网络分析
+
+重要概念：
+
+Wi-Fi 信道分析不等于完整射频频谱分析。
+
+普通 Android 手机可以扫描附近 Wi-Fi 接入点、信道和 RSSI，但通常不能像专业频谱仪一样检测任意射频干扰。
+
+一、WiFi Analyzer by VREM
+
+主要功能：
+
+- 2.4GHz
+- 5GHz
+- 6GHz（取决于设备）
+- AP 信号强度
+- 信道重叠分析
+- 信号历史曲线
+- AP 厂商识别
+- 40/80/160/320MHz 能力检测
+
+二、WiFiman
+
+主要功能：
+
+- Wi-Fi 网络扫描
+- Bluetooth LE 设备发现
+- 局域网设备识别
+- 下载速度
+- 上传速度
+- 延迟测试
+- UniFi 网络设备管理
+
+官网：
+https://wiFiman.com/
+
+三、NetSpot
+
+主要功能：
+
+- Wi-Fi 覆盖调查
+- 房间信号分布
+- 热力图
+- 死角定位
+- 覆盖改善分析
+
+官网：
+https://www.netspotapp.com/
+
+四、专业射频分析设备
+
+RF Explorer：
+
+- 便携式频谱分析仪
+- 观察特定频段的射频能量
+- 适合独立射频测量
+
+USB 射频分析仪：
+
+- 配合电脑进行频谱测量
+- 支持更深入的频谱记录
+
+选择时需要考虑：
+
+- 频率范围
+- 动态范围
+- 带宽
+- 校准要求
+
+不能把 Wi-Fi 扫描器当成完整频谱仪。
+
+==================================================
+第七部分：GPS、路测与数据分析
+
+建议建立完整的无线网络测试工作流。
+
+第一步：Android 测量终端
+
+采集：
+
+- 蜂窝网络
+- Wi-Fi
+- GPS
+
+第二步：蜂窝网络数据
+
+软件：
+
+- NSG
+- HiCellTek
+- NetMonster
+
+第三步：Wi-Fi 数据
+
+软件：
+
+- VREM WiFi Analyzer
+- WiFiman
+- NetSpot
+
+第四步：基站地图
+
+软件：
+
+- CellMapper
+
+第五步：GPS 路测
+
+软件：
+
+- G-NetTrack
+- HiCellTek
+
+第六步：统一数据记录
+
+数据格式：
+
+- CSV
+- KML
+- GPX
+- PCAP
+- QMDL（依软件支持）
+
+第七步：后期分析
+
+工具：
+
+- Excel
+- Python
+- GIS
+- Wireshark
+- 专业后处理平台
+
+建议长期积累以下指标：
+
+1. RSRP：基站信号覆盖强度。
+2. RSRQ：无线信号质量。
+3. SINR：信号与干扰噪声关系。
+4. PCI：小区物理标识。
+5. EARFCN：LTE 载频信息。
+6. NR-ARFCN：5G NR 载频信息。
+7. TAC：跟踪区标识。
+8. CQI：信道质量指示。
+9. GPS：地理位置关联。
+10. DL/UL：下行和上行性能。
+11. Ping/Jitter：网络时延和稳定性。
+
+将 GPS、RSRP、SINR 和 PCI 关联起来，可以研究不同地点的网络覆盖表现。
+
+==================================================
+第八部分：推荐的三种专业软件配置
+
+方案 A：专业进阶、低成本
+
+推荐软件：
+
+1. Cellular-Z
+   综合信息监测。
+
+2. NetMonster
+   蜂窝小区实时分析。
+
+3. CellMapper
+   基站数据库。
+
+4. G-NetTrack Pro
+   GPS 路测。
+
+5. WiFi Analyzer
+   Wi-Fi 信道分析。
+
+6. WiFiman
+   Wi-Fi 和局域网诊断。
+
+优点：
+
+覆盖大多数日常无线网络研究需求，不必先 Root。
+
+方案 B：高级研究组合
+
+推荐软件：
+
+1. Network Signal Guru
+2. HiCellTek Monitor
+3. NetMonster
+4. CellMapper
+5. G-NetTrack Pro
+6. WiFi Analyzer
+7. WiFiman
+
+重点：
+
+比较 NSG 与 HiCellTek 在具体手机上的兼容性，不建议一开始就同时购买两套商业许可。
+
+方案 C：通信工程师级
+
+推荐软件和设备：
+
+1. HiCellTek 或 NSG
+   手机基带和信令分析。
+
+2. Nemo Handy 或 QualiPoc
+   专业 QoS/QoE 测试。
+
+3. 外接 RF 扫频仪
+   独立无线小区检测。
+
+4. RF Explorer 或专业频谱仪
+   射频分析。
+
+5. Wireshark
+   协议数据分析。
+
+6. Python + GIS
+   自动化数据分析和覆盖地图。
+
+这已经接近小型移动通信网络测试实验室的工作流。
+
+==================================================
+第九部分：Android 手机硬件与基带限制
+
+手机硬件决定软件上限。
+
+同样安装 NSG，有的手机可以读取大量基带参数，有的手机只能显示有限信息。
+
+不同芯片平台：
+
+1. Qualcomm Snapdragon
+   
+   - 研究价值很高。
+   - DIAG 接口和 Root 兼容性很重要。
+
+2. MediaTek Dimensity
+   
+   - 研究价值较高。
+   - 需要核实具体芯片和软件适配。
+
+3. Samsung Exynos
+   
+   - 研究价值较高。
+   - 受设备型号和厂商权限影响。
+
+4. Google Tensor
+   
+   - 有一定研究价值。
+   - 诊断接口和软件支持存在限制。
+
+5. 普通非 Root Android 手机
+   
+   - 可以进行相当多的基础监测。
+   - 主要依赖 Android Telephony API。
+
+重要建议：
+
+先不要急着 Root 手机。
+
+应先确认：
+
+- 手机完整型号
+- SoC 芯片
+- 基带型号
+- Android 版本
+- DIAG 接口
+- 软件兼容性
+
+Root 可能影响：
+
+- 安全性
+- 银行应用
+- OTA 更新
+- 设备保修
+
+==================================================
+第十部分：开源 Android 应用推荐
+
+如果追求专业级无线网络研究，建议优先考虑 F-Droid 上的开源 Android 应用。
+
+开源工具在数据记录、GPS 路测、Wi-Fi 分析和网络诊断方面很有价值。
+
+一、NetManager
+
+定位：蜂窝网络监测。
+
+主要功能：
+
+- 2G/3G/4G/5G NR 信息
+- 双 SIM 同时监测
+- 信号强度及网络变化记录
+- 基站地图
+- 自定义基站数据库导入
+- GPS 路测
+- CSV/KML 导出
+
+特点：
+
+不仅显示实时信号，还支持路测记录和数据回放。
+
+下载及源码：
+https://f-droid.org/
+
+二、Network Survey
+
+定位：专业无线网络数据采集。
+
+主要功能：
+
+- GSM
+- UMTS
+- LTE
+- NR
+- Wi-Fi 扫描
+- Bluetooth 信息
+- GNSS 卫星信息
+- GeoPackage 数据导出
+- CSV 数据导出
+- 多种无线网络数据统一记录
+
+特点：
+
+适合建立自己的无线网络调查数据库。
+
+下载及源码：
+https://f-droid.org/
+
+三、WiGLE WiFi Wardriving FOSS
+
+定位：无线网络地理分布调查。
+
+主要功能：
+
+- Wi-Fi AP 发现
+- 蜂窝基站信息
+- 实时地图
+- CSV 导出
+- KML 导出
+- 本地无线网络数据库
+- GPS 关联记录
+
+特点：
+
+适合城市无线网络分布调查。
+
+注意：
+
+客户端开源，但 WiGLE 在线数据库服务并非完全开源。
+
+官网：
+https://wigle.net/
+
+四、WiFiAnalyzer by VREM
+
+定位：开源 Wi-Fi 信道分析工具。
+
+主要功能：
+
+- 2.4GHz
+- 5GHz
+- 6GHz（视设备支持）
+- 信道重叠分析
+- RSSI 信号变化
+- AP 信道评分
+- 40/80/160/320MHz 能力检测
+- AP 信息导出
+
+特点：
+
+开源程度高，界面直观，适合无线环境调查。
+
+许可证：
+GPL-3.0
+
+下载及源码：
+https://f-droid.org/
+
+五、PCAPdroid
+
+定位：Android 网络流量捕获。
+
+主要功能：
+
+- 无 Root 网络流量捕获
+- PCAP 文件导出
+- 应用网络连接监控
+- DNS 请求分析
+- 配合 Wireshark 分析
+
+特点：
+
+适合研究手机应用的网络连接行为。
+
+重要限制：
+
+它不是蜂窝空口 RRC/NAS 信令解码器。
+
+许可证：
+开源。
+
+GitHub：
+https://github.com/emanuele-f/PCAPdroid
+
+六、NetLens
+
+定位：网络诊断。
+
+主要功能：
+
+- Ping
+- Traceroute
+- DNS 查询
+- LAN 扫描
+- Wi-Fi 分析
+- 端口扫描
+- TLS 证书分析
+- 网络变化记录
+
+许可证：
+AGPL-3.0。
+
+下载：
+https://f-droid.org/
+
+七、GPSLogger
+
+定位：GPS 轨迹记录。
+
+主要功能：
+
+- GPS 轨迹记录
+- GPX
+- KML
+- CSV
+- NMEA
+- 经纬度
+- 速度
+- 海拔
+- 后台持续记录
+- 定时采样
+- 距离采样
+
+特点：
+
+与 Network Survey 配合，可以建立地理位置和无线网络测量数据的关联。
+
+许可证：
+GPL-2.0。
+
+下载及源码：
+https://f-droid.org/
+
+==================================================
+第十一部分：开源软件能力比较
+
+1. NetManager
+   
+   - 蜂窝网络：很强
+   - Wi-Fi：基础
+   - GPS：强
+   - 数据导出：CSV/KML
+   - 抓包：无
+
+2. Network Survey
+   
+   - 蜂窝网络：很强
+   - Wi-Fi：强
+   - GPS：很强
+   - 数据导出：CSV/GPKG
+   - 抓包：无
+
+3. WiGLE FOSS
+   
+   - 蜂窝网络：有
+   - Wi-Fi：很强
+   - GPS：强
+   - 数据导出：CSV/KML
+   - 抓包：无
+
+4. WiFiAnalyzer
+   
+   - 蜂窝网络：无
+   - Wi-Fi：很强
+   - GPS：基础
+   - 数据导出：AP 数据
+   - 抓包：无
+
+5. PCAPdroid
+   
+   - 蜂窝网络：IP 层
+   - Wi-Fi：IP 层
+   - GPS：无
+   - 数据导出：PCAP
+   - 抓包：很强
+
+6. NetLens
+   
+   - 蜂窝网络：基础
+   - Wi-Fi：强
+   - GPS：无
+   - 数据导出：有限
+   - 抓包：无
+
+7. GPSLogger
+   
+   - 蜂窝网络：无
+   - Wi-Fi：无
+   - GPS：很强
+   - 数据导出：GPX/KML
+   - 抓包：无
+
+注意：
+
+开源软件的蜂窝网络能力主要依赖 Android API，不能等同于专业基带诊断能力。
+
+==================================================
+第十二部分：推荐的开源组合
+
+推荐建立 Android 开源无线研究工具箱。
+
+第一款：NetManager
+用途：
+4G/5G、基站、小区、路测。
+
+第二款：Network Survey
+用途：
+蜂窝网络、Wi-Fi、蓝牙、GNSS 统一采集。
+
+第三款：WiFiAnalyzer
+用途：
+Wi-Fi 信道及干扰分析。
+
+第四款：WiGLE FOSS
+用途：
+无线网络地理分布记录。
+
+第五款：PCAPdroid
+用途：
+网络流量捕获与协议分析。
+
+第六款：GPSLogger
+用途：
+GPS 轨迹及地理数据记录。
+
+统一下载入口：
+
+F-Droid：
+https://f-droid.org/
+
+F-Droid 是开源 Android 应用仓库。
+
+==================================================
+第十三部分：其他值得研究的工具
+
+一、Atalaya
+
+可以作为附近蜂窝小区信息监测的补充工具。
+
+值得与 NetManager、Network Survey 进行实际数据对照。
+
+F-Droid 网络分析分类：
+https://f-droid.org/en/categories/network-analyzer/
+
+二、Wireshark + PCAPdroid
+
+这是非常有价值的组合。
+
+工作流程：
+
+1. 手机使用 PCAPdroid 捕获 IP 层流量。
+2. 导出 PCAP 文件。
+3. 电脑使用 Wireshark 分析。
+4. 研究 DNS、TCP、TLS、QUIC 等协议。
+
+重要区别：
+
+普通 IP 抓包不能直接获得 5G 空口的 RRC、NAS 和物理层信令。
+
+==================================================
+第十四部分：开源不等于专业功能最强
+
+需要区分开源软件和商业软件。
+
+1. NetMonster
+   功能很好，但不应直接归类为开源软件。
+
+2. CellMapper
+   客户端和在线基站数据库不能简单视为完全开源。
+
+3. Network Signal Guru
+   不是传统意义上的 FOSS。
+
+4. NetManager
+   属于开源软件方向，适合重点评估。
+
+5. Network Survey
+   属于开源软件方向，适合重点评估。
+
+6. WiFiAnalyzer
+   属于开源软件方向，适合重点评估。
+
+开源并不意味着能够绕过 Android 的权限限制和基带访问限制。
+
+==================================================
+第十五部分：手机端与电脑端完整开源研究体系
+
+推荐组合：
+
+一、4G/5G
+
+手机端：
+NetManager
+
+电脑端：
+Python
+
+研究内容：
+
+- 蜂窝网络信息
+- 信号数据
+- 基站记录
+- 统计分析
+
+二、基站地图
+
+手机端：
+Network Survey
+
+电脑端：
+QGIS
+
+研究内容：
+
+- 基站地理分布
+- 信号空间数据
+- 地图可视化
+- 覆盖研究
+
+三、Wi-Fi
+
+手机端：
+WiFiAnalyzer
+
+电脑端：
+Kismet
+
+研究内容：
+
+- Wi-Fi 网络扫描
+- 信道分析
+- 无线网络分布
+- 兼容设备上的无线监测
+
+注意：
+
+Kismet 等电脑端工具通常需要兼容的无线网卡和驱动，不能仅靠 Android 手机就获得全部能力。
+
+四、网络协议
+
+手机端：
+PCAPdroid
+
+电脑端：
+Wireshark
+
+研究内容：
+
+- DNS
+- TCP
+- TLS
+- QUIC
+- IP 层网络流量
+
+五、GPS 路测
+
+手机端：
+GPSLogger
+
+电脑端：
+QGIS
+
+研究内容：
+
+- GPS 轨迹
+- 地理位置
+- 网络覆盖地图
+- 路测数据可视化
+
+六、数据统计
+
+手机端：
+Network Survey
+
+电脑端：
+Python / Pandas
+
+研究内容：
+
+- 数据清洗
+- 数据统计
+- 数据分析
+- 图表生成
+- 长期数据库建设
+
+==================================================
+第十六部分：最终推荐
+
+如果追求免费、开源、专业级的 Android 无线网络研究能力，推荐以下配置。
+
+手机端核心软件：
+
+1. NetManager
+2. Network Survey
+3. WiFiAnalyzer
+4. WiGLE FOSS
+5. PCAPdroid
+6. GPSLogger
+
+商业辅助软件：
+
+1. Network Signal Guru
+2. HiCellTek Monitor
+3. NetMonster
+4. CellMapper
+5. G-NetTrack Pro
+
+电脑端软件：
+
+1. Wireshark
+2. QGIS
+3. Kismet
+4. Python
+5. Pandas
+
+外接设备：
+
+1. RF Explorer
+2. 专业射频扫频仪
+3. 兼容的 USB 无线网卡
+
+推荐研究领域：
+
+- 4G/5G 网络监测
+- 基站信息研究
+- PCI 和 TAC 分析
+- 频段分析
+- 邻区分析
+- RSRP、RSRQ、SINR 研究
+- 载波聚合
+- SA/NSA
+- Wi-Fi 信道
+- Wi-Fi 覆盖
+- GPS 路测
+- 网络协议分析
+- 网络质量统计
+- 地理信息系统
+- 无线覆盖地图
+
+==================================================
+第十七部分：后续需要确认的信息
+
+为了确定真正适合手机的最强配置，还需要确认以下事项。
+
+一、手机品牌
+
+- Samsung Galaxy
+- Xiaomi / Redmi
+- OnePlus
+- Google Pixel
+- OPPO
+- vivo
+- 其他品牌
+
+二、具体型号
+
+例如：
+
+- Galaxy S25 Ultra Snapdragon 版本
+- Xiaomi 15 Ultra
+- OnePlus 13
+- Google Pixel 10 Pro
+
+三、是否接受 Root
+
+选项：
+
+- 不接受 Root，只使用原厂系统。
+- 可以考虑 Root，但希望先评估风险。
+- 接受 Root，追求最大数据读取能力。
+
+四、软件预算
+
+选项：
+
+- 尽量免费，优先开源。
+- 可以接受少量付费。
+- 可以接受专业软件付费。
+- 预算不限，追求最强能力。
+
+五、是否接受电脑辅助分析
+
+如果愿意，可以建立完整的手机端与电脑端开源通信研究实验室。
+
+==================================================
+最终结论
+
+Cellular-Z 是一款功能全面的 Android 综合无线网络检测工具，但它并不是专业通信测试平台。
+
+如果想深入研究无线通信，建议采用多软件组合：
+
+蜂窝网络：
+NetManager + Network Survey + NetMonster。
+
+基站地图：
+CellMapper + Network Survey。
+
+Wi-Fi：
+WiFiAnalyzer + WiFiman。
+
+GPS 路测：
+GPSLogger + G-NetTrack。
+
+网络协议：
+PCAPdroid + Wireshark。
+
+数据分析：
+Python + Pandas + QGIS。
+
+深度基带分析：
+Network Signal Guru 或 HiCellTek。
+
+专业商业测试：
+Keysight Nemo Handy、Rohde & Schwarz QualiPoc、Accuver XCAL。
+
+最重要的原则：
+
+手机芯片、基带、DIAG 接口和厂商权限决定最终能够读取多少数据。
+
+不要仅仅根据软件功能列表判断手机是否支持某项专业功能。
+
+建议先确认具体手机型号，再决定是否 Root、安装哪些软件，以及是否需要购买专业测试工具。
+
+—— 文档结束 ——
