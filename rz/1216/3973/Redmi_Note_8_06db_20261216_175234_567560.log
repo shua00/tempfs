@@ -1,0 +1,192 @@
+
+
+========== File: device_log.txt ==========
+12-16 17:37:03 | MAIN | 权限引导 Activity 创建，pid=31984 recoveryMode=false
+12-16 17:37:05 | MAIN | Activity 首帧回调耗时 elapsedMs=2423
+12-16 17:39:14 | DEVICE_ADMIN | 设备管理页面返回 resultCode=0
+12-16 17:39:14 | DEVICE_ADMIN | 设备管理返回处理 source=activity-result active=false
+12-16 17:39:15 | LIFECYCLE | event=SERVICE_CREATE pid=31984 processSession=94aa2adc-9c00-40be-9ada-c89979573abf processStartWallMs=1797413955886 serviceInstance=21d31910-b4fd-4591-9acf-e120b984e7ef serviceCreateElapsedMs=97547554 foregroundStarted=true
+12-16 17:39:15 | SERVICE | 🚀 后台启动初始化开始
+12-16 17:39:15 | LIFECYCLE | event=SERVICE_START pid=31984 processSession=94aa2adc-9c00-40be-9ada-c89979573abf processStartWallMs=1797413955886 serviceInstance=21d31910-b4fd-4591-9acf-e120b984e7ef serviceCreateElapsedMs=97547554 startId=1 flags=0 action=ACTION_MAIN_ACTIVITY_START
+12-16 17:39:15 | WAKE_SOURCE | 🚩 当前服务启动源: MAIN_ACTIVITY
+12-16 17:39:15 | SERVICE | 📥 onStartCommand action=ACTION_MAIN_ACTIVITY_START
+12-16 17:39:15 | SERVICE | ===== 启动自检 =====
+12-16 17:39:15 | LIFECYCLE | event=STARTUP_SELF_CHECK pid=31984 processSession=94aa2adc-9c00-40be-9ada-c89979573abf processStartWallMs=1797413955886 serviceInstance=21d31910-b4fd-4591-9acf-e120b984e7ef serviceCreateElapsedMs=97547554 build=20261216-1713-V2520
+12-16 17:39:15 | PROCESS_EXIT | previousStartupStage=UNKNOWN previousStartupOutcome=UNKNOWN
+12-16 17:39:15 | PROCESS_EXIT | ApplicationExitInfo: no historical records
+12-16 17:39:15 | SERVICE | [TS] 版本: 20261216-1713-V2520 (协议 v2)
+12-16 17:39:15 | SERVICE | 设备: Xiaomi Redmi Note 8 | Android 15 (API 35) | ROM: BP1A.250505.005.D1 release-keys
+12-16 17:39:15 | SERVICE | device_id: Redmi_Note_8_06db
+12-16 17:39:15 | SERVICE | 安全补丁: 2025-07-01
+12-16 17:39:15 | SERVICE | 低内存设备: 否
+12-16 17:39:15 | SERVICE | 权限: LOC=✅, BG_LOC=✅, NOTIF=✅, SMS=✅, ALARM=✅, OVERLAY=✅, ADMIN=❌
+12-16 17:39:15 | SERVICE | 电池: 白名单=✅ | 充电中=❌ | 电量=78% | 温度=25.8°C
+12-16 17:39:15 | SERVICE | 定位 provider: GPS=on, NETWORK=设置未启用(可能仍可用)
+12-16 17:39:16 | SERVICE | 网络: WIFI | SSID=JRDPTSYXM-5G | IP=192.168.1.138
+12-16 17:39:16 | SERVICE | 闹钟权限: 精确闹钟=✅
+12-16 17:39:16 | SERVICE | 老人模式: 🕶️ 无痕
+12-16 17:39:16 | SERVICE | ===================
+12-16 17:39:16 | LOCATION | 📡 已请求 FUSED_PROVIDER（单次）
+12-16 17:39:16 | LOCATION | 📡 已请求 GPS_PROVIDER（单次）
+12-16 17:39:16 | UDP | LAN Path Plan ready; starting primary listener reason=service startup
+12-16 17:39:16 | UDP | 🔓 MulticastLock 已获取
+12-16 17:39:16 | NETWORK | ✅ 网络可用/发生切换，刷新默认网络信息
+12-16 17:39:16 | LOCATION | provider 状态: GPS=on, NETWORK=off | 全部: [passive, fused, gps] | 模式=coarse
+12-16 17:39:16 | UDP | ✅ 监听已绑定 8888
+12-16 17:39:16 | LOCATION | 📡 已请求 FUSED_PROVIDER
+12-16 17:39:16 | LOCATION | ℹ️ NETWORK provider 不存在（Android 12+ 正常），使用 FUSED
+12-16 17:39:16 | JOB | ✅ 周期任务注册成功，间隔15分钟，jobId=10086
+12-16 17:39:16 | CHAT | P2P peer.hello TX challenge=6f5e74ed-0f21-46ed-a82f-725d034719be status=sent attempted=4 sent=4 mode=broadcast expectedPeer=any broadcast=192.168.1.255 ports=4 path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 generation=1
+12-16 17:39:16 | CHAT | P2P recovery probe dispatched index=0 delayMs=0 reason=listener-ready pathGeneration=1
+12-16 17:39:16 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-16 17:39:16 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-16 17:39:16 | SERVICE | 🔧 图标状态: 隐藏
+12-16 17:39:16 | SERVICE | 后台启动初始化完成 elapsedMs=302
+12-16 17:39:16 | LIFECYCLE | event=SERVICE_START pid=31984 processSession=94aa2adc-9c00-40be-9ada-c89979573abf processStartWallMs=1797413955886 serviceInstance=21d31910-b4fd-4591-9acf-e120b984e7ef serviceCreateElapsedMs=97547554 startId=2 flags=0 action=ACTION_JOB_PERIODIC_WAKE_UP
+12-16 17:39:16 | WAKE_SOURCE | 🚩 当前服务启动源: JOB_PERIODIC
+12-16 17:39:16 | SERVICE | 📥 onStartCommand action=ACTION_JOB_PERIODIC_WAKE_UP
+12-16 17:39:16 | JOB | 💓 JobScheduler periodic 唤醒 (已运行 0 分钟)
+12-16 17:39:16 | CHAT | P2P discovery event=PEER_ROUTE_VERIFIED discoveryTraceId=6f5e74ed-0f21-46ed-a82f-725d034719be peer=Redmi_4X_17cc path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 generation=1
+12-16 17:39:16 | CHAT | P2P peer route verified challenge=6f5e74ed-0f21-46ed-a82f-725d034719be peer=Redmi_4X_17cc endpoint=192.168.1.118:8888 path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 generation=1 compatibilityMarker=committed
+12-16 17:39:16 | CHAT | P2P peer.hello RX peer=Redmi_4X_17cc source=192.168.1.118:8888 path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255
+12-16 17:39:16 | CHAT | P2P peer.ack TX peer=Redmi_4X_17cc target=192.168.1.118:8888 ingressRole=UNICAST replyPath=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255
+12-16 17:39:16 | CHAT | P2P discovery event=PEER_ROUTE_VERIFIED discoveryTraceId=6f5e74ed-0f21-46ed-a82f-725d034719be peer=ZTE_A2023BH_6523 path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 generation=1
+12-16 17:39:16 | CHAT | P2P peer route verified challenge=6f5e74ed-0f21-46ed-a82f-725d034719be peer=ZTE_A2023BH_6523 endpoint=192.168.1.80:8888 path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 generation=1 compatibilityMarker=committed
+12-16 17:39:16 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_6523 source=192.168.1.80:8888 path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255
+12-16 17:39:16 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_6523 target=192.168.1.80:8888 ingressRole=UNICAST replyPath=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255
+12-16 17:39:18 | CHAT | P2P peer.hello TX challenge=eff9d8b5-3108-45ce-b1e0-91ea60d2e4f0 status=sent attempted=4 sent=4 mode=broadcast expectedPeer=any broadcast=192.168.1.255 ports=4 path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 generation=1
+12-16 17:39:18 | CHAT | P2P recovery probe dispatched index=1 delayMs=2000 reason=listener-ready pathGeneration=1
+12-16 17:39:18 | CHAT | P2P discovery event=PEER_ROUTE_VERIFIED discoveryTraceId=eff9d8b5-3108-45ce-b1e0-91ea60d2e4f0 peer=Redmi_4X_17cc path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 generation=1
+12-16 17:39:18 | CHAT | P2P peer route verified challenge=eff9d8b5-3108-45ce-b1e0-91ea60d2e4f0 peer=Redmi_4X_17cc endpoint=192.168.1.118:8888 path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 generation=1 compatibilityMarker=committed
+12-16 17:39:21 | CHAT | P2P peer.hello TX challenge=277673f6-86e8-4fd4-ae71-23496d8c4be7 status=sent attempted=4 sent=4 mode=broadcast expectedPeer=any broadcast=192.168.1.255 ports=4 path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 generation=1
+12-16 17:39:21 | CHAT | P2P recovery probe dispatched index=2 delayMs=5000 reason=listener-ready pathGeneration=1
+12-16 17:39:23 | CHAT | P2P peer.challenge timeout challenge=277673f6-86e8-4fd4-ae71-23496d8c4be7 mode=broadcast expectedPeer=any expectedEndpoint=any path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 generation=1
+12-16 17:39:24 | LOCATION | 📍 单次定位成功: provider=gps, acc=39.224236m
+12-16 17:39:24 | REPORT | 准备上报. 网络:WIFI | SSID:JRDPTSYXM-5G | IP:192.168.1.138 | 电量:78%
+12-16 17:39:25 | ACCESSIBILITY | ♿ 无障碍连接成功，已拉起 TrackingService
+12-16 17:39:25 | ACCESSIBILITY | 🐕 看门狗已启动（30分钟周期）
+12-16 17:39:25 | LIFECYCLE | event=SERVICE_START pid=31984 processSession=94aa2adc-9c00-40be-9ada-c89979573abf processStartWallMs=1797413955886 serviceInstance=21d31910-b4fd-4591-9acf-e120b984e7ef serviceCreateElapsedMs=97547554 startId=3 flags=0 action=ACTION_WAKE_BY_ACCESSIBILITY_CONNECTED
+12-16 17:39:25 | WAKE_SOURCE | 🚩 当前服务启动源: ACCESSIBILITY_CONNECTED
+12-16 17:39:25 | SERVICE | 📥 onStartCommand action=ACTION_WAKE_BY_ACCESSIBILITY_CONNECTED
+12-16 17:39:25 | ACCESSIBILITY | ♿ 无障碍唤醒 source=accessibility-connected (已运行 0 分钟)
+12-16 17:39:27 | WIFI | 📡 扫描完成: 0 个热点（可能后台限制或附近无热点）
+12-16 17:39:27 | ACCESSIBILITY | ✅ 无障碍已开启（从设置返回）
+12-16 17:39:27 | MAIN | TrackingService 启动请求提交 serviceOk=true elapsedMs=0
+12-16 17:39:27 | MAIN | 权限引导结束，Activity 准备退出 serviceStarted=true
+12-16 17:39:35 | REPORT | ❌ 上报异常: timeout
+12-16 17:39:35 | REPORT | 📥 离线排队一条上报（队列 1KB，共 1 条）
+12-16 17:42:59 | LIFECYCLE | event=SERVICE_START pid=31984 processSession=94aa2adc-9c00-40be-9ada-c89979573abf processStartWallMs=1797413955886 serviceInstance=21d31910-b4fd-4591-9acf-e120b984e7ef serviceCreateElapsedMs=97547554 startId=4 flags=0 action=ACTION_ALARM_TRIGGER
+12-16 17:42:59 | WAKE_SOURCE | 🚩 当前服务启动源: ALARM_REPORT
+12-16 17:42:59 | SERVICE | 📥 onStartCommand action=ACTION_ALARM_TRIGGER
+12-16 17:42:59 | ALARM | ⏰ 定时上报闹钟被唤醒 (偏差 23943ms)
+12-16 17:42:59 | REPORT | 准备上报. 网络:WIFI | SSID:JRDPTSYXM-5G | IP:192.168.1.138 | 电量:77%
+12-16 17:43:02 | WIFI | 📡 扫描完成: 0 个热点（可能后台限制或附近无热点）
+12-16 17:43:03 | SERVICE | 🔧 图标状态: 隐藏
+12-16 17:43:03 | REPORT | ✅ 上报成功 lat=39.00066 lng=115.95194 acc=39m age=219s src=gps (耗时 877ms)
+12-16 17:45:47 | LIFECYCLE | event=SERVICE_START pid=31984 processSession=94aa2adc-9c00-40be-9ada-c89979573abf processStartWallMs=1797413955886 serviceInstance=21d31910-b4fd-4591-9acf-e120b984e7ef serviceCreateElapsedMs=97547554 startId=5 flags=0 action=ACTION_SECRET_UNLOCK
+12-16 17:45:47 | WAKE_SOURCE | 🚩 当前服务启动源: BUSINESS_ACTION:ACTION_SECRET_UNLOCK
+12-16 17:45:47 | SERVICE | 📥 onStartCommand action=ACTION_SECRET_UNLOCK
+12-16 17:45:50 | LIFECYCLE | event=SERVICE_START pid=31984 processSession=94aa2adc-9c00-40be-9ada-c89979573abf processStartWallMs=1797413955886 serviceInstance=21d31910-b4fd-4591-9acf-e120b984e7ef serviceCreateElapsedMs=97547554 startId=6 flags=0 action=ACTION_SECRET_UNLOCK
+12-16 17:45:50 | WAKE_SOURCE | 🚩 当前服务启动源: BUSINESS_ACTION:ACTION_SECRET_UNLOCK
+12-16 17:45:50 | SERVICE | 📥 onStartCommand action=ACTION_SECRET_UNLOCK
+12-16 17:45:53 | LIFECYCLE | event=SERVICE_START pid=31984 processSession=94aa2adc-9c00-40be-9ada-c89979573abf processStartWallMs=1797413955886 serviceInstance=21d31910-b4fd-4591-9acf-e120b984e7ef serviceCreateElapsedMs=97547554 startId=7 flags=0 action=ACTION_SECRET_UNLOCK
+12-16 17:45:53 | WAKE_SOURCE | 🚩 当前服务启动源: BUSINESS_ACTION:ACTION_SECRET_UNLOCK
+12-16 17:45:53 | SERVICE | 📥 onStartCommand action=ACTION_SECRET_UNLOCK
+12-16 17:45:56 | LIFECYCLE | event=SERVICE_START pid=31984 processSession=94aa2adc-9c00-40be-9ada-c89979573abf processStartWallMs=1797413955886 serviceInstance=21d31910-b4fd-4591-9acf-e120b984e7ef serviceCreateElapsedMs=97547554 startId=8 flags=0 action=ACTION_RESET_NOTIFICATION
+12-16 17:45:56 | WAKE_SOURCE | 🚩 当前服务启动源: BUSINESS_ACTION:ACTION_RESET_NOTIFICATION
+12-16 17:45:56 | SERVICE | 📥 onStartCommand action=ACTION_RESET_NOTIFICATION
+12-16 17:46:00 | LIFECYCLE | event=SERVICE_START pid=31984 processSession=94aa2adc-9c00-40be-9ada-c89979573abf processStartWallMs=1797413955886 serviceInstance=21d31910-b4fd-4591-9acf-e120b984e7ef serviceCreateElapsedMs=97547554 startId=9 flags=0 action=ACTION_SEND_UDP_CHAT
+12-16 17:46:00 | WAKE_SOURCE | 🚩 当前服务启动源: BUSINESS_ACTION:ACTION_SEND_UDP_CHAT
+12-16 17:46:00 | SERVICE | 📥 onStartCommand action=ACTION_SEND_UDP_CHAT
+12-16 17:46:00 | CHAT | LAN recipient snapshot frozen source=sqlite_known_plus_runtime_verified runtimeVerifiedCandidates=2 fixedTargets=2 targetPeerSuffixes=X_17cc,H_6523 message=d2dc6356-a45b-46a6-a955-5f558e241e51
+12-16 17:46:00 | CHAT | ⏱️ P2P 持久化排队耗时 1ms，落账耗时 7ms，即时发送排队耗时 2ms，开始发送 d2dc6356-a45b-46a6-a955-5f558e241e51
+12-16 17:46:00 | CHAT | P2P discovery event=DISCOVERY_STARTED discoveryTraceId=0fd8f836-f769-438f-ac32-3d703e288109 message=d2dc6356-a45b-46a6-a955-5f558e241e51 reason=route-missing routeAgeMs=-1 retryAttempts=0 path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 generation=1
+12-16 17:46:00 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=2，快照中已 ACK=0，待 ACK 目标=2，待 ACK 目标中已验证路径路由=0，待 ACK 目标中可用发送端点=0，待路径验证目标（无可用发送端点）=2，消息 d2dc6356-a45b-46a6-a955-5f558e241e51
+12-16 17:46:00 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: d2dc6356-a45b-46a6-a955-5f558e241e51
+12-16 17:46:00 | CHAT | P2P discovery event=DISCOVERY_BROADCAST_ATTEMPTED discoveryTraceId=0fd8f836-f769-438f-ac32-3d703e288109 message=d2dc6356-a45b-46a6-a955-5f558e241e51 reason=route-missing path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 generation=1 broadcastCount=1 secondaryPathCount=0
+12-16 17:46:00 | CHAT | P2P peer.hello TX challenge=0fd8f836-f769-438f-ac32-3d703e288109 mode=message-discovery reason=route-missing routeAgeMs=-1 retryAttempts=0 path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 generation=1 broadcastCount=1 secondaryPathCount=0
+12-16 17:46:00 | CHAT | P2P discovery event=PEER_ROUTE_VERIFIED discoveryTraceId=0fd8f836-f769-438f-ac32-3d703e288109 peer=server2-daebab5bb08943e29be8b06c276b882b path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 generation=1
+12-16 17:46:00 | CHAT | P2P peer route verified challenge=0fd8f836-f769-438f-ac32-3d703e288109 peer=server2-daebab5bb08943e29be8b06c276b882b endpoint=192.168.1.178:8887 path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 generation=1 compatibilityMarker=committed
+12-16 17:46:00 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 0/2，保留已验证路由并触发有界路由刷新，消息 d2dc6356-a45b-46a6-a955-5f558e241e51
+12-16 17:46:00 | CHAT | P2P peer.hello RX peer=server2-daebab5bb08943e29be8b06c276b882b source=192.168.1.178:8887 path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255
+12-16 17:46:00 | CHAT | P2P peer.ack TX peer=server2-daebab5bb08943e29be8b06c276b882b target=192.168.1.178:8887 ingressRole=UNICAST replyPath=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255
+12-16 17:46:02 | CHAT | P2P discovery event=PEER_BACKOFF_RECORDED discoveryTraceId=0fd8f836-f769-438f-ac32-3d703e288109 message=d2dc6356-a45b-46a6-a955-5f558e241e51 peer=Redmi_4X_17cc consecutiveMisses=1 nextAllowedDelayMs=60000 reason=route_missing
+12-16 17:46:02 | CHAT | P2P discovery event=PEER_BACKOFF_RECORDED discoveryTraceId=0fd8f836-f769-438f-ac32-3d703e288109 message=d2dc6356-a45b-46a6-a955-5f558e241e51 peer=ZTE_A2023BH_6523 consecutiveMisses=1 nextAllowedDelayMs=60000 reason=route_missing
+12-16 17:46:02 | CHAT | P2P discovery event=DISCOVERY_WINDOW_CLOSED discoveryTraceId=0fd8f836-f769-438f-ac32-3d703e288109 message=d2dc6356-a45b-46a6-a955-5f558e241e51 pendingTargets=2 missingRoutes=2
+12-16 17:46:20 | CHAT | P2P peer.hello RX peer=ZTE_A2023BH_6523 source=192.168.1.80:8888 path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255
+12-16 17:46:20 | CHAT | P2P peer.ack TX peer=ZTE_A2023BH_6523 target=192.168.1.80:8888 ingressRole=UNICAST replyPath=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255
+12-16 17:46:20 | CHAT | P2P peer.hello TX challenge=fcbbb717-a9fb-4fce-87f8-ef2e60feb7ba status=sent attempted=1 sent=1 mode=directed expectedPeer=ZTE_A2023BH_6523 broadcast=192.168.1.80 ports=1 path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 generation=1
+12-16 17:46:20 | CHAT | P2P discovery event=PEER_ROUTE_VERIFIED discoveryTraceId=fcbbb717-a9fb-4fce-87f8-ef2e60feb7ba peer=ZTE_A2023BH_6523 path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 generation=1
+12-16 17:46:20 | CHAT | P2P peer route verified challenge=fcbbb717-a9fb-4fce-87f8-ef2e60feb7ba peer=ZTE_A2023BH_6523 endpoint=192.168.1.80:8888 path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 generation=1 compatibilityMarker=committed
+12-16 17:46:20 | CHAT | P2P chat.ack TX message=c409700f-570a-4321-b2c6-2037d3d847e7 peer=ZTE_A2023BH_6523 target=192.168.1.80:8888 path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 listenerGeneration=1 resourceLeaseId=1
+12-16 17:46:20 | CHAT | P2P RX durable message=c409700f-570a-4321-b2c6-2037d3d847e7 sender=ZTE_A2023BH_6523 persisted=true ackPaths=1/1
+12-16 17:46:20 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=2，快照中已 ACK=0，待 ACK 目标=2，待 ACK 目标中已验证路径路由=1，待 ACK 目标中可用发送端点=1，待路径验证目标（无可用发送端点）=1，消息 d2dc6356-a45b-46a6-a955-5f558e241e51
+12-16 17:46:20 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-16 17:46:21 | CHAT | P2P chat.ack RX message=d2dc6356-a45b-46a6-a955-5f558e241e51 peer=ZTE_A2023BH_6523 source=192.168.1.80:8888 path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 listenerGeneration=1 resourceLeaseId=1 receiptCaptured=true
+12-16 17:46:21 | CHAT | P2P chat.ack persisted message=d2dc6356-a45b-46a6-a955-5f558e241e51 peer=ZTE_A2023BH_6523 receiptAdmitted=true routeMatch=true persistedEndpointMatch=false discoveryPending=false path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 listenerGeneration=1 resourceLeaseId=1 queueMs=6 persistMs=4
+12-16 17:46:21 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 1/2，保留已验证路由并触发有界路由刷新，消息 d2dc6356-a45b-46a6-a955-5f558e241e51
+12-16 17:47:39 | CHAT | P2P discovery event=DISCOVERY_STARTED discoveryTraceId=12bedede-6df4-4347-8a51-2cf4396df4a0 message=d2dc6356-a45b-46a6-a955-5f558e241e51 reason=route-missing routeAgeMs=-1 retryAttempts=0 path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 generation=1
+12-16 17:47:39 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=2，快照中已 ACK=1，待 ACK 目标=1，待 ACK 目标中已验证路径路由=0，待 ACK 目标中可用发送端点=0，待路径验证目标（无可用发送端点）=1，消息 d2dc6356-a45b-46a6-a955-5f558e241e51
+12-16 17:47:39 | CHAT | ℹ️ 固定目标当前均离线，保留逐设备待送达记录: d2dc6356-a45b-46a6-a955-5f558e241e51
+12-16 17:47:39 | CHAT | LAN SQLite Outbox 补发批次 1，处理 1 条，待确认账本变化 1->1
+12-16 17:47:39 | CHAT | P2P discovery event=DISCOVERY_BROADCAST_ATTEMPTED discoveryTraceId=12bedede-6df4-4347-8a51-2cf4396df4a0 message=d2dc6356-a45b-46a6-a955-5f558e241e51 reason=route-missing path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 generation=1 broadcastCount=1 secondaryPathCount=0
+12-16 17:47:39 | CHAT | P2P peer.hello TX challenge=12bedede-6df4-4347-8a51-2cf4396df4a0 mode=message-discovery reason=route-missing routeAgeMs=-1 retryAttempts=0 path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 generation=1 broadcastCount=1 secondaryPathCount=0
+12-16 17:47:39 | CHAT | P2P discovery event=PEER_ROUTE_VERIFIED discoveryTraceId=12bedede-6df4-4347-8a51-2cf4396df4a0 peer=ZTE_A2023BH_6523 path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 generation=1
+12-16 17:47:39 | CHAT | P2P peer route verified challenge=12bedede-6df4-4347-8a51-2cf4396df4a0 peer=ZTE_A2023BH_6523 endpoint=192.168.1.80:8888 path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 generation=1 compatibilityMarker=committed
+12-16 17:47:39 | CHAT | P2P discovery event=PEER_ROUTE_VERIFIED discoveryTraceId=12bedede-6df4-4347-8a51-2cf4396df4a0 peer=rescue2-843e809e20c544aa82c9b6315fe13743 path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 generation=1
+12-16 17:47:40 | CHAT | P2P peer route verified challenge=12bedede-6df4-4347-8a51-2cf4396df4a0 peer=rescue2-843e809e20c544aa82c9b6315fe13743 endpoint=192.168.1.178:8889 path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 generation=1 compatibilityMarker=committed
+12-16 17:47:40 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 1/2，保留已验证路由并触发有界路由刷新，消息 d2dc6356-a45b-46a6-a955-5f558e241e51
+12-16 17:47:40 | CHAT | P2P peer.hello RX peer=rescue2-843e809e20c544aa82c9b6315fe13743 source=192.168.1.178:8889 path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255
+12-16 17:47:40 | CHAT | P2P peer.ack TX peer=rescue2-843e809e20c544aa82c9b6315fe13743 target=192.168.1.178:8889 ingressRole=UNICAST replyPath=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255
+12-16 17:47:40 | CHAT | P2P discovery event=PEER_ROUTE_VERIFIED discoveryTraceId=12bedede-6df4-4347-8a51-2cf4396df4a0 peer=server2-daebab5bb08943e29be8b06c276b882b path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 generation=1
+12-16 17:47:40 | CHAT | P2P peer route verified challenge=12bedede-6df4-4347-8a51-2cf4396df4a0 peer=server2-daebab5bb08943e29be8b06c276b882b endpoint=192.168.1.178:8887 path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 generation=1 compatibilityMarker=committed
+12-16 17:47:40 | CHAT | P2P peer.hello RX peer=server2-daebab5bb08943e29be8b06c276b882b source=192.168.1.178:8887 path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255
+12-16 17:47:40 | CHAT | P2P peer.ack TX peer=server2-daebab5bb08943e29be8b06c276b882b target=192.168.1.178:8887 ingressRole=UNICAST replyPath=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255
+12-16 17:47:42 | CHAT | P2P discovery event=PEER_BACKOFF_RECORDED discoveryTraceId=12bedede-6df4-4347-8a51-2cf4396df4a0 message=d2dc6356-a45b-46a6-a955-5f558e241e51 peer=Redmi_4X_17cc consecutiveMisses=2 nextAllowedDelayMs=300000 reason=route_missing
+12-16 17:47:42 | CHAT | P2P discovery event=DISCOVERY_WINDOW_CLOSED discoveryTraceId=12bedede-6df4-4347-8a51-2cf4396df4a0 message=d2dc6356-a45b-46a6-a955-5f558e241e51 pendingTargets=1 missingRoutes=1
+12-16 17:48:10 | REPORT | 准备上报. 网络:WIFI | SSID:JRDPTSYXM-5G | IP:192.168.1.138 | 电量:77%
+12-16 17:48:13 | WIFI | 📡 扫描完成: 0 个热点（可能后台限制或附近无热点）
+12-16 17:48:13 | REPORT | ✅ 上报成功 lat=39.00066 lng=115.95194 acc=39m age=529s src=gps (耗时 412ms)
+12-16 17:48:19 | LIFECYCLE | event=SERVICE_START pid=31984 processSession=94aa2adc-9c00-40be-9ada-c89979573abf processStartWallMs=1797413955886 serviceInstance=21d31910-b4fd-4591-9acf-e120b984e7ef serviceCreateElapsedMs=97547554 startId=10 flags=0 action=ACTION_ALARM_TRIGGER
+12-16 17:48:19 | WAKE_SOURCE | 🚩 当前服务启动源: ALARM_REPORT
+12-16 17:48:19 | SERVICE | 📥 onStartCommand action=ACTION_ALARM_TRIGGER
+12-16 17:48:19 | ALARM | ⏰ 定时上报闹钟被唤醒 (偏差 136037ms)
+12-16 17:48:19 | REPORT | 准备上报. 网络:WIFI | SSID:JRDPTSYXM-5G | IP:192.168.1.138 | 电量:77%
+12-16 17:48:22 | WIFI | 📡 扫描: 6 个热点
+12-16 17:48:22 | WIFI | 📡 扫描完成: 6 个热点
+12-16 17:48:23 | SERVICE | 🔧 图标状态: 隐藏
+12-16 17:48:23 | REPORT | ✅ 上报成功 lat=39.00066 lng=115.95194 acc=39m age=539s src=gps (耗时 924ms)
+12-16 17:49:12 | LIFECYCLE | event=SERVICE_START pid=31984 processSession=94aa2adc-9c00-40be-9ada-c89979573abf processStartWallMs=1797413955886 serviceInstance=21d31910-b4fd-4591-9acf-e120b984e7ef serviceCreateElapsedMs=97547554 startId=11 flags=0 action=ACTION_SEND_UDP_CHAT
+12-16 17:49:12 | WAKE_SOURCE | 🚩 当前服务启动源: BUSINESS_ACTION:ACTION_SEND_UDP_CHAT
+12-16 17:49:12 | SERVICE | 📥 onStartCommand action=ACTION_SEND_UDP_CHAT
+12-16 17:49:12 | CHAT | LAN recipient snapshot frozen source=sqlite_known_plus_runtime_verified runtimeVerifiedCandidates=3 fixedTargets=4 targetPeerSuffixes=X_17cc,H_6523,e13743,6b882b message=7d9b69da-328c-4d65-aac6-063ef85831d1
+12-16 17:49:12 | CHAT | ⏱️ P2P 持久化排队耗时 0ms，落账耗时 6ms，即时发送排队耗时 1ms，开始发送 7d9b69da-328c-4d65-aac6-063ef85831d1
+12-16 17:49:12 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=4，快照中已 ACK=0，待 ACK 目标=4，待 ACK 目标中已验证路径路由=3，待 ACK 目标中可用发送端点=3，待路径验证目标（无可用发送端点）=1，消息 7d9b69da-328c-4d65-aac6-063ef85831d1
+12-16 17:49:12 | CHAT | P2P chat.ack RX message=7d9b69da-328c-4d65-aac6-063ef85831d1 peer=ZTE_A2023BH_6523 source=192.168.1.80:8888 path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 listenerGeneration=1 resourceLeaseId=1 receiptCaptured=true
+12-16 17:49:12 | CHAT | P2P chat.ack persisted message=7d9b69da-328c-4d65-aac6-063ef85831d1 peer=ZTE_A2023BH_6523 receiptAdmitted=true routeMatch=true persistedEndpointMatch=false discoveryPending=false path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 listenerGeneration=1 resourceLeaseId=1 queueMs=4 persistMs=2
+12-16 17:49:13 | CHAT | P2P chat.ack RX message=7d9b69da-328c-4d65-aac6-063ef85831d1 peer=rescue2-843e809e20c544aa82c9b6315fe13743 source=192.168.1.178:8889 path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 listenerGeneration=1 resourceLeaseId=1 receiptCaptured=true
+12-16 17:49:13 | CHAT | P2P chat.ack persisted message=7d9b69da-328c-4d65-aac6-063ef85831d1 peer=rescue2-843e809e20c544aa82c9b6315fe13743 receiptAdmitted=true routeMatch=true persistedEndpointMatch=false discoveryPending=false path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 listenerGeneration=1 resourceLeaseId=1 queueMs=3 persistMs=2
+12-16 17:49:13 | CHAT | ⚠️ P2P 消息仍待确认并保留本地队列: 2/4，保留已验证路由并触发有界路由刷新，消息 7d9b69da-328c-4d65-aac6-063ef85831d1
+12-16 17:49:13 | CHAT | P2P chat.ack RX message=7d9b69da-328c-4d65-aac6-063ef85831d1 peer=server2-daebab5bb08943e29be8b06c276b882b source=192.168.1.178:8887 path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 listenerGeneration=1 resourceLeaseId=1 receiptCaptured=true
+12-16 17:49:13 | CHAT | P2P chat.ack persisted message=7d9b69da-328c-4d65-aac6-063ef85831d1 peer=server2-daebab5bb08943e29be8b06c276b882b receiptAdmitted=true routeMatch=true persistedEndpointMatch=false discoveryPending=false path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 listenerGeneration=1 resourceLeaseId=1 queueMs=3 persistMs=2
+12-16 17:49:25 | CHAT | P2P peer.hello RX peer=Redmi_4X_17cc source=192.168.1.118:8888 path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255
+12-16 17:49:25 | CHAT | P2P peer.ack TX peer=Redmi_4X_17cc target=192.168.1.118:8888 ingressRole=UNICAST replyPath=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255
+12-16 17:49:25 | CHAT | P2P peer.hello TX challenge=d05f6245-8c6e-4e19-b6e0-d683359b2be8 status=sent attempted=1 sent=1 mode=directed expectedPeer=Redmi_4X_17cc broadcast=192.168.1.118 ports=1 path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 generation=1
+12-16 17:49:25 | CHAT | P2P discovery event=PEER_ROUTE_VERIFIED discoveryTraceId=d05f6245-8c6e-4e19-b6e0-d683359b2be8 peer=Redmi_4X_17cc path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 generation=1
+12-16 17:49:25 | CHAT | P2P peer route verified challenge=d05f6245-8c6e-4e19-b6e0-d683359b2be8 peer=Redmi_4X_17cc endpoint=192.168.1.118:8888 path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 generation=1 compatibilityMarker=committed
+12-16 17:49:26 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=2，快照中已 ACK=1，待 ACK 目标=1，待 ACK 目标中已验证路径路由=1，待 ACK 目标中可用发送端点=1，待路径验证目标（无可用发送端点）=0，消息 d2dc6356-a45b-46a6-a955-5f558e241e51
+12-16 17:49:26 | CHAT | ⏱️ P2P UDP 开始发送，固定目标快照=4，快照中已 ACK=3，待 ACK 目标=1，待 ACK 目标中已验证路径路由=1，待 ACK 目标中可用发送端点=1，待路径验证目标（无可用发送端点）=0，消息 7d9b69da-328c-4d65-aac6-063ef85831d1
+12-16 17:49:26 | CHAT | LAN SQLite Outbox 补发批次 1，处理 2 条，待确认账本变化 2->2
+12-16 17:49:26 | CHAT | P2P chat.ack RX message=d2dc6356-a45b-46a6-a955-5f558e241e51 peer=Redmi_4X_17cc source=192.168.1.118:8888 path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 listenerGeneration=1 resourceLeaseId=1 receiptCaptured=true
+12-16 17:49:26 | CHAT | P2P chat.ack persisted message=d2dc6356-a45b-46a6-a955-5f558e241e51 peer=Redmi_4X_17cc receiptAdmitted=true routeMatch=true persistedEndpointMatch=false discoveryPending=false path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 listenerGeneration=1 resourceLeaseId=1 queueMs=4 persistMs=2
+12-16 17:49:26 | CHAT | P2P 最终 ACK 已落账；兼容队列清理已异步排队 message=d2dc6356-a45b-46a6-a955-5f558e241e51 peer=Redmi_4X_17cc
+12-16 17:49:26 | CHAT | P2P chat.ack RX message=7d9b69da-328c-4d65-aac6-063ef85831d1 peer=Redmi_4X_17cc source=192.168.1.118:8888 path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 listenerGeneration=1 resourceLeaseId=1 receiptCaptured=true
+12-16 17:49:26 | CHAT | P2P chat.ack persisted message=7d9b69da-328c-4d65-aac6-063ef85831d1 peer=Redmi_4X_17cc receiptAdmitted=true routeMatch=true persistedEndpointMatch=false discoveryPending=false path=ANDROID_NETWORK|115|wlan0|192.168.1.138/24|192.168.1.255 listenerGeneration=1 resourceLeaseId=1 queueMs=3 persistMs=1
+12-16 17:49:26 | CHAT | P2P 最终 ACK 已落账；兼容队列清理已异步排队 message=7d9b69da-328c-4d65-aac6-063ef85831d1 peer=Redmi_4X_17cc
+12-16 17:49:26 | CHAT | ✅ P2P 固定目标全部持久化 ACK: 2/2，消息 d2dc6356-a45b-46a6-a955-5f558e241e51
+12-16 17:49:26 | CHAT | ✅ P2P 固定目标全部持久化 ACK: 4/4，消息 7d9b69da-328c-4d65-aac6-063ef85831d1
+12-16 17:52:11 | REPORT | 准备上报. 网络:WIFI | SSID:JRDPTSYXM-5G | IP:192.168.1.138 | 电量:77%
+12-16 17:52:14 | REPORT | ⚠️ 主动刷新定位超时 (耗时 3021ms, 旧值 767s 前)，将使用旧值/空值上报
+12-16 17:52:15 | WIFI | 📡 扫描: 15 个热点
+12-16 17:52:15 | WIFI | 📡 扫描完成: 15 个热点
+12-16 17:52:15 | REPORT | ✅ 上报成功 lat=39.00066 lng=115.95194 acc=39m age=771s src=gps (耗时 61ms)

@@ -1,0 +1,70 @@
+2026-12-16 17:44:14,254 INFO [MainThread] rescue2_startup build_dirty=unavailable build_identity_status=unavailable build_time_gmt8=unavailable build_version=20261126-1445 component=RS config_fingerprint=60db7a64be8b187f environment=Windows git_commit=unavailable local_ip=192.168.1.178 log_path=C:\Users\Administrator\Desktop ebackmyphone3-main ebackmyphone3-test-lan-p2p-log3776-recovery-20261215 escue2_runtime.log pid=7808 protocol_version=2 runtime_instance_id=a03772ca2d6040b58246e299fcacc9b6
+2026-12-16 17:44:14,364 INFO [Thread-1 (start_log_receiver)] http_log_receiver_started advertised_ip=192.168.1.178 bind=0.0.0.0 build_identity_status=unavailable build_version=20261126-1445 port=9090
+2026-12-16 17:44:15,048 INFO [Thread-2 (udp_listener)] chat_recovery_worker_started schema_ready=True
+2026-12-16 17:44:15,048 INFO [Thread-2 (udp_listener)] udp_listener_bound bind=0.0.0.0 port=8889 socket_fd=952
+2026-12-16 17:44:15,424 INFO [Thread-2 (udp_listener)] udp_listener_started beacon_sent=3 bind=0.0.0.0 local_ips=172.20.112.1,192.168.1.178 port=8889 subnet_broadcasts=255.255.255.255
+2026-12-16 17:44:32,624 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=390 packet_type=peer.hello source_ip=172.20.112.1 source_port=8887
+2026-12-16 17:44:32,624 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=server2-daebab5bb08943e29be8b06c276b882b source_ip=172.20.112.1 source_port=8887
+2026-12-16 17:44:32,724 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=server2-daebab5bb08943e29be8b06c276b882b source_ip=172.20.112.1 source_port=8887
+2026-12-16 17:44:32,948 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=312 packet_type=peer.ack source_ip=172.20.112.1 source_port=8887
+2026-12-16 17:44:33,073 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=server2-daebab5bb08943e29be8b06c276b882b source_ip=172.20.112.1 source_port=8887 verified=True
+2026-12-16 17:44:33,073 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=172.20.112.1 endpoint_port=8887 peer_id=server2-daebab5bb08943e29be8b06c276b882b recovery_event=True
+2026-12-16 17:44:33,073 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=server2-daebab5bb08943e29be8b06c276b882b pending_count=0 recovery_event=True
+2026-12-16 17:44:33,073 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=server2-daebab5bb08943e29be8b06c276b882b
+2026-12-16 17:46:23,841 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.80 source_port=8888
+2026-12-16 17:46:23,841 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_6523 source_ip=192.168.1.80 source_port=8888
+2026-12-16 17:46:24,015 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_6523 source_ip=192.168.1.80 source_port=8888
+2026-12-16 17:46:24,231 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.80 source_port=8888
+2026-12-16 17:46:24,324 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_6523 source_ip=192.168.1.80 source_port=8888 verified=True
+2026-12-16 17:46:24,324 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.80 endpoint_port=8888 peer_id=ZTE_A2023BH_6523 recovery_event=True
+2026-12-16 17:46:24,433 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_6523 pending_count=0 recovery_event=True
+2026-12-16 17:46:24,433 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_6523
+2026-12-16 17:47:02,178 INFO [MainThread] lan_scan_started local_ip_count=2 local_ips=172.20.112.1,192.168.1.178 network_count=2 scan_id=b24aad25719a
+2026-12-16 17:47:02,329 INFO [MainThread] lan_probe_batch_complete candidate_count=220 failed_count=0 scan_id=b24aad25719a sent_count=220 target_port=8888
+2026-12-16 17:47:15,344 INFO [MainThread] lan_scan_completed device_ids=Redmi_4X_17cc,ZTE_A2023BH_6523 discovered_count=2 duration_ms=13149 scan_id=b24aad25719a
+2026-12-16 17:47:43,621 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=372 packet_type=peer.hello source_ip=192.168.1.138 source_port=8888
+2026-12-16 17:47:43,621 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=Redmi_Note_8_06db source_ip=192.168.1.138 source_port=8888
+2026-12-16 17:47:43,683 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=Redmi_Note_8_06db source_ip=192.168.1.138 source_port=8888
+2026-12-16 17:47:43,803 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=261 packet_type=peer.ack source_ip=192.168.1.138 source_port=8888
+2026-12-16 17:47:44,030 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=Redmi_Note_8_06db source_ip=192.168.1.138 source_port=8888 verified=True
+2026-12-16 17:47:44,030 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.138 endpoint_port=8888 peer_id=Redmi_Note_8_06db recovery_event=True
+2026-12-16 17:47:44,045 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=Redmi_Note_8_06db pending_count=0 recovery_event=True
+2026-12-16 17:47:44,045 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=Redmi_Note_8_06db
+2026-12-16 17:48:14,026 INFO [MainThread] lan_scan_started local_ip_count=2 local_ips=172.20.112.1,192.168.1.178 network_count=2 scan_id=64aaf42d0cb4
+2026-12-16 17:48:14,114 INFO [MainThread] lan_probe_batch_complete candidate_count=188 failed_count=0 scan_id=64aaf42d0cb4 sent_count=188 target_port=8888
+2026-12-16 17:48:27,151 INFO [MainThread] lan_scan_completed device_ids=Redmi_4X_17cc,ZTE_A2023BH_6523,Redmi_Note_8_06db discovered_count=3 duration_ms=13125 scan_id=64aaf42d0cb4
+2026-12-16 17:49:00,220 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.80 source_port=8888
+2026-12-16 17:49:00,220 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_6523 source_ip=192.168.1.80 source_port=8888
+2026-12-16 17:49:00,376 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_6523 source_ip=192.168.1.80 source_port=8888
+2026-12-16 17:49:00,485 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.80 source_port=8888
+2026-12-16 17:49:00,636 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=350 packet_type=chat.message source_ip=192.168.1.80 source_port=8888
+2026-12-16 17:49:00,636 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_6523 source_ip=192.168.1.80 source_port=8888 verified=True
+2026-12-16 17:49:00,636 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.80 endpoint_port=8888 peer_id=ZTE_A2023BH_6523 recovery_event=True
+2026-12-16 17:49:00,636 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_6523 pending_count=0 recovery_event=True
+2026-12-16 17:49:00,636 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_6523
+2026-12-16 17:49:00,898 INFO [lan-p2p-rescue2-message] chat_message_persisted is_new=True message_id=3645b3c8-9b8d-48bf-ae8b-9889f007851d peer_id=ZTE_A2023BH_6523 source_ip=192.168.1.80 source_port=8888
+2026-12-16 17:49:00,976 INFO [lan-p2p-rescue2-message] chat_ack_sent bytes=350 message_id=3645b3c8-9b8d-48bf-ae8b-9889f007851d peer_id=ZTE_A2023BH_6523 source_ip=192.168.1.80 source_port=8888
+2026-12-16 17:49:16,551 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=351 packet_type=chat.message source_ip=192.168.1.138 source_port=8888
+2026-12-16 17:49:16,640 INFO [lan-p2p-rescue2-message] chat_message_persisted is_new=True message_id=7d9b69da-328c-4d65-aac6-063ef85831d1 peer_id=Redmi_Note_8_06db source_ip=192.168.1.138 source_port=8888
+2026-12-16 17:49:16,731 INFO [lan-p2p-rescue2-message] chat_ack_sent bytes=351 message_id=7d9b69da-328c-4d65-aac6-063ef85831d1 peer_id=Redmi_Note_8_06db source_ip=192.168.1.138 source_port=8888
+2026-12-16 17:49:29,301 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=368 packet_type=peer.hello source_ip=192.168.1.118 source_port=8888
+2026-12-16 17:49:29,301 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=Redmi_4X_17cc source_ip=192.168.1.118 source_port=8888
+2026-12-16 17:49:29,403 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=Redmi_4X_17cc source_ip=192.168.1.118 source_port=8888
+2026-12-16 17:49:29,558 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=257 packet_type=peer.ack source_ip=192.168.1.118 source_port=8888
+2026-12-16 17:49:29,685 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=Redmi_4X_17cc source_ip=192.168.1.118 source_port=8888 verified=True
+2026-12-16 17:49:29,685 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.118 endpoint_port=8888 peer_id=Redmi_4X_17cc recovery_event=True
+2026-12-16 17:49:29,781 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=Redmi_4X_17cc pending_count=0 recovery_event=True
+2026-12-16 17:49:29,781 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=Redmi_4X_17cc
+2026-12-16 17:49:58,037 INFO [MainThread] udp_tx_start attempts=1 broadcast=False command_type=FIND_ME_UPLOAD_LOG port=8888 target=192.168.1.118
+2026-12-16 17:49:58,037 INFO [MainThread] udp_tx_complete attempts=1 command_type=FIND_ME_UPLOAD_LOG port=8888 sent=1 target=192.168.1.118
+2026-12-16 17:49:58,146 INFO [MainThread] udp_tx_start attempts=1 broadcast=False command_type=FIND_ME_UPLOAD_LOG port=8888 target=192.168.1.80
+2026-12-16 17:49:58,146 INFO [MainThread] udp_tx_complete attempts=1 command_type=FIND_ME_UPLOAD_LOG port=8888 sent=1 target=192.168.1.80
+2026-12-16 17:49:58,255 INFO [MainThread] udp_tx_start attempts=1 broadcast=False command_type=FIND_ME_UPLOAD_LOG port=8888 target=192.168.1.138
+2026-12-16 17:49:58,258 INFO [MainThread] udp_tx_complete attempts=1 command_type=FIND_ME_UPLOAD_LOG port=8888 sent=1 target=192.168.1.138
+2026-12-16 17:51:40,967 INFO [MainThread] udp_tx_start attempts=1 broadcast=False command_type=FIND_ME_UPLOAD_LOG port=8888 target=192.168.1.138
+2026-12-16 17:51:40,967 INFO [MainThread] udp_tx_complete attempts=1 command_type=FIND_ME_UPLOAD_LOG port=8888 sent=1 target=192.168.1.138
+2026-12-16 17:52:15,226 INFO [MainThread] lan_scan_started local_ip_count=2 local_ips=172.20.112.1,192.168.1.178 network_count=2 scan_id=54280c6b37b2
+2026-12-16 17:52:15,334 INFO [MainThread] lan_probe_batch_complete candidate_count=187 failed_count=0 scan_id=54280c6b37b2 sent_count=187 target_port=8888
+2026-12-16 17:52:28,352 INFO [MainThread] lan_scan_completed device_ids=Redmi_4X_17cc,ZTE_A2023BH_6523,Redmi_Note_8_06db discovered_count=3 duration_ms=13125 scan_id=54280c6b37b2
+2026-12-16 17:52:32,865 INFO [MainThread] udp_tx_start attempts=1 broadcast=False command_type=FIND_ME_UPLOAD_LOG port=8888 target=192.168.1.138
+2026-12-16 17:52:32,865 INFO [MainThread] udp_tx_complete attempts=1 command_type=FIND_ME_UPLOAD_LOG port=8888 sent=1 target=192.168.1.138
