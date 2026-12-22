@@ -1,0 +1,991 @@
+2026-12-22 17:30:48,499 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=660 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:30:48,499 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=660 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:30:51,475 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:31:06,192 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:31:06,192 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_7ed8 source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:31:06,260 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_7ed8 source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:31:06,584 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:31:06,663 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_7ed8 source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 17:31:06,663 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_7ed8 recovery_event=True
+2026-12-22 17:31:06,663 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_7ed8 pending_count=0 recovery_event=True
+2026-12-22 17:31:06,678 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_7ed8
+2026-12-22 17:31:08,784 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:31:08,784 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=660 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:31:08,784 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=660 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:31:10,475 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=660 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:31:10,475 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=660 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:31:12,853 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:31:14,919 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=660 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:31:14,919 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=660 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:31:16,716 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:31:25,419 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=660 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:31:25,419 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=660 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:31:27,959 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:31:36,920 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:31:36,920 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_7ed8 source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:31:36,998 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_7ed8 source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:31:37,108 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:31:37,215 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_7ed8 source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 17:31:37,215 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_7ed8 recovery_event=True
+2026-12-22 17:31:37,215 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_7ed8 pending_count=0 recovery_event=True
+2026-12-22 17:31:37,215 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_7ed8
+2026-12-22 17:31:46,476 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=660 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:31:46,492 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=660 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:31:49,638 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:32:07,537 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:32:07,553 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_7ed8 source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:32:07,644 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_7ed8 source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:32:07,869 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:32:07,963 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_7ed8 source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 17:32:07,981 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_7ed8 recovery_event=True
+2026-12-22 17:32:07,981 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_7ed8 pending_count=0 recovery_event=True
+2026-12-22 17:32:07,981 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_7ed8
+2026-12-22 17:32:35,805 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=413 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:32:35,805 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:32:35,883 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:32:35,996 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:32:36,105 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 17:32:36,105 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 17:32:36,120 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 17:32:36,120 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 17:32:37,850 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=413 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:32:37,850 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:32:37,933 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:32:38,192 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:32:38,271 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 17:32:38,271 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 17:32:38,287 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 17:32:38,287 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 17:32:40,810 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=413 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:32:40,810 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:32:40,888 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:32:41,060 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:32:41,123 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 17:32:41,123 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 17:32:41,123 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 17:32:41,138 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 17:36:39,320 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:36:39,322 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:36:39,385 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:36:39,526 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:36:39,616 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 17:36:39,616 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 17:36:39,636 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 17:36:39,636 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 17:36:39,810 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=349 packet_type=chat.message source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:36:39,913 INFO [lan-p2p-rescue2-message] chat_message_persisted is_new=True message_id=f16f8d4b-54f5-4996-aeeb-8d7cac3d1132 peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:36:40,020 INFO [lan-p2p-rescue2-message] chat_ack_sent bytes=350 message_id=f16f8d4b-54f5-4996-aeeb-8d7cac3d1132 peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:37:03,275 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=372 packet_type=peer.hello source_ip=192.168.1.48 source_port=8888
+2026-12-22 17:37:03,275 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=Redmi_Note_8_3225 source_ip=192.168.1.48 source_port=8888
+2026-12-22 17:37:03,353 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=Redmi_Note_8_3225 source_ip=192.168.1.48 source_port=8888
+2026-12-22 17:37:03,493 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=261 packet_type=peer.ack source_ip=192.168.1.48 source_port=8888
+2026-12-22 17:37:03,571 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=Redmi_Note_8_3225 source_ip=192.168.1.48 source_port=8888 verified=True
+2026-12-22 17:37:03,587 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.48 endpoint_port=8888 peer_id=Redmi_Note_8_3225 recovery_event=True
+2026-12-22 17:37:03,587 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=Redmi_Note_8_3225 pending_count=0 recovery_event=True
+2026-12-22 17:37:03,587 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=Redmi_Note_8_3225
+2026-12-22 17:37:03,743 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=352 packet_type=chat.message source_ip=192.168.1.48 source_port=8888
+2026-12-22 17:37:03,821 INFO [lan-p2p-rescue2-message] chat_message_persisted is_new=True message_id=61060a9e-d53d-471d-b55d-ac99952ea781 peer_id=Redmi_Note_8_3225 source_ip=192.168.1.48 source_port=8888
+2026-12-22 17:37:03,905 INFO [lan-p2p-rescue2-message] chat_ack_sent bytes=351 message_id=61060a9e-d53d-471d-b55d-ac99952ea781 peer_id=Redmi_Note_8_3225 source_ip=192.168.1.48 source_port=8888
+2026-12-22 17:37:26,052 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=357 packet_type=chat.message source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:37:26,126 INFO [lan-p2p-rescue2-message] chat_message_persisted is_new=True message_id=f70c13e5-6d0a-4b18-905c-f9e2e50c4079 peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:37:26,204 INFO [lan-p2p-rescue2-message] chat_ack_sent bytes=350 message_id=f70c13e5-6d0a-4b18-905c-f9e2e50c4079 peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:37:39,723 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:37:39,739 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:37:39,809 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:37:39,913 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:37:39,999 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 17:37:39,999 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 17:37:40,015 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 17:37:40,015 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 17:37:53,513 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=390 packet_type=peer.hello source_ip=172.20.112.1 source_port=8887
+2026-12-22 17:37:53,513 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=server2-b49784c183c247328f325b8130e44b2a source_ip=172.20.112.1 source_port=8887
+2026-12-22 17:37:53,617 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=server2-b49784c183c247328f325b8130e44b2a source_ip=172.20.112.1 source_port=8887
+2026-12-22 17:37:53,899 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=312 packet_type=peer.ack source_ip=172.20.112.1 source_port=8887
+2026-12-22 17:37:53,961 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=server2-b49784c183c247328f325b8130e44b2a source_ip=172.20.112.1 source_port=8887 verified=True
+2026-12-22 17:37:53,961 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=172.20.112.1 endpoint_port=8887 peer_id=server2-b49784c183c247328f325b8130e44b2a recovery_event=True
+2026-12-22 17:37:53,961 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=server2-b49784c183c247328f325b8130e44b2a pending_count=0 recovery_event=True
+2026-12-22 17:37:53,961 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=server2-b49784c183c247328f325b8130e44b2a
+2026-12-22 17:38:03,446 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=354 packet_type=chat.message source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:38:03,509 INFO [lan-p2p-rescue2-message] chat_message_persisted is_new=True message_id=fd7abd19-b8ce-42a0-939f-426dd6315960 peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:38:03,571 INFO [lan-p2p-rescue2-message] chat_ack_sent bytes=350 message_id=fd7abd19-b8ce-42a0-939f-426dd6315960 peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:38:13,731 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:38:13,731 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:38:13,824 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:38:14,086 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:38:14,159 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 17:38:14,174 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 17:38:14,284 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 17:38:14,284 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 17:38:22,850 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=368 packet_type=peer.hello source_ip=192.168.1.90 source_port=8888
+2026-12-22 17:38:22,850 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=Redmi_4X_17cc source_ip=192.168.1.90 source_port=8888
+2026-12-22 17:38:22,930 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=Redmi_4X_17cc source_ip=192.168.1.90 source_port=8888
+2026-12-22 17:38:23,165 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=257 packet_type=peer.ack source_ip=192.168.1.90 source_port=8888
+2026-12-22 17:38:23,272 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=Redmi_4X_17cc source_ip=192.168.1.90 source_port=8888 verified=True
+2026-12-22 17:38:23,274 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.90 endpoint_port=8888 peer_id=Redmi_4X_17cc recovery_event=True
+2026-12-22 17:38:23,274 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=Redmi_4X_17cc pending_count=0 recovery_event=True
+2026-12-22 17:38:23,274 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=Redmi_4X_17cc
+2026-12-22 17:38:23,498 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=348 packet_type=chat.message source_ip=192.168.1.90 source_port=8888
+2026-12-22 17:38:23,644 INFO [lan-p2p-rescue2-message] chat_message_persisted is_new=True message_id=8be3a7d4-6acb-4b3c-ac30-6fbc6a142443 peer_id=Redmi_4X_17cc source_ip=192.168.1.90 source_port=8888
+2026-12-22 17:38:23,715 INFO [lan-p2p-rescue2-message] chat_ack_sent bytes=347 message_id=8be3a7d4-6acb-4b3c-ac30-6fbc6a142443 peer_id=Redmi_4X_17cc source_ip=192.168.1.90 source_port=8888
+2026-12-22 17:38:55,175 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=357 packet_type=chat.message source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:38:55,253 INFO [lan-p2p-rescue2-message] chat_message_persisted is_new=True message_id=9f81ec27-4192-4e6c-b985-9d18bc479333 peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:38:55,313 INFO [lan-p2p-rescue2-message] chat_ack_sent bytes=350 message_id=9f81ec27-4192-4e6c-b985-9d18bc479333 peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:38:57,040 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:38:57,040 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:38:57,139 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:38:57,222 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:38:57,379 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 17:38:57,379 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 17:38:57,379 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 17:38:57,496 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 17:39:10,411 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=895 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:10,442 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=895 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:10,442 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=895 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:10,442 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=895 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:10,442 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=895 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:10,442 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=895 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:10,442 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=895 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:10,442 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=895 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:11,243 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=895 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:11,258 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=895 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:11,292 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:11,292 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:11,292 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:11,292 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:11,292 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:11,292 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:11,629 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:11,629 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:11,645 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:11,645 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:11,645 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:12,067 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:12,067 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:12,067 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:12,067 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:12,067 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:12,067 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:12,067 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:12,083 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:12,836 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:12,836 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:12,836 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:12,836 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:12,836 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:12,836 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:12,836 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:12,852 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:13,211 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:13,354 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:13,496 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:13,606 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:16,203 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:26,786 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:30,942 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=368 packet_type=peer.hello source_ip=192.168.1.90 source_port=8888
+2026-12-22 17:39:30,942 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=Redmi_4X_17cc source_ip=192.168.1.90 source_port=8888
+2026-12-22 17:39:31,033 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=Redmi_4X_17cc source_ip=192.168.1.90 source_port=8888
+2026-12-22 17:39:31,760 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=257 packet_type=peer.ack source_ip=192.168.1.90 source_port=8888
+2026-12-22 17:39:31,823 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=Redmi_4X_17cc source_ip=192.168.1.90 source_port=8888 verified=True
+2026-12-22 17:39:31,838 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.90 endpoint_port=8888 peer_id=Redmi_4X_17cc recovery_event=True
+2026-12-22 17:39:31,838 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=Redmi_4X_17cc pending_count=0 recovery_event=True
+2026-12-22 17:39:31,838 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=Redmi_4X_17cc
+2026-12-22 17:39:36,889 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:36,890 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:36,973 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:37,166 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:39:37,246 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 17:39:37,251 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 17:39:37,256 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 17:39:37,258 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 17:39:47,847 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:40:18,559 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:40:18,559 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:40:18,639 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:40:18,849 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:40:18,929 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 17:40:18,929 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 17:40:18,939 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 17:40:18,939 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 17:40:36,681 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:41:42,818 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:43:33,838 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:43:33,838 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:43:33,943 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:43:34,035 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:43:34,231 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 17:43:34,246 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 17:43:34,246 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 17:43:34,246 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 17:43:35,974 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:44:51,877 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:44:51,877 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:44:51,940 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:44:52,143 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:44:52,331 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 17:44:52,331 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 17:44:52,331 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 17:44:52,331 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 17:44:53,063 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:46:06,343 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:46:06,426 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:46:06,426 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:46:06,703 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:46:06,904 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:46:06,987 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 17:46:06,987 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 17:46:07,003 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 17:46:07,003 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 17:46:08,056 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:46:27,944 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:46:52,767 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:46:52,813 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:46:52,813 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:46:52,898 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:46:52,981 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:46:53,225 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 17:46:53,225 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 17:46:53,337 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 17:46:53,337 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 17:47:35,174 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:47:35,206 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:47:35,206 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:47:35,452 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:47:35,648 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:47:35,724 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 17:47:35,734 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 17:47:35,734 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 17:47:35,734 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 17:48:56,582 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:52:44,569 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=372 packet_type=peer.hello source_ip=192.168.1.48 source_port=8888
+2026-12-22 17:52:44,569 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=Redmi_Note_8_3225 source_ip=192.168.1.48 source_port=8888
+2026-12-22 17:52:44,647 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=Redmi_Note_8_3225 source_ip=192.168.1.48 source_port=8888
+2026-12-22 17:52:44,788 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=261 packet_type=peer.ack source_ip=192.168.1.48 source_port=8888
+2026-12-22 17:52:45,082 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=Redmi_Note_8_3225 source_ip=192.168.1.48 source_port=8888 verified=True
+2026-12-22 17:52:45,082 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.48 endpoint_port=8888 peer_id=Redmi_Note_8_3225 recovery_event=True
+2026-12-22 17:52:45,097 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=Redmi_Note_8_3225 pending_count=0 recovery_event=True
+2026-12-22 17:52:45,200 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=Redmi_Note_8_3225
+2026-12-22 17:56:40,090 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:56:40,090 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:56:40,181 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:56:40,472 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:56:40,565 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 17:56:40,565 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 17:56:40,565 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 17:56:40,581 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 17:56:41,093 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:57:51,161 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:57:51,161 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:57:51,214 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:57:51,344 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 17:57:51,422 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 17:57:51,422 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 17:57:51,422 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 17:57:51,422 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 17:57:52,777 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:02:37,380 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:02:37,380 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:02:37,485 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:02:37,751 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:02:37,813 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:02:37,829 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:02:37,829 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:02:37,844 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:02:38,204 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:04:11,342 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:04:15,686 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:04:15,686 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:04:15,764 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:04:20,820 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:04:20,820 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=False
+2026-12-22 18:04:23,841 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:05:16,037 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:05:16,099 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:05:16,099 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:05:16,161 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:05:16,239 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:05:16,336 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:05:16,336 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:05:16,351 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:05:16,351 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:06:33,950 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:07:22,665 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:07:22,680 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:07:22,755 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:07:23,030 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:07:23,132 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:07:23,134 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:07:23,135 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:07:23,136 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:08:29,313 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:08:29,438 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:08:29,438 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:08:29,531 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:08:29,672 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:08:29,781 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:08:29,781 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:08:29,781 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:08:29,781 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:09:50,140 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=413 packet_type=peer.hello source_ip=192.168.1.246 source_port=8888
+2026-12-22 18:09:50,142 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.246 source_port=8888
+2026-12-22 18:09:50,209 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.246 source_port=8888
+2026-12-22 18:09:53,101 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=413 packet_type=peer.hello source_ip=192.168.1.246 source_port=8888
+2026-12-22 18:09:53,101 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.246 source_port=8888
+2026-12-22 18:09:53,163 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.246 source_port=8888
+2026-12-22 18:10:45,015 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.246 source_port=8888
+2026-12-22 18:10:45,015 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.246 source_port=8888
+2026-12-22 18:10:45,109 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.246 source_port=8888
+2026-12-22 18:10:46,471 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.246 source_port=8888
+2026-12-22 18:10:46,550 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.246 source_port=8888 verified=True
+2026-12-22 18:10:46,550 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.246 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:10:46,550 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:10:46,550 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:11:53,736 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.246 source_port=8888
+2026-12-22 18:11:53,736 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.246 source_port=8888
+2026-12-22 18:11:53,809 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.246 source_port=8888
+2026-12-22 18:11:54,096 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.246 source_port=8888
+2026-12-22 18:11:54,152 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.246 source_port=8888 verified=True
+2026-12-22 18:11:54,152 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.246 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:11:54,167 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:11:54,167 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:11:55,567 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.246 source_port=8888
+2026-12-22 18:12:46,976 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.246 source_port=8888
+2026-12-22 18:12:46,976 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.246 source_port=8888
+2026-12-22 18:12:47,047 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.246 source_port=8888
+2026-12-22 18:12:47,122 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.246 source_port=8888
+2026-12-22 18:12:47,184 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.246 source_port=8888 verified=True
+2026-12-22 18:12:47,190 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.246 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:12:47,190 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:12:47,190 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:12:47,800 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.246 source_port=8888
+2026-12-22 18:13:45,923 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.246 source_port=8888
+2026-12-22 18:13:45,970 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.246 source_port=8888
+2026-12-22 18:13:45,970 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.246 source_port=8888
+2026-12-22 18:13:46,059 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.246 source_port=8888
+2026-12-22 18:13:46,322 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.246 source_port=8888
+2026-12-22 18:13:46,384 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.246 source_port=8888 verified=True
+2026-12-22 18:13:46,384 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.246 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:13:46,384 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:13:46,399 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:13:47,214 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.246 source_port=8888
+2026-12-22 18:14:11,120 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.246 source_port=8888
+2026-12-22 18:14:19,653 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.246 source_port=8888
+2026-12-22 18:14:19,653 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.246 source_port=8888
+2026-12-22 18:14:19,734 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.246 source_port=8888
+2026-12-22 18:14:19,794 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.246 source_port=8888
+2026-12-22 18:14:19,872 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.246 source_port=8888 verified=True
+2026-12-22 18:14:19,872 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.246 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:14:19,872 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:14:19,872 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:14:39,681 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.246 source_port=8888
+2026-12-22 18:15:50,247 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.246 source_port=8888
+2026-12-22 18:15:50,278 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.246 source_port=8888
+2026-12-22 18:15:50,278 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.246 source_port=8888
+2026-12-22 18:15:50,356 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.246 source_port=8888
+2026-12-22 18:15:50,439 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.246 source_port=8888
+2026-12-22 18:15:50,498 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.246 source_port=8888 verified=True
+2026-12-22 18:15:50,498 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.246 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:15:50,513 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:15:50,513 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:16:34,826 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=413 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:16:34,826 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:16:34,910 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:16:35,498 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:16:35,560 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:16:35,576 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:16:35,576 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:16:35,576 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:16:36,782 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=413 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:16:36,782 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:16:36,826 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:16:37,017 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:16:37,086 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:16:37,101 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:16:37,101 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:16:37,101 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:16:39,751 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=413 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:16:39,751 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:16:39,813 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:17:35,687 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=351 packet_type=chat.message source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:17:35,762 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:17:35,762 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:17:35,792 INFO [lan-p2p-rescue2-message] chat_message_persisted is_new=True message_id=4e14fa45-1938-4c29-a41a-2ae47a9e1819 peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:17:35,905 INFO [lan-p2p-rescue2-message] chat_ack_sent bytes=350 message_id=4e14fa45-1938-4c29-a41a-2ae47a9e1819 peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:17:35,984 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:17:36,093 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:17:36,160 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:17:36,160 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:17:36,176 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:17:36,176 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:17:36,640 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:18:06,096 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=360 packet_type=chat.message source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:18:06,190 INFO [lan-p2p-rescue2-message] chat_message_persisted is_new=True message_id=efa7d896-917c-4552-adbf-3aea54dff084 peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:18:06,252 INFO [lan-p2p-rescue2-message] chat_ack_sent bytes=350 message_id=efa7d896-917c-4552-adbf-3aea54dff084 peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:18:28,197 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:18:28,199 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:18:28,273 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:18:28,536 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:18:28,598 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:18:28,601 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:18:28,604 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:18:28,605 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:18:54,279 INFO [MainThread] udp_tx_start attempts=1 broadcast=False command_type=FIND_ME_UPLOAD_LOG port=8888 target=192.168.1.163
+2026-12-22 18:18:54,279 INFO [MainThread] udp_tx_complete attempts=1 command_type=FIND_ME_UPLOAD_LOG port=8888 sent=1 target=192.168.1.163
+2026-12-22 18:19:29,735 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:19:29,747 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:19:29,838 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:19:29,915 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:19:29,977 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:19:29,993 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:19:29,993 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:19:29,993 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:19:30,816 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:20:32,579 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:20:34,415 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:20:34,458 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:20:34,459 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:20:35,282 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:20:35,843 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:20:36,432 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:20:36,479 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:20:36,479 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:20:36,479 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:20:36,479 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:20:49,043 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:21:09,294 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:21:49,593 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:21:49,613 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:21:49,613 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:21:49,683 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:21:49,783 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:21:49,875 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:21:49,890 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:21:49,890 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:21:49,890 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:22:29,965 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:22:29,965 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:22:30,074 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:22:30,214 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:22:30,292 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:22:30,292 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:22:30,308 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:22:30,309 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:23:10,205 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:23:10,315 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:23:10,315 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:23:10,390 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:23:10,587 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:23:10,665 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:23:10,665 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:23:10,675 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:23:10,675 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:23:50,558 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:23:50,558 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:23:50,620 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:23:50,777 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:23:50,871 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:23:50,871 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:23:50,885 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:23:50,885 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:24:30,817 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:24:30,908 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:24:30,909 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:24:30,967 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:24:31,081 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:24:31,167 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:24:31,173 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:24:31,179 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:24:31,182 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:24:31,758 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:25:20,676 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:25:20,676 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:25:20,754 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:25:20,899 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:25:21,338 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:25:21,414 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:25:21,417 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:25:21,419 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:25:21,420 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:25:21,785 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:25:41,019 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:26:20,007 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:26:20,071 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:26:20,072 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:26:20,166 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:26:20,431 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:26:20,532 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:26:20,538 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:26:20,542 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:26:20,545 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:27:19,470 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:27:19,562 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:27:19,562 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:27:19,657 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:27:19,801 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:27:19,958 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:27:19,970 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:27:19,970 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:27:19,970 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:28:26,515 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:28:26,531 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:28:26,531 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:28:26,605 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:28:26,787 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:28:26,920 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:28:26,924 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:28:26,924 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:28:26,924 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:29:29,615 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:29:29,615 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:29:29,697 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:29:29,699 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:29:29,997 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:29:30,064 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:29:30,064 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:29:30,080 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:29:30,080 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:29:31,586 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:30:30,617 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:30:30,650 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:30:30,651 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:30:30,722 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:30:30,800 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:30:30,889 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:30:30,900 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:30:30,900 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:30:30,900 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:30:31,695 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:30:56,784 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:31:06,284 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:31:06,284 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:31:06,379 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:31:06,647 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:31:06,720 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:31:06,720 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:31:06,736 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:31:06,736 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:31:28,143 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:32:32,216 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:33:31,391 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:33:31,391 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:33:31,468 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:34:38,053 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:34:38,053 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:34:38,121 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:34:38,418 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:34:38,516 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:34:38,516 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:34:38,516 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:34:38,516 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:34:38,862 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:35:38,781 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:35:38,782 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:35:38,850 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:35:38,932 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:35:39,057 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:35:39,059 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:35:39,061 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:35:39,062 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:35:40,135 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:37:18,931 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:37:18,931 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:37:18,999 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:37:19,138 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:37:19,198 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:37:19,198 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:37:19,198 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:37:19,198 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:37:19,799 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:37:59,228 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:37:59,281 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:37:59,281 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:37:59,348 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:37:59,432 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:37:59,515 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:37:59,519 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:37:59,522 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:37:59,524 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:38:00,088 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:38:13,799 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:38:34,117 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:38:34,198 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:38:34,199 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:38:34,265 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:38:34,366 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:38:34,431 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:38:34,431 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:38:34,431 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:38:34,431 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:39:14,432 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:39:14,533 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:39:14,533 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:39:14,622 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:39:14,698 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:39:14,769 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:39:14,769 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:39:14,769 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:39:14,769 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:39:54,789 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:39:54,790 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:39:54,854 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:39:54,948 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:39:55,000 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:39:55,018 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:39:55,020 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:39:55,021 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:40:34,829 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:40:34,831 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:40:34,899 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:40:35,088 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:40:35,091 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:40:35,148 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:40:35,148 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:40:35,148 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:40:35,164 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:41:55,758 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:41:55,832 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:41:55,832 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:41:55,899 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:41:55,998 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:41:56,067 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:41:56,067 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:41:56,067 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:41:56,067 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:41:56,615 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:42:36,081 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:42:36,170 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:42:36,170 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:42:36,251 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:42:36,432 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:42:36,498 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:42:36,516 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:42:36,518 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:42:36,518 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:42:36,951 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:42:50,681 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:43:10,986 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:43:10,986 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:43:10,986 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:43:11,064 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:43:11,231 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:43:11,305 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:43:11,305 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:43:11,315 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:43:11,316 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:43:51,312 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:43:51,328 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:43:51,328 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:43:51,421 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:43:51,515 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:43:51,589 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:43:51,602 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:43:51,607 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:43:51,609 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:44:34,033 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:44:34,033 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:44:34,159 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:44:34,290 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:44:34,361 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:44:34,365 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:44:34,365 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:44:34,365 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:45:18,366 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:46:44,296 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:46:44,296 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:46:44,362 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:46:44,511 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:46:44,590 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_2e9a source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:46:44,590 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_2e9a recovery_event=True
+2026-12-22 18:46:44,590 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_2e9a pending_count=0 recovery_event=True
+2026-12-22 18:46:44,605 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_2e9a
+2026-12-22 18:46:45,067 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:47:48,812 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=413 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:47:48,812 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:47:48,887 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:47:48,995 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:47:49,069 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:47:49,086 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_1dce recovery_event=True
+2026-12-22 18:47:49,086 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_1dce pending_count=0 recovery_event=True
+2026-12-22 18:47:49,086 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_1dce
+2026-12-22 18:47:50,852 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=413 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:47:50,852 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:47:50,929 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:47:51,026 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:47:51,096 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:47:51,112 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_1dce recovery_event=True
+2026-12-22 18:47:51,112 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_1dce pending_count=0 recovery_event=True
+2026-12-22 18:47:51,112 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_1dce
+2026-12-22 18:47:53,829 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=413 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:47:53,829 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:47:53,907 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:47:54,002 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:47:54,080 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:47:54,080 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_1dce recovery_event=True
+2026-12-22 18:47:54,080 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_1dce pending_count=0 recovery_event=True
+2026-12-22 18:47:54,095 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_1dce
+2026-12-22 18:48:28,476 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=357 packet_type=chat.message source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:48:28,558 INFO [lan-p2p-rescue2-message] chat_message_persisted is_new=True message_id=59f519e9-8b8c-48a1-ab90-0ffba80464cb peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:48:28,635 INFO [lan-p2p-rescue2-message] chat_ack_sent bytes=350 message_id=59f519e9-8b8c-48a1-ab90-0ffba80464cb peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:48:30,378 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:48:30,378 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:48:30,469 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:48:30,648 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:48:30,710 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:48:30,717 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_1dce recovery_event=True
+2026-12-22 18:48:30,721 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_1dce pending_count=0 recovery_event=True
+2026-12-22 18:48:30,721 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_1dce
+2026-12-22 18:49:04,481 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:49:04,481 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:49:04,558 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:49:04,781 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:49:04,859 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:49:04,859 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_1dce recovery_event=True
+2026-12-22 18:49:04,859 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_1dce pending_count=0 recovery_event=True
+2026-12-22 18:49:04,859 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_1dce
+2026-12-22 18:49:17,183 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=372 packet_type=peer.hello source_ip=192.168.1.48 source_port=8888
+2026-12-22 18:49:17,183 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=Redmi_Note_8_3225 source_ip=192.168.1.48 source_port=8888
+2026-12-22 18:49:17,266 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=Redmi_Note_8_3225 source_ip=192.168.1.48 source_port=8888
+2026-12-22 18:49:17,337 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=261 packet_type=peer.ack source_ip=192.168.1.48 source_port=8888
+2026-12-22 18:49:17,431 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=Redmi_Note_8_3225 source_ip=192.168.1.48 source_port=8888 verified=True
+2026-12-22 18:49:17,431 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.48 endpoint_port=8888 peer_id=Redmi_Note_8_3225 recovery_event=True
+2026-12-22 18:49:17,431 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=Redmi_Note_8_3225 pending_count=0 recovery_event=True
+2026-12-22 18:49:17,446 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=Redmi_Note_8_3225
+2026-12-22 18:49:17,658 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=357 packet_type=chat.message source_ip=192.168.1.48 source_port=8888
+2026-12-22 18:49:17,746 INFO [lan-p2p-rescue2-message] chat_message_persisted is_new=True message_id=db57be95-b983-4e22-a805-b9341dafed62 peer_id=Redmi_Note_8_3225 source_ip=192.168.1.48 source_port=8888
+2026-12-22 18:49:17,805 INFO [lan-p2p-rescue2-message] chat_ack_sent bytes=351 message_id=db57be95-b983-4e22-a805-b9341dafed62 peer_id=Redmi_Note_8_3225 source_ip=192.168.1.48 source_port=8888
+2026-12-22 18:49:41,443 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=368 packet_type=peer.hello source_ip=192.168.1.90 source_port=8888
+2026-12-22 18:49:41,458 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=Redmi_4X_17cc source_ip=192.168.1.90 source_port=8888
+2026-12-22 18:49:41,516 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=Redmi_4X_17cc source_ip=192.168.1.90 source_port=8888
+2026-12-22 18:49:41,703 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=257 packet_type=peer.ack source_ip=192.168.1.90 source_port=8888
+2026-12-22 18:49:41,781 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=Redmi_4X_17cc source_ip=192.168.1.90 source_port=8888 verified=True
+2026-12-22 18:49:41,781 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.90 endpoint_port=8888 peer_id=Redmi_4X_17cc recovery_event=True
+2026-12-22 18:49:41,797 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=Redmi_4X_17cc pending_count=0 recovery_event=True
+2026-12-22 18:49:41,797 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=Redmi_4X_17cc
+2026-12-22 18:49:42,157 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=354 packet_type=chat.message source_ip=192.168.1.90 source_port=8888
+2026-12-22 18:49:42,235 INFO [lan-p2p-rescue2-message] chat_message_persisted is_new=True message_id=af2e2f3a-ceee-4341-b5ae-f300e61fd6bd peer_id=Redmi_4X_17cc source_ip=192.168.1.90 source_port=8888
+2026-12-22 18:49:42,312 INFO [lan-p2p-rescue2-message] chat_ack_sent bytes=347 message_id=af2e2f3a-ceee-4341-b5ae-f300e61fd6bd peer_id=Redmi_4X_17cc source_ip=192.168.1.90 source_port=8888
+2026-12-22 18:49:49,973 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=354 packet_type=chat.message source_ip=192.168.1.90 source_port=8888
+2026-12-22 18:49:50,066 INFO [lan-p2p-rescue2-message] chat_message_persisted is_new=True message_id=62d54fc8-762b-41e8-abb8-64f4a8f08f1c peer_id=Redmi_4X_17cc source_ip=192.168.1.90 source_port=8888
+2026-12-22 18:49:50,131 INFO [lan-p2p-rescue2-message] chat_ack_sent bytes=347 message_id=62d54fc8-762b-41e8-abb8-64f4a8f08f1c peer_id=Redmi_4X_17cc source_ip=192.168.1.90 source_port=8888
+2026-12-22 18:50:14,694 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=360 packet_type=chat.message source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:14,773 INFO [lan-p2p-rescue2-message] chat_message_persisted is_new=True message_id=133c0751-e14d-447d-8118-2a331b94d772 peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:14,835 INFO [lan-p2p-rescue2-message] chat_ack_sent bytes=350 message_id=133c0751-e14d-447d-8118-2a331b94d772 peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:16,578 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:16,578 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:16,664 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:16,829 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:16,934 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:50:16,934 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_1dce recovery_event=True
+2026-12-22 18:50:16,949 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_1dce pending_count=0 recovery_event=True
+2026-12-22 18:50:16,949 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_1dce
+2026-12-22 18:50:32,562 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=351 packet_type=chat.message source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:32,636 INFO [lan-p2p-rescue2-message] chat_message_persisted is_new=True message_id=b7bb3deb-a1e4-4041-864c-2da6a8e0331b peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:32,698 INFO [lan-p2p-rescue2-message] chat_ack_sent bytes=350 message_id=b7bb3deb-a1e4-4041-864c-2da6a8e0331b peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:47,585 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=895 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:47,585 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=895 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:47,601 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=895 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:47,601 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=895 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:47,601 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=895 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:47,601 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=895 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:47,601 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=895 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:47,601 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=895 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:48,330 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=895 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:48,330 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=895 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:48,330 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:48,346 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:48,346 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:48,346 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:48,346 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:48,361 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:48,455 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=895 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:48,455 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=895 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:48,471 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:48,471 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:48,471 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:48,471 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:48,471 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:48,471 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:49,091 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:49,091 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:49,091 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:49,091 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:49,091 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:49,091 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:49,091 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:49,091 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:50,101 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:50,101 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:50,101 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:50,101 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:50,101 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:50,101 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:50,101 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:50,116 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=896 packet_type=chat.fragment source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:50,590 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:50,715 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:50,840 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:50,965 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:51,012 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:51,082 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:51,082 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:51,181 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:51,291 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:50:51,375 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:50:51,375 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_1dce recovery_event=True
+2026-12-22 18:50:51,375 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_1dce pending_count=0 recovery_event=True
+2026-12-22 18:50:51,387 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_1dce
+2026-12-22 18:50:51,884 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:51:05,698 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:51:26,241 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:51:26,304 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:51:26,319 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:51:26,395 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:51:26,550 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:51:26,629 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:51:26,629 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_1dce recovery_event=True
+2026-12-22 18:51:26,629 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_1dce pending_count=0 recovery_event=True
+2026-12-22 18:51:26,629 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_1dce
+2026-12-22 18:52:17,332 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:52:17,414 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:52:17,414 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:52:17,493 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:52:17,595 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:52:17,666 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:52:17,666 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_1dce recovery_event=True
+2026-12-22 18:52:17,666 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_1dce pending_count=0 recovery_event=True
+2026-12-22 18:52:17,682 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_1dce
+2026-12-22 18:53:27,844 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:53:27,859 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:53:27,859 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:53:27,948 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:53:28,029 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:53:28,107 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:53:28,107 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_1dce recovery_event=True
+2026-12-22 18:53:28,123 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_1dce pending_count=0 recovery_event=True
+2026-12-22 18:53:28,123 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_1dce
+2026-12-22 18:54:50,139 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:54:50,201 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:54:50,201 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:54:50,285 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:54:50,535 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:54:50,629 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:54:50,629 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_1dce recovery_event=True
+2026-12-22 18:54:50,645 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_1dce pending_count=0 recovery_event=True
+2026-12-22 18:54:50,645 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_1dce
+2026-12-22 18:54:50,804 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:54:53,586 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:54:59,397 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:55:16,636 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:55:46,963 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:56:36,545 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:56:36,592 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:56:36,592 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:56:36,654 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:56:36,763 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:56:36,842 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:56:36,857 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_1dce recovery_event=True
+2026-12-22 18:56:36,857 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_1dce pending_count=0 recovery_event=True
+2026-12-22 18:56:36,857 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_1dce
+2026-12-22 18:56:46,634 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=368 packet_type=peer.hello source_ip=192.168.1.90 source_port=8888
+2026-12-22 18:56:46,634 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=Redmi_4X_17cc source_ip=192.168.1.90 source_port=8888
+2026-12-22 18:56:46,769 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=Redmi_4X_17cc source_ip=192.168.1.90 source_port=8888
+2026-12-22 18:56:46,915 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=257 packet_type=peer.ack source_ip=192.168.1.90 source_port=8888
+2026-12-22 18:56:46,988 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=Redmi_4X_17cc source_ip=192.168.1.90 source_port=8888 verified=True
+2026-12-22 18:56:46,988 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.90 endpoint_port=8888 peer_id=Redmi_4X_17cc recovery_event=True
+2026-12-22 18:56:47,004 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=Redmi_4X_17cc pending_count=0 recovery_event=True
+2026-12-22 18:56:47,004 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=Redmi_4X_17cc
+2026-12-22 18:56:47,378 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=354 packet_type=chat.message source_ip=192.168.1.90 source_port=8888
+2026-12-22 18:56:47,393 INFO [lan-p2p-rescue2-message] chat_message_persisted is_new=False message_id=62d54fc8-762b-41e8-abb8-64f4a8f08f1c peer_id=Redmi_4X_17cc source_ip=192.168.1.90 source_port=8888
+2026-12-22 18:56:47,456 INFO [lan-p2p-rescue2-message] chat_ack_sent bytes=347 message_id=62d54fc8-762b-41e8-abb8-64f4a8f08f1c peer_id=Redmi_4X_17cc source_ip=192.168.1.90 source_port=8888
+2026-12-22 18:56:47,456 INFO [lan-p2p-rescue2-message] chat_duplicate_message_suppressed message_id=62d54fc8-762b-41e8-abb8-64f4a8f08f1c peer_id=Redmi_4X_17cc
+2026-12-22 18:57:26,874 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=368 packet_type=peer.hello source_ip=192.168.1.90 source_port=8888
+2026-12-22 18:57:26,874 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=Redmi_4X_17cc source_ip=192.168.1.90 source_port=8888
+2026-12-22 18:57:26,950 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=Redmi_4X_17cc source_ip=192.168.1.90 source_port=8888
+2026-12-22 18:57:27,164 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=257 packet_type=peer.ack source_ip=192.168.1.90 source_port=8888
+2026-12-22 18:57:27,242 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=Redmi_4X_17cc source_ip=192.168.1.90 source_port=8888 verified=True
+2026-12-22 18:57:27,258 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.90 endpoint_port=8888 peer_id=Redmi_4X_17cc recovery_event=True
+2026-12-22 18:57:27,258 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=Redmi_4X_17cc pending_count=0 recovery_event=True
+2026-12-22 18:57:27,258 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=Redmi_4X_17cc
+2026-12-22 18:58:00,293 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:58:00,354 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:58:00,354 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:58:00,439 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:58:00,706 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:58:00,785 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 18:58:00,785 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_1dce recovery_event=True
+2026-12-22 18:58:00,800 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_1dce pending_count=0 recovery_event=True
+2026-12-22 18:58:00,800 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_1dce
+2026-12-22 18:58:36,607 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=368 packet_type=peer.hello source_ip=192.168.1.90 source_port=8888
+2026-12-22 18:58:36,607 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=Redmi_4X_17cc source_ip=192.168.1.90 source_port=8888
+2026-12-22 18:58:36,678 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=Redmi_4X_17cc source_ip=192.168.1.90 source_port=8888
+2026-12-22 18:58:36,861 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=257 packet_type=peer.ack source_ip=192.168.1.90 source_port=8888
+2026-12-22 18:58:36,955 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=Redmi_4X_17cc source_ip=192.168.1.90 source_port=8888 verified=True
+2026-12-22 18:58:36,955 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.90 endpoint_port=8888 peer_id=Redmi_4X_17cc recovery_event=True
+2026-12-22 18:58:36,955 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=Redmi_4X_17cc pending_count=0 recovery_event=True
+2026-12-22 18:58:36,955 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=Redmi_4X_17cc
+2026-12-22 18:59:14,305 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=360 packet_type=chat.message source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:59:14,437 INFO [lan-p2p-rescue2-message] chat_message_persisted is_new=True message_id=3f24b3fa-aac2-408c-81bb-98a2445116bb peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:59:14,528 INFO [lan-p2p-rescue2-message] chat_ack_sent bytes=350 message_id=3f24b3fa-aac2-408c-81bb-98a2445116bb peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:59:17,406 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 18:59:33,947 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=372 packet_type=peer.hello source_ip=192.168.1.48 source_port=8888
+2026-12-22 18:59:33,962 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=Redmi_Note_8_3225 source_ip=192.168.1.48 source_port=8888
+2026-12-22 18:59:34,041 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=Redmi_Note_8_3225 source_ip=192.168.1.48 source_port=8888
+2026-12-22 18:59:34,129 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=261 packet_type=peer.ack source_ip=192.168.1.48 source_port=8888
+2026-12-22 18:59:34,207 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=Redmi_Note_8_3225 source_ip=192.168.1.48 source_port=8888 verified=True
+2026-12-22 18:59:34,207 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.48 endpoint_port=8888 peer_id=Redmi_Note_8_3225 recovery_event=True
+2026-12-22 18:59:34,223 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=Redmi_Note_8_3225 pending_count=0 recovery_event=True
+2026-12-22 18:59:34,223 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=Redmi_Note_8_3225
+2026-12-22 19:00:25,154 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 19:00:25,154 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 19:00:25,235 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 19:00:26,489 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 19:01:45,892 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 19:01:45,960 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 19:01:45,962 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 19:01:46,027 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 19:01:46,128 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 19:01:46,227 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 19:01:46,227 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_1dce recovery_event=True
+2026-12-22 19:01:46,236 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_1dce pending_count=0 recovery_event=True
+2026-12-22 19:01:46,237 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_1dce
+2026-12-22 19:01:46,624 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 19:02:04,710 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 19:02:33,200 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 19:02:33,258 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 19:02:33,258 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 19:02:33,352 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 19:03:25,526 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 19:03:25,591 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 19:03:25,591 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 19:03:25,773 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 19:03:26,054 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 19:03:26,145 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 19:03:26,145 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_1dce recovery_event=True
+2026-12-22 19:03:26,160 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_1dce pending_count=0 recovery_event=True
+2026-12-22 19:03:26,162 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_1dce
+2026-12-22 19:04:47,221 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 19:04:47,313 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 19:04:47,314 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 19:04:47,392 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 19:04:47,481 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 19:04:47,559 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 19:04:47,559 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_1dce recovery_event=True
+2026-12-22 19:04:47,559 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_1dce pending_count=0 recovery_event=True
+2026-12-22 19:04:47,559 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_1dce
+2026-12-22 19:05:36,877 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=368 packet_type=peer.hello source_ip=192.168.1.90 source_port=8888
+2026-12-22 19:05:36,880 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=Redmi_4X_17cc source_ip=192.168.1.90 source_port=8888
+2026-12-22 19:05:36,952 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=Redmi_4X_17cc source_ip=192.168.1.90 source_port=8888
+2026-12-22 19:05:37,514 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=257 packet_type=peer.ack source_ip=192.168.1.90 source_port=8888
+2026-12-22 19:05:37,591 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=Redmi_4X_17cc source_ip=192.168.1.90 source_port=8888 verified=True
+2026-12-22 19:05:37,591 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.90 endpoint_port=8888 peer_id=Redmi_4X_17cc recovery_event=True
+2026-12-22 19:05:37,608 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=Redmi_4X_17cc pending_count=0 recovery_event=True
+2026-12-22 19:05:37,611 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=Redmi_4X_17cc
+2026-12-22 19:06:12,308 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.163 source_port=8888
+2026-12-22 19:06:12,309 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 19:06:12,375 INFO [lan-p2p-rescue2-peer] peer_hello_ack_sent peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888
+2026-12-22 19:06:12,442 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
+2026-12-22 19:06:12,447 INFO [Thread-2 (udp_listener)] udp_v2_packet_received bytes=260 packet_type=peer.ack source_ip=192.168.1.163 source_port=8888
+2026-12-22 19:06:12,541 INFO [lan-p2p-rescue2-peer] peer_challenge_result nonce_present=True peer_id=ZTE_A2023BH_1dce source_ip=192.168.1.163 source_port=8888 verified=True
+2026-12-22 19:06:12,541 INFO [lan-v2-recovery-retry] chat_recovery_peer_started endpoint_ip=192.168.1.163 endpoint_port=8888 peer_id=ZTE_A2023BH_1dce recovery_event=True
+2026-12-22 19:06:12,541 INFO [lan-v2-recovery-retry] chat_recovery_pending_loaded peer_id=ZTE_A2023BH_1dce pending_count=0 recovery_event=True
+2026-12-22 19:06:12,557 INFO [lan-v2-recovery-retry] chat_recovery_peer_finished peer_id=ZTE_A2023BH_1dce
+2026-12-22 19:06:13,048 WARNING [Thread-2 (udp_listener)] udp_v2_packet_rejected bytes=899 error_type=ValueError source_ip=192.168.1.163 source_port=8888
