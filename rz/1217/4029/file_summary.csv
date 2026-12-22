@@ -1,40 +1,14 @@
-﻿"File","SizeMiB","Lines","FirstTimestamp","LastTimestamp","Levels","TopTags","TopMessages"
-"device_log.txt","4.51","22005","","","","","3次: 12-22 08:26:57 | CHAT | P2P fragment build event=FRAGMENT_BUILD_COMPLETED reason=target-prebuild message=<HEX>-bd79-4aeb-b558-<HEX> target=rescue2-<HEX> fragments=378 bodyChars=113186 durationMs=160
-3次: 12-22 08:19:49 | CHAT | P2P discovery event=PEER_ROUTE_VERIFIED discoveryTraceId=<HEX>-1347-47f9-8e38-<HEX> peer=rescue2-<HEX> path=ANDROID_NETWORK|322|wlan0|192.168.1.163/24|192.168.1.255 generation=1
-3次: 12-22 02:05:43 | CHAT | P2P fragment build event=FRAGMENT_BUILD_COMPLETED reason=target-prebuild message=<HEX>-bd79-4aeb-b558-<HEX> target=rescue2-<HEX> fragments=378 bodyChars=113186 durationMs=132"
-"device_log_2026-12-18_000353_914.txt","1.95","9776","","","","TS=1","100次: 12-17 22:36:09 | CHAT | P2P chat.ack RX message=<HEX>-9141-423f-871b-<HEX> peer=rescue2-<HEX> source=192.168.1.21:8889 path=ANDROID_NETWORK|249|wlan0|192.168.1.8/24|192.168.1.255 listenerGeneration=1 resourceLeaseId=-1 receiptCaptured=false
-20次: 12-17 22:36:09 | CHAT | P2P chat.ack persisted message=<HEX>-9141-423f-871b-<HEX> peer=rescue2-<HEX> receiptAdmitted=false routeMatch=false persistedEndpointMatch=true discoveryPending=false path=ANDROID_NETWORK|249|wlan0|192.168.1.8/24|192.168.1.255 listenerGeneration=1 resourceLeaseId=23 queueMs=2 persistMs=1
-18次: 12-17 22:36:08 | CHAT | P2P chat.ack RX message=<HEX>-9141-423f-871b-<HEX> peer=rescue2-<HEX> source=192.168.1.21:8889 path=ANDROID_NETWORK|249|wlan0|192.168.1.8/24|192.168.1.255 listenerGeneration=1 resourceLeaseId=-1 receiptCaptured=false"
-"device_log_2026-12-18_101122_171.txt","5","24423","","","","","3次: 12-18 09:09:33 | CHAT | LAN SQLite Outbox 琛ュ彂鎵规 1锛屽鐞?2 鏉★紝寰呯‘璁よ处鏈彉鍖?2->11
-2次: 12-18 08:25:24 | CHAT | 鈿狅笍 P2P 娑堟伅浠嶅緟纭骞朵繚鐣欐湰鍦伴槦鍒? 2/5锛屼繚鐣欏凡楠岃瘉璺敱骞惰Е鍙戞湁鐣岃矾鐢卞埛鏂帮紝娑堟伅 <HEX>-cfff-40da-aff9-<HEX>
-2次: 12-18 09:09:34 | CHAT | 鈿狅笍 P2P 娑堟伅浠嶅緟纭骞朵繚鐣欐湰鍦伴槦鍒? 2/5锛屼繚鐣欏凡楠岃瘉璺敱骞惰Е鍙戞湁鐣岃矾鐢卞埛鏂帮紝娑堟伅 <HEX>-7991-4ab6-8ea6-<HEX>"
-"device_log_2026-12-18_123256_014.txt","5","24354","","","","","2次: 12-18 11:57:17 | CHAT | 鈿狅笍 P2P 娑堟伅浠嶅緟纭骞朵繚鐣欐湰鍦伴槦鍒? 2/5锛屼繚鐣欏凡楠岃瘉璺敱骞惰Е鍙戞湁鐣岃矾鐢卞埛鏂帮紝娑堟伅 <HEX>-cfff-40da-aff9-<HEX>
-2次: 12-18 10:14:48 | CHAT | 鈿狅笍 P2P 娑堟伅浠嶅緟纭骞朵繚鐣欐湰鍦伴槦鍒? 2/5锛屼繚鐣欏凡楠岃瘉璺敱骞惰Е鍙戞湁鐣岃矾鐢卞埛鏂帮紝娑堟伅 <HEX>-cfff-40da-aff9-<HEX>
-2次: 12-18 10:40:10 | CHAT | 鈴憋笍 P2P UDP 寮€濮嬪彂閫侊紝鍥哄畾鐩爣蹇収=5锛屽揩鐓т腑宸?ACK=2锛屽緟 ACK 鐩爣=3锛屽緟 ACK 鐩爣涓凡楠岃瘉璺緞璺敱=1锛屽緟 ACK 鐩爣涓彲鐢ㄥ彂閫佺鐐?1锛屽緟璺緞楠岃瘉鐩爣锛堟棤鍙敤鍙戦€佺鐐癸級=2锛屾秷鎭?<HEX>-cfff-40da-aff9-<HEX>"
-"device_log_2026-12-19_000051_382.txt","1.23","6142","","","","","2次: 12-18 15:42:55 | CHAT | 鈩癸笍 鍥哄畾鐩爣褰撳墠鍧囩绾匡紝淇濈暀閫愯澶囧緟閫佽揪璁板綍: <HEX>-949d-4700-9ee0-<HEX>
-2次: 12-18 12:50:43 | CHAT | LAN SQLite Outbox 琛ュ彂鎵规 1锛屽鐞?2 鏉★紝寰呯‘璁よ处鏈彉鍖?2->11
-2次: 12-18 12:52:17 | CHAT | 鈴憋笍 P2P UDP 寮€濮嬪彂閫侊紝鍥哄畾鐩爣蹇収=5锛屽揩鐓т腑宸?ACK=2锛屽緟 ACK 鐩爣=3锛屽緟 ACK 鐩爣涓凡楠岃瘉璺緞璺敱=1锛屽緟 ACK 鐩爣涓彲鐢ㄥ彂閫佺鐐?1锛屽緟璺緞楠岃瘉鐩爣锛堟棤鍙敤鍙戦€佺鐐癸級=2锛屾秷鎭?<HEX>-cfff-40da-aff9-<HEX>"
-"device_log_2026-12-20_000001_273.txt","0.81","4360","","","","","3次: 12-19 14:20:25 | CHAT | LAN SQLite Outbox 琛ュ彂鎵规 3锛屽鐞?1 鏉★紝寰呯‘璁よ处鏈彉鍖?7->12
-3次: 12-19 14:20:25 | CHAT | 鈩癸笍 鍥哄畾鐩爣褰撳墠鍧囩绾匡紝淇濈暀閫愯澶囧緟閫佽揪璁板綍: <HEX>-a9a4-471e-9d8c-<HEX>
-3次: 12-19 14:20:25 | CHAT | LAN SQLite Outbox 琛ュ彂鎵规 1锛屽鐞?3 鏉★紝寰呯‘璁よ处鏈彉鍖?7->12"
-"device_log_2026-12-21_000013_611.txt","1.32","6863","","","","","3次: 12-20 00:23:33 | CHAT | P2P peer.hello RX peer=rescue2-<HEX> source=192.168.50.82:8889 path=ANDROID_NETWORK|285|wlan0|192.168.50.82/24|192.168.50.255
-3次: 12-20 00:23:33 | CHAT | P2P peer.ack TX peer=rescue2-<HEX> target=192.168.50.82:8889 ingressRole=UNICAST replyPath=ANDROID_NETWORK|285|wlan0|192.168.50.82/24|192.168.50.255
-2次: 12-20 00:42:59 | CHAT | P2P fragment build event=FRAGMENT_BUILD_COMPLETED reason=target-prebuild message=<HEX>-bd79-4aeb-b558-<HEX> target=rescue2-<HEX> fragments=378 bodyChars=113186 durationMs=155"
-"device_log_2026-12-21_115333_832.txt","5","24075","","","","","3次: 12-21 10:47:21 | CHAT | P2P fragment build event=FRAGMENT_BUILD_COMPLETED reason=target-prebuild message=<HEX>-bd79-4aeb-b558-<HEX> target=rescue2-<HEX> fragments=378 bodyChars=113186 durationMs=151
-3次: 12-21 10:55:39 | CHAT | P2P fragment build event=FRAGMENT_BUILD_COMPLETED reason=target-prebuild message=<HEX>-bd79-4aeb-b558-<HEX> target=rescue2-<HEX> fragments=378 bodyChars=113186 durationMs=145
-3次: 12-21 11:20:14 | CHAT | P2P fragment build event=FRAGMENT_BUILD_COMPLETED reason=target-prebuild message=<HEX>-bd79-4aeb-b558-<HEX> target=rescue2-<HEX> fragments=378 bodyChars=113186 durationMs=144"
-"device_log_2026-12-21_134547_844.txt","5","23987","","","","","3次: 12-21 13:34:17 | CHAT | P2P fragment build event=FRAGMENT_BUILD_COMPLETED reason=target-prebuild message=<HEX>-bd79-4aeb-b558-<HEX> target=rescue2-<HEX> fragments=378 bodyChars=113186 durationMs=177
-3次: 12-21 13:32:47 | CHAT | P2P fragment build event=FRAGMENT_BUILD_COMPLETED reason=target-prebuild message=<HEX>-bd79-4aeb-b558-<HEX> target=rescue2-<HEX> fragments=378 bodyChars=113186 durationMs=176
-3次: 12-21 13:27:45 | CHAT | P2P fragment build event=FRAGMENT_BUILD_COMPLETED reason=target-prebuild message=<HEX>-bd79-4aeb-b558-<HEX> target=rescue2-<HEX> fragments=378 bodyChars=113186 durationMs=176"
-"device_log_2026-12-21_150658_286.txt","5","24087","","","","","3次: 12-21 14:28:17 | CHAT | P2P fragment build event=FRAGMENT_BUILD_COMPLETED reason=target-prebuild message=<HEX>-bd79-4aeb-b558-<HEX> target=rescue2-<HEX> fragments=378 bodyChars=113186 durationMs=161
-3次: 12-21 14:13:11 | CHAT | P2P fragment build event=FRAGMENT_BUILD_COMPLETED reason=target-prebuild message=<HEX>-bd79-4aeb-b558-<HEX> target=rescue2-<HEX> fragments=378 bodyChars=113186 durationMs=145
-3次: 12-21 14:49:48 | CHAT | P2P fragment build event=FRAGMENT_BUILD_COMPLETED reason=target-prebuild message=<HEX>-bd79-4aeb-b558-<HEX> target=rescue2-<HEX> fragments=378 bodyChars=113186 durationMs=151"
-"device_log_2026-12-21_171831_405.txt","5","23825","","","","","3次: 12-21 17:10:29 | CHAT | P2P fragment build event=FRAGMENT_BUILD_COMPLETED reason=target-prebuild message=<HEX>-bd79-4aeb-b558-<HEX> target=rescue2-<HEX> fragments=378 bodyChars=113186 durationMs=145
-3次: 12-21 17:08:29 | CHAT | P2P fragment build event=FRAGMENT_BUILD_COMPLETED reason=target-prebuild message=<HEX>-bd79-4aeb-b558-<HEX> target=rescue2-<HEX> fragments=378 bodyChars=113186 durationMs=149
-3次: 12-21 16:25:24 | CHAT | P2P fragment build event=FRAGMENT_BUILD_COMPLETED reason=target-prebuild message=<HEX>-bd79-4aeb-b558-<HEX> target=rescue2-<HEX> fragments=378 bodyChars=113186 durationMs=152"
-"device_log_2026-12-21_190455_361.txt","5","23963","","","","","4次: 12-21 17:44:58 | CHAT | P2P fragment build event=FRAGMENT_BUILD_COMPLETED reason=target-prebuild message=<HEX>-bd79-4aeb-b558-<HEX> target=rescue2-<HEX> fragments=378 bodyChars=113186 durationMs=160
-3次: 12-21 17:21:48 | CHAT | P2P fragment build event=FRAGMENT_BUILD_COMPLETED reason=target-prebuild message=<HEX>-bd79-4aeb-b558-<HEX> target=rescue2-<HEX> fragments=378 bodyChars=113186 durationMs=159
-3次: 12-21 17:56:54 | CHAT | P2P fragment build event=FRAGMENT_BUILD_COMPLETED reason=target-prebuild message=<HEX>-bd79-4aeb-b558-<HEX> target=rescue2-<HEX> fragments=378 bodyChars=113186 durationMs=155"
-"device_log_2026-12-22_000246_889.txt","2.7","13271","","","","","3次: 12-21 20:07:18 | CHAT | P2P fragment build event=FRAGMENT_BUILD_COMPLETED reason=target-prebuild message=<HEX>-bd79-4aeb-b558-<HEX> target=rescue2-<HEX> fragments=378 bodyChars=113186 durationMs=126
-3次: 12-21 19:53:47 | CHAT | P2P fragment build event=FRAGMENT_BUILD_COMPLETED reason=target-prebuild message=<HEX>-bd79-4aeb-b558-<HEX> target=rescue2-<HEX> fragments=378 bodyChars=113186 durationMs=135
-3次: 12-21 19:59:11 | CHAT | P2P fragment build event=FRAGMENT_BUILD_COMPLETED reason=target-prebuild message=<HEX>-bd79-4aeb-b558-<HEX> target=rescue2-<HEX> fragments=378 bodyChars=113186 durationMs=133"
+﻿"File","Bytes","MiB","Lines","FirstTime","LastTime"
+"device_log.txt","4724504","4.51","22086","12-22 00:02:46","12-22 08:55:27"
+"device_log_2026-12-18_000353_914.txt","2042678","1.95","10120","12-17 01:40:38","12-17 23:59:22"
+"device_log_2026-12-18_101122_171.txt","5242690","5","24494","12-18 00:03:53","12-18 10:11:22"
+"device_log_2026-12-18_123256_014.txt","5242856","5","24383","12-18 10:11:22","12-18 12:32:56"
+"device_log_2026-12-19_000051_382.txt","1294823","1.23","6326","12-18 12:32:56","12-18 23:55:51"
+"device_log_2026-12-20_000001_273.txt","851883","0.81","4718","12-19 00:00:51","12-19 23:57:56"
+"device_log_2026-12-21_000013_611.txt","1384654","1.32","7062","12-20 00:00:01","12-20 23:59:46"
+"device_log_2026-12-21_115333_832.txt","5242804","5","24233","12-21 00:00:13","12-21 11:53:33"
+"device_log_2026-12-21_134547_844.txt","5242863","5","24023","12-21 11:53:33","12-21 13:45:47"
+"device_log_2026-12-21_150658_286.txt","5242782","5","24120","12-21 13:45:47","12-21 15:06:58"
+"device_log_2026-12-21_171831_405.txt","5242731","5","23851","12-21 15:06:58","12-21 17:18:31"
+"device_log_2026-12-21_190455_361.txt","5242732","5","23990","12-21 17:18:31","12-21 19:04:54"
+"device_log_2026-12-22_000246_889.txt","2829187","2.7","13318","12-21 19:04:55","12-21 23:56:10"
