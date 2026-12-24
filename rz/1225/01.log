@@ -1,0 +1,144 @@
+
+接续自之前的聊天
+按照上面讨论过的方案决策，继续
+先核实了当前 GitHub 状态：长期集成分支仍在 cacc0a463a1ab1689a2c619b4b1e3f5040c0be9f，没有出现新的 HEAD 变化。P19 对应的 PR #19 仍是 Draft，源分支 test/stage0-cross-platform-faults-20261218，约 1,407 个提交、173 个文件，当前标记为 dirty。
+
+这进一步说明我们不能整包合并 PR #19。应继续按既定方案做逐项选择性吸收；接下来先核对现有台账和 PR 实际文件增量，找出尚未收口的部分。
+
+第一轮逐项比对已经发现一个重要情况：P19 源分支并不是所有增量都比集成主线新。例如，源分支的分片重传辅助类，在集成主线中已经演进为 LanChatFragmentWindowBuilder 和现有 ACK 窗口调度机制；直接照搬反而可能引入重复实现。
+
+因此，这一批不能按“源分支新增文件”判断是否吸收。要以当前集成主线已有实现为基准，识别真正缺失的行为和测试证据。Outbox eligibility 那部分也不扩展成新的容量设计议题。
+
+P19 下一批优先审查方向已经明确：Peer Discovery / Recovery。
+
+源分支有一组集成主线尚未具备的候选能力：
+
+候选增量
+
+初步判断
+
+主要价值
+
+LanPeerDiscoveryBackoff
+
+值得吸收
+
+按 Peer 隔离发现失败退避，避免一个 Peer 的成功影响其他 Peer
+
+LanPeerRecoveryProbePlan
+
+值得吸收
+
+有界的 0/2/5 秒恢复探测，并绑定 Listener、Socket、Path Generation
+
+DirectedChallengeAdmissionRegistry
+
+值得吸收
+
+防止同一 Peer、同一 Listener Lease 重复发起 challenge
+
+LanPeerHelloDeduplicator
+
+值得进一步核对
+
+抑制同一 HELLO 经多个接收路径重复进入
+
+LanPeerRouteAdmissionPolicy
+
+值得进一步核对
+
+避免兼容缓存更新失败错误影响仍有效的 Path Route
+
+这些是 P2P 发现与路由可靠性问题，不是 Outbox 容量设计，符合当前优先级。
+
+同时，P19 的 INIT-04 READY 分离、Hotspot/AP 接收端口分配和跨回调并发测试仍需逐项审查，不能遗漏。
+
+当前批次结论
+P19：PARTIALLY_AUDITED / NOT_CLOSED。
+
+已识别一批被集成主线更新实现替代的旧代码，明确不重复吸收。
+
+已识别 Peer Discovery / Recovery 候选增量，尚未完成与当前实现的逐点适配。
+
+尚未修改集成分支代码，也没有新的 CI 验收结果。
+
+PR #19 不整包合并，生产分支不变。
+
+下一步继续审查 Peer Discovery / Recovery 的实际调用链，把值得吸收的策略、TrackingService 接入点和专项测试作为一个完整批次处理。 随后再处理 AP/Hotspot 与 INIT-04，不在 Outbox 上重新开设计支线。
+
+这样才能真正完成 P19，而不是只把文件搬进集成分支。
+
+哎，已经审查过并且比选和融合都考虑了，怎么又从头开始了？
+你说得对。这次是我把已经完成的审查工作误当成了待审查事项，实际上又从头盘点了一遍。这是工作状态衔接出了问题，不是你之前没有讲清楚。抱歉。
+
+我重新对照了之前的讨论记录，已经能确认几项重要进展：
+
+P19 已有成果和既定决策
+工作项
+
+已有结论
+
+Wi-Fi callback 过滤
+
+已选择性融合，提交 4be58cfd，Build/E4 有通过记录
+
+NetworkSnapshotProvider
+
+已选择性融合，提交 934c8180，后续修复 0d638585、cacc0a46；Provider 测试 6/6、Android 全套 619 项通过
+
+TrackingService 整体覆盖
+
+已明确拒绝，不用源分支整份文件覆盖集成主线
+
+Fragment window
+
+保留集成主线 Builder 和 payload cache，不叠加源分支纯策略实现
+
+Outbox
+
+已完成消息级 eligibility 与目标级 admission 的方案比选；容量设计停止深入
+
+Hotspot
+
+已确定来源状态机与注册 fence 方向，剩余重点是 OEM/AVD 验收，不是重新讨论方案
+
+双 AVD Gate1
+
+已经做过多轮进程隔离、清场和取证修复；不能把历史失败重新当成待调查的生产协议缺陷
+
+另外，ZL-03 A/B/D 的选择性吸收、C 的完整 per-peer cache 不吸收，以及 ZL-04 已进入长期集成基线，也都是已有结论。
+
+我刚才的问题在哪里
+我把 DirectedChallengeAdmissionRegistry、LanPeerDiscoveryBackoff 等源分支类重新列为“新发现、值得吸收”，却没有先检查此前的方案比选记录和融合台账。
+
+这会造成三个问题：
+
+重复审查已经审查过的内容；
+
+把已经确定的方案重新变成待决策事项；
+
+让你无法判断真正的剩余工作究竟是什么。
+
+这不符合我们已经约定的分支治理方式。
+
+修正后的继续方式
+接下来不再从 PR #19 的头开始审查，也不重新讨论上述已定方案。
+
+应该从上次实际停下来的未结项继续：
+
+以现有吸收台账为准，不重新打开已完成的方案比选。
+
+对已融合待验收项，只完成剩余 CI、专项 AVD 和证据收口。
+
+对已确定融合但尚未落地的项，直接按原决策实施。
+
+对明确不吸收或被替代的项，保持结论，不再反复比较。
+
+P19 全部收口后继续下一批分支，不在 Outbox 上重新开设计议题。
+
+我撤回上一条把 Peer Discovery / Recovery 当作新一轮审查起点的安排。 现在需要恢复的是既有工作进度，而不是重新启动审查。后续我会以已经形成的决策和提交为基线，只推进真正未完成的事项。
+
+
+
+
+
