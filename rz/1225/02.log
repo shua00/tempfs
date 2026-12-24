@@ -1,0 +1,605 @@
+
+接续自之前的聊天
+不错，继续
+继续核查后，有一个更明确的发现：当前 Android androidTest 目录下只有三项 E4 instrumentation 测试——双 AVD 生产投递、双 AVD UDP 拓扑、独立进程隔离。它们各自有价值，但目前没有独立的 AVD instrumentation 专门验证 NetworkSnapshotProvider 的 Android 系统适配器，也没有针对 VPN/STA 切换、路径失效和 ACK 撤销竞态的 AVD 故障注入测试。
+
+这意味着当前的覆盖缺口不只是“测试数量少”，而是单元测试和双 AVD 生产投递之间缺少一层可控的 Android 网络状态与故障场景验收。## AVD-01 第二轮：专项测试与 AVD 的真实覆盖边界
+
+我又把关键测试源码和最新 CI 日志交叉核对了一遍。当前远端分支基线是：
+
+长期集成分支：integration/device-finder-mainline @ cacc0a463a1ab1689a2c619b4b1e3f5040c0be9f
+
+生产权威分支：feature/lan-p2p-v2-only @ 15220f0849e8c235424a29e7a1df49739ff4dd92
+
+1. 现有专项测试并不弱，但测试载体有明确边界
+功能域
+
+已有专项测试
+
+现有证据能证明什么
+
+还不能证明什么
+
+网络快照 Provider
+
+NetworkSnapshotProviderTest 6 项
+
+VPN 分类、active Network 的 LP 地址隔离、API21/22 legacy 分支、缺失信息和 stale publish gate
+
+真实 Android ConnectivityManager / Network / LinkProperties 适配器在系统环境中的表现
+
+Network callback 过滤
+
+LanNetworkEventFilterTest 11 项
+
+VPN membership、STA overlap、late loss、10,000 次稳定 callback 的去重与有界状态
+
+Android 框架真实 callback 的投递顺序、OEM 行为
+
+Callback 生命周期
+
+TrackingServiceNetworkCallbackLifecycleTest 3 项
+
+注册所有权、回调入口、销毁时注销
+
+测试本身明确说明：直接调用 callback 不模拟 Android 的真实 request matching 和事件投递
+
+Callback 注册回滚
+
+TrackingServiceNetworkCallbackRegistrationRollbackTest 12 项
+
+API23/24/25 不同注册失败点和回滚路径
+
+真实 Android 系统或厂商框架异常
+
+Path A→B fallback
+
+TrackingServiceLanFallbackIntegrationTest 11 项
+
+生产 Service 发送入口、Path A 发送失败、Path B UDP 发送、持久化尝试、长消息窗口和 continuation
+
+真正的 Android 多网络环境下，系统路由变化后 Path A→B 的端到端行为
+
+ACK ingress / lease
+
+LanChatAckIngressReceiptTest 6 项、TrackingServiceAuthenticatedAckUdpIntegrationTest 8 项
+
+真实 UDP ingress、ACK 身份校验、lease 撤销、receipt 授权范围、持久化与 continuation 限制
+
+Android 系统网络切换和真实 Listener 撤销同时发生时的端到端竞态
+
+Listener 生命周期
+
+TrackingServicePrimaryListenerUdpLoopIntegrationTest 2 项
+
+生产 Listener 收包、撤销后的拒绝、空闲阻塞、Socket 关闭唤醒重启
+
+AVD/真实设备上网络丢失、恢复、系统回调和 Listener 生命周期交错
+
+这组测试有一个值得保留的优点：Path A→B 并不是简单地直接调用 fallback 方法。测试会从真实 Service 发送入口进入，注入 Path A 的 send() 失败，再验证 Path B 收到数据；长消息 continuation 还会比较 Path A 与 Path B 的实际 Datagram bytes。这是有效的专项集成测试，不应被“还缺 AVD”否定。
+
+2. 双 AVD Gate 1 的实际覆盖比简单 UDP Echo 更扎实，但仍是单一拓扑
+我核对了 Run 51616720024 的实际 job log，而不只是 workflow 的绿色状态：
+
+两台独立 AVD：Sender 10.0.2.17，Receiver 10.0.2.16；
+
+两端分别启动 production TrackingService 角色；
+
+Gate 0 先完成 guest-to-guest UDP Echo；
+
+Gate 1 再执行生产长消息投递；
+
+Sender 和 Receiver instrumentation 各自报告 OK (1 test)；
+
+两条 2700 字符消息均达到 111111111，目标状态 acked；
+
+Receiver 两条 Inbox 均提交，partialFragments=0；
+
+诊断 Artifact 17781410574 成功上传。
+
+因此，Gate 1 的证据是有效的生产消息链路证据，不是只证明端口可达。
+
+不过，这个测试仍然有明显边界：
+
+两台 AVD 都是固定 Wi-Fi wlan0、同一 /24 网段。
+
+Sender/Receiver 的角色、IP 和端口由 workflow 预先配置。
+
+没有在消息发送过程中注入 VPN 加入/退出或 active Network 切换。
+
+没有把 Path A 的真实系统路由失效作为故障注入条件。
+
+没有覆盖发现、身份认证、端点交换到消息投递的完整自然发现闭环。
+
+所以它应该被标记为：
+
+双 AVD 固定 Wi-Fi 拓扑下的生产长消息投递验收通过。
+
+不能扩大解释为 LAN P2P 的多路径和网络故障验收通过。
+
+3. 把覆盖缺口转成下一批专项验收任务
+我建议先不急着修改现有 Gate 1，而是在它旁边增加按功能触发的专项场景。这样既保留稳定回归，又避免每次吸收都跑一遍庞大且与变更无关的 AVD 流程。
+
+场景 ID
+
+专项验收目标
+
+建议载体
+
+优先级
+
+NET-SNAP-01
+
+真实 Android NetworkSnapshotProvider adapter 读取系统网络状态
+
+AVD instrumentation
+
+P0
+
+NET-CB-01
+
+实际网络状态变化、callback 顺序、重复事件和 STA 替换
+
+AVD + 必要时实机
+
+P0
+
+LAN-PATH-01
+
+Path A 真实网络发送失败后，通过 Path B 完成生产发送
+
+双 AVD + 网络故障注入
+
+P0
+
+ACK-RACE-01
+
+ACK 捕获、Listener Lease revoke、持久化和 continuation 的竞态
+
+现有集成测试强化；必要时双进程 AVD
+
+P0
+
+DISCOVERY-01
+
+发现、身份认证、端点交换、消息发送、ACK 的完整闭环
+
+双 AVD
+
+P1
+
+SERVICE-RECOVERY-01
+
+网络切换与 Service/Listener 重启交错
+
+AVD + 实机
+
+P1
+
+其中有两个重要设计原则：
+
+NET-SNAP-01 不能继续只用 fake NetworkReader。必须执行真实 AndroidNetworkReader，并把它读取的系统状态与最终 Snapshot 对照。
+
+LAN-PATH-01 不能只检查 Path B 的 Socket 收到包。还要证明 Path A 失败、Path B 是当前有效路径、消息状态没有被错误标记为最终 ACK 成功。
+
+4. 当前覆盖矩阵的阶段性结论
+已有专项证据 表示已有相应专项测试，不代表所有载体都覆盖。
+
+工作批次
+
+代码/行为专项
+
+Service 集成
+
+AVD 专项
+
+当前判断
+
+ZL-03 A
+
+有
+
+有
+
+无
+
+现有逻辑验收较充分，真实多路径仍有缺口
+
+ZL-03 B
+
+有
+
+有
+
+无
+
+调度逻辑已有验证，Android 后台调度/OEM 行为未覆盖
+
+ZL-03 C
+
+不吸收原完整缓存设计
+
+不适用
+
+不适用
+
+不列为待验收功能
+
+ZL-03 D
+
+有
+
+不适用
+
+无
+
+主要是日志队列和文件行为，AVD 不是当前首要载体
+
+ZL-04 B3.1-C
+
+有
+
+有
+
+有长消息窗口回归
+
+基础窗口和投递有证据，路径故障下的完整 continuation 仍需专项 AVD
+
+PR #19 NetworkEventFilter
+
+有
+
+有限
+
+无专项
+
+系统 callback 行为仍需补足
+
+PR #19 NetworkSnapshotProvider
+
+有
+
+尚未完成 adapter 集成验收
+
+无专项
+
+当前 Provider capture/assembly 单测不能代替系统适配器验收
+
+这张表是本轮已核查功能的阶段性矩阵，不代表 PR #19 的 173 个文件已经完成全部语义分类。
+
+5. AVD 验收工具应该怎么增强
+我建议将现有工具分成三个层次：
+
+第一层：功能专项验收定义（Skill）
+
+描述功能行为、测试场景、前置条件、故障注入、预期结果、证据和失败判据。
+
+第二层：可复用 AVD Harness
+
+负责启动和隔离 AVD、设置网络、注入故障、识别进程、采集 Socket/SQLite/日志、确认测试对象正确。
+
+第三层：GitHub Actions 与证据判定
+
+按本次变更选择专项测试，执行旧回归，保存 SHA、Jobs、测试报告和诊断 Artifact，最终判断是否达到验收标准。
+
+每次专项验收至少必须关联：
+
+被测代码 SHA；
+
+专项测试代码 SHA；
+
+实际安装的 APK SHA；
+
+AVD API Level 和网络状态；
+
+实际 Service PID、进程角色和 SQLite 文件；
+
+Socket 所属进程、端口、PathVersion 和 Listener Lease；
+
+生产行为的实际结果；
+
+全部 CI Jobs 的终态。
+
+如果测试对象和预期对象不是同一个进程、Socket 或数据库，必须判定验收无效，而不是简单归为生产功能失败。
+
+6. 我的推进建议
+下一步我不建议立即开发一套全新的 AVD 系统。先做 AVD-01 的最后一项核查：把 PR #19 剩余待核验功能按实际主线文件和现有测试逐项分类，特别是：
+
+NetworkSnapshotProvider 与 TrackingService.buildNetworkSnapshot() 的接入状态；
+
+LanHotspotState 和热点状态传播；
+
+peer discovery/recovery/admission；
+
+broadcast ingress 和端口；
+
+fragment retry/window；
+
+listener admission；
+
+Outbox eligibility 和 transmit ordering。
+
+然后冻结 AVD-01 的覆盖矩阵，再开始 AVD-02：统一验收规范和 Skill 模板。首批只做两个专项 Skill：网络快照与网络事件、LAN 消息可靠性。
+
+我建议暂时不做 ChatGPT 插件。Skill 保存验收知识，Harness 执行测试，GitHub Actions 管理证据，三者职责清楚后再考虑是否需要插件化。
+
+这样就能把今后的吸收流程真正改成：
+
+先识别变化 → 定义专项验收 → 检查工具能力 → 必要时增强工具 → 吸收代码与测试 → 专项验收 → 旧回归 → 证据闭环 → 更新台账。
+
+这才是我们要建立的长期集成分支质量门禁，而不只是给现有 AVD workflow 增加几个测试任务。
+
+同意，继续
+继续按 AVD-01 的只读边界推进：本轮重点核查 PR #19 剩余功能在长期集成分支中的实际落地情况，并把“代码存在”“已吸收”“有测试”“有 AVD/实机证据”分开判断。
+
+先确认一个重要边界：当前集成分支与生产分支仍是明显分叉状态，GitHub 比较结果为集成分支领先 405 个提交、生产分支另有 257 个提交。这不能用来推断某项功能是否已吸收；仍须逐项看实际代码和测试。此次没有进行合并或代码修改。
+
+本轮核查结果
+1. NetworkSnapshotProvider：类已存在，但尚未接入 TrackingService
+这是本轮最明确的发现。
+
+集成分支中已经存在 NetworkSnapshotProvider.java，其实现包括：
+
+API 23+ 通过 getActiveNetwork() 获取当前默认网络，再读取对应的 NetworkCapabilities 和 LinkProperties。
+
+VPN 被识别为当前逻辑传输类型，不会错误地用底层 Wi-Fi 地址填充 VPN 网络的地址。
+
+API 21–22 使用兼容路径，Wi-Fi 地址从 DHCP 信息获取。
+
+网络快照不完整时不应发布新的 generation。
+
+网络指纹纳入接口、地址、路由、DNS、MTU、代理及 capabilities 等信息。
+
+但它还没有真正成为 Service 的网络快照来源。
+
+我检查了同一提交中的 TrackingService.buildNetworkSnapshot()：它仍然自行调用 ConnectivityManager，并保留旧的 DeviceInfoUtils.getLocalIpAddress() fallback；没有调用 NetworkSnapshotProvider.capture()。
+
+现有 NetworkSnapshotProviderTest 使用 FakeReader 测试完整的 capture/assembly 逻辑，并非真实 Android 系统适配器测试。
+
+项目
+
+当前判断
+
+Provider 类及采集逻辑
+
+已存在
+
+Provider 单元测试
+
+已存在，FakeReader 路径
+
+TrackingService 接入
+
+尚未完成
+
+真实 Android adapter 验证
+
+尚未完成
+
+P19-NSP-02
+
+仍待选择性接入，未获授权，不启动
+
+因此，不能把 Provider 的存在写成网络快照重构已经完成。
+
+2. Hotspot：有事件触发机制，但不是完整热点状态模型
+当前 TrackingService 已实现 registerLanHotspotStateReceiver()：
+
+监听 android.net.wifi.WIFI_AP_STATE_CHANGED。
+
+监听 android.net.conn.TETHER_STATE_CHANGED。
+
+收到事件后，通过维护任务刷新 LAN Chat Listener Path Plan 和 TCP Transfer Listener。
+
+Android 13 及以上使用 RECEIVER_NOT_EXPORTED。
+
+注册和销毁之间有竞态清理。
+
+注册失败时不影响 Service 启动，也不启动轮询兜底。
+
+但当前实现是事件触发器，不是完整的 LanHotspotState 状态模型；也没有证据证明不同 OEM 的热点状态广播和实际 AP 路径已经通过 AVD 或真机验收。
+
+判断：已有部分机制，真实热点状态传播与厂商行为仍待核验。
+
+3. Peer discovery / recovery / admission：主线已有相当多实现
+当前源码能够确认：
+
+peer.hello、peer.ack 等协议类型仍然存在。
+
+定向挑战会绑定预期 peer 身份和 endpoint。
+
+广播发现挑战与定向挑战的预期身份处理不同。
+
+有 peer recovery 事件、冷却时间及重试控制。
+
+网络路径变化会触发 peer route refresh。
+
+LanChatTargetBuildAdmission 已被 TrackingService 实际调用，在昂贵的目标数据包构建之前执行准入判断。
+
+这里要特别区分：LanChatTargetBuildAdmission 属于此前已经选择性吸收的 ZL-03 A 语义，不能再列为 PR #19 新增工作，也不能重新吸收。
+
+判断：相关能力在主线已有实现；PR #19 是否还有未承接的增量，需要继续逐项比较来源实现。
+
+4. Broadcast ingress / ACK：代码和 Service 集成测试已经存在
+当前源码可见：
+
+首次广播使用 wildcard fragment window。
+
+chat.ack 与 chat.fragment.ack 有独立处理路径。
+
+ACK ingress 会捕获 LanChatAckIngressReceipt。
+
+持久化 ACK 前校验消息、peer、来源地址、端口、接收路径及 receipt。
+
+Fragment ACK 进入 ACK executor 异步处理。
+
+现有 TrackingServiceAuthenticatedAckUdpIntegrationTest 覆盖真实 UDP ingress 和认证 ACK 处理。
+
+但这不等于双 AVD 已经覆盖自然发现、广播身份认证、端点交换和后续单播的完整发现闭环。
+
+判断：ACK ingress 有 Service 级测试证据；自然发现闭环仍缺专门 AVD 场景。
+
+5. Fragment retry / window：主线已有明确实现，不应重复吸收
+当前集成分支已具备：
+
+LanChatFragmentWindowBuilder：单次最多构建 8 个分片。
+
+ACK bitmap 驱动下一窗口，只构建尚未确认的分片。
+
+全部确认后使用 completion probe。
+
+LanChatFragmentPayloadCache：按消息复用准备好的 payload，不缓存每个 peer 的完整认证 packet。
+
+Service 已在初始广播、目标单播和 ACK continuation 中使用上述机制。
+
+这与 ZL-03 C 的完整 per-peer packet cache 方案不同。主线保留的是 ZL-04 B3.1 的按需窗口设计，不能再把被拒绝的完整缓存方案叠加回来。
+
+现有双 AVD Gate 1 的两条长消息各 9 个分片，均完成 ACK，能够证明固定 Wi-Fi 场景下的窗口推进和最终确认。但这不是网络切换、Path A→B 故障恢复的 AVD 证据。
+
+判断：窗口机制已在主线，固定 Wi-Fi 双 AVD 有长消息证据；复杂路径切换仍待验收。
+
+6. Listener admission：已有路径计划与生命周期实现，真实多路径证据不足
+TrackingService 中已经存在：
+
+refreshLanChatListenerPathPlan()。
+
+lanPathReconcileLock。
+
+独立的 Wi-Fi NetworkCallback。
+
+Listener 路径计划刷新和 Transfer Listener 协调。
+
+热点事件触发的路径资源刷新。
+
+这些说明主线并不是缺少 Listener 路径管理。
+
+但当前已有的双 AVD Gate 1 固定在 Wi-Fi 拓扑，不能证明 VPN、STA+AP、热点切换、多路径 listener admission 等行为正确。
+
+判断：代码基础已有；多路径系统行为尚无充分 AVD 证据。
+
+7. Outbox eligibility / transmit ordering：已有实现，不能当作 PR #19 待吸收项重新开启
+当前源码确认：
+
+LanChatOutboxWakePlanner 已用于计算 per-target retry deadline 和 route probe deadline。
+
+onLanChatOutboxWake() 触发既有 retry 流程。
+
+LanChatTargetBuildAdmission 在目标构建前执行准入。
+
+lanChatTransmitLock 使用公平锁，维持发送顺序并避免长重试批次反复抢占新发送。
+
+Service 已区分排队等待时间和实际发送尝试。
+
+这些与此前 ZL-03 A/B 的已吸收语义、ZL-04 的现有基线有交集。必须按既有台账处理，不重新开启 A/B。
+
+当前覆盖与吸收判断
+PR #19 核查项目
+
+当前代码状态
+
+测试证据
+
+PR #19 增量结论
+
+Wi-Fi NetworkCallback filter
+
+已选择性吸收
+
+单测、CI、Gate 1
+
+已完成
+
+NetworkSnapshotProvider
+
+类和单测存在，Service 未接入
+
+FakeReader 单测
+
+部分存在，接入待核验
+
+Hotspot state
+
+有事件接收与刷新
+
+尚无专项 AVD 证据
+
+部分存在
+
+Peer discovery/recovery/admission
+
+主线已有实现
+
+单测及部分 Service 测试
+
+来源增量待核验
+
+Broadcast ingress / ACK
+
+主线已有实现
+
+UDP Service integration
+
+自然发现 AVD 闭环待验
+
+Fragment retry/window
+
+主线已有实现
+
+单测、Service 测试、固定 Wi-Fi Gate 1
+
+不重复吸收已存在部分
+
+Listener admission
+
+主线已有路径计划
+
+单测与部分集成测试
+
+多路径 AVD 待验
+
+Outbox eligibility
+
+已有实现
+
+单测及 Service 集成测试
+
+不重复吸收 ZL-03 A/B
+
+Transmit ordering
+
+已有公平锁与串行发送
+
+Service 测试
+
+来源增量待核验
+
+一个需要特别纠正的文档问题
+生产权威文档的 §3.103 已经明确记录 PR #19 首批网络事件过滤切片已吸收，并把剩余项目列为待核验；这与本轮检查方向一致。
+
+不过，生产权威文档中的集成分支 HEAD 记录为 4be58cfd，此前恢复上下文记录的后续集成基线为 cacc0a46。这说明文档快照需要在 AVD-01 冻结时重新对齐，不能把旧 HEAD 当成当前代码基线。
+
+这也解释了为什么不能仅凭历史台账判断当前实现：本轮已经实际核对了 NetworkSnapshotProvider 和 TrackingService，发现了一个重要的“类已存在但 Service 未接入”差异。
+
+下一批只读核查
+我建议下一批集中做一件事：逐项对照 PR #19 来源分支的原始实现与当前集成分支，确定哪些是相同实现、哪些是语义替代、哪些确实还有增量。
+
+重点是：
+
+NetworkSnapshotProvider 的来源实现与当前版本差异。
+
+LanHotspotState 与当前事件接收器的语义差异。
+
+Peer discovery/recovery/admission 的来源增量。
+
+Broadcast ingress、fragment retry/window 和 listener admission 的差异。
+
+将每项结论与已有测试、AVD 证据关联，避免把“代码存在”误写成“已验收”。
+
+本轮仍然没有修改代码、workflow、分支或文档，也没有启动 P19-NSP-02。完成这批来源差异核对后，AVD-01 就可以形成一份不重复工作、能直接指导 AVD-02 的完整资产矩阵。
+
+
+上下文窗口已达上限
+开启新聊天，并带入自动生成的当前对话摘要；或升级套餐，继续当前对话，让每次聊天都能容纳更多上下文。
+
+
+
