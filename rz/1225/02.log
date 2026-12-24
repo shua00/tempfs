@@ -1,5 +1,1022 @@
+继续
+继续核查 PR #19 的 NetworkSnapshotProvider。这一项已经找到明确的技术差异，而且不是简单的代码整理：当前集成主线的网络快照仍有 VPN 识别和跨接口 IP 混用风险，来源分支的实现针对这两个问题做了修正。
 
-接续自之前的聊天
+先明确当前基线：
+
+来源分支：test/stage0-cross-platform-faults-20261218
+
+来源 SHA：4331df0185300fc3ccc3e00cb03c8de0e6f03a29
+
+集成主线：integration/device-finder-mainline
+
+当前主线 TrackingService.java 文件 SHA：b3002c4393d20a32ab828d479111643140444d2c
+
+我对照了来源分支的 NetworkSnapshotProvider.java 和当前主线 TrackingService.buildNetworkSnapshot()，发现两个值得修正的问题：
+
+VPN 识别优先级不正确。 当前主线先判断 Wi-Fi、移动网络、以太网，没有优先识别 VPN。VPN 与底层传输同时出现在能力集合中时，可能把 VPN 错认成 Wi-Fi。
+
+IPv4 fallback 可能跨接口取地址。 当前主线在默认网络 LinkProperties 没有可用 IPv4 时，直接调用 DeviceInfoUtils.getLocalIpAddress()。这可能取到另一个接口的地址，例如 VPN 场景下取到 Wi-Fi 地址，造成快照中的传输、IP、接口信息彼此不一致。
+
+来源实现明确采用了更保守的规则：API 23 及以上只使用当前活动 Network 的 LinkProperties，不从其他接口补 IPv4；VPN 优先识别。API 21–22 才保留旧式地址 fallback。
+
+这两项值得吸收，但我还不会直接移植整个 Provider。下面继续检查它的快照完整性、并发发布约束和现有测试覆盖，避免修复 IP 混用时引入新的网络代数或 Path Generation 问题。
+
+快照完整性与并发发布审查
+来源实现还有两项重要改进，当前主线尚未具备：
+
+不完整快照不推进网络代数。 来源实现要求 API 23+ 的活动网络同时取得 NetworkCapabilities 和 LinkProperties；缺失时不发布。
+
+旧快照不能覆盖新快照。 使用递增的 captureSequence，只有最新一次完整采集才能更新网络签名和 Generation。
+
+来源分支还让网络刷新和 Peer 路由刷新都检查 snapshot_complete。不完整时保留已有 Peer/Path 状态，不进行错误的恢复操作。这符合我们此前确定的 Path Generation 和 Listener Lease 约束。
+
+发现一个不能忽略的验收缺口
+来源分支虽然有 LanNetworkSnapshotBuilderTest、TrackingServiceCrossCallbackReconciliationTest 等测试，但它们不能证明 NetworkSnapshotProvider.capture() 本身正确：
+
+LanNetworkSnapshotBuilderTest 验证的是多 Network 的 LAN Path Set 构建，不是默认网络快照。
+
+TrackingServiceCrossCallbackReconciliationTest 通过测试替身直接返回 snapshot_complete=1，没有真正执行 Provider。
+
+当前检查到的 TrackingServiceNetworkCallbackLifecycleTest 也没有覆盖 Provider 的 VPN 优先级、跨接口 fallback 或不完整快照行为。
+
+所以，不能把来源分支的 CI 通过当成这项新 Provider 已经获得充分验证的证据。
+
+本批处置决定
+值得吸收 暂不直接移植
+
+内容
+
+处置
+
+VPN 优先识别
+
+接受
+
+API 23+ 禁止跨接口 IPv4 fallback
+
+接受
+
+不完整快照不推进 Generation
+
+接受
+
+并发采集只允许最新完整快照发布
+
+接受
+
+Provider 整体移植
+
+等待针对性测试
+
+来源分支 TrackingService.java 整文件覆盖
+
+拒绝
+
+下一批应该围绕 Provider 建立独立、可重复的测试，至少覆盖：
+
+VPN 与 Wi-Fi 同时出现在 capabilities 时，传输类型必须是 VPN。
+
+VPN 的 LinkProperties 缺少 IPv4 时，不得借用 Wi-Fi 地址。
+
+活动网络的 capabilities 或 LinkProperties 缺失时，不得推进 Generation。
+
+两次并发采集乱序返回时，旧快照不得覆盖新快照。
+
+API 21–22 的兼容 fallback 不受影响。
+
+首次启动、离线和网络切换时，刷新消费者正确处理完整性状态。
+
+本轮只完成了代码语义审查，没有修改代码、没有合并分支，也没有触发 CI。 这项能力目前登记为 PR #19 的候选吸收切片，而不是已吸收。
+
+接下来我会先把 Provider 的测试边界和现有测试替身理清，再实施一个独立的小批次；完成后再跑完整 Build 和必要的双 AVD 验收，不拿静态单测代替端到端证据。
+
+继续
+继续检查后，我发现这份 Provider 还有一个值得特别注意的边界：它解决了 Android 6.0 及以上的跨接口 IPv4 fallback 风险，但 API 21–22 仍然使用全局 DeviceInfoUtils.getLocalIpAddress()。
+
+在旧系统同时存在 Wi-Fi 和移动网络时，这个 fallback 仍可能拿到非 Wi-Fi 接口的地址。因此不能把来源实现描述成所有 Android 版本都已经彻底解决 IP 与接口不一致问题。
+
+另外，核对 PR #19 的实际变更文件后，确认其中没有 NetworkSnapshotProviderTest。来源分支现有测试主要验证 LAN 多网络路径构建、回调协调和生命周期，并没有直接验证 Provider 的系统采集行为。这个缺口需要补，而不是仅增加几条静态 helper 测试就算完成。
+
+我进一步核对了 DeviceInfoUtils.getLocalIpAddress()，它的优先级是：
+
+wlan* / ap*
+
+其他非移动接口，包括 tun*、eth*
+
+rmnet* / ccmni*
+
+这意味着旧系统在移动网络为默认网络、但 Wi-Fi 接口仍然存在时，确实可能把 Wi-Fi 地址填入移动网络快照。它不是随机错误，而是原有的 LAN 优先策略被用于默认网络快照，语义不匹配。
+
+下一步实施方案
+我建议将 Provider 吸收拆成两个小批次：
+
+批次 P19-NSP-01：先补测试和明确契约
+
+增加真实 NetworkSnapshotProvider 测试，不只测试静态 helper。
+
+覆盖 VPN 优先级、默认网络 LinkProperties、跨接口地址隔离、不完整快照、并发发布顺序。
+
+单独明确 API 21–22 的兼容行为，不能把 LAN 优先地址冒充默认网络地址。
+
+验证 API 21、23、30、34 的兼容性。
+
+批次 P19-NSP-02：选择性吸收
+
+引入独立 Provider。
+
+接入当前主线的 buildNetworkSnapshot()。
+
+保留当前 NETWORK_STATE_LOCK、Generation 和刷新消费者约束。
+
+不覆盖整个 TrackingService.java。
+
+完成 Build 全部 Jobs，再做必要的双 AVD 验收。
+
+当前状态：尚未改代码、尚未提交、尚未触发 CI。 我不会为了赶进度先把未经直接测试的 Provider 放进主线。
+
+这样既能吸收 PR #19 的有效改进，也能避免把来源分支原有的旧系统兼容问题一并带进来。
+
+同意
+先把测试边界定下来：**不能只测 transportForCapabilities()、指纹和发布序号这些辅助函数，就宣称 NetworkSnapshotProvider 已验收。**真正的验收必须覆盖一次完整采集：从系统网络状态读入，到生成 Snapshot，再验证完整性和地址归属。
+
+我检查了 PR #19 的实现和现有测试配置：项目已有 Robolectric 4.12.2、JUnit 4.13.2，并启用了 Android 资源测试，因此可以优先走现有测试体系，不必引入新依赖。现有测试没有直接覆盖 Provider 的完整采集路径。
+
+P19-NSP-01：测试设计与边界
+我建议采用薄适配器 + 可注入读取接口，而不是把整个 Android 采集逻辑都塞进 Robolectric：
+
+capture(Context) 只负责 Android 系统 API 适配。
+
+增加包内测试 seam，让测试注入网络读取结果，实际执行 Provider 的完整采集与组装逻辑。
+
+另用 Robolectric 做适配器级验证，确保 Android API 调用和 API 版本分支没有脱节。
+
+核心测试至少覆盖：
+
+场景
+
+必须验证的结果
+
+VPN + Wi-Fi / Cellular
+
+逻辑传输识别为 VPN
+
+默认 Network 的 LinkProperties
+
+IP、接口、网关来自同一个默认 Network
+
+默认网络无 IPv4，但其他接口有 IPv4
+
+不得跨接口填充
+
+capabilities 或 LinkProperties 缺失
+
+快照不完整，不得发布
+
+离线状态
+
+正确识别离线，不把缺少网络对象误判为采集失败
+
+新旧采集交错完成
+
+旧采集不得覆盖较新的完整快照
+
+API 21–22
+
+验证旧系统兼容路径，不把其他接口的地址冒充默认网络地址
+
+一个需要明确修正的语义问题
+PR #19 的 API 21–22 路径使用 DeviceInfoUtils.getLocalIpAddress()。我进一步核对了它的优先级：Wi-Fi/热点接口优先于其他非移动接口，最后才是移动接口。因此，当默认网络是 MOBILE、但 Wi-Fi 仍然连接时，它可能返回 Wi-Fi 地址。
+
+这不是随机取地址，而是旧工具本身的 LAN 优先策略；但它不适合直接充当默认网络地址。
+
+我的建议是：API 21–22 不再把全局接口扫描结果直接标成默认网络 IP；能从对应网络可靠取得地址时才填入，否则保留空地址。快照完整性则按可确认的网络状态和身份判断，不应简单要求必须存在 IPv4——API 23+ 已经采用了这个原则。
+
+本批边界：只处理 Provider 的测试 seam、采集语义和专用测试，不替换整份 TrackingService，不修改生产权威分支，也不提前吸收 PR #19 的其他内容。
+
+接下来我会按这个边界落实测试和代码，再以一次批量提交触发 CI；所有 Jobs 到终态、测试结果核实后，再决定是否进入双 AVD 验收。
+
+继续
+P19-NSP-01 已提交，CI 正在运行
+已在长期集成分支 integration/device-finder-mainline 提交：
+
+Commit：934c8180e16c8155d0d35f5808aee1e3c4ad8ec2
+
+新增 NetworkSnapshotProvider 的可注入采集 seam。
+
+新增 NetworkSnapshotProviderTest，覆盖 VPN 优先级、默认网络地址隔离、缺失采集字段、API 21–22 Wi-Fi/Mobile 兼容路径，以及过期/不完整采集的发布判断。
+
+API 21–22 不再用全局网卡扫描结果冒充默认网络 IP；Wi-Fi 只取 DHCP 地址，Mobile 无法确认绑定地址时不发布完整快照。
+
+本次只更新集成分支，没有修改生产权威分支，也没有合并 PR #19。
+
+Build #4542 已启动，当前至少有 9 个 Jobs 正在执行或排队。现在还不能把这批标记为通过。
+
+当前 CI 状态
+截至刚才查询，Build #4542 尚未结束：
+
+5 个 Jobs 已通过 3 个 Jobs 仍在运行
+
+已通过的包括 Windows socket binding、Windows/Ubuntu Rescue2 reference model、Windows/Ubuntu three-node simulator，以及 Android 变更检测。
+
+仍在运行：
+
+validate-python
+
+Android E4 Debug process and SQLite isolation
+
+Android E4 dual-AVD direct UDP topology smoke
+
+**暂不宣布 P19-NSP-01 完成。**还需要等 Android 单元测试/构建相关门禁实际执行并确认终态。当前没有依据声称新增的 Provider 测试已经通过。
+
+下一步以 Build #4542 的完整结果为准；若失败，保留失败记录，定位并修复后再跑完整验证。
+
+继续
+Build #4542 已经全部结束：9 个非 Android 构建门禁通过，Android build Job 失败，因此这一批目前不能判定通过。
+
+关键结果：
+
+双 AVD direct UDP topology smoke：通过。
+
+Android E4 独立进程与 SQLite 隔离：通过。
+
+Python、Windows socket binding、双平台 Rescue2 reference model、双平台 three-node simulator：全部通过。
+
+build Job 的 Build APK 步骤失败；APK 上传步骤因此跳过。单元测试报告上传步骤执行成功，但这本身不代表测试通过。
+
+现在需要先定位 Android 构建失败的具体原因，再决定最小修复；不会跳过失败记录，也不会把这次结果记成成功。
+
+已定位到这次失败不是 Provider 主逻辑编译错误，而是新测试代码的两个问题：
+
+FakeReader 内部的 capabilities(...) 调用被同名实例方法遮蔽，导致参数不匹配。
+
+测试直接调用了 Android SDK 未公开给应用编译的 NetworkCapabilities.addTransportType() 和 addCapability()，导致单元测试编译失败。
+
+我已只修正 NetworkSnapshotProviderTest.java：静态 helper 调用显式限定类名，隐藏 API 的测试构造改为反射调用。修复提交已推送到集成分支：
+
+修复提交：0d6385857425d0aff682b3e3c771855fe1ff01ce
+
+父提交：934c8180e16c8155d0d35f5808aee1e3c4ad8ec2
+
+未修改生产权威分支，也未合并 PR #19。
+
+修复提交已触发两条 Actions 工作流：
+
+Build：#51615075285
+
+E4 Gate 1：#51615075361
+
+目前两条都还在运行，Android 单元测试编译结果尚未出来。这里先不重跑、不追加代码，也不提前宣布通过。
+
+**下一检查点：**确认 compileDebugUnitTestJavaWithJavac 是否通过，随后核实 Provider 测试实际执行结果、APK 构建和双 AVD 验收的最终状态。只有全部门禁到达终态，P19-NSP-01 才能结项。
+
+继续
+第二轮 CI 已经给出明确结果：此前两处编译问题修正后，Android 单元测试编译又暴露出一个独立的小问题——FakeReader 字段初始化调用了声明 throws Exception 的 links(...)，但初始化位置没有处理异常。
+
+其他验收结果保持良好：双 AVD direct UDP smoke、生产 UDP 双 AVD Gate 1、独立进程/SQLite 隔离，以及 Python 和跨平台模拟器门禁均已通过。当前唯一阻塞仍是 Android 单元测试编译。第二处修复也已提交：
+
+Commit：cacc0a463a1ab1689a2c619b4b1e3f5040c0be9f
+
+修改仅限测试初始化：捕获构造 LinkProperties 时的异常，并转换为明确的初始化失败。
+
+新一轮 Build：#51616719900
+
+新一轮 E4 Gate 1：#51616720024
+
+新一轮已经启动，但尚未结束。目前还没有新的 Android 单元测试编译结果，所以 P19-NSP-01 仍未结项。我会以这次提交的完整 CI 结果为准，不把前两轮失败覆盖掉。
+
+为什么现在AVD倒是容易通过，是不是没有针对性的验收？测试不同功能针对性要不要做成各项技能或者插件
+我认为你的判断是对的，而且这里可能存在一个值得认真解决的问题：AVD 通过率高，不一定代表验收能力强，也可能是目前验收项目还不够有针对性。
+
+这不是说 AVD 没价值，而是我们需要区分：AVD 能启动、AVD 能通信、AVD 能验证某项功能，以及 AVD 能证明整个业务链路正确。这四件事不是一回事。
+
+一、为什么现在 AVD 看起来容易通过？
+结合之前的双 AVD 验收情况，我认为有三个原因。
+
+1. 目前有些测试更接近环境和连通性检查。
+
+例如：
+
+两台 AVD 能否启动；
+
+UDP Socket 能否建立；
+
+双向 UDP 是否可达；
+
+App Service 能否启动；
+
+SQLite 是否能正常工作。
+
+这些都是必要的基础条件，但它们不能证明设备发现、路径选择、消息发送、ACK 确认、失败切换等功能都正确。
+
+之前我们就遇到过一个很典型的情况：
+
+Gate 0：双 AVD 原生 UDP 通信通过。
+
+Gate 1：生产消息链路仍未得到完整证明。
+
+发现 peer.hello 学到的地址与 Outbox 实际使用的路由地址不一致。
+
+这恰好说明，底层通信通过，不等于生产业务链路通过。
+
+2. 测试场景可能没有覆盖功能的关键边界。
+
+比如网络快照功能，不能只测试正常 Wi-Fi 情况，还应针对性测试：
+
+VPN 优先级；
+
+Wi-Fi 与移动网络同时存在；
+
+active Network 切换；
+
+LinkProperties 缺失；
+
+IPv4 缺失、IPv6-only；
+
+网络回调并发和乱序；
+
+旧快照不能覆盖新快照。
+
+如果测试只验证正常情况下能获得一个 IP，自然很容易通过。
+
+3. 测试通过可能没有检查足够多的结果。
+
+例如，消息发送测试不能只看发送函数返回成功，还要检查：
+
+对端是否真正收到；
+
+Inbox 是否持久化；
+
+ACK 是否对应正确消息；
+
+是否发生重复接收；
+
+路径变化后是否仍能正确送达；
+
+旧 Listener 或旧 Lease 是否还能错误确认消息。
+
+所以，我不建议把 AVD 的通过率当成当前验收体系成熟度的指标。
+
+二、不同功能应该有自己的针对性验收技能吗？
+应该，而且我建议把它建设成 Device Finder 的正式工程资产。
+
+但我不建议一开始就把每项测试都做成独立插件。
+
+这里需要区分三种东西：
+
+类型
+
+主要职责
+
+是否适合
+
+验收技能（Skill）
+
+规定某项功能如何审查、如何测试、什么证据才算通过
+
+非常适合
+
+验收工具（Harness）
+
+创建测试环境、控制 AVD、注入故障、采集日志和结果
+
+非常适合
+
+插件（Plugin）
+
+连接 GitHub、ADB 环境或其他外部服务，执行特定操作
+
+按实际需要
+
+我更倾向于：
+
+统一验收框架 + 多个功能验收技能 + 可复用的自动化工具。
+
+这样既不会把所有测试逻辑堆在一个巨大脚本里，也不会因为每个功能做一套完全独立的工具而产生维护负担。
+
+三、我建议建立的功能验收技能体系
+先以 Device Finder 当前架构为基础：
+
+Device Finder 验收技能体系
+00 · 通用验收规范
+
+测试基线、前置条件、故障注入、证据采集、通过标准、失败归档、CI 终态确认。
+
+01 · 网络快照
+
+Network / Capabilities / LinkProperties / VPN / API 兼容性
+
+02 · 网络路径
+
+Path Generation / Lease / 路由选择 / 路径失效
+
+03 · 设备发现
+
+HELLO / ACK / 广播 / 多接口 / 身份与端点
+
+04 · 消息可靠性
+
+Outbox / Inbox / ACK / 重复包 / 超时 / 重试
+
+05 · 生命周期
+
+Service / Listener / 后台限制 / 重启 / 资源回收
+
+06 · 故障恢复
+
+主路径失败 / 备用路径 / 并发撤销 / 恢复与重入
+
+07 · 端到端集成验收
+
+两台 AVD、多设备消息链路、网络切换、跨功能组合故障。
+
+这是建议建立的目录结构，不代表这些技能目前已经实现。
+每项技能都应该有一套固定的内容：
+
+测试目标和不测试的范围。
+
+被测生产代码入口和关键状态。
+
+正常场景。
+
+边界场景。
+
+故障注入场景。
+
+预期结果和失败判据。
+
+CI、AVD、真实设备分别负责什么。
+
+日志、数据库、网络包等证据要求。
+
+历史缺陷回归用例。
+
+特别重要的是：技能不能只是告诉 AI 应该测试什么，还必须能指向真实可执行的测试和证据。
+
+四、AVD 应该从通用验收升级为针对性验收
+我建议将验收分成四个层次：
+
+层次
+
+验收内容
+
+主要载体
+
+L0
+
+编译、单元测试、静态检查
+
+CI
+
+L1
+
+单项功能和边界条件
+
+CI + AVD
+
+L2
+
+两台 AVD 的真实业务链路及故障注入
+
+双 AVD
+
+L3
+
+厂商系统、真实无线网络、复杂硬件环境
+
+真实设备
+
+这里还有一个关键原则：
+
+每项功能都要有自己的验收标准，不能因为它经过了一个通用双 AVD 测试，就默认它已经验收。
+
+例如，NetworkSnapshotProvider 的测试通过，只能说明 Provider 的采集和组装逻辑经过了相应测试，不能直接证明 Android 系统适配器在真实设备上没有问题。
+
+五、结合当前工作，应该怎么推进？
+我不建议现在暂停 P19-NSP-01，也不建议为了建设验收框架而大规模改动现有测试。
+
+更稳妥的顺序是：
+
+先完成当前 P19-NSP-01。 保留现有 CI 失败记录，等待全部工作流终态。
+
+盘点现有 AVD 验收工具。 把已经具备的功能、实际执行的场景、尚未覆盖的场景分开，避免重复建设。
+
+建立通用验收规范。 先统一证据、通过标准和故障注入规范。
+
+选择两个最有代表性的功能做试点。 我建议从网络快照和 LAN 消息可靠性开始。
+
+验证技能能否真正驱动测试。 不是只生成一份测试清单，而是能够调用现有 CI/AVD 工具、读取结果、判断失败原因、形成证据报告。
+
+再逐项扩展到设备发现、路径生命周期和故障恢复。
+
+我的一个重要建议是：不要把技能、测试代码和验收工具混在一起。技能负责测试知识和流程，测试代码负责断言，工具负责执行和采集。三者独立，才能持续维护。
+
+我的结论：应该做，而且这很可能是 AVD 从“能跑通”升级为“可信赖的日常集成验收平台”的关键一步。
+
+我建议把它作为 Device Finder 的独立工程建设批次，先盘点现有 AVD 验收工具和已有测试资产，再制定技能目录及覆盖矩阵。这样既能避免重复开发，也能防止我们再次出现“CI 全绿、AVD 全绿，但关键生产场景实际上没有被验证”的情况。
+
+这项建设也应该沉淀一份跨项目通用的验收方法，而不只是 Device Finder 的专用脚本。
+
+同意
+好，我们按这个方向正式推进，并且不打断当前 Provider 工作。
+
+先有一个进展：刚才重新检查了第三轮 CI，结果已经全部结束且通过：
+
+Build #51616719900：10 个 Jobs 全部成功，包括 Android 编译和单元测试构建、双 AVD UDP topology smoke。
+
+E4 Gate 1 #51616720024：双 AVD 生产 UDP 消息投递验收成功。
+
+这意味着第三轮没有再出现前两轮的测试编译错误。前两轮失败仍然保留为工程记录，不会被这次成功覆盖。
+
+我又检查了 Build 的 JUnit 报告，确认这次不是仅仅“编译成功”：
+
+NetworkSnapshotProviderTest：6 项测试，6 项通过，0 失败，0 跳过。
+
+testDebugUnitTest 确实执行。
+
+测试覆盖 VPN、active Network 地址隔离、API 21 Wi-Fi DHCP、API 21 移动网络、缺失网络属性，以及过期快照发布门禁。
+
+因此，P19-NSP-01 的 Provider 采集/组装逻辑测试批次可以结项。边界仍要说清楚：这 6 项通过的是 fake NetworkReader 驱动的 Provider 测试，不等于 Android 系统适配器已经完成真实设备端到端验证。
+
+接下来按你同意的方向，先盘点现有 AVD 验收资产，不急着新建一套平行工具。
+
+现有 AVD 验收资产初步盘点
+我检查了集成分支 integration/device-finder-mainline 的实际工作流和测试代码。结果比“AVD 没有针对性验收”更复杂一些：
+
+我们已经有针对性较强的 E4 Gate 1，但它目前覆盖的是一条受控条件下的生产消息链路，而不是整个 LAN P2P 网络场景。
+
+1. 已经具备的能力
+现有资产
+
+实际验证内容
+
+判断
+
+E4 Gate 0 双 AVD
+
+两台独立 AVD、Wi-Fi Network 绑定、双向 UDP Echo
+
+基础网络拓扑验证
+
+E4 Gate 1 双 AVD
+
+生产 TrackingService、分片、ACK、Inbox、SQLite 持久化
+
+有实际业务针对性
+
+E4 Process Isolation
+
+不同 Linux PID、独立 SQLite、进程死亡和重建
+
+生命周期专项验证
+
+Android 单元测试
+
+95 个测试套件、619 项测试
+
+逻辑覆盖较多，但不能替代系统运行验证
+
+最新 Build 的报告也核实了：619 项单元测试全部通过，0 失败、0 跳过。
+
+2. Gate 1 并不是简单的连通性测试
+我检查了 E4DualAvdProductionDeliveryTest，它实际验证：
+
+两台独立 AVD 上运行不同角色。
+
+通过生产 TrackingService 发送两条长消息。
+
+每条消息 2700 字符，拆分为 9 个协议分片。
+
+验证全部分片 ACK 位图为 111111111。
+
+验证接收端完整写入自己的 SQLite Inbox。
+
+验证分片缓存清空。
+
+验证最终认证 chat.ack。
+
+验证 Socket、DispatchContext、PathVersion、RouteBinding 等状态仍然有效。
+
+这已经是相当有价值的生产链路验收，不应低估。
+
+3. 真正的缺口在哪里？
+目前双 AVD 的场景仍然相对固定：
+
+已有验证
+两台独立 AVD。
+
+API 30。
+
+受控的虚拟 Wi-Fi 网络。
+
+同一子网。
+
+生产消息发送、分片、ACK、Inbox 持久化。
+
+尚未由当前双 AVD Gate 系统性覆盖
+Wi-Fi 与移动网络并存时的路径选择。
+
+VPN 加入、退出和路径变化。
+
+active Network 切换。
+
+网络回调乱序、并发风暴。
+
+Path A 失效后真实发送失败并切换 Path B。
+
+Listener Lease 撤销与 ACK 并发。
+
+网络切换期间的消息重试、重复接收和持久化。
+
+设备发现、身份验证、端点交换到消息投递的完整闭环。
+
+所以，当前 AVD 容易通过的主要原因不是它完全没有针对性，而是已有 Gate 1 对一条特定链路验证得比较深入，但网络拓扑和故障条件的覆盖面还不够宽。
+
+下一步建设顺序
+我建议把工作拆成以下三个批次：
+
+AVD-01：现有验收资产覆盖矩阵
+
+把每项功能、已有测试、实际运行环境、CI 工作流、故障注入能力、证据来源和缺口对应起来。先确认哪些已经有测试，哪些只是逻辑测试，哪些真正经过 AVD。
+
+AVD-02：建立统一验收规范和技能模板
+
+规定每个功能验收技能必须包含测试入口、场景、预期结果、故障注入、证据和通过标准。技能不允许只写测试建议，必须关联可执行测试。
+
+AVD-03：两个试点技能
+
+网络快照验收：以当前 Provider 测试为基础，补齐 Android 系统适配器验证。
+
+LAN 消息可靠性验收：以现有 E4 Gate 1 为基础，扩展路径失效、ACK 竞争、重试和重复包场景。
+
+技能还是插件？
+我建议先不开发 ChatGPT 插件。
+
+Skill：沉淀测试知识、场景设计、执行流程和判定标准。
+
+测试代码：负责实际断言。
+
+AVD Harness：负责创建环境、注入故障、采集证据。
+
+GitHub Actions：负责自动执行和结果留档。
+
+现有 GitHub Actions 和 ADB 基础已经可以承担相当一部分工作。先把它们组织好，比增加一层插件更有价值。
+
+当前状态：P19-NSP-01 已完成；AVD 专项建设进入资产盘点阶段。 暂不修改生产分支，也不把新技能建设变成一轮没有明确边界的大规模重构。
+
+下一步先完成 AVD-01 覆盖矩阵，找出真正的验收盲区，再决定哪些测试值得新增，哪些现有工具只需要增强。
+
+同意，所以感觉没有做到边吸收边增强，容易通过是没有对吸收内容做针对性的验收还沿用了旧的验收项目
+是的，我认为你这次指出了更根本的问题：分支吸收与验收工具增强没有真正形成同步闭环。
+
+之前我们虽然一直在使用双 AVD，也在增强 E4，但部分吸收批次仍然沿用了原有 CI/AVD 验收项目。这样就会出现一种危险的假象：
+
+新代码已经吸收；
+
+旧测试全部通过；
+
+双 AVD 也通过；
+
+但新吸收的功能、边界和故障路径并没有被专门验证。
+
+这不是单纯增加测试数量就能解决的问题，而是分支治理流程缺少一道强制要求：每次吸收代码，都必须先明确它改变了什么，再验证这些变化。
+
+我建议把这项要求升级为长期集成分支的正式门禁，而不是仅仅作为 AVD 建设项目的一个改进建议。
+
+我同意，而且这应该成为这次分支治理改进的核心结论。
+
+我们过去的流程有一个结构性缺陷：
+
+吸收代码时关注了代码是否成功进入集成分支，却没有同步确认验收体系是否已经具备验证这批新代码的能力。
+
+因此，旧验收项目全部通过，只能说明旧验收项目覆盖的行为没有退化，不能证明新吸收的内容正确。
+
+把“边吸收、边增强”变成强制流程
+我建议以后每个吸收批次都必须经过以下六步：
+
+吸收前：识别变更
+
+明确本批引入了哪些功能、状态变化、接口变化、并发行为和故障处理逻辑。
+
+建立针对性验收清单
+
+每个重要变化都对应具体测试场景、预期结果和失败判据。不能只引用原有通用测试。
+
+检查验收工具缺口
+
+如果现有测试不能验证新行为，就先增强测试代码、AVD Harness 或 CI 工作流。
+
+吸收代码与验收能力同步推进
+
+尽量让功能变更和对应测试在同一批次完成，避免先吸收、以后再补测试。
+
+执行双重验收
+
+新增针对性测试：证明本批新增或改变的行为。
+
+原有回归测试：证明已有功能没有退化。
+
+两者不能互相替代。
+
+批次关闭
+
+记录代码 SHA、测试 SHA、实际 tested SHA、CI Jobs 终态、AVD 证据、未覆盖场景和剩余风险。
+
+一个必须增加的判定规则
+情况
+
+批次判定
+
+旧测试通过，新功能没有针对性测试
+
+不通过验收
+
+新测试通过，旧回归失败
+
+不通过验收
+
+新旧测试通过，但测试对象或进程不正确
+
+不通过验收
+
+新旧测试通过，关键故障场景未覆盖
+
+有条件未完成，不能宣称完整验收
+
+新旧测试通过，证据与 SHA 对应且所有 Jobs 终态
+
+按本批范围验收
+
+特别要防止我们之前遇到的情况：测试表面上运行成功，但实际接收进程、数据库或 Socket 并不是预期的对象。测试本身也必须经过验收。
+
+这对 AVD 工具建设意味着什么？
+AVD 工具不应该只是一个固定的双机通信测试程序，而应该逐渐具备：
+
+根据本批吸收内容选择相应测试场景；
+
+控制两个或多个 AVD 的角色和网络环境；
+
+注入网络切换、路径失效、进程死亡等故障；
+
+检查生产代码的实际行为，而不是测试替身的行为；
+
+采集日志、数据库状态、进程身份、Socket 和 ACK 证据；
+
+自动判断测试是否真正覆盖了要求。
+
+同时，不是所有功能都必须使用 AVD。纯算法逻辑优先单元测试，Android 系统行为用 AVD，厂商和真实无线环境用实机。重点是选择正确的验收载体。
+
+当前工作安排
+我建议将当前建设顺序明确为：
+
+完成 AVD-01：盘点现有工具与测试，建立功能—场景—证据覆盖矩阵。
+
+增加一项正式的吸收批次针对性验收门禁。
+
+选择网络快照、LAN 消息可靠性作为试点。
+
+后续每个分支吸收批次都执行这套流程，边吸收边补齐验收能力。
+
+这也意味着，今后不能再用“CI 全绿、AVD 全绿”作为笼统的吸收完成证明。
+
+真正的完成标准应当是：本批吸收了什么，就有证据证明这些变化经过了对应的验收；原有功能也经过回归；验收工具本身没有错误地验证对象或产生假通过。
+
+我认为这才是我们长期集成分支应该建立的质量门禁。
+
+同意
+同意后，我先按 AVD-01：现有验收资产盘点与覆盖矩阵推进。这一批先做只读核查，不改代码、不合并分支，也不触碰生产权威分支。
+
+我会特别区分三件事：某项代码是否已经吸收、是否有针对它的专项测试、专项测试是否真的在对应 SHA 和正确测试对象上执行过。旧回归通过不能替代专项验收；文档里写了“完成”也不能代替远端提交和 CI 证据。
+
+初步核对已经发现一个需要防止重复劳动的关键点：
+
+test/zl04-target-admission-20261223 相对长期集成分支是 0 个独有提交、落后 196 个提交，即它的提交历史已包含在当前集成分支中。ZL-04 不能再作为“待吸收批次”重复处理。
+
+ZL-03 A–D 不能仅凭分支名或旧报告判定已吸收：它们与长期集成分支不是简单的祖先关系。我正在进一步比对关键文件内容和专项验收记录，区分“提交未合并但内容已吸收”与“确实还有遗漏”。
+
+AVD-01 第一轮盘点结果
+先纠正我刚才的一个判断：我最初读到的是长期集成分支里较旧的登记内容，不是生产权威分支的最新治理记录。生产权威文档已经明确记录了 ZL-03 A–D 和 ZL-04 的处理结论。 我不应该在读完权威台账前就怀疑这些成果没有登记。
+
+权威依据是：
+
+docs/GOVERNANCE_MASTER.md §3.103
+
+docs/REPOSITORY_BRANCH_REGISTER_2026-12-24.md §7.1–§7.5
+
+1. 先固定已经处理过的工作，避免重复
+工作
+
+权威台账结论
+
+后续处理
+
+ZL-03 A：逐目标构建准入
+
+部分吸收
+
+不重做 A，只核查明确未承接的增量
+
+ZL-03 B：Outbox 调度
+
+已吸收
+
+保留逐目标 deadline、generation-owned timer、有界探测
+
+ZL-03 C：完整 per-peer authenticated packet cache
+
+明确不吸收/被替代
+
+不再尝试叠加；保留 ZL-04 的按需 ACK fragment window
+
+ZL-03 D：FileLogger
+
+选择性吸收
+
+仅 FileLogger.java、FileLoggerTest.java 两个文件
+
+ZL-04/ZL-05 B1–B4/B3.1-C
+
+已作为集成主线起始代码基线
+
+不重复吸收
+
+PR #17
+
+Open/Draft，但不是待整包合并项
+
+仅作为 ZL-03 来源审查记录
+
+所以，ZL-03 A、B、D 和 ZL-04 不应该重新排入待吸收队列；ZL-03 C 也不是“尚未吸收所以应该补进来”，而是已经明确拒绝了原来的完整缓存方案。
+
+2. 当前 AVD 验收体系实际有什么
+我核对了长期集成分支的两个 workflow 和 instrumentation 测试。
+
+验收层
+
+当前资产
+
+实际证明什么
+
+Android 单元测试
+
+testDebugUnitTest
+
+纯策略、状态、缓存、文件写入等确定性行为
+
+E4 单 AVD
+
+E4IndependentProcessIsolationTest
+
+Debug 多进程、SQLite 隔离、进程死亡和重建相关行为
+
+E4 Gate 0 双 AVD
+
+E4DualAvdUdpTopologySmokeTest
+
+两台独立 AVD 的直接 UDP 网络拓扑可用
+
+E4 Gate 1 双 AVD
+
+E4DualAvdProductionDeliveryTest
+
+两台独立 AVD 之间实际生产消息投递、分片 ACK、Inbox 持久化和最终认证 ACK
+
+当前已核实的最近一轮：
+
+Build #4544
+
+10/10 Jobs 成功
+Run 51616719900 · HEAD cacc0a463a1ab1689a2c619b4b1e3f5040c0be9f
+
+包括 Android 单元测试、单 AVD 进程/SQLite 验收、双 AVD UDP topology smoke 等。
+
+E4 Gate 1 #58
+
+成功
+Run 51616720024
+
+双 AVD 生产 UDP 长消息投递通过。
+
+但这里有一个关键区别：
+
+这些 AVD 测试是固定验收项目，不是根据本次吸收的功能自动选择专项场景。
+
+Gate 1 当前主要验证 Wi-Fi-only 条件下的两台独立 AVD，发送两条 2700 字符长消息，每条 9 个分片，检查：
+
+Sender 的完整 ACK bitmap；
+
+Receiver 的 Inbox 持久化；
+
+分片缓存清理；
+
+最终认证 chat.ack；
+
+Sender Outbox 目标进入终态。
+
+它并不验证 VPN、热点、STA+AP、网络切换、路径故障、无路由目标恢复或 Listener/ACK 并发竞态。Gate 0 的 UDP Echo 也不能代替 Gate 1 的生产投递验证。
+
+3. 将 ZL-03 的专项测试和 AVD 测试分开看
+我检查了当前集成主线的实际测试文件，而不是只看历史验收报告。
+
+功能
+
+当前主线专项测试
+
+主要缺口
+
+A：逐目标准入
+
+LanChatTargetBuildAdmissionTest 4 项；TrackingServiceLanFallbackIntegrationTest 还覆盖混合目标和 Path A→B
+
+已有 E2/E3 证据，但不是独立 AVD 故障注入
+
+B：Outbox 调度
+
+LanChatOutboxWakePlannerTest；Service 集成测试覆盖 timer、scheduled wake 和销毁清理
+
+真实 Android Service wall-clock timer 的可控调度验收仍不足
+
+C：Fragment payload
+
+LanChatFragmentPayloadCacheTest 5 项；当前实现是 message-scoped payload cache
+
+不等于被拒绝的 per-peer authenticated packet cache；还需确认 ACK continuation 的 Service 级缓存命中行为
+
+D：FileLogger
+
+FileLoggerTest 11 项，覆盖批量写入、FIFO、队列上限、轮转和清理节流
+
+没有真实设备磁盘 I/O、CPU、功耗和过载频率测量
+
+特别注意 C：
+
+当前主线的 LanChatFragmentPayloadCache 缓存的是可复用的消息分片准备结果；之后仍按目标构建对应的认证窗口。它不是 ZL-03 C 原来提出的完整 per-peer authenticated packet cache。不能因为两者都叫 cache，就把它们判为同一实现。
+
+从当前 TrackingService.java 可以看到 payload cache 被初始发送和 ACK continuation 调用；但我检查的缓存单测只验证缓存自身的行为，没有直接证明完整 ACK ingress 到 continuation 的 Service 级命中闭环。这应列为待核验项，而不是直接判定缺陷。
+
+4. 当前真正的问题是什么
+我的初步结论是：
+
+不是没有专项测试。 ZL-03 A/B/D 已经有不少针对性 E2/E3 测试。
+
+也不是所有功能都应该增加 AVD。 纯策略和缓存边界适合单测；真实 Service 调度、路径故障适合 Service 集成；Android 网络和独立设备行为才需要 AVD；OEM 和真实无线环境仍需要实机。
+
+确实缺少变更驱动的 AVD 场景选择机制。 新功能吸收后，固定 Gate 0/Gate 1 仍然会通过，但这不能证明新功能的关键行为已被验收。
+
+还缺少统一的功能—测试—证据关联。 当前测试资产分散在单测、Service 集成、AVD instrumentation、workflow 和验收报告里，尚未形成一个能明确回答“这次吸收究竟验了什么”的入口。
+
+因此，我建议把 AVD 工具建设目标明确为：
+
+不是让每次提交都跑更多 AVD，而是让每个重要变更都能选择正确的专项场景，并证明测试确实执行了对应的生产行为。
+
+5. AVD-01 接下来要形成的矩阵
+后续矩阵按以下字段整理：
+
+字段
+
+要回答的问题
+
+来源批次 / commit
+
+这项功能来自哪里？
+
+吸收状态
+
+已吸收、部分吸收、拒绝、被替代还是待核验？
+
+行为变化
+
+实际改变了什么？
+
+专项测试
+
+哪些测试直接验证这个行为？
+
+回归测试
+
+哪些旧测试负责防止退化？
+
+验收载体
+
+Unit、Service Integration、AVD、实机分别承担什么？
+
+实际执行证据
+
+哪个 SHA、Run、Job、Artifact？
+
+测试有效性
+
+测试对象、进程、数据库、Socket 是否正确？
+
+缺口
+
+哪些关键场景还没有证明？
+
+这一轮没有修改任何代码、workflow、分支或文档。
+
+下一步我建议继续只读核查现有 instrumentation 和 AVD workflow 的实际断言，把 Gate 0、Gate 1、进程隔离、进程重启分别映射到具体功能和覆盖边界；同时把 PR #19 的 NetworkSnapshotProvider 等未完成语义核对项单独列出，避免混进 ZL-03/ZL-04 的重复工作。完成后再冻结 AVD-01 矩阵，进入统一验收规范和专项技能设计。
+
+这次先把已有成果和真正缺口分清楚，再增强工具，不再从头重复已经完成的工作。
+
 不错，继续
 继续核查后，有一个更明确的发现：当前 Android androidTest 目录下只有三项 E4 instrumentation 测试——双 AVD 生产投递、双 AVD UDP 拓扑、独立进程隔离。它们各自有价值，但目前没有独立的 AVD instrumentation 专门验证 NetworkSnapshotProvider 的 Android 系统适配器，也没有针对 VPN/STA 切换、路径失效和 ACK 撤销竞态的 AVD 故障注入测试。
 
@@ -596,10 +1613,3 @@ Broadcast ingress、fragment retry/window 和 listener admission 的差异。
 将每项结论与已有测试、AVD 证据关联，避免把“代码存在”误写成“已验收”。
 
 本轮仍然没有修改代码、workflow、分支或文档，也没有启动 P19-NSP-02。完成这批来源差异核对后，AVD-01 就可以形成一份不重复工作、能直接指导 AVD-02 的完整资产矩阵。
-
-
-上下文窗口已达上限
-开启新聊天，并带入自动生成的当前对话摘要；或升级套餐，继续当前对话，让每次聊天都能容纳更多上下文。
-
-
-
