@@ -1,0 +1,1248 @@
+https://github.com/shua00/tempfs/tree/main/rz/1217/4029/1225
+思考了 25s
+我已经读取了 1225 目录下的三个文件。这批日志提供了一个比此前更明确的新证据：899-byte 数据报被拒绝的直接原因，至少在前半段日志中，已经明确记录为 authentication_failed，而不是长度超限或普通分片接收失败。
+1. 最重要的新发现：认证失败得到明确确认
+rescue2_runtime.log 中共有 13 次 899-byte 数据报拒绝：
+时间范围	次数	日志原因
+17:23–17:33	8	authentication_failed
+17:34–17:38	5	ValueError，没有记录具体原因
+这13次全部来自 ZTE 的 192.168.1.4:8888。
+
+其中前8次已经足以确认：接收端不是因为899字节这个长度本身拒绝数据，而是在认证阶段失败。
+
+这把调查方向进一步收窄到了：
+- 发送端构造数据报时的签名内容；
+- HMAC参与签名的字段与接收端实际解析字段是否一致；
+- 签名完成后，是否还有字段被修改；
+- 某些特定分片是否存在编码、序列化或签名数据不一致。
+现在应该优先查认证数据的一致性，而不是继续围绕899字节做长度调整。
+2. 同一发送设备的其他通信能够正常通过
+日志里有一组很有价值的对照：
+
+正常分片接收
+
+17:28:45–17:28:47，Rescue2 成功接收来自同一 ZTE 的一条17片消息：
+- 17片全部存储成功；
+- 17片均有分片 ACK 记录；
+- 重组成功；
+- 消息成功写入数据库；
+- 最终 chat.ack 发送成功。
+消息 ID：
+
+7a86affc-a6b6-4dd2-81a3-c5de4426590b
+
+这说明：
+1. ZTE 到 Rescue2 的 UDP 通道可以正常工作。
+2. 双方并非完全无法通过认证。
+3. Rescue2 的分片存储、重组、持久化和 ACK 链路至少对这条消息是正常的。
+4. 899-byte 拒绝更像是特定数据报的认证问题，而不是整个分片接收器失效。
+不过，这条17片消息不能替代113,186 bytes、378片长消息的验收。
+3. 378片长消息仍然存在发送端重复构建问题
+device_log.txt 中，长消息：
+
+a9047ddc-3468-4c33-8dbe-8255c5e7ec61
+
+参数一直是：
+- 正文：113,186 bytes
+- 分片：378
+- 目标：Rescue2
+全天记录到 245次完整378片构建事件。大量构建发生在没有可用发送端点的阶段。
+
+这与我们之前确认的 target-prebuild 重试放大机制一致。
+
+更值得注意的是，17:34:19 ZTE 已经验证了 Rescue2 的路由：
+
+192.168.1.178:8889
+
+但是随后长消息仍显示待确认，日志没有出现这条378片消息完成接收的证据。
+
+因此，本批日志同时保留了两个不同层面的问题：
+- 发送端： 长消息反复完整构建，路径恢复后仍未取得最终送达确认。
+- 接收端： 899-byte 数据报存在认证失败。
+不能把两者直接认定为同一个根因。
+4. Rescue2 进程版本也需要区分
+日志中出现两次启动：
+启动时间	Build version
+17:22:48	20261126-1445
+17:34:15	20261216-1700
+第二次启动后，899-byte 拒绝仍然出现，但日志不再提供 reason_code。
+
+这意味着后半段虽然仍能确认是 ValueError，却无法像前8次那样直接确认具体认证阶段。也不能仅凭 build version 就认定它运行了我们后来创建的诊断分支代码。
+5. 对下一步工作的判断
+我建议现在不要先改协议、放宽认证或调整分片尺寸。
+
+下一步最有价值的是做一次发送端与接收端同一数据报的认证对照：
+1. Android 发送前记录 message_id、fragment_index、数据报长度、参与签名字段摘要、生成的 HMAC 摘要。
+2. Rescue2 接收时记录对应字段及本地重新计算的 HMAC 摘要。
+3. 两端按同一个数据报关联，比较签名前字段、接收后字段和认证结果。
+4. 不记录密钥，不必在日志中保存完整聊天正文。
+这样才能区分是发送端签名构造不一致，还是接收端解析/认证实现不一致。
+
+本批次结论： 899-byte 问题已经从“疑似特定长消息分片被拒绝”推进到“至少8次明确的认证失败”；同一设备的正常分片链路也有成功证据。但尚未把失败数据报关联到378片长消息的具体分片，因此不能宣称根因已经完全定位。
+
+原始文件：
+- Android device_log.txt
+- Rescue2 rescue2_runtime.log
+这批证据值得作为下一轮认证一致性调查的输入；此前 PR #20、#21 的测试覆盖工作不需要推翻，也不能把它们当成运行时根因修复。
+
+第一次启动的是现在版本https://github.com/shua00/rebackmyphone3/blob/refs/heads/integration/device-finder-mainline/rescue2.py，第二次启动的是https://github.com/shua00/rebackmyphone3/blob/refs/heads/test/zte-init04-ready-gate-20261216/rescue2.py
+思考了 13s
+明白，这个版本对应关系很重要。我前面把两次启动的版本身份说得不够准确，现按你提供的代码链接更正：
+日志中的启动	实际运行的 rescue2.py	Build version
+第一次，17:22:48	integration/device-finder-mainline/rescue2.py	20261126-1445
+第二次，17:34:15	test/zte-init04-ready-gate-20261216/rescue2.py	20261216-1700
+我已经核对了两个分支的文件内容和 Blob SHA：
+- 集成分支：018cb187a811c0ffe89ed58e1fec23bf09648ed4
+- zte-init04-ready-gate-20261216：9272946eed57932958c04917a3389e46c738c10d
+两份文件并不是简单的版本号差异：第二份明显包含更多诊断拉取、恢复调度及身份信息相关代码，文件规模也更大。因此，不能把两次启动当作同一个 Rescue2 版本的重复运行。
+进一步核对：两版的认证算法没有明显差异
+我又核对了两个分支各自配套的 lan_p2p_core.py：
+文件	集成分支	12/16 测试分支
+rescue2.py SHA	018cb187...	9272946e...
+lan_p2p_core.py SHA	0d947c83...	b027656a...
+两份 decode_packet() 的关键认证流程一致：
+1. 检查数据报大小；
+2. UTF-8 解码和 JSON 解析；
+3. 检查协议版本、包类型和字段结构；
+4. 移除 auth 字段；
+5. 使用规范化后的字段重新计算 HMAC；
+6. 比较 HMAC，不一致就抛出 ValueError("invalid packet authentication")。
+这带来一个重要判断：
+
+目前没有证据表明第二次启动换成 12/16 版本后，认证算法本身发生了改变。 两次运行都可能遇到相同类型的认证失败，但第一版和第二版的诊断记录能力、外围功能并不完全相同。
+更新后的调查结论
+我会把问题分成三个层次，不再混为一谈：
+- 已确认： 第一次启动的集成分支版本出现了明确的 authentication_failed。
+- 待确认： 第二次启动的12/16版本中，后续 ValueError 是否也是认证失败，不能只凭异常类型推断。
+- 尚未定位： Android 发出的具体哪个 message_id / fragment_index 与这些拒绝记录对应，以及为什么两端对该数据报的 HMAC 计算不一致。
+下一步应当对照 Android 端的 encode_packet 等价实现与 Python encode_packet/decode_packet，并核对两次运行使用的 RESCUE_SECRET 是否一致。尤其要取得同一数据报的发送端签名输入摘要和接收端重算摘要。
+
+这也意味着不能简单地把12/16分支换成集成分支就认为问题解决。 目前两版的核心认证逻辑看起来相同，换版本更可能改变诊断可见性，而不是消除认证失败。
+
+先对比下这两个分支rescue2 lan_p2p_core有什么不同
+思考了 31s
+我按这两个分支的当前文件做了对照，先给出一个重要结论：它们不是只差诊断日志的两个版本。 test/zte-init04-ready-gate-20261216 在 rescue2.py 中增加了运行实例身份、端口配置、诊断拉取和恢复调度等内容；在 lan_p2p_core.py 中也增加了端口配置和恢复扫描能力。
+
+但针对这次现场的 899-byte UDP 拒绝，已有证据仍显示两版 decode_packet() 的核心 HMAC 认证流程一致，不能把第二版当成已经修复认证问题的版本。
+
+下面继续区分：哪些只是诊断/运维增强，哪些会改变实际网络行为或恢复行为。
+1. 文件身份和规模
+文件	integration/device-finder-mainline	test/zte-init04-ready-gate-20261216
+rescue2.py	124,329 bytes / 2,487行	157,976 bytes / 3,267行
+lan_p2p_core.py	106,338 bytes / 2,310行	113,187 bytes / 2,474行
+Blob SHA：
+文件	integration	12/16 test
+rescue2.py	018cb187a811c0ffe89ed58e1fec23bf09648ed4	9272946eed57932958c04917a3389e46c738c10d
+lan_p2p_core.py	0d947c83e3eb334c735b4c14506799d3bf06334d	b027656adec09dc84125783fd5ac9105fa62fb09
+2. rescue2.py 的主要差异
+A. 12/16 版增加运行实例和配置身份
+12/16 版增加：
+- COMPONENT = "RS"
+- RUNTIME_INSTANCE_ID
+- CONFIG_FINGERPRINT_INPUT
+- _build_identity_fields()
+- load_build_identity() 相关调用
+- 端口环境变量读取和校验
+这使它能够区分不同运行实例，并记录配置指纹。对排查“究竟哪个进程、哪个配置在运行”很有帮助。
+B. 12/16 版增加可配置端口
+集成版固定：
+LOG_PORT = 9090
+UDP_DEVICE_PORT = 8888
+UDP_PORT = 8889
+12/16 版改为环境变量配置：
+LOG_PORT = _read_env_port("DF_RESCUE_LOG_PORT", 9090)
+UDP_DEVICE_PORT = _read_env_port("DF_RESCUE_UDP_DEVICE_PORT", 8888)
+UDP_PORT = _read_env_port("DF_RESCUE_UDP_LISTEN_PORT", 8889)
+同时增加 _read_peer_ports()，与 lan_p2p_core.py 的端口配置配合。
+
+实际影响： 12/16 版可以调整 Rescue2 的监听端口及对端端口集合。默认值仍然与集成版一致，但运行环境变量不同就可能产生不同的监听和发现行为。
+C. 12/16 版增加诊断拉取能力
+增加了：
+- classify_diagnostic_upload()
+- pull_diagnostics_multi()
+- 诊断 ZIP 接收和处理相关逻辑
+- RECEIVED_DIAGNOSTICS 计数
+这属于现场诊断和运维能力增强，不是分片认证修复。
+D. 12/16 版增加生命周期控制
+增加：
+- _V2_STOP_EVENT
+- _handle_process_signal()
+- _install_shutdown_handlers()
+UDP listener 从集成版的：
+while True:
+变为：
+while not _V2_STOP_EVENT.is_set():
+12/16 版还为 UDP socket 设置了接收超时，并在启动监听时显式启动 BoundedPacketDispatcher，检查 dispatcher worker 是否真正就绪。
+
+这属于实际运行行为变化，不只是日志增强。
+E. 恢复调度逻辑有明显变化
+这是我认为值得重点审查的部分。
+
+集成版 _retry_deferred_v2_peer_recoveries()：
+- 使用 _V2_RECOVERY_WAKE_EVENT.wait(1.0)；
+- 周期性醒来检查恢复工作；
+- 遇到数据库 schema 初始化错误时等待后继续；
+- 通过全局 worker 处理 ACK 超时及延迟恢复。
+12/16 版：
+- 增加 next_outgoing_retry_due_at_ms()；
+- 使用明确的下一次重试截止时间；
+- 增加 recovery_scan_wait_timeout_seconds()；
+- 增加连续扫描失败计数；
+- 对存储和扫描失败使用有界退避；
+- 正常空闲时可以等待新事件，不需要固定周期扫描。
+这更接近明确的事件驱动恢复调度，符合我们希望降低空闲唤醒的方向。不过仍需要检查失败后事件是否保留、worker 是否能恢复，以及停止信号能否完整退出。
+F. 两版都有的代码也存在实质差异
+除了新增函数，以下共同函数的实现也发生变化：
+- _retry_deferred_v2_peer_recoveries
+- _handle_authenticated_v2_packet
+- udp_listener
+- send_chat_v2
+- LogReceiver
+- choose_targets_multi
+- main
+所以不能只把 12/16 版看作“集成版加几个诊断函数”。
+
+还有一个对当前现场特别重要的区别：
+- 集成版有 _packet_rejection_reason()，能够把解码异常分类为 authentication_failed 等稳定原因码。
+- 12/16 版没有这个同名分类器。
+这解释了为什么第二次启动的日志可观察性与第一次不同，但不代表第二版认证算法不同。
+3. lan_p2p_core.py 的主要差异
+A. 12/16 版增加端口配置机制
+增加：
+- _configured_peer_udp_ports()
+- is_supported_peer_udp_port()
+集成版使用固定端口集合：
+LAN_CHAT_DISCOVERY_PORTS = (8888, 8887, 8889, 8890)
+12/16 版改为：
+LAN_CHAT_DISCOVERY_PORTS = _configured_peer_udp_ports()
+默认仍然是上述四个端口，但允许通过 DF_LAN_PEER_UDP_PORTS 配置。
+
+这会影响发现目标构建和对端 UDP 端口判断，属于实际网络行为差异。
+B. 12/16 版增加恢复调度能力
+新增函数：
+- next_outgoing_retry_due_at_ms()
+- recovery_scan_wait_timeout_seconds()
+- supervise_recovery_worker()
+- process_recovery_work_batch()
+- classify_recovery_scan_error()
+- recovery_scan_retry_delay_seconds()
+- LanP2PRecoveryScanError
+- scan_recovery_peer_snapshot()
+这些函数把恢复调度拆成了可独立测试的组件，能够明确判断：
+- 下一次重试何时到期；
+- 是否需要等待；
+- 当前扫描失败在哪个阶段；
+- 错误是暂时性还是持续性；
+- 工作批次失败后如何保留未处理项目。
+这部分是 12/16 版相对于集成版比较明显的架构增强。
+C. 但核心分片接收代码并非完全相同
+以下函数实现存在差异：
+- BoundedPacketDispatcher
+- store_incoming_chat_fragment()
+- load_incoming_chat_fragments()
+- persist_outgoing_message()
+- ensure_outbox_retry_schema()
+- send_outbox_to_active_peers()
+尤其是 BoundedPacketDispatcher 和 store_incoming_chat_fragment()，不能因为两版协议版本相同，就认为接收行为完全相同。
+
+此外：
+- 集成版有 chat_fragment_rejection_reason()。
+- 12/16 版没有这个函数。
+因此，后续如果要比较现场 899-byte 包的接收表现，需要继续逐项核对分片接收、存储和调度的具体条件。
+D. 认证核心流程相同
+这是目前最明确的一项。
+
+两版的：
+- _canonical_envelope_bytes()
+- _envelope_key()
+- encode_packet()
+- decode_packet()
+核心认证规则一致：
+1. JSON 使用排序 key、紧凑分隔符进行规范化。
+2. 使用 SHA256("lan-p2p-v2\0" + secret) 派生 HMAC key。
+3. 编码端对去除 auth 后的 envelope 计算 HMAC-SHA256。
+4. 解码端重新计算并使用 hmac.compare_digest() 比较。
+两版 decode_packet() 的代码长度略有差异，但关键认证流程没有显示出算法变化。
+
+因此，目前不能把 12/16 版视为修复了 HMAC 不匹配的版本。
+4. 对本次 899-byte 拒绝问题的意义
+检查项目	两版差异	对现场问题的意义
+HMAC key 派生	核心一致	没有证据证明换版修复认证
+JSON 规范化	核心一致	仍需对照 Android 编码端
+decode_packet()	核心认证流程一致	不能仅凭换版本解释认证失败消失
+拒绝原因记录	集成版有稳定分类器	第一次日志更容易定位认证失败
+UDP listener	有生命周期、dispatcher 启动差异	可能影响接收和处理连续性
+分片存储	实现有差异	必须继续审查
+恢复调度	12/16 版有明确截止时间及退避	可能影响接收后的 ACK 和重试恢复
+端口配置	12/16 版可配置	必须核对实际运行配置
+5. 我的判断和下一步审查顺序
+目前可以确定：
+1. 12/16 版增加了不少值得保留的工程能力，尤其是运行身份、配置指纹、可配置端口、生命周期控制和恢复调度。
+2. 集成版也有 12/16 版没有的诊断能力，尤其是稳定的 UDP rejection reason 分类器和 chat_fragment_rejection_reason()。
+3. 两版都不能直接被认定为现场 378 片消息问题的完整解决方案。
+4. 不能简单地将 12/16 版两个文件覆盖到集成分支，也不能反过来只用集成版替换 12/16 版。
+我建议下一步先做三个重点的逐函数审查：
+- 第一优先： BoundedPacketDispatcher、udp_listener()、_handle_authenticated_v2_packet()，确认收到合法包后是否能稳定进入正确处理队列。
+- 第二优先： store_incoming_chat_fragment()、assemble_chat_fragments() 及 ACK 发送，确认两版在 378 片消息的接收、持久化和完成确认方面是否有行为差异。
+- 第三优先： _retry_deferred_v2_peer_recoveries() 和新增的恢复调度函数，核查是否存在丢事件、重复恢复、空闲唤醒或失败后无法重新启动的问题。
+当前结论：两版认证算法核心相同，但接收队列、分片存储、端口配置和恢复调度有实际差异。 这些差异比单纯比较版本号更值得关注。
+
+本轮只读取和比较了两个分支的文件，没有修改任何分支、提交、部署或操作设备。
+
+不止是这两个文件，全面审查下两个分支的不同吧，考虑吸收zte-init04-ready-gate-20261216分支
+思考了 3m 3s
+先把范围和合并风险说清楚：这次不是把两个 Python 文件互相覆盖，而是要审查整个 test/zte-init04-ready-gate-20261216 分支相对 integration/device-finder-mainline 的独有成果，再决定哪些值得吸收。
+
+我查到两个分支已经明显分叉：
+- 集成分支 HEAD：69a035faad62d96dd06499d46d29d7de0b2d80d0
+- ZTE INIT-04 分支 HEAD：4d0e0a512aff9a8e9eef5051eeaed264c15ad0aa
+- 共同祖先：3f48995e857212dd42b94063f9e2e398511f8161
+- INIT-04 分支相对共同祖先有 1,312 个独有提交；集成分支有 773 个独有提交。
+- 从共同祖先比较，INIT-04 分支涉及 159 个文件：76 个修改、83 个新增。
+这意味着直接合并整个 INIT-04 分支风险很高：它不是集成分支的简单后续，而是两条长期演进线。正确做法应该是按功能批次筛选、移植、补齐验收，而不是把 1,312 个提交整体并进来。
+一、全仓库差异概览
+两个分支从共同祖先开始的改动分布：
+范围	INIT-04 分支	集成分支
+Android 主代码	40 个文件	58 个文件
+Android 单元测试	58 个文件	另有自己的测试变更
+Python 测试	28 个文件	13 个文件
+文档	23 个文件	59 个文件
+Python 运行代码	6 个根目录文件	主要沿用共同祖先版本
+CI Workflow	1 个文件	2 个文件
+两个分支有 34 个相同路径都发生了变化。其中包括 TrackingService.java、NetworkSnapshotProvider.java、LanChatStore.java、LanChatRetryPolicy.java、build.yml 和多个治理文档。
+
+这 34 个路径是合并时最需要防止覆盖的地方。
+二、INIT-04 分支值得吸收的主要成果
+我把它分成五个功能批次，而不是按文件逐个决定。
+A. Core READY 与 LAN Listener READY 分离
+建议优先吸收
+这是整个分支最值得保留的成果之一。
+
+INIT-04 增加了两个不同的状态：
+- startupReady：TrackingService 核心初始化完成。
+- lanListenerReady：LAN UDP Listener 已经真正具备接收能力。
+它明确区分了以下状态：
+状态	含义
+UNKNOWN	尚未完成 Path Plan 发布
+UNAVAILABLE_NO_PATH	当前没有 LAN 主路径，但 Core 可以 READY
+STARTING	有路径，Listener 正在启动
+READY	Socket、接收线程、Path Lease、Generation 均通过验证
+FAILED	Listener 启动或运行失败
+DESTROYED	Service 已销毁，禁止后续状态写入
+更重要的是，它处理了一个真实的生命周期竞态：
+
+旧 Listener 退出较晚，不能覆盖新 Listener 已经发布的 READY，也不能污染新 Listener 的重试失败预算。
+
+分支增加了：
+- rescueLock 下的状态写入串行化；
+- Listener 实例身份检查；
+- Service 销毁终态保护；
+- 旧实例迟到 finally 的状态发布保护；
+- 失败预算与 Listener 替换的原子顺序控制。
+相关回归测试包括：
+- delayedFailedPrimaryCannotOverwriteReplacementReadyOrPoisonBackoff
+- retiredFailurePublicationSerializesBeforeReplacementAdmission
+- coreAndLanListenerReadinessAreIndependentCapabilities
+- primaryPathPlanReadinessRequiresCompletePublicationAndResetsWithService
+这些不是简单的状态函数单测，而是通过真实生产 Listener 和受控 DatagramSocket 安排竞态。
+
+我的判断：应该吸收这套状态语义和并发修复。
+
+但我不建议直接把 INIT-04 的全部 TrackingService.java 搬进集成分支。它相对共同祖先增加了 3,472 行、删除 657 行，当前集成版的 TrackingService 又已经有自己的 Path A→B fallback、发送门禁、fragment window 等演进。
+
+更好的做法是把 readiness 状态管理提取成独立组件，让 TrackingService 只负责事件接入和生命周期协调，避免继续膨胀。
+B. 网络快照、事件过滤和多路径管理
+部分已吸收，部分需要对照
+这里有一个很重要的发现：集成分支已经吸收了 INIT-04 的部分网络能力，而且其中一些版本更晚。
+组件	对比结果	建议
+LanNetworkEventFilter	两分支 Blob SHA 完全相同	不需要再移植
+NetworkSnapshotProvider	INIT-04 版本 280 行；集成版 352 行	保留集成版
+LanPeerDiscoveryBackoff	INIT-04 版本 72 行；集成版 106 行	保留集成版，比较策略差异
+LanChatOutboxEligibilityPolicy	INIT-04 版本 27 行；集成版 106 行	保留集成版
+LanChatStore	两版不同，大小也不同	逐项比较，不覆盖
+LanSocketBinding	两版不同	逐项比较
+LanChatListenerPathPlan	两版不同	逐项比较
+INIT-04 的网络设计中有价值的内容：
+- 用事件过滤减少无意义刷新；
+- 维护每个 Network 的 capabilities 和 LinkProperties 快照；
+- 对热点状态采用明确状态模型；
+- 通过有限的事件驱动恢复探测覆盖 STA/AP 路径变化；
+- 旧 Path Generation 的探测不能影响新路径。
+不过，当前集成分支已经有更晚的网络快照和发现退避实现，不能把旧版本覆盖进去。
+C. LAN Chat、Peer Discovery 和分片机制
+值得逐项吸收
+INIT-04 分支增加了一组独立的策略组件：
+新组件	作用	初步判断
+DirectedChallengeAdmissionRegistry	对指定 Peer/Path/Lease 的 Challenge 做原子去重	值得吸收审查
+LanPeerHelloDeduplicator	同一 HELLO 在普通和 AP 接收路径重复到达时去重	值得吸收审查
+LanPeerRecoveryProbePlan	有限的 0、2、5 秒恢复探测，并校验 Generation	值得吸收
+LanPeerRouteAdmissionPolicy	分离真实路径 Route 提交与兼容缓存晋升	值得审查
+LanChatBroadcastIngressPortPolicy	给 AP 广播接收路径分配不冲突的备用端口	值得审查
+LanChatFragmentWindowPolicy	8 片窗口及缺片索引计算	需要与当前实现比较
+LanChatFragmentRetryDispatcher	只重发当前窗口需要补发的分片，并在 Lease 失效时停止	值得吸收审查
+LanChatTransmitOrderGate	允许准备并行，但保证实际发送 FIFO 顺序	需要并发风险审查
+这里我特别关注三个方面：
+
+1. Challenge 去重
+
+DirectedChallengeAdmissionRegistry 的 Key 不只是 Peer ID，而是包含：
+- Peer ID；
+- Path Fingerprint；
+- Listener Generation；
+- Path Version；
+- Lease；
+- Resource Owner。
+这比单纯按 Peer ID 去重更符合项目的 Path 身份模型。
+
+2. 有限恢复探测
+
+LanPeerRecoveryProbePlan 不拥有 Timer、线程、Socket 或持久化状态，只负责纯策略判断。
+
+它通过 Path Version、Listener Generation、Socket 和当前计划检查，决定一次延迟探测是否仍有效。这种职责拆分值得保留。
+
+3. 发送 FIFO 门禁
+
+LanChatTransmitOrderGate 将准备阶段与真正 TX 阶段分开，避免较晚准备完成的消息越过较早消息。
+
+但它使用等待机制，所以必须重点确认每个已分配 ticket 在所有异常、提前返回和 Service 销毁路径中都能完成或取消。不能因为单测通过就忽略长期等待风险。
+
+这些组件不应该一次性全部合并。应分别检查是否与集成版现有的 LanChatFragmentWindowBuilder、LanChatTargetBuildAdmission、RouteBinding、Listener Lease 等机制重复。
+D. Python 服务端与 Rescue2
+建议作为独立批次吸收
+这是 INIT-04 分支另一块重要成果。当前集成分支的 Python 服务代码没有完整吸收这些更新。
+文件	INIT-04 分支的重要变化
+lan_p2p_core.py	增加持久化重试截止时间、恢复扫描、错误分类、批处理和 Worker 监督
+rescue2.py	增加运行身份、配置指纹、端口配置、诊断拉取、停止信号和恢复调度
+server2.py	增加端口配置、诊断日志、接口快照、健康状态及恢复调度
+chat.py	增加端口配置、进程退出处理和恢复调度
+build_identity.py	新增 Python 运行身份生成能力
+其中最值得关注的是恢复调度。
+
+集成版目前的恢复 Worker 有一秒等待周期；INIT-04 版增加了：
+- next_outgoing_retry_due_at_ms()；
+- recovery_scan_wait_timeout_seconds()；
+- scan_recovery_peer_snapshot()；
+- process_recovery_work_batch()；
+- supervise_recovery_worker()；
+- 暂时性和持续性错误分类；
+- 失败后保留未处理 Peer 集合；
+- 根据持久化截止时间等待，而不是固定周期扫描。
+这符合项目的事件驱动、低空闲资源原则。
+
+不过有一个必须保留的反向经验：
+
+INIT-04 版的 rescue2.py 不具备集成版现有的 _packet_rejection_reason() 稳定拒绝原因分类能力；INIT-04 版 lan_p2p_core.py 也没有集成版的 chat_fragment_rejection_reason()。
+
+因此不能直接覆盖当前集成版的 rescue2.py 和 lan_p2p_core.py。
+
+应该把 INIT-04 的身份、端口、停止和恢复调度能力移植过来，同时保留集成版已经增加的拒绝诊断能力。
+
+这对当前 899-byte 现场问题尤其重要：不能因为吸收了恢复调度，就丢掉认证失败和分片拒绝的定位能力。
+E. 诊断系统与部署工具
+建议吸收，单独验收
+INIT-04 分支新增：
+- DiagnosticBundleExporter.java
+- DiagnosticBundleExporterTest.java
+- build_identity.py
+- Rescue2 一键诊断拉取能力；
+- Python 诊断 ZIP 完整性、CRC、Manifest 校验；
+- Windows server2.py 真实进程启动、UDP 握手、停止和端口释放测试；
+- Stage-0 Listener 隔离测试；
+- Armbian 最小部署包预检。
+这一批对后续现场问题定位很有价值。
+
+尤其是诊断 ZIP 校验和运行身份，可以避免只拿到一个日志文件，却无法确认它属于哪个构建、哪个运行实例、哪一套配置。
+
+但诊断功能需要检查：
+- 日志是否过滤密钥、HMAC 和消息正文；
+- ZIP 文件数量和总大小是否有界；
+- 历史日志读取是否会阻塞主线程；
+- 上传失败是否影响正常消息收发；
+- 诊断拉取是否可能扩大设备暴露面。
+三、必须防止的覆盖与回退
+我专门比较了两分支中相同路径的实际 Blob SHA，发现不能把 INIT-04 文件理解为集成版的超集。
+文件	INIT-04	集成版	处理意见
+LanNetworkEventFilter.java	6,179 bytes	6,179 bytes	完全相同
+NetworkSnapshotProvider.java	13,735 bytes	17,245 bytes	保留集成版
+LanPeerDiscoveryBackoff.java	2,663 bytes	3,950 bytes	保留集成版，比较语义
+LanChatOutboxEligibilityPolicy.java	1,019 bytes	5,333 bytes	保留集成版
+LanChatStore.java	129,750 bytes	128,733 bytes	不覆盖
+FileLogger.java	6,439 bytes	14,187 bytes	保留集成版
+TrackingService.java	822,959 bytes	约 12,064 行	必须按功能移植
+此外，集成分支已经有 INIT-04 分支之后继续演进的功能，包括：
+- Path A 实际发送失败后的 Path B fallback；
+- 更完整的 Outbox target admission；
+- 更严格的 ACK/RouteBinding/Lease 约束；
+- 当前的 Fragment Window Builder；
+- 新增的 Rescue2 899-byte 拒绝及拒绝后继续接收测试。
+这些是集成分支自己的成果，必须保护。
+四、INIT-04 分支的 CI 证据
+10/10 Jobs 成功
+Run #4029
+- Run ID：49858388723
+- GitHub Actions Run #4029
+- 对应运行时代码/测试 commit：6bd346eb9cbd642e920212b5c62a048d19ce18f4
+- 分支最新 HEAD：4d0e0a512aff9a8e9eef5051eeaed264c15ad0aa
+已核对 Run #4029 的 10 个 Job，全部成功，包括：
+- Android Build；
+- Python 全量验证；
+- Windows Socket Binding；
+- Windows server2.py 生命周期；
+- Windows/Linux 三节点模拟器；
+- Windows/Linux Rescue2 诊断模拟器；
+- Armbian 最小部署包校验。
+分支最新 HEAD 在该运行时验证之后只增加了文档记录；文档还记录了 Android 运行时代码与测试 Blob SHA 与 Run #4029 所验证的代码一致。
+
+但验收边界必须明确：
+- Run #4029 没有双 AVD E4 集成验收；
+- 没有证明 ZTE OEM 现场验收；
+- 没有证明目标机部署版本一致；
+- 没有证明 Stage-0 已通过。
+所以这是一套有价值的代码级证据，不是可以直接安装或生产合并的凭证。
+五、我的吸收建议
+我不建议整个分支合并，也不建议把它拆成几十个小提交。建议以当前集成分支为基线，按以下批次吸收。
+批次 A：INIT-04 Listener READY 闭环
+最高优先级
+Core READY / LAN Listener READY 分离、状态线性化、旧 Listener 迟到失败保护、DESTROYED 终态。
+- 提取内聚状态组件；
+- 移植相应真实 Listener 并发测试；
+- 与当前 TrackingService 生命周期和 Path Gate 集成。
+批次 B：Python 恢复调度与运行身份
+
+吸收持久化截止时间调度、错误分类、Worker 监督、环境端口配置、运行身份、停止信号。
+- 保留集成版 rejection reason；
+- 复用当前 378 片和 899-byte UDP 测试；
+- 增加新旧服务端互通验证。
+批次 C：Peer / AP / Fragment 策略
+
+分别评估 Challenge admission、HELLO 去重、AP ingress port、有限恢复探测、Fragment Retry Dispatcher、FIFO Gate。
+- 先确认与现有组件是否重复；
+- 检查资源释放、Generation 和 Lease 失效路径；
+- 只吸收有明确增益的组件。
+批次 D：诊断与运维
+
+诊断 Bundle Exporter、诊断拉取、身份核验、Windows 服务生命周期和 Stage-0 隔离工具。
+- 限制日志和 ZIP 资源；
+- 验证敏感信息过滤；
+- 不触发未经授权的部署。
+批次 E：文档和最终验收
+
+将 INIT-04 的设计与证据融入当前权威文档，而不是覆盖当前治理文档。
+- 更新治理主文档和工作流登记；
+- 完成 CI 全部 Jobs；
+- 完成双 AVD 验收；
+- Stage-0 仍按独立门禁管理。
+最终结论
+我建议吸收 test/zte-init04-ready-gate-20261216 的成果，但不合并整个分支。
+
+最重要的是批次 A：它解决了 Core 初始化成功与 LAN Listener 真正可接收之间的语义混淆，以及旧 Listener 失败覆盖新 Listener READY 的竞态。这个成果当前集成分支还没有完整吸收。
+
+第二重要的是批次 B：Python 的持久化截止时间调度和恢复 Worker 监督，值得纳入当前服务端架构，但必须保留集成版已经增加的诊断分类。
+
+另外，网络快照、发现退避、Outbox Eligibility 等组件已经有集成版的后续版本，不能倒退。
+
+目前我只完成了分支差异审查和吸收方案，没有创建分支、修改代码、提交、合并、部署或操作设备。
+
+下一步我建议先对批次 A 做逐方法移植审查，形成与当前集成版的精确改造清单，再进入一个完整实现批次。
+
+谁吸收谁的成果更好呢？最好整合到集成分支
+更好的方向是：以 integration/device-finder-mainline 为主干，吸收 test/zte-init04-ready-gate-20261216 中经过审查的成果。
+
+也就是说，让 INIT-04 的成果进入集成分支，而不是让集成分支反过来吸收 INIT-04 的整体代码。
+
+这不是单纯按分支新旧决定，而是因为两边已经高度分叉，且集成分支在若干核心模块上有更完整的后续实现。若反向整合，容易丢失已经形成的网络路径、Fallback、ACK、Fragment 和拒绝诊断机制。
+建议的整合策略
+角色	分支	定位
+主线	integration/device-finder-mainline	保留现有架构，作为唯一整合目标
+成果来源	test/zte-init04-ready-gate-20261216	提供新能力、竞态修复、测试和运维成果
+按这个顺序吸收
+1. 第一批：READY 状态治理
+- 分离 Core READY 和 LAN Listener READY。
+- 吸收 Listener 实例身份、状态写入串行化、Service 销毁保护。
+- 防止旧 Listener 的迟到失败覆盖新 Listener 的 READY 状态。
+- 把状态管理抽成独立组件，不继续堆大 TrackingService。
+2. 第二批：Python 恢复调度和运行身份
+- 吸收 deadline-aware 恢复调度、Worker 生命周期管理、运行身份和端口配置。
+- 保留集成分支现有的拒绝原因分类和诊断能力。
+3. 第三批：LAN P2P 策略补强
+- 逐项审查 Challenge 去重、HELLO 去重、Peer Recovery Probe、AP 接收端口、Fragment Retry、TX FIFO。
+- 已有等价实现的，不重复引入；有明确缺口的，再移植。
+4. 第四批：诊断和运维
+- Diagnostic Bundle、ZIP 完整性检查、Windows 进程生命周期测试、Stage-0 预检等。
+5. 第五批：文档与完整验收
+- 更新集成分支权威文档。
+- 完成 CI、双 AVD 集成验收，再决定是否进入后续候选阶段。
+必须守住的边界
+- 不整体 merge INIT-04 分支，也不直接覆盖集成分支的大型核心文件。
+- 保留集成分支已经更成熟的网络快照、退避、Outbox、Path A→B Fallback、Fragment Window 等机制。
+- 每批先完成实现、测试和代码审查，再一次性提交；不拆成大量小提交反复触发 CI。
+- CI 未全部结束，不算该批次完成。
+- 不因为 INIT-04 的 CI 通过，就认定它已经通过双 AVD、真机或 Stage-0 验收。
+我的最终建议：把 INIT-04 定位为“专项成果供给分支”，把 integration 定位为“长期唯一整合主线”。 这样既能吸收 INIT-04 的 READY Gate 等重要成果，也不会牺牲集成分支已经积累的后续架构。
+
+目前仍然只是比较和制定整合方向，没有修改仓库。下一步最合理的是从第一批 READY 状态治理开始，做逐方法、逐测试的移植设计。
+
+ INIT-04  之后更新的的那些分支还有继承了 INIT-04  ？根据权威文档的记录，和现有的分支，有必要进行下梳理
+思考了 1m 8s
+有必要，而且我认为这一步应该放在继续吸收 INIT-04 之前。
+
+先发现一个需要纠正的治理重点：integration/device-finder-mainline 是当前讨论的长期集成目标，但它并不是项目文档定义的全局权威分支。 我刚读取了该集成分支上的三份权威文档，其中 GOVERNANCE_MASTER.md 明确规定，项目全局当前状态以 feature/lan-p2p-v2-only 为权威入口；测试分支负责候选实现和验证，不能仅凭测试通过就认定成果已进入生产。
+
+所以这次不能只比较 INIT-04 和 integration 两个分支。必须把 INIT-04 之后的分支也纳入，区分真正继承、部分移植、独立重做、尚未吸收，再决定哪些成果应该汇入集成主线。
+
+我已经找到了一条很重要的历史链。结论是：INIT-04 的确被后续分支继承过，但后来的长期集成主线并没有完整继承 INIT-04。它只选择性吸收了一部分成果，另有一些成果被更新实现替代，还有不少尚未完成最终处置。
+
+这意味着，不能简单地说“INIT-04 已经整合”，也不能说“INIT-04 还没有整合”。
+一、INIT-04 之后的分支继承关系
+根据生产权威分支的 REPOSITORY_BRANCH_REGISTER_2026-12-19.md，可以还原出这条主要演进链：
+#chatgpt-mermaid-_r_4t0_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(13, 13, 13);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-_r_4t0_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_4t0_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_4t0_ .error-icon{fill:rgb(243, 243, 243);}#chatgpt-mermaid-_r_4t0_ .error-text{fill:rgb(13, 13, 13);stroke:rgb(13, 13, 13);}#chatgpt-mermaid-_r_4t0_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-_r_4t0_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-_r_4t0_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-_r_4t0_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-_r_4t0_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-_r_4t0_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-_r_4t0_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_4t0_ .marker.cross{stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_4t0_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-_r_4t0_ p{margin:0;}#chatgpt-mermaid-_r_4t0_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_4t0_ .cluster-label text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_4t0_ .cluster-label span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_4t0_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-_r_4t0_ .label text,#chatgpt-mermaid-_r_4t0_ span{fill:rgb(13, 13, 13);color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_4t0_ .node rect,#chatgpt-mermaid-_r_4t0_ .node circle,#chatgpt-mermaid-_r_4t0_ .node ellipse,#chatgpt-mermaid-_r_4t0_ .node polygon,#chatgpt-mermaid-_r_4t0_ .node path{fill:rgb(222, 234, 251);stroke:rgb(83, 154, 248);stroke-width:1px;}#chatgpt-mermaid-_r_4t0_ .rough-node .label text,#chatgpt-mermaid-_r_4t0_ .node .label text,#chatgpt-mermaid-_r_4t0_ .image-shape .label,#chatgpt-mermaid-_r_4t0_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-_r_4t0_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-_r_4t0_ .rough-node .label,#chatgpt-mermaid-_r_4t0_ .node .label,#chatgpt-mermaid-_r_4t0_ .image-shape .label,#chatgpt-mermaid-_r_4t0_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-_r_4t0_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-_r_4t0_ .root .anchor path{fill:rgb(143, 143, 143)!important;stroke-width:0;stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_4t0_ .arrowheadPath{fill:rgb(143, 143, 143);}#chatgpt-mermaid-_r_4t0_ .edgePath .path{stroke:rgb(143, 143, 143);stroke-width:1px;}#chatgpt-mermaid-_r_4t0_ .flowchart-link{stroke:rgb(143, 143, 143);fill:none;}#chatgpt-mermaid-_r_4t0_ .edgeLabel{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_4t0_ .edgeLabel p{background-color:rgb(252, 252, 252);}#chatgpt-mermaid-_r_4t0_ .edgeLabel rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_4t0_ .labelBkg{background-color:rgba(252, 252, 252, 0.5);}#chatgpt-mermaid-_r_4t0_ .cluster rect{fill:rgb(243, 243, 243);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_4t0_ .cluster text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_4t0_ .cluster span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_4t0_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(243, 243, 243);border:1px solid rgba(0, 0, 0, 0.1);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-_r_4t0_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_4t0_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-_r_4t0_ .icon-shape,#chatgpt-mermaid-_r_4t0_ .image-shape{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_4t0_ .icon-shape p,#chatgpt-mermaid-_r_4t0_ .image-shape p{background-color:rgb(252, 252, 252);padding:2px;}#chatgpt-mermaid-_r_4t0_ .icon-shape .label rect,#chatgpt-mermaid-_r_4t0_ .image-shape .label rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_4t0_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-_r_4t0_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-_r_4t0_ .node .neo-node{stroke:rgb(83, 154, 248);}#chatgpt-mermaid-_r_4t0_ [data-look="neo"].node rect,#chatgpt-mermaid-_r_4t0_ [data-look="neo"].cluster rect,#chatgpt-mermaid-_r_4t0_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-_r_4t0_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_4t0_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-_r_4t0_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-_r_4t0_-gradient);stroke-width:1px;}#chatgpt-mermaid-_r_4t0_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_4t0_ [data-look="neo"].node .neo-line path{stroke:rgb(83, 154, 248);filter:none;}#chatgpt-mermaid-_r_4t0_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-_r_4t0_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_4t0_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-_r_4t0_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-_r_4t0_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_4t0_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-_r_4t0_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_4t0_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_4t0_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_4t0_ .node tspan[font-weight="normal"],#chatgpt-mermaid-_r_4t0_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-_r_4t0_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-width:1px;}#chatgpt-mermaid-_r_4t0_ .node rect,#chatgpt-mermaid-_r_4t0_ .node circle,#chatgpt-mermaid-_r_4t0_ .node ellipse,#chatgpt-mermaid-_r_4t0_ .node polygon,#chatgpt-mermaid-_r_4t0_ .node path{fill:rgb(229, 243, 255);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_4t0_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-_r_4t0_ .mermaid-decision .label-container{fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-dasharray:2,2;}#chatgpt-mermaid-_r_4t0_ .edgePaths .flowchart-link{stroke:rgb(143, 143, 143);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-_r_4t0_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_4t0_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}test/lan-multipath-unified-repair2026-12-13test/lan-p2p-log3776-recovery2026-12-15test/zte-init04-ready-gate2026-12-16test/lan-p2p-recovery-init04-integration2026-12-17test/stage0-three-service-e2e2026-12-18test/stage0-cross-platform-faults2026-12-18integration/device-finder-mainlinetest/zl04-target-admission2026-12-23integration/zl03-a-d2026-12-23PR #10PR #11PR #12 合入PR #14PR #15主线起始基线PR #17：选择性审查PR #19：选择性吸收
+这里有三个关键事实：
+1. test/lan-p2p-recovery-init04-integration-20261217 的 HEAD 同时包含 Recovery 分支和 INIT-04 分支的 HEAD。PR #12 的合并提交为 339951bd1a35fe2a09a335d4d9ba0e95869e338f。因此它确实继承了 INIT-04。
+2. test/stage0-three-service-e2e-20261218 和 test/stage0-cross-platform-faults-20261218 又沿着这条链继续演进。
+3. integration/device-finder-mainline 则是另一条主线：它以 ZL-04 候选 dfd5f6a4... 为起始代码基线，不是直接从 INIT-04 整合分支演进出来的。
+所以，中间整合分支继承了 INIT-04，不等于长期集成主线也继承了它的全部内容。
+二、INIT-04 成果在长期集成主线中的初步处置
+生产权威文档中的 PR19_FULL_173_FILE_ABSORPTION_LEDGER_20261225.md 已经提供了非常有价值的逐文件审查结果。结合后续治理记录，可以先分成下面几类。
+成果	当前已知处置	判断
+LanNetworkEventFilter	源类、测试及 TrackingService 接入已进入主线	已吸收
+NetworkSnapshotProvider	NSP-01/02 已完成，包含 Service 接入及双 AVD 验证	已吸收
+Outbox Eligibility	后续主线已有独立策略及验收	已吸收
+Peer Discovery Backoff	已形成统一调度和状态所有权设计，仍需核实最终实现状态	需核验
+INIT-04 READY 状态发布和 Listener 竞态保护	中间整合分支有实现；长期主线仍有状态/实例保护差异待核验	需核验
+Hotspot 状态机与注册门禁	设计方向接受，实施尚待完成	待处理
+AP Broadcast Ingress Port Policy	当前主线有相关策略，但端口所有权和接收约束仍待专项审查	待处理
+Fragment Retry Dispatcher	独立增量尚未完成语义审查	待处理
+Transmit Order Gate	尚未形成最终处置	待处理
+DiagnosticBundleExporter	暂缓，等待具体诊断需求	暂缓
+Python Stage-0 生命周期和恢复调度	仍有候选代码、跨平台测试需要适配	待处理
+此外，有几项不能再按 INIT-04 原样吸收：
+- FragmentWindowPolicy：被主线的 LanChatFragmentWindowBuilder 和 payload cache 替代。
+- FileLogger：INIT-04 来源版本被 ZL-03 D 的批量日志实现替代。
+- TrackingService.java：拒绝整文件覆盖，只允许逐项融合语义。
+- Peer HELLO 去重、Recovery Probe 等独立 helper：不能直接复制，需要映射到主线已有的 Peer 状态所有权和调度机制。
+这也是为什么单纯检查文件是否存在、Blob 是否相同是不够的：文件不存在可能是因为设计被替代；文件不同也可能是因为已经融合了更适合主线的实现。
+三、其他后续分支也必须纳入
+我查询到 GitHub 当前返回了 44 个分支。2026-12-24 的分支登记快照记录的是 42 个，说明登记册的分支数量也需要更新。
+
+我建议重点分成五组，而不是把 44 个分支逐个当成独立候选：
+分支组	重点分支	需要查清的问题
+INIT-04 原始及中间继承链	INIT-04、Recovery-INIT04 Integration	哪些提交和测试真正被后续继承
+Stage-0 后续验证链	Three-Service E2E、Cross-Platform Faults	哪些是新测试，哪些依赖 INIT-04 运行时
+ZL-03 后续优化	ZL-03 A/B/C/D、integration/zl03-a-d	哪些替代或补充了 INIT-04 的同类机制
+ZL-04 后续架构	test/zl04-target-admission-20261223	哪些已经成为长期主线基线，哪些改变了原来的设计
+长期集成主线	integration/device-finder-mainline	实际吸收了什么，还有什么缺口
+第三方审计分支 audit/lan-p2p-third-party-package-20261217 也要保留在图中，但它属于审计证据分支，不能当成 runtime successor。
+四、我建议这次正式做一次分支继承与成果吸收审计
+这次不应该立即开始移植代码。先建立一份能防止重复劳动的总账。
+
+我建议每个功能成果都使用以下状态：
+状态	含义
+INHERITED	后续分支通过 Git ancestry 继承
+SELECTIVELY_ABSORBED	主线选择性吸收了有效语义
+SUPERSEDED	被更成熟的主线实现替代
+REJECTED	已明确决定不采用
+PENDING_REVIEW	有明确差异，尚未完成审查
+NOT_APPLICABLE	与当前主线架构不再适用
+尤其要把两件事分开记录：
+- Git 继承关系：某个提交是否真的存在于后续分支的祖先链。
+- 功能继承关系：某个功能的行为、约束和测试是否在后续实现中保留下来。
+两者不能互相替代。
+最终交付我建议包含四张表
+1. 分支关系表：44 个分支的当前 HEAD、父子关系、共同祖先、PR 和 CI。
+2. 功能成果继承表：从 INIT-04 到各后续分支，逐功能追踪继承、融合、替代和遗漏。
+3. 长期集成主线吸收表：逐项核对当前代码、测试、CI 和已有验收证据。
+4. 剩余工作队列：只保留确实有价值且尚未处理的成果，排除已经吸收或被替代的内容。
+我的建议是先完成这次全量只读审计，再决定下一批实施什么。 否则很可能重复实现已经由 ZL-03、ZL-04 或后续主线吸收的机制，反而增加 TrackingService 的复杂度。
+
+目前只读取了文档和分支目录，没有修改任何分支、代码、PR 或 CI。
+
+同意
+思考了 1m 26s
+第一轮只读审计已经有了比较明确的结果，而且发现了一个重要变化：现在的集成分支已经比 12 月 25 日权威文档记录的状态前进了不少，部分 INIT-04 成果其实已经进入主线，不能再按旧台账重复安排。
+
+以下是本轮核对结果。
+一、先确定真实的分支谱系
+GitHub 远端实时分支和提交核对
+#chatgpt-mermaid-_r_4vp_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(13, 13, 13);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-_r_4vp_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_4vp_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_4vp_ .error-icon{fill:rgb(243, 243, 243);}#chatgpt-mermaid-_r_4vp_ .error-text{fill:rgb(13, 13, 13);stroke:rgb(13, 13, 13);}#chatgpt-mermaid-_r_4vp_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-_r_4vp_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-_r_4vp_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-_r_4vp_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-_r_4vp_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-_r_4vp_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-_r_4vp_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_4vp_ .marker.cross{stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_4vp_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-_r_4vp_ p{margin:0;}#chatgpt-mermaid-_r_4vp_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_4vp_ .cluster-label text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_4vp_ .cluster-label span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_4vp_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-_r_4vp_ .label text,#chatgpt-mermaid-_r_4vp_ span{fill:rgb(13, 13, 13);color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_4vp_ .node rect,#chatgpt-mermaid-_r_4vp_ .node circle,#chatgpt-mermaid-_r_4vp_ .node ellipse,#chatgpt-mermaid-_r_4vp_ .node polygon,#chatgpt-mermaid-_r_4vp_ .node path{fill:rgb(222, 234, 251);stroke:rgb(83, 154, 248);stroke-width:1px;}#chatgpt-mermaid-_r_4vp_ .rough-node .label text,#chatgpt-mermaid-_r_4vp_ .node .label text,#chatgpt-mermaid-_r_4vp_ .image-shape .label,#chatgpt-mermaid-_r_4vp_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-_r_4vp_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-_r_4vp_ .rough-node .label,#chatgpt-mermaid-_r_4vp_ .node .label,#chatgpt-mermaid-_r_4vp_ .image-shape .label,#chatgpt-mermaid-_r_4vp_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-_r_4vp_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-_r_4vp_ .root .anchor path{fill:rgb(143, 143, 143)!important;stroke-width:0;stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_4vp_ .arrowheadPath{fill:rgb(143, 143, 143);}#chatgpt-mermaid-_r_4vp_ .edgePath .path{stroke:rgb(143, 143, 143);stroke-width:1px;}#chatgpt-mermaid-_r_4vp_ .flowchart-link{stroke:rgb(143, 143, 143);fill:none;}#chatgpt-mermaid-_r_4vp_ .edgeLabel{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_4vp_ .edgeLabel p{background-color:rgb(252, 252, 252);}#chatgpt-mermaid-_r_4vp_ .edgeLabel rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_4vp_ .labelBkg{background-color:rgba(252, 252, 252, 0.5);}#chatgpt-mermaid-_r_4vp_ .cluster rect{fill:rgb(243, 243, 243);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_4vp_ .cluster text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_4vp_ .cluster span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_4vp_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(243, 243, 243);border:1px solid rgba(0, 0, 0, 0.1);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-_r_4vp_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_4vp_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-_r_4vp_ .icon-shape,#chatgpt-mermaid-_r_4vp_ .image-shape{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_4vp_ .icon-shape p,#chatgpt-mermaid-_r_4vp_ .image-shape p{background-color:rgb(252, 252, 252);padding:2px;}#chatgpt-mermaid-_r_4vp_ .icon-shape .label rect,#chatgpt-mermaid-_r_4vp_ .image-shape .label rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_4vp_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-_r_4vp_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-_r_4vp_ .node .neo-node{stroke:rgb(83, 154, 248);}#chatgpt-mermaid-_r_4vp_ [data-look="neo"].node rect,#chatgpt-mermaid-_r_4vp_ [data-look="neo"].cluster rect,#chatgpt-mermaid-_r_4vp_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-_r_4vp_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_4vp_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-_r_4vp_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-_r_4vp_-gradient);stroke-width:1px;}#chatgpt-mermaid-_r_4vp_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_4vp_ [data-look="neo"].node .neo-line path{stroke:rgb(83, 154, 248);filter:none;}#chatgpt-mermaid-_r_4vp_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-_r_4vp_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_4vp_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-_r_4vp_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-_r_4vp_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_4vp_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-_r_4vp_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_4vp_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_4vp_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_4vp_ .node tspan[font-weight="normal"],#chatgpt-mermaid-_r_4vp_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-_r_4vp_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-width:1px;}#chatgpt-mermaid-_r_4vp_ .node rect,#chatgpt-mermaid-_r_4vp_ .node circle,#chatgpt-mermaid-_r_4vp_ .node ellipse,#chatgpt-mermaid-_r_4vp_ .node polygon,#chatgpt-mermaid-_r_4vp_ .node path{fill:rgb(229, 243, 255);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_4vp_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-_r_4vp_ .mermaid-decision .label-container{fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-dasharray:2,2;}#chatgpt-mermaid-_r_4vp_ .edgePaths .flowchart-link{stroke:rgb(143, 143, 143);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-_r_4vp_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_4vp_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}test/lan-p2p-log3776-recovery12-15test/zte-init04-ready-gate12-16test/lan-p2p-recovery-init04-integration12-17test/stage0-three-service-e2e12-18test/stage0-cross-platform-faults12-18integration/device-finder-mainlinetest/zl04-target-admission12-23test/zl03-batch-a-d12-23integration/zl03-a-d12-23PR #12PR #14PR #15主线起始基线PR #19 选择性吸收PR #17 选择性审查
+关键提交核对：
+分支	当前核对的 HEAD
+INIT-04	4d0e0a512aff9a8e
+Recovery + INIT-04	e2e72ea1e1b509f3
+Stage-0 Three-Service	4ac2c6e5b750335f
+Stage-0 Cross-Platform	4331df0185300fc3
+ZL-04	dfd5f6a4bde551a1
+ZL-03 A–D	5cadabf54fd4ae5d
+长期集成主线	69a035faad62d96d
+其中有一个非常关键的事实：
+- Recovery + INIT-04 是 INIT-04 的后续继承分支。
+- Stage-0 Three-Service 和 Cross-Platform 也继承了 INIT-04。
+- ZL-03、ZL-04 属于另外的演进路线。
+- 长期集成主线以 ZL-04 为代码基线，之后选择性吸收其他成果，并没有通过 Git ancestry 继承 INIT-04。
+因此，后续工作必须同时看提交谱系和功能谱系。
+二、44 个现存分支的目录核对
+实时分支搜索返回 44 个分支，而 REPOSITORY_BRANCH_REGISTER_2026-12-24.md 是 42 个分支的历史登记快照。
+
+新发现的两个分支是：
+- integration/rescue2-fragment-899-regression-20261225
+- integration/rescue2-receive-regression-20261225
+它们对应 12 月 25 日新增的 Rescue2 接收回归工作，必须补入分支登记。
+
+目前 44 个分支可以分为：
+类型	数量	主要职责
+生产/默认分支	3	生产权威、历史默认、备用生产分支
+长期及专项集成分支	7	主线、ZL-03、Rescue2、旧 Listener 集成
+INIT-04、Stage-0、ZL 系列测试分支	24	功能来源、继承链、候选验收
+Fix 修复分支	8	网络、Listener、CI、身份和部署修复
+Audit 分支	1	第三方依赖审计
+Archive 分支	1	历史诊断归档
+合计	44	
+完整名称已经从 GitHub 目录取得。下一步应把这 44 个分支逐个绑定 HEAD SHA、PR、祖先关系和最终处置，不能只按分支名称判断用途。
+三、最重要的发现：主线已经吸收了哪些 INIT-04 后续成果？
+这里我又直接检查了当前 integration/device-finder-mainline 的文件，而不只是沿用旧文档。
+当前代码已确认
+INIT-04 / Stage-0 成果	当前主线核对结果
+LanNetworkEventFilter	已吸收，类和测试都有记录
+NetworkSnapshotProvider	已吸收，Service 接入和双 AVD 验收也已完成
+LanChatOutboxEligibilityPolicy	当前主线已有实现和测试
+LanPeerDiscoveryBackoff	当前主线已有实现和测试
+Outbox 单一调度、Peer 级退避	已进入当前主线实现体系
+Rescue2 长消息诊断	PR #16 已关闭，成果选择性进入主线
+特别注意：后两项 Outbox 和 Peer Backoff，在较早的 PR #19 台账中还处于待实现状态，但当前主线已经有对应代码和测试。
+
+当前实际文件 SHA：
+- LanPeerDiscoveryBackoff.java：7a7a91b4646beb5166c203d163ad7d217385a3f4
+- LanPeerDiscoveryBackoffTest.java：bf74c717955a666482eb6a9e0a614d3db51b895b
+- LanChatOutboxEligibilityPolicy.java：2f95d0cb9e166dcad0a2a89b4100c3999dd78f02
+- LanChatOutboxEligibilityPolicyTest.java：29b9197f7be2ad8421f8aaf7245eef3cd110c6c2
+这意味着：Outbox Eligibility 和 Peer Backoff 不应该再列入待吸收任务，而应该进入已实现、待核验验收证据的状态。
+四、目前仍然值得关注的 INIT-04 差异
+这部分才是后续真正需要审查的工作。
+功能	当前判断	后续动作
+Core READY / LAN Listener READY 分离	尚未找到等价的显式状态模型	继续方法级核对
+Listener 实例身份和迟到失败保护	主线已有 Listener Instance、Path Lease 等机制，但 INIT-04 的完整竞态语义未确认	对照并发时序和测试
+Listener Retry Budget	主线已有自己的 RetryBackoff	检查旧实例失败是否污染新实例预算
+Hotspot 状态机	主线已有 LanHotspotInterfaceRegistry 和相关 TrackingService 状态	审查注册、撤销、生命周期
+AP Broadcast Ingress 端口所有权	仍有差异	专项审查
+Fragment Retry Dispatcher	主线没有同名类	对照现有 Fragment ACK/重试机制
+Transmit Order Gate	主线没有同名类	检查现有发送队列是否已经满足 FIFO
+Python Stage-0 Worker 生命周期	部分成果仍需逐项核对	Windows/POSIX 真实进程测试
+Build Identity	尚未确认完整吸收	独立审查
+Diagnostic Bundle Exporter	当前主线没有该类	暂缓，非 LAN 核心前置条件
+特别指出：TrackingService.java 目前约 697 KB，不能再把 INIT-04 的整个文件替换进来。主线已有自己的 Path、Listener、Generation、Outbox 和 Hotspot 所有权体系，必须做局部融合。
+五、ZL-03 和 ZL-04 的处理也要纳入总账
+不能只盯 INIT-04，否则容易把后续已经解决的问题重新打开。
+
+根据权威登记册：
+来源	已有处置
+ZL-04 B1–B4 / B3.1-C	已作为集成主线起始代码基线
+ZL-03 A	Target-level admission 语义已选择性吸收
+ZL-03 B	Outbox wake/retry 调度语义已吸收
+ZL-03 C	Full per-message×peer packet cache 明确不吸收，避免与 ZL-04 payload cache 重复
+ZL-03 D	只吸收 FileLogger 和对应测试
+PR #17 仍是 Draft，不能因为它仍然开放，就重新安排已经完成的 A/B/D。
+六、当前文档与真实分支状态存在同步缺口
+这是这次审计中需要优先解决的治理问题。
+项目	权威文档记录	实时核对
+集成分支 HEAD	bdb9549c...	69a035fa...
+集成分支后续变化	文档记录到 NSP-02	又前进 91 commits，涉及 30 个文件
+分支数量	42	44
+PR #19	173 文件逐项登记	其后主线继续发生变化
+Outbox / Backoff	旧台账有待实现记录	当前主线已经有对应实现和测试
+所以不能直接把旧的 PR #19 台账当作当前主线的最终吸收结论。
+
+权威文档仍然有效，但其中一些状态快照已经需要重新对账。
+
+相关记录：
+- GOVERNANCE_MASTER.md
+- REPOSITORY_BRANCH_REGISTER_2026-12-24.md
+- PR19 全量 173 文件吸收台账
+七、接下来怎么完成这次审计
+我建议按三个阶段推进，暂时不改代码，也不合并分支。
+
+阶段 1：分支继承审计
+- 44 个分支逐个记录 HEAD。
+- 记录共同祖先、ahead/behind 和实际 PR 关系。
+- 区分继承、分叉、Cherry-pick、选择性移植。
+- 识别已废弃和仅用于证据的分支。
+阶段 2：功能成果吸收审计
+
+以 INIT-04 为起点，沿 Recovery、Stage-0、ZL-03、ZL-04 到长期主线，逐项追踪：
+- 运行时代码是否存在。
+- 功能语义是否保留。
+- 测试是否真正覆盖。
+- CI 是否绑定当前代码 SHA。
+- 是否有双 AVD 或设备证据。
+- 是否已被更好的架构替代。
+阶段 3：更新唯一权威总账
+
+最终形成：
+1. BRANCH_LINEAGE：分支继承谱系。
+2. FEATURE_ABSORPTION_LEDGER：功能成果吸收台账。
+3. INTEGRATION_GAP_REGISTER：集成主线真实缺口。
+4. BRANCH_DISPOSITION：保留、历史、已吸收、待审查、废弃等处置。
+然后再决定下一批实施任务。
+
+当前结论：INIT-04 不是一个需要重新整体吸收的分支，而是一组已经被多条后续工作线继承、部分被主线吸收、部分被 ZL-03/ZL-04 替代、还有少数差异待核验的成果集合。
+
+这次第一轮已经完成远端目录、关键继承链、主要 PR 和主线关键代码的只读核对。尚未完成 44 个分支逐个提交级审计，也没有修改任何代码、文档、分支、PR 或 CI。下一步应完成剩余分支的提交级关系核对，再形成可以直接指导后续集成的最终总账。
+
+同意
+思考了 1m 25s
+第一轮分支清点已经补齐：远端当前确实是 44 个分支，并已取得每个分支的当前 HEAD SHA。此前的 42 分支登记快照漏掉了 12 月 25 日新增的两个 Rescue2 回归分支：
+- integration/rescue2-receive-regression-20261225
+- integration/rescue2-fragment-899-regression-20261225
+这两个分支需要纳入新的分支总账，不能继续沿用 42 分支快照作为当前目录。
+
+我接下来重点核对四件事：INIT-04 恢复链是否仍保持祖先关系、ZL-04 是否确实进入当前集成主线、ZL-03 与 Stage-0 是整分支继承还是选择性吸收，以及 12 月 25 日 Rescue2 两个新分支与主线的关系。
+
+目前已确认几条关键关系：
+1. INIT-04 → Recovery → Stage-0 是连续 Git 继承链。 Recovery 比 INIT-04 多 54 个提交；Three-Service 比 Recovery 多 2 个；Cross-Platform 比 Three-Service 多 39 个。也就是说，这几条分支不是仅仅“参考了 INIT-04”，而是确实继承了它的提交历史。
+2. ZL-04 是当前集成主线的直接祖先。 test/zl04-target-admission-20261223 的 HEAD dfd5f6a4… 是当前 integration/device-finder-mainline 的祖先，主线在其后前进了 300 个提交。
+3. ZL-03 和 Stage-0 Cross-Platform 都不是当前主线的直接祖先。 两者与主线分叉，应该按 PR 的逐项吸收记录审查，不能整体合并。
+4. Rescue2 接收回归已进入主线。 PR #20 已合并，合并提交正是当前主线 HEAD 69a035fa…。而 899 字节分片回归 PR #21 仍开放，属于待审查成果，不应算作已吸收。
+这也说明：不能把“分支继承 INIT-04”和“INIT-04 的成果已进入长期主线”混为一谈。前者在 Recovery/Stage-0 链上成立；后者必须按具体功能和当前主线代码逐项确认。
+
+还有一个治理层面的重要确认：当前生产权威分支与长期集成主线已经明显分叉，不能把集成主线的提交数或 CI 状态直接解释成生产分支已同步。按当前远端比较，integration/device-finder-mainline 相对 feature/lan-p2p-v2-only 是 509 commits ahead / 279 behind，共同祖先为 6d480106…。这正符合现行治理模型：集成分支承担 runtime/tests/workflows 的日常整合，生产权威分支继续独立维护权威文档；任何晋级都需要单独授权。
+
+另外，PR #21 的 10 个检查项目前全部完成且成功，但它仍然是开放 PR。这里必须区分“候选分支 CI 通过”和“成果已被主线吸收”：目前只能确认前者。
+本轮分支谱系审计结论
+关键谱系已核实
+ 功能吸收审计未全部结束
+
+1. INIT-04 及后续分支关系
+分支	与上游关系	当前处置
+test/zte-init04-ready-gate-20261216	INIT-04 原始候选	专项成果来源
+test/lan-p2p-recovery-init04-integration-20261217	继承 INIT-04，增加 54 commits	PR #12 已合并到此分支
+test/stage0-three-service-e2e-20261218	继承 Recovery，再增加 2 commits	PR #14 Draft
+test/stage0-cross-platform-faults-20261218	继承 Three-Service，再增加 39 commits	PR #15 Draft
+这条链的关系是明确的：
+INIT-04
+   │
+   └── Recovery（PR #12 已合并）
+          │
+          └── Stage-0 Three-Service（PR #14 Draft）
+                    │
+                    └── Stage-0 Cross-Platform（PR #15 Draft）
+特别注意 PR #11： 它仍然开放，Base 是较早的 test/lan-p2p-log3776-recovery-20261215，Head 是 INIT-04。PR #12 则已经把 INIT-04 合入 Recovery。不能因为 PR #11 仍开放，就认为 INIT-04 没有进入后续分支；也不能因为 PR #12 合并，就认为 INIT-04 的全部功能已经进入长期集成主线。
+2. ZL-03、ZL-04 和 Stage-0 的关系
+来源	与当前集成主线的关系	当前判断
+ZL-04 dfd5f6a4…	当前主线的祖先，主线前进 300 commits	已作为集成基线
+ZL-03 A–D 5cadabf5…	分叉，主线 ahead 509 / 来源 ahead 199	选择性吸收，PR #17 Draft
+Stage-0 Cross-Platform 4331df01…	分叉，主线 ahead 773 / 来源 ahead 1407	选择性审查，PR #19 Draft
+这意味着主线不是从 INIT-04 或 Stage-0 整条分支演化出来的，而是以 ZL-04 为基线，再吸收不同来源的部分成果。
+
+因此，当前最重要的不是再把这些分支合并一次，而是把已有吸收结果和仍有价值的差异区分清楚。
+3. 12 月 25 日 Rescue2 新分支
+PR #20：接收拒绝后的连续性回归
+已合并
+- 合并时间：12 月 25 日
+- 合并提交：69a035fa…
+- 当前集成主线 HEAD 正是这个提交。
+- 精确 SHA 的 CI：10/10 检查全部成功。
+- 范围：接收循环连续性、拒绝原因分类测试，没有修改协议或生产运行时代码。
+PR #21：899 字节分片接收回归
+开放，待审查
+- 来源：integration/rescue2-fragment-899-regression-20261225
+- 精确 SHA：bed89f22…
+- 精确 SHA 的 CI：10/10 检查全部成功。
+- 范围：真实 UDP Listener、有效分片 ACK、最终 Chat ACK、错误 HMAC 拒绝及拒绝后连续性。
+- 目前仍是独立候选，没有进入主线。
+PR #21 的 CI 已通过是好消息，但还需要审查测试是否准确覆盖目标场景，以及是否与主线现有测试重复。不能仅凭绿色 CI 就认定应当合并。
+4. 当前 44 个分支的治理分类
+远端目录已完整取得 44 个分支及其 HEAD SHA。按当前用途可分为：
+类别	数量	建议定位
+生产、默认及历史基线	3	保留权威边界，避免误操作
+长期及专题集成分支	7	主线保留，历史专题逐项核验
+INIT-04、Stage-0、ZL 专项测试	24	成果来源和证据，不自动合并
+独立修复分支	8	核对是否已被替代或吸收
+独立审计分支	1	保留审计证据
+历史归档分支	1	只作追溯
+其中，integration/ts-lc-listener-ack、integration/ts-lc-listener-ack-gate、integration/ts-reg-03-unregister-cleanup 等历史专题集成分支，与当前主线也已明显分叉。它们不能仅凭分支名称或早期测试结果就被认定为已吸收或可删除。
+
+边界说明： 这轮已经完成 44 个分支的目录和 HEAD 清点，并核对了主要继承链、核心 PR 和当前主线关系；还没有对所有 44 个分支逐一完成提交级、文件级和功能级审计。因此，下面的分支处置是初步分类，不是最终归档名单。
+下一步：功能吸收总账，而不是继续扩展分支
+我建议接下来把审计重点放在四张表上，先形成只读结论：
+总账	需要回答的问题
+BRANCH_LINEAGE	每个分支从哪里来，是否继承、分叉、合并或被替代
+FEATURE_ABSORPTION_LEDGER	INIT-04、Stage-0、ZL-03、ZL-04 的具体成果是否已被主线吸收
+INTEGRATION_GAP_REGISTER	当前主线究竟还缺哪些功能、测试和验收证据
+BRANCH_DISPOSITION	哪些保留、归档、仅作证据、等待关闭或继续审查
+其中，功能吸收审计应优先处理这些内容：
+1. INIT-04 READY 机制： Core READY 与 LAN Listener READY 是否真正分离；迟到失败是否可能覆盖新 Listener 状态；Service destroyed fence 是否完整。
+2. Listener 生命周期和 Retry Budget： 是否存在旧 Listener 污染新 Listener 重试预算的问题。
+3. Hotspot 与 Path Admission： INIT-04 的状态机、注册门禁和 AP Broadcast Ingress 端口所有权，是否已由主线的其他结构完整替代。
+4. Stage-0 三服务： 独立进程、端口释放、停止信号、故障恢复和跨平台测试是否已进入主线。
+5. ZL-03 与 ZL-04 的差异： 尤其是分片缓存、ACK continuation、调度和 FileLogger，防止重复实现或用旧版本覆盖新版本。
+6. Rescue2： PR #21 的测试成果是否应吸收，以及是否还存在未覆盖的现场诊断缺口。
+特别是 ZL-03 Batch C 的完整 per-message×peer packet cache，不能因为来源分支已经通过 CI 就原样带入；当前 ZL-04 的 payload cache 方案应作为语义比较基准。
+当前建议的分支处置
+- integration/device-finder-mainline：继续作为唯一长期日常集成主线。
+- feature/lan-p2p-v2-only：继续保持生产权威地位。
+- INIT-04 / Recovery / Stage-0：保留为专项成果来源和历史证据，不整体合并。
+- ZL-03：保留 A–D 集成候选，完成与 ZL-04 的差异审查。
+- ZL-04：保留为当前主线的基线来源，不再重复移植已进入主线的代码。
+- Rescue2 PR #20：记录为已吸收。
+- Rescue2 PR #21：继续审查，暂不把它列为已吸收。
+- 其他历史 fix、audit、archive 分支：在提交和证据引用核查完成前，不删除、不重置。
+本轮没有修改任何代码、文档、分支、PR、CI 或部署。
+
+下一步最有价值的是完成 FEATURE_ABSORPTION_LEDGER 和 INTEGRATION_GAP_REGISTER：这样我们就能准确判断 INIT-04 之后哪些成果已经进入主线、哪些仍有独立价值，以及下一批真正值得实施的工作是什么，而不是再开一批重复分支。
+
+同意，如果INIT-04之后的某个分支完全继承了INIT-04，就作为重点待吸收分支
+记忆已更新
+同意。这个规则应加入本轮分支审计的优先级标准。
+
+新增规则：INIT-04 完整继承分支优先审查、优先吸收。
+
+具体执行：
+1. 先验证继承关系：INIT-04 必须是该分支的 Git 祖先，确认完整继承，而不是仅复制部分代码或 cherry-pick。
+2. 优先级上调：完整继承 INIT-04 的后续分支，列为 PRIORITY_ABSORPTION_CANDIDATE。
+3. 审查增量成果：重点审查该分支相对 INIT-04 新增的提交，尤其是修复、测试和验收成果。
+4. 对照当前主线：逐项判断已吸收、被替代、重复、仍缺失。
+5. 选择性吸收：只吸收当前主线真正缺少且通过审查的成果，不整体覆盖或合并整个分支。
+据此，当前优先顺序建议调整为：
+优先级	分支
+P0	test/stage0-cross-platform-faults-20261218
+P1	test/stage0-three-service-e2e-20261218
+P2	test/lan-p2p-recovery-init04-integration-20261217
+P3	test/zte-init04-ready-gate-20261216
+这里把 Cross-Platform 放在最前面，是因为它继承了整条 INIT-04 → Recovery → Three-Service 链，并在其上增加了更多跨平台故障恢复成果。
+
+最终目标不是吸收提交数量最多的分支，而是优先从完整继承链中找出尚未进入长期主线、且能补齐真实架构或验收缺口的成果。
+
+后续我会按这个规则继续完成四张总账，仍保持只读，直到你明确授权具体吸收批次。
+
+继续
+思考了 2m 2s
+继续按只读审计推进。我先把 INIT-04 的祖先关系重新核实了一遍，避免仅凭分支名称或创建日期判断“完整继承”。
+
+第一轮核验结果：
+- 确认完整继承 INIT-04：test/lan-p2p-recovery-init04-integration-20261217（54 个后续提交）、test/stage0-three-service-e2e-20261218（56 个）、test/stage0-cross-platform-faults-20261218（95 个）。
+- test/zte-init04-ready-gate-20261216 就是 INIT-04 本身。
+- test/init-b01-b12-fault-injection-20261212、test/startup-ready-instance-isolation-20261212、test/trackingservice-network-snapshot-extraction-20261212 都不是 INIT-04 的后代；它们是更早的独立历史，不能按新规则列为 INIT-04 后续吸收候选。
+- test/lan-p2p-log3776-recovery-20261215 与 INIT-04 分叉，也不能算完整继承。
+这意味着此前的 P0/P1/P2/P3 是一个合理的初步顺序，但还需要检查其余远端分支，确认没有遗漏其他完整继承 INIT-04 的分支。
+
+**其余分支的祖先关系核验也已完成。**目前远端分支清单中，除 INIT-04 本身外，只有上述三个分支以 INIT-04 为祖先；没有发现第四个完整继承者。其他较新的分支（包括 ZL-03/ZL-04、Rescue2 两个 12/25 分支）虽然有后续提交，但与 INIT-04 的祖先链不同，不能套用这条优先规则。
+
+增量比较还显示，三个候选并不是三套独立成果：
+- Recovery：INIT-04 后 54 个提交。
+- Three-Service：在 Recovery 基础上再增加 2 个提交，总计 56 个。
+- Cross-Platform：在 Three-Service 基础上继续增加 39 个提交，总计 95 个。
+因此，后续吸收审查应以 Cross-Platform 为主要审查入口，再把其新增内容拆成独立功能批次；不能把三个分支的文件差异简单相加，否则会重复计算大量共同改动。
+
+**补充更正：**完整清单复核时又发现一个此前未纳入的分支：audit/lan-p2p-third-party-package-20261217。它也以 INIT-04 为祖先，后续有 699 个提交，因此按你刚确认的规则，必须列入 PRIORITY_ABSORPTION_CANDIDATE，不能因为它叫 audit/ 就排除。
+
+但“完整继承”只说明历史包含 INIT-04，不说明这 699 个提交都是待吸收的产品成果。我会先核对它与当前集成主线的关系、PR用途和实际新增文件，再决定它是否属于真正的吸收批次，还是仅保留为审计证据。
+1. INIT-04 后代分支最终分类
+本轮重新读取 GitHub 当前远端分支清单，确认共 44 个分支，逐一对照 INIT-04 提交 4d0e0a512aff9a8e9eef5051eeaed264c15ad0aa 检查祖先关系。
+确认 4 个后续分支
+分支	INIT-04 后新增提交	当前处置建议
+test/lan-p2p-recovery-init04-integration-20261217	54	优先审查
+test/stage0-three-service-e2e-20261218	56	优先审查
+test/stage0-cross-platform-faults-20261218	95	优先审查
+audit/lan-p2p-third-party-package-20261217	699	优先审查，但先作为审计证据库处理
+test/zte-init04-ready-gate-20261216 是 INIT-04 本身，不算后续分支。
+
+其他 39 个分支均未满足“INIT-04 是其祖先”的条件。特别注意：
+- ZL-03、ZL-04 系列虽然较新，但与 INIT-04 不是同一条完整继承链。
+- Rescue2 的两个 12/25 分支也不是 INIT-04 的后代；它们属于另一条集成历史。
+- integration/device-finder-mainline 同样不是 INIT-04 的后代，不能把主线现状与 INIT-04 后代成果混为一谈。
+2. 四个候选分支的实际增量
+已核实提交继承关系
+A. Cross-Platform：主要审查入口
+test/stage0-cross-platform-faults-20261218
+
+它包含 Recovery 和 Three-Service 的共同成果，并新增 39 个提交。与 Three-Service 直接比较，增量主要集中在：
+领域	新增内容
+CI	扩展跨平台工作流和门禁
+Python 服务	chat.py、server2.py、rescue2.py 的 Windows UDP 行为处理
+核心网络	lan_p2p_core.py 相关调整
+Linux 生命周期	新增 POSIX shutdown 生命周期测试
+三服务测试	扩展 test_stage0_listener_isolation.py
+治理文档	Stage-0 第四轮审计、风险记录和治理事件
+这条分支值得优先审查，因为它不仅增加了测试，还补充了 Windows/Linux 的真实进程生命周期验证。
+
+但它有一个必须保留的风险结论：Stage-0 第四轮审计记录发现，chat.py 和 server2.py 在 Windows socket 配置失败时，socket 清理与 listener 重试路径可能不完整。这个问题仍是候选修复项，不能把已有 Windows UDP 处理测试等同于该异常路径已经修复。
+B. Three-Service：作为可独立验证的中间节点
+test/stage0-three-service-e2e-20261218
+
+相对 Recovery 只增加 2 个提交，主要是：
+- Windows 三服务隔离进程 E2E。
+- 对应 CI 工作流门禁。
+它的独立价值是把 server2.py、chat.py、rescue2.py 的协作放进真实独立进程测试，而不只是同进程模拟。
+C. Recovery：INIT-04 与后续集成的衔接节点
+test/lan-p2p-recovery-init04-integration-20261217
+
+这条分支的 54 个提交主要涉及：
+- TrackingService.java 生命周期和回调协调。
+- LanPeerDiscoveryBackoff。
+- 诊断报告、导出及兼容性测试。
+- Build Identity 和构建信息。
+- Python 侧协议契约测试。
+需要特别避免把它的 TrackingService.java 或旧版 FileLogger 整文件覆盖到主线。应逐项对照当前实现。
+D. Audit：必须重点审查，但不应整体吸收
+audit/lan-p2p-third-party-package-20261217
+
+这是本轮新发现的重要分支。
+
+相对 INIT-04：
+- 699 个后续提交。
+- 300 个文件发生变化。
+- 279 个新增、21 个修改。
+- 包含 U01–U38 等独立审计工作流和测试资产。
+审计内容涉及：
+- READY 与资源所有权；
+- Fragment 窗口、过期和重试；
+- Outbox 唤醒与恢复；
+- ACK 身份和端点；
+- JSON 严格性、深度和重复键；
+- 网络成员关系与路径生命周期；
+- 接收门禁取消；
+- 跨模块边界；
+- 协议跨语言一致性。
+但它与当前集成主线的关系是：
+比较	结果
+Audit 相对 INIT-04	ahead 699 / behind 0
+Audit 相对 integration 主线	ahead 2011 / behind 773
+对应 PR	未找到匹配 PR
+当前 HEAD 精确 SHA CI	0 个 check runs
+而且该分支的 .audit 记录中明确写有 Never copy to production。
+
+因此我的建议是：
+
+将 Audit 列为 PRIORITY_ABSORPTION_CANDIDATE / AUDIT_ONLY，先提取审计发现、测试用例和证据，再判断哪些问题在当前主线仍然存在。绝不能按 699 个提交整体合并。
+
+其中两个值得优先映射到当前主线的例子：
+- U-24 Listener READY Owner：测试展示了资源所有者被撤销后，本地 READY 标志仍可能保持为 true，而 Runtime Lease 已失效。需要核对当前主线是否存在相同语义，以及 READY 是否可能被错误消费者使用。
+- U-10 Fragment Window：测试专门复现了窗口边界 ACK 后仍重发多个冗余片段的问题。但当前主线使用的 Fragment Window Builder / payload cache 与该旧实现不同，不能直接把旧测试结论当成当前缺陷。
+3. PR 和 CI 证据状态
+PR	状态	当前判断
+#11 INIT-04 READY Gate	Open	仍未合并
+#12 INIT-04 → Recovery	Merged	已形成 Recovery 继承链
+#14 Recovery → Three-Service	Draft / Open	未合并
+#15 Three-Service → Cross-Platform	Draft / Open	未合并
+#19 Cross-Platform → integration	Draft / Open	仍是选择性吸收提案
+CI 证据需要严格按 SHA 区分：
+- Three-Service 当前 HEAD 4ac2c6e5...：10 个检查全部完成并成功。
+- Recovery 当前 HEAD e2e72ea1...：没有该 SHA 的 check runs。
+- Cross-Platform 当前 HEAD 4331df01...：没有该 SHA 的 check runs，GitHub status 仍为 pending。
+- Cross-Platform 历史提交 da36a6bf... 有 Run #4100：10 个成功、1 个跳过、0 个失败；Python 769 tests / 2 skipped，Windows Stage-0 E2E 6 tests / 1 skipped。
+有一个重要细节：da36a6bf... 到当前 Cross-Platform HEAD 4331df01... 之间的 8 个提交，比较结果显示只修改了文档。因此 Run #4100 对未变化的运行时代码和测试仍有参考价值，但不能把它表述为当前 HEAD 的精确 SHA CI 通过；Android Build Job 当时也被跳过，没有新 APK。
+4. 当前吸收优先级调整
+综合继承关系、增量价值和证据情况，我建议暂时这样安排：
+顺序	对象	审查方式
+P0	Cross-Platform	先审跨平台代码、测试、CI 和未解决风险
+P1	Audit	拆分 U01–U38，映射当前主线缺口；不整体合并
+P2	Three-Service	单独核验独立进程 E2E 的有效性和主线等价覆盖
+P3	Recovery	对照当前主线逐项核验 READY、Listener 生命周期、Backoff 和诊断
+P4	INIT-04 原始分支	作为设计来源和历史基线
+Audit 排到 P1 是为了优先提取高价值审计证据，不代表它比 Cross-Platform 更适合合并。
+5. 下一阶段审计重点
+下一阶段不再重复统计分支数量，而是开始做功能级吸收账：
+1. READY / Listener 生命周期：INIT-04、Recovery、Audit U-24 与当前主线的 LanChatListenerInstance、Resource Owner、Runtime Lease、Generation 语义逐项比较。
+2. Fragment / ACK / Retry：Audit U-10/U-11/U-12 与当前 Fragment Window Builder、payload cache、ACK 和重试状态比较。
+3. Stage-0 进程生命周期：核对 Cross-Platform 的 POSIX/Windows 测试，区分 CI 进程证据与 Armbian/systemd 现场证据。
+4. 诊断与安全边界：检查 Diagnostic Bundle 的脱敏、大小限制、主线程影响和失败隔离。
+5. 治理文档：候选分支的治理文档不直接覆盖生产权威文档，只提取经过核验的事实和证据。
+当前结论：分支谱系审计已经找到全部 4 个 INIT-04 后续继承分支；还没有批准任何整体吸收。 当前工作仍然只读，没有修改代码、文档、分支或 PR，也没有触发 CI。
+
+下一步我会先完成 READY / Listener 生命周期这一组的主线语义对照，因为它直接决定 INIT-04 的核心成果是否已经被当前主线等价实现，以及是否还存在真实缺口。
+
+test/lan-p2p-recovery-init04-integration-20261217	54	优先审查
+test/stage0-three-service-e2e-20261218	56	优先审查
+test/stage0-cross-platform-faults-20261218	95	优先审查；这三个分支，是不是只关注stage0-cross-platform-faults-20261218就够了
+如果目标是审查三个分支共同继承下来的成果，以及后续 Stage-0 的完整增量，那么以 test/stage0-cross-platform-faults-20261218 为主要审查入口，基本就够了。
+
+原因是它们存在完整的线性继承关系：
+Recovery INIT-04 Integration
+
+54 个后续提交
+新增 2 个提交
+Three-Service E2E
+
+累计 56 个后续提交
+新增 39 个提交
+Cross-Platform Faults
+
+累计 95 个后续提交
+
+主要审查入口
+但有一个重要区别
+只审 Cross-Platform 的最终状态，不等于只看它的最终代码就够了。
+
+我建议采用下面的方式：
+分支	是否单独做完整审查	保留什么
+Recovery	不需要	54 个提交的历史增量及独有证据
+Three-Service	不需要	额外 2 个提交、独立进程 E2E 证据
+Cross-Platform	是	95 个提交的最终代码、测试、CI 和风险
+这样能避免重复审查，又不会丢失中间阶段的验证价值。
+我的建议
+将这三个分支合并为一个逻辑审查单元：
+
+INIT04_STAGE0_LINEAGE
+
+以 Cross-Platform 为最终审查对象，Recovery 和 Three-Service 只承担历史追溯、增量定位和证据核对。
+
+只有遇到以下情况，才回看前两个分支：
+- Cross-Platform 删除或改变了前序实现；
+- 某个中间版本有独立 CI 证据，而最终版本没有；
+- 需要定位缺陷在哪个提交引入；
+- 最终分支的实现无法证明继承成果仍然有效。
+这样更符合你希望减少分支治理复杂度、避免重复审查的方向。 后续不再把这三个分支当作三个平行吸收任务，而是一个有完整历史链的 Stage-0 候选批次。
+
+就是说stage0-cross-platform-faults-20261218分支目前集成度最高是吧
+是的。在 INIT-04 后续的 Stage-0 恢复验证谱系中，test/stage0-cross-platform-faults-20261218 目前集成度最高，可以作为这一组分支的主要审查入口。
+
+依据是它完整继承了前面的两个分支，并在其基础上继续增加成果：
+分支	相对 INIT-04 的后续提交	定位
+test/lan-p2p-recovery-init04-integration-20261217	54	恢复集成阶段
+test/stage0-three-service-e2e-20261218	56	三服务端到端阶段
+test/stage0-cross-platform-faults-20261218	95	跨平台故障验证阶段
+因此，它是这条继承链上成果累积最多、验证范围最广的最终审查入口。
+
+但要区分三个概念：
+- 分支内部集成度最高：是。
+- 已经全部被当前长期集成主线吸收：不能这样说。
+- 可以整体合并到主线或生产分支：目前没有这个结论。
+另外，Audit 分支虽然也完整继承 INIT-04，后续提交更多，但它是独立审计资产分支，不属于这条 Stage-0 功能集成链，不能单纯按提交数量与 Cross-Platform 比较。
+
+所以接下来我建议：把 Cross-Platform 作为 INIT04_STAGE0_LINEAGE 的唯一完整审查入口，重点核实其最终代码、测试和 CI 证据，再把确认有价值而主线尚未具备的成果逐项列入吸收清单。
+
+同意，继续吧
+思考了 2m 1s
+继续按已确认的只读审计方案推进。本轮先审查 INIT04_STAGE0_LINEAGE 的 READY / Listener 生命周期，以 Cross-Platform 最终版本和当前集成主线 69a035fa 为对照。
+
+审查重点不是只找同名类，而是验证实际授权关系和竞态：Listener 本地 READY 状态、Runtime Lease、资源所有者、Generation，以及迟到失败是否可能影响新 Listener 或 Retry Budget。不会修改代码、文档、分支，也不会触发 CI。
+
+初步核对已经发现一个重要差异：Cross-Platform 不只是多了测试文件，它的 TrackingService 还加入了更完整的 READY 状态发布和旧 Listener 迟到失败防护。
+
+例如，Cross-Platform 在 Listener 成功取得并验证当前 ingress Lease 后，才执行 markIngressReady()、检查完整资源健康状态，再发布 READY；失败清理阶段也会在同一状态锁下确认当前实例仍拥有空槽，才允许发布旧实例的 FAILED 状态或增加失败计数。这正是本轮要验证的关键竞态。
+本轮审计结果：READY / Listener 生命周期
+存在明确吸收缺口
+ 核心 Lease 机制已有
+
+
+先修正一个时间线表述：Core READY 与 LAN Listener READY 分离、Listener 实例 READY 标记、迟到失败保护，并不是 Cross-Platform 才首次引入的。INIT-04 已经包含这些设计和部分测试，Cross-Platform 继承并扩展了它们。 真正的问题是：当前长期集成主线尚未完整吸收。
+1. 三个版本的关键差异
+审查点	INIT-04 / Cross-Platform	当前 integration
+Core startupReady	有	未发现
+独立 lanListenerState	有	未发现
+Listener 实例 ingressReady	有	没有
+STARTING 有界宽限期	有	没有
+READY 前验证 Lease 和资源健康	有	部分具备，缺少实例级 READY 与完整状态发布
+迟到旧 Listener 失败保护	有专门竞态测试	缺少对应保护和测试
+主 Listener 有界重试预算	最多5次	当前版本没有这一上限
+Service 销毁状态	有明确 DESTROYED 状态测试	有销毁门禁，但没有同等的 READY 状态模型
+2. 已经吸收的部分：不要重复移植
+有一个很重要的好消息：
+
+LanChatListenerRuntime.java 在 Cross-Platform 和当前 integration 中的 Blob SHA 完全相同：
+
+0e622ca4365b0b96f082c2dde5ffa5a206b61c6d
+
+这意味着以下机制已经在当前主线具备：
+- Listener Key 与 Socket Lease 的身份关联。
+- resourceLeaseId 区分同一逻辑路径上的不同资源实例。
+- isCurrent() 联合检查 Runtime、Registry、Socket 和 Resource Owner。
+- remove() 按 Lease 对象身份执行 compare-and-remove。
+- 旧 Listener 不能通过清理操作删除替代 Listener 的 Lease。
+- 多角色 Listener 的独立注册和撤销。
+所以，这部分不应该再从 Cross-Platform 整体移植。
+3. 明确缺口一：Listener 实例缺少 READY 生命周期
+两个版本的 LanChatListenerInstance.java 不同：
+版本	Blob SHA
+Cross-Platform	c53aa7d9d2f80a34be2ca18dd76f547ba5177441
+integration	8d436b7374d837db9a24548d831839229184c00e
+Cross-Platform 有：
+- markIngressReady()
+- isIngressReady()
+- isStartingWithinGracePeriod()
+- requestStop() 后禁止迟到 READY
+- READY 与 STARTING 的状态区分
+当前 integration 没有这些实例级状态。
+
+这意味着当前主线虽然已经具备资源 Lease 和 Owner 的生命周期管理，但尚未完整表达某个 Listener 实例究竟处于启动中、已经 READY，还是已经失效。
+
+这会影响自愈判断：不能仅凭 isListeningForRescue 或 Socket 已发布，就认定 Listener 已经正常工作。
+4. 明确缺口二：旧 Listener 可能污染替代 Listener 的 Retry Budget
+这是本轮最值得优先吸收的缺陷防护。
+
+当前主线的失败处理条件大致是：
+if (listenerFailed && !serviceDestroyed && !networkGenerationChanged
+        && !listenerInstance.isStopRequested()) {
+    lanChatListenerRetryBackoff.recordFailure();
+}
+问题在于，它没有在失败计数发布时再次确认：
+- 当前活动 Listener 是否仍然为空；
+- 失败的 Listener Generation 是否仍然是当前 Generation；
+- 是否已经有替代 Listener 成功 READY。
+Cross-Platform 增加了更严格的保护：旧 Listener 清理完成后，在 rescueLock 内再次检查当前所有权和 Generation，只有仍然符合条件的失败才可以增加 Retry Budget。
+
+它还增加了两个非常有价值的确定性竞态测试。
+
+测试 A：delayedFailedPrimaryCannotOverwriteReplacementReadyOrPoisonBackoff
+
+实际模拟：
+1. Listener A 运行中发生真实接收失败。
+2. A 清理完自己的资源后暂停。
+3. Listener B 被启动并成功达到 READY。
+4. 释放 A 的旧清理流程。
+5. 验证 A 不能覆盖 B 的 READY，也不能增加 B 的 Retry Budget。
+测试明确要求：
+- lanListenerState 仍然是 READY；
+- failureCount() 仍然为 0；
+- B 的 Socket 仍然打开；
+- Runtime 中只保留 B 的 Lease。
+测试 B：retiredFailurePublicationSerializesBeforeReplacementAdmission
+
+进一步验证旧失败状态发布与替代 Listener 准入之间的线性化关系，避免检查和发布之间出现竞态。
+
+这两个测试非常有价值，建议作为当前主线必须补齐的回归验收。
+5. 明确缺口三：重试预算上限丢失
+INIT-04 和 Cross-Platform 的 LanChatListenerRetryBackoff 都包含：
+- MAX_CONSECUTIVE_FAILURES = 5
+- NO_RETRY
+- shouldRetry()
+- resetForPathChange()
+- 次级 Listener 有界指数重试。
+当前 integration 的同名类没有这些内容，只有延迟递增和 READY 后清零。
+
+因此，不只是旧失败污染问题，还存在重试预算策略没有完整保留的问题。
+
+这部分应结合当前主线的事件驱动恢复机制审查，不能简单恢复成定时无限重试。
+6. 测试资产的吸收价值
+Cross-Platform 这一组测试中，以下内容值得重点保留：
+测试资产	价值	当前主线情况
+TrackingServiceLifecycleTest 中的迟到失败竞态测试	防止旧实例污染新实例	缺少
+LanChatListenerInstanceTest READY / STARTING 测试	验证实例状态边界	缺少
+TrackingServicePathGenerationRaceTest	验证路径删除重建后的旧 ACK 和旧清理失效	缺少同名测试，需核对现有测试覆盖
+LanPrimaryListenerLifecycleIntegrationTest	验证 Snapshot 更新、Lease 替换、旧 Lease 迟到清理	有部分相近 Runtime 测试
+Service READY / DESTROYED 测试	验证服务实例状态归属和销毁边界	缺少完整对应状态模型
+特别要注意：当前主线已有不少 Secondary Listener 和 Runtime 层测试，不能因为 Cross-Platform 测试更多，就认为这些全部是新缺口。
+7. 本批次吸收处置建议
+我建议把 READY / Listener 生命周期分成三类：
+处置	内容
+已吸收，不重复移植	LanChatListenerRuntime 的 Lease、Owner、身份比较与撤销机制
+优先吸收	Listener 实例 READY / STARTING、Core 与 LAN READY 分离、旧 Listener 失败发布保护、有界 Retry Budget
+选择性吸收测试	两个旧 Listener 竞态测试、READY 状态测试、路径代际和主 Listener 集成测试
+不建议直接覆盖当前主线的 TrackingService.java。 它已经包含当前主线的其他成熟改动，应该只提取 READY 状态机、失败发布保护和重试预算语义，融合到现有实现中。
+8. 验证状态
+尚不能判定通过 CI
+Cross-Platform HEAD 4331df0185300fc3ccc3e00cb03c8de0e6f03a29 的精确 SHA 没有查到 GitHub Check Runs 或 Combined Status 记录。
+
+因此目前可以确认：
+- 源码存在；
+- 对应确定性测试存在；
+- 代码结构和测试断言有明确价值；
+- 尚不能证明这批测试在该精确提交上通过 CI。
+当前阶段结论
+READY / Listener 生命周期审计已经找到三个需要重点处理的缺口：
+1. Listener 实例缺少独立 READY 状态及有界 STARTING 状态。
+2. 旧 Listener 的迟到失败可能污染替代 Listener 的 Retry Budget。
+3. 主 Listener 有界重试策略没有完整保留。
+其中第 2 项属于优先级最高的竞态可靠性问题。
+
+下一批我会继续审查 Listener 自愈与 Service 销毁边界，尤其是迟到回调、已经出队的 Retry Runnable、Service Epoch 失效后是否仍能启动新 Listener，以及 READY 状态是否可能被旧 Service 实例写回。之后再进入 Fragment / ACK / Retry。
+
+本轮仍然只读，不修改任何文件或分支。
