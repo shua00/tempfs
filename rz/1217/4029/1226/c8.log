@@ -1,0 +1,1945 @@
+下一批
+批次二：跨平台设计收敛与实施验收方案
+本批将前面完成的 Python 源码审计与 Android 现有 Listener 架构合并，重点不是再设计一套新的网络状态机，而是明确哪些机制可以复用、哪些必须隔离，以及后续如何验证。
+
+审计基线保持不变：
+
+Python 候选：4331df0185300fc3ccc3e00cb03c8de0e6f03a29
+
+Integration 主线：69a035faad62d96dd06499d46d29d7de0b2d80d0
+
+本批仍为只读，不修改代码、测试、workflow、文档或 PR。
+
+一、Android 与 Python 的架构边界
+Android 已经有比较完整的 Listener 生命周期和发送授权概念。Python 不应照搬 Android 的全部 Path/Peer 状态机，而应复用其中最重要的原则：异步任务必须携带创建它时的 Listener 身份，发送时必须重新验证发送授权。
+
+机制
+
+Android 现有架构
+
+Python 建议
+
+Listener 身份
+
+LanChatListenerInstance
+
+ListenerSendContext
+
+Listener 代次
+
+Listener Generation
+
+Context instance ID / generation
+
+接收就绪
+
+markIngressReady() / isIngressReady()
+
+Publication READY 状态
+
+资源所有权
+
+Listener Lease / Resource Owner
+
+Publication 对 Context 的所有权
+
+发送授权
+
+Path/Lease/Dispatch Gate
+
+Publication 锁内受控 sendto()
+
+旧任务隔离
+
+ACK Ingress Receipt 绑定接收路径快照
+
+Dispatcher 任务保留原 Ingress Context
+
+主动恢复
+
+Path/Peer 状态驱动
+
+每次实际 Datagram 发送前获取当前 Context
+
+必须保持的跨平台共同原则
+IP 地址不是设备身份。
+
+Listener Generation 不等于 Peer Route Generation。
+
+Listener 关闭不能撤销已经持久化的消息。
+
+ACK 可以授权已认证的持久化操作，但不能自动授权旧 Listener 继续发送。
+
+新 Listener READY 应唤醒恢复工作，但不能让旧任务未经验证地切换到新 Listener。
+
+任何发送预算、消息身份和 ACK bitmap 都不能因 Listener 重建而重置。
+
+Android 继续使用现有 Path Generation、Lease、Resource Owner、Dispatch Gate；Python 只需建立本地 Listener 实例授权层。
+
+二、Python 最终建议接口
+前面已经确定的最小设计可以收敛为两个对象。
+
+class ListenerPublication:
+    def publish(self, context) -> bool:
+        ...
+
+    def revoke(self, expected_context) -> bool:
+        ...
+
+    def current(self):
+        ...
+
+
+class ListenerSendContext:
+    def sendto(self, payload, address) -> bool:
+        ...
+
+职责必须严格限定：
+
+ListenerPublication
+
+保存当前有效 Listener Context。
+
+只允许完成 Socket 配置、bind 和 Dispatcher READY 的实例发布。
+
+通过对象身份检查阻止旧 Listener 的 finally 清除新 Listener。
+
+让发送与撤销共享同一把锁。
+
+ListenerSendContext
+
+绑定一个具体 Socket 和 Listener 实例。
+
+只允许当前有效实例执行 sendto()。
+
+被撤销后，所有新的发送请求均拒绝。
+
+不接管 Peer、Route、Outbox、ACK 或重试预算。
+
+三个关键边界
+1. 旧接收任务不能借用新 Socket
+
+假设任务由 Listener A 接收，排队后 A 被关闭，B 接替：
+
+任务保留 A 的 Ingress Context。
+
+A 撤销后，任务不能借用 B 给原始接收端点发送响应。
+
+如果任务已完成消息持久化，发送方可通过幂等重试重新取得 ACK。
+
+不允许因为重试而重复交付消息。
+
+2. 主动恢复必须使用当前 Listener
+
+Recovery Worker 不再把 Socket A 快照保存到整个批次。
+
+每次真正准备发送 Datagram 时，都取得当前有效 Context。A 被撤销、B READY 后，新的恢复操作使用 B。
+
+3. 发送与撤销必须线性化
+
+不能采用：
+
+if context.is_current():
+    sock.sendto(payload, address)
+
+因为检查和发送之间仍然存在撤销窗口。
+
+必须在 Publication 锁内同时完成实例检查和短暂的 sendto()。撤销也使用同一把锁；Socket close 放在撤销完成之后、锁外执行。
+
+锁顺序继续采用：
+
+ACK / Discovery → Send Lock → Publication Lock
+
+Publication 内不执行 SQLite、Peer 查询、编码、日志回调或等待。
+
+三、去重后的风险清单
+前面审计发现的内容合并后，实际需要处理的风险如下。
+
+优先级
+
+风险
+
+影响
+
+建议处理
+
+P0
+
+Challenge 丢失后缺少独立有限重试
+
+Peer 长期无法建立验证路由
+
+增加有限 Challenge 恢复计划
+
+P0
+
+Listener A 失效后旧 Worker 继续使用 A
+
+发送失败、恢复延迟
+
+Context 身份和受控发送
+
+P0
+
+Dispatcher 排队任务继续持有旧 Socket
+
+消息已持久化但 ACK 失败
+
+Ingress Context 隔离
+
+P1
+
+Listener Context 拒绝仍消耗 Outbox attempt
+
+误耗 8 次预算
+
+增加可条件撤销的 attempt reservation
+
+P1
+
+第 8 次 attempt 后 cooldown 未必自动重开 epoch
+
+消息恢复停滞
+
+验证并修复 epoch 唤醒链
+
+P1
+
+长消息分片中途 Listener 切换
+
+重试预算与实际发送状态不匹配
+
+保留已部分发送的 attempt，结合 bitmap 恢复
+
+P1
+
+Challenge 成功与 deadline 同时发生
+
+认证成功后仍发送旧 Challenge
+
+Peer 级串行化和计划 generation
+
+P1
+
+Worker 异常退出但 READY 仍然有效
+
+健康检查误报
+
+READY 同时验证 Worker 存活状态
+
+P1
+
+Dispatcher 部分启动失败不能恢复
+
+Listener 永久无法 READY
+
+Worker 启动失败回滚和重建
+
+P2
+
+多次 Listener 重绑造成资源残留
+
+Socket、任务或线程泄漏
+
+连续重绑压力测试
+
+这里有两个必须保留的设计约束：
+
+attempt_count 不能简单改成 UDP 成功后才增加，否则会破坏崩溃安全性。
+
+Dispatcher.close() 不能替代 Listener 撤销；二者拥有不同的生命周期。
+
+四、最终故障注入测试矩阵
+这部分是后续实现的验收核心。测试应先在公共核心完成，再验证三个服务的一致性。
+
+A. Listener 身份和发送授权
+ID
+
+故障注入
+
+通过条件
+
+LS-01
+
+Worker 取得 A，A 撤销，B 发布
+
+旧 Worker 不使用 A 发送
+
+LS-02
+
+A 上有排队任务，A 关闭，B 发布
+
+旧任务不借用 B
+
+LS-03
+
+A→B，Outbox 到期
+
+新发送使用 B
+
+LS-04
+
+A→B→C 连续重绑
+
+不遗留失效实例或额外 Worker
+
+LS-05
+
+A 的 finally 晚于 B 的 publish
+
+A 不能撤销 B
+
+LS-06
+
+sendto 与 revoke 并发
+
+结果符合确定的线性化顺序
+
+LS-07
+
+B bind 失败
+
+B 不发布 READY，A 的撤销状态不被错误覆盖
+
+B. Challenge 和 Peer 恢复
+ID
+
+故障注入
+
+通过条件
+
+CH-01
+
+Challenge ACK 丢失
+
+有限重试后恢复或明确终止
+
+CH-02
+
+旧 Challenge 计划取出后 Peer 换 IP
+
+不向旧端点发送
+
+CH-03
+
+Challenge deadline 与有效 ACK 并发
+
+已成功认证的旧计划失效
+
+CH-04
+
+Listener A 关闭，B READY
+
+恢复使用 B，不增加重复 Worker
+
+CH-05
+
+Challenge 重试次数耗尽
+
+不无限重试、不永久静默
+
+C. Outbox 与分片预算
+ID
+
+故障注入
+
+通过条件
+
+OB-01
+
+attempt 预留后 Context 拒绝
+
+确认未发送时可安全撤销该预留
+
+OB-02
+
+Context 授权后 sendto 失败
+
+保留 attempt
+
+OB-03
+
+UDP 成功，成功端点写库失败
+
+不错误标记 delivered
+
+OB-04
+
+UDP 成功后立即杀进程
+
+重启后账本仍然一致
+
+OB-05
+
+长消息发送中途 A 被撤销
+
+已确认片保留，未确认片可恢复
+
+OB-06
+
+第 8 次 attempt 在批次内耗尽
+
+cooldown 到期后恢复流程能够继续
+
+OB-07
+
+Completion Probe 重发
+
+不破坏 ACK bitmap 和消息幂等性
+
+OB-08
+
+两个 Worker 并发争夺同一消息
+
+不重复预留、不超预算
+
+D. Dispatcher 和进程生命周期
+ID
+
+故障注入
+
+通过条件
+
+DP-01
+
+Worker 空闲时关闭
+
+阻塞唤醒退出，不靠 100ms 轮询
+
+DP-02
+
+第二个 Worker 启动失败
+
+部分启动回滚，可以重新启动
+
+DP-03
+
+Worker 意外退出
+
+READY 被撤销或健康检查失败
+
+DP-04
+
+submit 与 close 并发
+
+不产生无人消费的排队任务
+
+DP-05
+
+队列满时关闭
+
+在明确预算内完成关闭
+
+DP-06
+
+Handler 阻塞时关闭
+
+符合整体关闭 deadline
+
+DP-07
+
+三服务重复重绑
+
+Dispatcher 数量有界，不重复创建
+
+这些测试不能只验证函数返回值。涉及真实 UDP 的场景必须通过真实 DatagramSocket、真实 Outbox/SQLite 和生产处理路径验证。
+
+五、实施顺序与依赖关系
+不建议把上面的十余项风险拆成十余个独立提交。建议合并为五个实现批次，减少反复触发 CI。
+
+实现批次 A：ListenerPublication 与 ListenerSendContext
+
+公共接口、实例身份、发布/撤销、发送线性化，以及完整单元测试。
+
+最高优先级
+实现批次 B：Dispatcher 与 Listener 接入
+
+三服务统一使用 Ingress Context，修复旧 Socket 任务、部分 Worker 启动失败、READY 和关闭问题。
+
+实现批次 C：Recovery Worker 与 Challenge
+
+移除批次级裸 Socket 快照；增加有限 Challenge 重试、计划身份和 ACK 竞态保护。
+
+实现批次 D：Outbox 预算与分片恢复
+
+增加 attempt reservation；明确 Context 拒绝、sendto 失败、发送成功和写库失败的状态语义；补齐 cooldown epoch 恢复。
+
+实现批次 E：三服务集成和全量验收
+
+chat.py、rescue2.py、server2.py 对齐，执行故障注入、回归和完整 CI。
+
+其中 A 是 B/C/D 的前置条件；B 和 C 完成后，D 才能在真实 Listener 生命周期下验收。不能先单独优化 Outbox 预算，再把 Context 接入时的发送语义留成未知。
+
+六、验收体系与进入下一阶段的门槛
+结合项目已有的三层验收策略，建议如下：
+
+验收层
+
+负责证明什么
+
+必要条件
+
+CI 自动化
+
+算法、并发、预算、生命周期
+
+全部新增故障注入测试通过
+
+双 AVD
+
+Android 生产 UDP、ACK、分片和恢复
+
+不绕过 Lease、Generation、Dispatch Gate
+
+真机
+
+OEM、无线网络、复杂网络路径
+
+关键场景和发布前验收
+
+双 AVD 特别要注意：此前 Gate 0 已证明双独立 AVD 的 Android Wi-Fi UDP 拓扑可达，但 Gate 1 曾在 Sender ACK ingress 遇到 EBADF。这个问题仍需独立定位是测试 Harness 资源所有权问题，还是生产 Listener Lease/Path 生命周期问题，不能把 Gate 0 的成功当作 Gate 1 已通过。
+
+Gate 1 的既定要求继续有效：两条 2700 字节消息，每条九个分片；验证 ACK bitmap、Inbox 持久化、分片清理、认证 chat.ack status=stored 和 Sender Outbox 终态。不能用伪造 ACK 或绕过生产路径来取得通过结果。
+
+CI 验收要求：
+
+所有 Jobs 到达终态，不能只看主构建 Job。
+
+新增测试全部通过。
+
+Windows 与 Linux 生命周期测试通过。
+
+三服务真实子进程 E2E 通过。
+
+不允许把 skipped 的 Android build 描述成 Android 已通过构建验收。
+
+候选精确 SHA 必须有对应的 CI 证据，不能用相邻提交的 CI 代替。
+
+七、本轮审计最终结论
+设计收敛完成
+目前已经可以把核心架构决策固定下来：
+
+Android 保持 Path/Lease/Generation 体系，不重复造轮子。
+
+Python 建立独立、轻量的 Listener Publication/Context。
+
+Dispatcher 使用接收时的 Ingress Context，Recovery 每次发送使用当前 Context。
+
+Listener 撤销与实际发送线性化。
+
+Outbox 保留预先持久化的崩溃安全 attempt 语义，但增加可验证的发送预留和安全撤销。
+
+Challenge 使用有界、可取消、带身份的恢复计划。
+
+三服务复用公共核心，不各自发展一套状态机。
+
+CI、双 AVD、真机三层验收职责明确分离。
+
+需要特别说明： 以上是基于已完成源码审计和既有项目证据形成的设计收敛，不是已经执行故障注入的结果。本批没有修改任何文件、触发 CI、创建提交或 PR。
+
+本轮两批审计正式收口
+我的建议是：下一阶段不要继续扩大源码审计范围，而是先把这份结论与测试矩阵纳入项目权威文档，再以实现批次 A 为入口开展候选实现。
+
+但这一步需要遵守既定治理规则：先核对当前权威文档和主线状态，避免重复记录已有成果；本轮尚未获得文档修改授权，因此目前没有写入仓库。
+
+同意，继续
+我先核对了仓库现状，发现一个需要先处理的治理问题：生产权威分支 feature/lan-p2p-v2-only 的总控快照仍停留在 2026-12-17，而长期集成主线的工作线登记册已有 2026-12-25 的更新。两者不能直接互相覆盖，也不能把集成主线的验收证据写成生产状态。
+
+因此，这次记录会明确区分：已完成的只读审计、尚未运行的故障注入、候选设计建议，以及尚未获准的代码实现。Stage-0 门禁和 WS-ARCH 暂停状态也不会因这轮审计完成而被越过。
+
+文档记录完成并已回读核验
+这轮已将审计结论正式写入生产权威分支 feature/lan-p2p-v2-only，没有修改任何运行时代码。
+
+已完成的文档更新
+文档
+
+更新内容
+
+Python Listener 专项审计报告
+
+完整设计、风险清单、LS/CH/OB/DP 故障注入矩阵、实施依赖
+
+GOVERNANCE_MASTER
+
+新增 §3.118，登记审计结论和授权边界
+
+WORKSTREAM_REGISTER
+
+新增 §75，登记 WS-ARCH 批次结果和后续约束
+
+2026-12-26 治理事件
+
+新增 GOV-2026-12-26-01
+
+最终文档提交：
+
+c26ed6e99c8f7abab081ec2dd7af5529dd094881
+
+本次共 4 个文档提交，全部已回读核验。该提交的 Push workflow 查询没有返回运行记录。
+
+接下来不能直接开始实现 A
+这次核对发现 production 与 integration 已明显分叉：
+
+Production HEAD：0dd263c78d0b7436c7d27406816c230399da300b
+
+Integration HEAD：b614d59faebb1f164233c53231313b9e6b38033d
+
+而前面的源码审计针对的是更早的候选快照 4331df... 和 integration 历史基线 69a035...。
+
+所以，直接按旧报告开始实现 A，仍有重复开发或覆盖已有成果的风险。
+
+下一步应先做当前 HEAD 差异复核，确认 Listener、Dispatcher、Recovery、Outbox 相关机制在较新的 integration 中是否已经实现，再决定最小候选改动。
+
+同时保留现有门禁：
+
+Stage-0：IN_PROGRESS / PARTIALLY_VERIFIED / NOT EXIT
+
+WS-ARCH：PAUSED
+
+本次故障注入：尚未执行
+
+Runtime 实施：尚未授权
+
+这轮完成的是审计收口和知识入库，不是 Stage-0 Exit，也不是架构实施放行。下一步应先核对当前代码，避免重复工作。
+
+稍等，汇报下进度先
+目前 Device Finder 项目进度可以概括为：分支治理持续推进，Listener 可靠性专项审计已经收口并入库，但还没有进入对应的代码实施阶段。
+
+一、最近一轮工作的完成情况
+Python LAN P2P v2 Listener 专项审计
+
+已完成
+两个审计批次均已完成：
+
+批次一：Outbox attempt、Challenge、Dispatcher、Listener A→B 切换和三服务差异。
+
+批次二：Android/Python 架构边界、统一接口设计、风险分级、故障注入矩阵和实施依赖。
+
+项目文档入库
+
+已完成
+4 个文档提交已完成并回读核验，最终提交：
+c26ed6e99c8f7abab081ec2dd7af5529dd094881
+
+代码故障注入与 CI
+
+未执行
+本轮没有修改代码、测试或 workflow，也没有运行故障注入、CI、AVD 或真机验收。
+
+二、当前主要技术成果
+本轮已经明确了几个重要问题：
+
+领域
+
+当前结论
+
+Listener 生命周期
+
+Python 三服务需要实例级发送授权，避免旧 Socket 被异步任务继续持有
+
+Dispatcher
+
+需要解决旧任务、部分启动失败、READY 和关闭竞态
+
+Challenge
+
+需要有界、可取消的恢复机制
+
+Outbox
+
+必须保留先记账后发送的崩溃安全语义，同时解决 Context 拒绝误耗预算
+
+分片恢复
+
+需要保护 ACK bitmap 和部分发送状态
+
+Android/Python
+
+Android 保留 Path/Lease/Generation；Python 使用更窄的 Listener Context
+
+这些成果已经形成可供后续实施的设计基础，但目前仍是源码审计结论，并非运行时验证结果。
+
+三、项目整体治理状态
+项目
+
+当前状态
+
+生产权威分支
+
+feature/lan-p2p-v2-only
+
+长期集成主线
+
+integration/device-finder-mainline
+
+两分支关系
+
+已明显分叉，需要重新比较
+
+Stage-0
+
+IN_PROGRESS / NOT EXIT
+
+WS-ARCH
+
+PAUSED
+
+PR / 合并
+
+本轮没有创建或合并
+
+生产 Runtime
+
+未修改
+
+特别需要注意：文档记录的技术审计基线是旧候选 4331df...，而当前 production 与 integration HEAD 已分别前进。不能把旧审计结果直接视为当前代码的完整状态。
+
+四、接下来还剩什么
+我建议按以下顺序推进：
+
+当前 HEAD 差异复核
+
+先比较 production 与 integration 的最新 Listener、Dispatcher、Recovery、Outbox 实现，确认哪些问题已经解决，哪些仍然存在。
+
+Stage-0 门禁核对
+
+检查现有 Stage-0 证据、退出条件和未完成项，不能因为专项审计结束而提前放行。
+
+确定最小实施候选
+
+仅针对当前代码真实缺口，决定是否进入 ListenerPublication/SendContext 批次 A。
+
+候选实现和完整验收
+
+获得相应授权、满足项目门禁后，再执行代码、故障注入、CI 和双 AVD 验收。
+
+五、我的判断
+当前最重要的进展不是新增了多少代码，而是把此前容易混淆的 Listener 生命周期、发送预算、ACK 恢复和 Dispatcher 关闭问题统一成了一套可验证的设计。
+
+下一阶段不应继续盲目扩展功能，也不应立即复制旧候选代码。应该先做当前 HEAD 差异复核，避免重复实现。
+
+目前项目处于：专项审计完成、文档归档完成、当前代码复核待开展、Stage-0 尚未退出、实施尚未放行。
+
+这就是截至目前比较准确的进度。
+
+记得最近有些文档写入了集成分支，有的写入了权威分支，怎么区分的
+记得。这里确实存在两套文档归属，不是随意选择分支，也不是哪个分支更新就把所有文档都写到哪里。它们承担的职责不同。
+
+1. 两个分支的职责
+分支
+
+定位
+
+文档主要记录什么
+
+integration/device-finder-mainline
+
+长期集成主线
+
+当前集成基线、功能吸收进度、技术实现状态、集成测试结果、待解决问题
+
+feature/lan-p2p-v2-only
+
+生产权威分支
+
+正式项目治理状态、生产权威事实、全局路线图、工作流登记、已确认的治理决策
+
+简单说：
+
+集成分支回答：当前集成工作做到哪里了，代码和测试实际是什么状态。
+
+权威分支回答：整个项目正式认定的状态、规则和决策是什么。
+
+2. 为什么有些文档写入集成分支？
+因为有些工作尚处于集成、比较、吸收和验证阶段。
+
+例如，最近审查 test/zte-init04-ready-gate-20261216 时，我们以 integration/device-finder-mainline 为集成基线：
+
+对比两个分支的代码和功能；
+
+识别 INIT-04 中值得吸收的成果；
+
+记录集成分支已有的 Outbox、ACK、RouteBinding、Fragment Window 等能力；
+
+防止候选分支整体覆盖集成主线的较新成果。
+
+这类记录如果直接把候选成果写成生产权威事实，就会混淆“已审查”“已吸收”“已验收”和“已进入生产”这几个阶段。
+
+因此，集成过程中的技术状态，应以集成分支为主要记录位置。
+
+3. 为什么最近的 Listener 审计文档写入权威分支？
+最近这次有一个明确的区别：
+
+用户已经同意把审计结论正式入库，而审计涉及的是跨服务可靠性、项目风险、Stage-0 门禁和 WS-ARCH 暂停状态，属于全局治理信息。
+
+因此我们将它写入了生产权威分支：
+
+提交：c26ed6e99c8f7abab081ec2dd7af5529dd094881
+
+涉及四个文件：
+
+docs/repair-reviews/PYTHON_LAN_P2P_LISTENER_RELIABILITY_AUDIT_20261226.md
+
+docs/GOVERNANCE_EVENTS/2026-12-26.md
+
+docs/GOVERNANCE_MASTER.md，新增 §3.118
+
+docs/WORKSTREAM_REGISTER.md，新增 §75
+
+这里记录的是正式审计结论和治理状态，并没有把审计候选代码或未验证风险变成生产实现。
+
+另外，这次提交没有发现对应的 Push workflow run，不能把它描述为 CI 已通过。
+
+4. 我认为还需要明确一条防止混乱的规则
+建议今后统一采用以下归属原则：
+
+文档类型
+
+首要归属
+
+集成基线、集成进度、功能吸收记录
+
+integration
+
+候选分支比较、待吸收功能分析
+
+integration
+
+集成测试报告、双 AVD 验收结果
+
+integration
+
+全局治理规则、正式决策、项目权威状态
+
+production authority
+
+正式路线图、全局工作流登记
+
+production authority
+
+跨分支专项审计
+
+根据审计目的确定；涉及全局治理的正式结论进入 authority，集成实施细节留在 integration
+
+有一个重要补充：权威分支的文档不能自动代表集成分支代码已经具备相应能力；集成分支的文档也不能自动代表生产已经接受相应成果。
+
+两个分支发生分叉时，不能简单地互相覆盖文档。应当核对各自的提交、代码基线和文档事实，再决定是否同步。
+
+5. 当前我认为最需要防止的风险
+我们最近已经发现两个分支明显分叉：
+
+Production：0dd263c78d0b7436c7d27406816c230399da300b（当时核对的 HEAD）
+
+Integration：b614d59faebb1f164233c53231313b9e6b38033d（当时核对的 HEAD）
+
+而 Listener 审计文档提交 c26ed6e... 又发生在权威分支。
+
+所以，后续不能只看某个文档是否存在，还要确认：
+
+它在哪个分支；
+
+它描述的是哪个代码 SHA；
+
+它是审计结论、集成事实还是生产事实；
+
+另一分支是否需要同步，以及同步后是否仍然准确。
+
+我的建议是：把“文档归属规则”正式写入两个分支的治理文档，并建立明确的双分支文档同步规则。 这样后续即使长时间跨分支工作，也不会把集成进度误当成生产状态，或重复执行已经记录过的工作。
+
+前面花了大量时间在全部分支吸收关系梳理和功能吸收审计上，进度怎么样了
+这项工作已经取得了相当多的阶段性成果，但还没有完成全部分支的功能吸收与收敛。目前最重要的进展是：我们已经从“逐个分支看代码”，推进到了“确认 Git 继承关系、区分选择性吸收、核对主线已有实现、识别真正缺口”的阶段。
+
+我把目前的进度分成五部分汇报。
+
+一、全部分支的继承关系梳理：第一轮已完成
+此前清点了 44 个分支，已经确认了几条关键谱系：
+
+INIT-04 后续主线
+
+INIT-04
+
+基础实现与验收起点
+
+Recovery
+
+真实 Git 继承，增加约 54 个提交
+
+Stage-0 Three-Service
+
+继续继承，增加约 2 个提交
+
+Cross-Platform
+
+继续继承，增加约 39 个提交
+
+长期集成主线
+ZL-04 → integration/device-finder-mainline
+
+这条线不是 INIT-04 完整继承链。它有自己的实现和后续演进，不能因为名称或功能相近就认定已经包含 INIT-04 的全部成果。
+
+这个结论非常重要：分支存在继承关系，不等于功能已经被集成主线吸收；没有继承关系，也不等于功能没有被选择性实现。
+
+二、ZL-03、ZL-04 的功能吸收审计：已有明确结论
+来源
+
+审计结论
+
+当前认定
+
+ZL-03 A
+
+有价值
+
+已选择性吸收
+
+ZL-03 B
+
+有价值
+
+已选择性吸收
+
+ZL-03 C
+
+与 ZL-04 后续 payload-cache 设计存在替代关系
+
+明确不吸收旧方案
+
+ZL-03 D
+
+有价值
+
+已选择性吸收
+
+ZL-04
+
+集成主线祖先
+
+主线基础
+
+这里特别要强调：ZL-03 C 的“不吸收”是经过设计比较后的选择，不是漏掉了。
+
+三、已经确认进入集成主线的成果
+此前核对过的已吸收成果包括：
+
+LanNetworkEventFilter
+
+NetworkSnapshotProvider
+
+Outbox Eligibility
+
+Peer Discovery Backoff
+
+Outbox / Peer 退避语义
+
+Rescue2 接收连续性相关成果（PR #20）
+
+另外，Rescue2 方向还有两个重要状态：
+
+PR #20：已合并。
+
+PR #21：899-byte 分片回归，CI 10/10，但当时仍开放、待审，不能算已经合并。
+
+这些是已经有代码或相应集成证据支持的成果，不应该再列成待开发事项。
+
+四、仍未完成吸收的主要功能
+这是目前真正需要继续推进的部分。
+
+功能方向
+
+当前状态
+
+尚缺工作
+
+INIT-04 READY 分离
+
+待详细审计
+
+核对主线是否已有等价实现，补齐真正缺口
+
+Listener 迟到失败保护
+
+待详细审计
+
+生命周期、旧 Listener、重绑竞态
+
+Hotspot/AP 端口所有权
+
+待详细审计
+
+多网络、多接口下的 Listener 所有权
+
+Fragment Retry
+
+待详细审计
+
+与现有分片、ACK、Outbox 机制对齐
+
+TX FIFO
+
+待详细审计
+
+确认发送顺序及并发语义是否已有等价实现
+
+Python Stage-0 生命周期与 Build Identity
+
+待详细审计
+
+POSIX、Windows、三服务一致性
+
+DiagnosticBundleExporter
+
+暂缓
+
+不应在核心可靠性收敛前扩展
+
+注意，“待详细审计”不代表这些功能一定不存在，而是还没有完成当前集成主线的文件级核对和证据确认。
+
+五、PR #19 及 AVD 验收工具是另一条尚未收尾的工作线
+此前还完成了 PR #19 的专项审计和三个候选方向的筛选：
+
+POSIX server2 shutdown 生命周期。
+
+Windows 服务生命周期。
+
+Stage-0 Listener 隔离。
+
+当时的结果是：
+
+审计与候选筛选已经完成。
+
+报告 24c86cd、登记 1d25153 已写入 integration/device-finder-mainline。
+
+PR #19 仍为 Draft/Open，未合并。
+
+三项候选的实际适配和 CI 验收尚未完成。
+
+下一步原定先做 POSIX shutdown 适配并跑 Linux CI，再处理 Windows 两项。
+
+AVD 方面，已有双 AVD 验收结果：
+
+N1、N2、N4、N5、N6 已验收。
+
+N3 生产回退路径 11/11 通过。
+
+真实双路径、VPN、热点、STA+AP、多接口和 OEM 行为仍需真机。
+
+因此，AVD 工具建设有阶段性成果，但不能把上述验收结果扩大解释为所有复杂网络场景均已通过。
+
+当前总体进度判断
+分支吸收与收敛工作状态
+分支谱系清点
+
+第一轮完成
+ZL-03 / ZL-04 吸收判断
+
+已有明确结论
+集成主线已有功能核实
+
+已完成一批
+INIT-04 后续功能逐项核对
+
+尚未完成
+PR #19 三项候选适配
+
+尚未完成
+全部成果吸收及回归验收
+
+尚未完成
+结论： 第一轮分支治理和功能分类已经完成，但第二阶段的逐项吸收、集成验证和最终收敛尚未完成。
+
+我认为现在最重要的是避免重新做一遍已经做过的工作
+最近我们又完成了 Python Listener 跨服务专项审计，并把正式审计结论写入了生产权威分支，提交 c26ed6e...。但这并不意味着前面那些 INIT-04、ZL-03、ZL-04 的吸收工作已经结束，也不能替代对当前集成主线的检查。
+
+而且两个长期分支已经明显分叉。因此，下一阶段需要先把旧审计结论与当前 HEAD 对齐，尤其核对 Listener、Dispatcher、Recovery、Outbox，避免：
+
+把已吸收功能重新开发一遍；
+
+把已有功能误判为缺失；
+
+把候选分支的实现误判为主线已具备；
+
+把文档中写了计划误判为代码已经完成。
+
+我的建议是：恢复之前的全部分支吸收工作台账，以 integration 为功能吸收基线，先完成当前 HEAD 的差异复核，再按“已吸收、部分吸收、未吸收、明确不吸收、待验证”五类逐项销账。 不要重新从 44 个分支开始清点，也不要先开新实现分支。
+
+这样才能把之前投入的大量审计工作真正转化为可追踪、不会重复、最终可以验收的集成成果。
+
+检查权威文档和集成分支文档，梳理校准下工作计划和方向
+我先核对了两条分支上的三份核心文档。已经发现一个需要优先纠正的问题：权威分支的治理总控、工作线登记册和路线图，已经记录到 12 月 26 日；集成分支的工作线登记册也记录到 12 月 25 日，但集成分支自己的治理总控和路线图仍停留在 12 月 19 日。
+
+这意味着现在不是简单地把两边文档合并，而是要先区分：哪些是权威治理决策，哪些是集成分支已经完成的技术工作，哪些是旧计划尚未更新。否则很容易把已经完成的 AVD/P19 工作重新排进待办，或者把集成成果误认为生产成果。
+
+一、当前分支基线：已经明显超出旧台账
+我重新查询了 GitHub 实际分支，而不是沿用文档里的历史 SHA。
+
+当前双主线
+生产权威分支
+
+feature/lan-p2p-v2-only
+
+c26ed6e99c8f7aba...
+
+当前 HEAD：c26ed6e99c8f7abab081ec2dd7af5529dd094881
+
+长期集成分支
+
+integration/device-finder-mainline
+
+b614d59faebb1f16...
+
+当前 HEAD：b614d59faebb1f164233c53231313b9e6b38033d
+
+Git 比较结果
+
+603
+集成分支领先提交数
+
+283
+生产分支领先提交数
+
+共同祖先：6d48010604b84ab0e2e235f703e82c1efdaed69c。比较方向为 production → integration。
+
+DIVERGED
+生产仓库目前有 44 个分支。但权威分支上的 REPOSITORY_BRANCH_REGISTER_2026-12-24.md 仍记录 42 个分支；集成工作流 §26.14 使用的比较数字还是 ahead 469 / behind 272。
+
+这两处都需要刷新。
+
+603 和 283 是提交差异，不是待吸收功能数量。不能按提交数规划合并工作。
+
+二、六份核心文档的实际状态
+文档
+
+分支
+
+最新记录
+
+我的判断
+
+GOVERNANCE_MASTER
+
+production
+
+12月26日 §3.118
+
+当前权威入口
+
+WORKSTREAM_REGISTER
+
+production
+
+12月26日 §75
+
+当前权威工作台账
+
+PROJECT_ROADMAP
+
+production
+
+12月25日 §24.6
+
+当前执行顺序依据
+
+GOVERNANCE_MASTER
+
+integration
+
+12月19日 §3.47
+
+已明显过期
+
+WORKSTREAM_REGISTER
+
+integration
+
+12月25日 §26.14
+
+有重要技术进度，但需要刷新
+
+PROJECT_ROADMAP
+
+integration
+
+12月19日 §5
+
+已明显过期
+
+文档链接：
+
+生产权威 GOVERNANCE_MASTER
+
+生产权威 WORKSTREAM_REGISTER
+
+生产权威 PROJECT_ROADMAP
+
+集成分支 GOVERNANCE_MASTER
+
+集成分支 WORKSTREAM_REGISTER
+
+集成分支 PROJECT_ROADMAP
+
+这里有一个需要明确的治理原则：
+
+集成分支的 WORKSTREAM_REGISTER 是集成实施和测试证据的记录位置，但不应该再维护一份与生产权威分支竞争的全局治理总控和路线图。
+
+集成分支的旧 GOVERNANCE_MASTER、PROJECT_ROADMAP 应保留历史，不能继续被当作当前项目计划使用。
+
+三、分支吸收工作：哪些已经完成，哪些还需要做
+这部分是本次校准的重点。
+
+1. 已经完成的吸收，不再重复
+来源/工作
+
+当前认定
+
+ZL-03 A
+
+已选择性吸收
+
+ZL-03 B
+
+已吸收
+
+ZL-03 C
+
+完整 per-peer packet cache 明确不吸收，由 ZL-04 B3.1 方案替代
+
+ZL-03 D
+
+FileLogger 两个文件选择性吸收
+
+ZL-04 B1–B4/B3.1-C
+
+已是集成主线起始基线，不重新吸收
+
+PR #16 Rescue2 diagnostics
+
+有效代码和测试已选择性吸收
+
+PR #19 NetworkCallback filter
+
+已选择性吸收
+
+NSP-01 / NSP-02
+
+已完成
+
+P19 Peer Backoff
+
+已完成集成及验收
+
+P19 Hotspot Listener Fence
+
+已完成集成及验收
+
+P19 Outbox Eligibility
+
+已完成语义审查和接受，不重新进行方案比选
+
+其中 P19 的三项工作在权威总控 §3.116 和工作线登记册 §73 有明确记录：
+
+Peer Backoff：CI、Service challenge lifecycle、双 AVD 验收完成。
+
+Hotspot Listener Fence：角色隔离、Lease 和同 Path 回复路径验收完成。
+
+Outbox Eligibility：完整 200 条有界快照、批量 target snapshot、最多 9 条、单一 wake timer 等语义已经接受；不是再重新开发一遍。
+
+这些成果属于 integration，没有因此晋级 production。
+
+2. PR #19 的 173 个文件审计：台账完成，但整体吸收未完成
+这是很重要的区分。
+
+专项报告：
+
+PR19_FULL_173_FILE_ABSORPTION_LEDGER
+
+报告已经完成 173/173 个文件的 disposition 分类。
+
+固定审计基线下：
+
+2 个文件与集成分支 Blob 完全相同；
+
+85 个同路径文件存在不同 Blob；
+
+86 个源路径在集成分支不存在。
+
+但文件路径差异不等于功能缺失，报告已经进一步考虑了语义替代、重命名和主线已有实现。
+
+当前真实状态：
+
+173/173 台账已完成 PR #19 整体只部分吸收
+
+PR #19 仍然是 Draft/Open/Unmerged，实时核对结果没有变化。
+
+因此，不能再做一次完整的 173 文件审计；应该根据台账，只处理尚未关闭的具体功能差异。
+
+3. 仍然需要处理的功能差异
+目前值得保留的主要待办有：
+
+方向
+
+需要完成的工作
+
+AP Broadcast ingress
+
+端口所有权、备用端口、来源约束
+
+Listener path admission
+
+readiness、实例身份、注册与撤销边界
+
+Fragment Retry
+
+Retry Dispatcher 的独立增量审查
+
+Transmit Order
+
+发送顺序门禁
+
+Python Stage-0
+
+chat/server2/lan_p2p_core 生命周期、端口和恢复监督
+
+跨平台测试
+
+POSIX shutdown、Windows native shutdown、UDP release 等
+
+INIT-04
+
+wake/re-entry/receiver lifecycle 剩余差异
+
+Path / Listener / Route
+
+snapshot-currentness、instance-token、fresh-route 等剩余差异
+
+Build Identity
+
+独立评审及字段、构建身份验证
+
+这些不能全部直接升级为“缺失功能”。每项都需要以当前集成 HEAD 为基线，核对已有实现和测试，再确定真正需要吸收的增量。
+
+四、验收体系的进度应当如何理解
+集成分支已经取得了很大的进展，特别是双 AVD。
+
+验收项
+
+当前证据
+
+N1 Wi-Fi 断开与恢复
+
+通过
+
+N2 NetworkCallback 切换及稳定性
+
+通过
+
+N3 Path A→B 真实失败回退
+
+CI 集成测试 11/11
+
+N4 真实 UDP ACK 与 Lease 撤销竞态
+
+通过
+
+N5 无预置 Peer 的广播发现与 ACK 准入
+
+通过
+
+N6 分片传输中断、Service 进程死亡和恢复
+
+通过
+
+这些结果足以支持双 AVD 成为日常集成验收主力。
+
+但仍有明确边界：
+
+固定 Wi-Fi 双 AVD 不代表 VPN、移动网络、热点、STA+AP、漫游都通过。
+
+OEM 无线行为和复杂多路径仍需真机。
+
+N3 目前有 CI 生产调用链证据，但当前双 AVD 缺少两条同时有效的独立 LAN Network，不能伪造这种验收。
+
+这部分不应重新建设一套 AVD 工具，而应继续增强已有 Harness 的实际覆盖和断言。
+
+五、我发现的计划冲突和过期状态
+有三处值得特别纠正。
+
+第一，权威 WORKSTREAM_REGISTER §68 仍保留旧计划。
+
+§68 写的是 NSP-02 尚未实施、Peer Backoff 尚未集成；但后面的 §71、§73 已经记录 NSP-02 和 P19 的完成情况。
+
+后续章节已经覆盖旧状态，但恢复工作时如果只读取 §68，就会造成重复实施。
+
+第二，集成 WORKSTREAM_REGISTER §26.14 的“NO_RUNTIME_ABSORPTION”不能被扩大解释。
+
+它指的是 PR #19 中 Stage-0 跨平台生命周期测试候选尚未吸收，不代表此前 P19 Peer Backoff、Hotspot Listener Fence 等功能没有进入集成主线。
+
+这是两种不同范围的工作。
+
+第三，Listener 专项审计不能抢占当前技术优先级。
+
+12月26日的 Python Listener 审计已经完成静态分析和设计收敛，但没有运行故障注入，也没有 CI/AVD 验收。权威文档 §3.118 明确规定：
+
+WS-ARCH 仍然 PAUSED；
+
+Stage-0 仍未 Exit；
+
+不授权 Listener 实施；
+
+真正开始实施前，必须重新核对当前 production 和 integration 的代码差异。
+
+我需要纠正上一轮提出的“下一步立即做 Listener 当前 HEAD 复核”的建议：它是 Listener 将来恢复实施前的必要动作，不应该取代当前权威计划中更高优先级的工作。
+
+六、校准后的整体执行计划
+我建议保留权威路线图 §24.6 的六阶段顺序，同时把分支收敛和文档治理作为持续性的工作，不再单独开一条重复的功能开发路线。
+
+Device Finder 后续执行顺序
+文档和分支基线校准
+
+需要先处理
+更新 44 个生产仓库分支的登记。
+
+更新 production / integration 的当前 SHA 和 603/283 差异。
+
+明确 integration 旧治理总控和路线图的历史属性。
+
+为已完成、部分完成、拒绝、待核验项目建立一致的状态入口。
+
+不重复 ZL-03、ZL-04、NSP 和 P19 已完成工作。
+
+#4029 Test Escape Review
+
+P0，未关闭
+补齐现场原始日志、实际安装 APK SHA、稳定复现和完整消息链；明确问题逃逸原因以及 known-bad red / corrected green。
+
+Rescue2 ValueError 真实分片复现
+
+获取原始 datagram、完整 traceback、fragment metadata 和 reason code；完成修正前后的红绿对照。不能用旧日志的相关性代替根因。
+
+CI / 双 AVD 综合验收复核
+
+复核已有 N1–N6 证据和生产调用链，补齐真正缺失的场景，不重复已有成功测试。
+
+阶段性真机验收
+
+在前述证据门槛满足后，验证 OEM、真实无线环境、STA+AP、热点、VPN 和复杂网络行为。
+
+PR #19 剩余 Stage-0 跨平台工作
+
+按 POSIX、Windows、Listener 隔离等明确候选逐项适配，代码与专项测试同步，完整 CI 后再进入下一项。
+
+并行约束： WS-ARCH Python Listener 工作线继续暂停；只有 Stage-0 门禁满足、工作线正式恢复后，才进行当前 HEAD 差异复核和最小实施方案。
+
+七、分支吸收和收敛的最终方向
+我建议以后将全部分支工作统一分成五类，不再用“某个分支还没合并”来判断它有没有价值：
+
+ABSORBED：已进入长期集成主线，有对应提交和验证证据。
+
+PARTIAL：只吸收了部分文件或语义，明确剩余部分。
+
+REJECTED：明确不采用，保留原因。
+
+SUPERSEDED：被更成熟的实现替代。
+
+PENDING / UNKNOWN：确有待处理差异，或证据不足，必须区分。
+
+最后的收敛目标也不是把 44 个分支全部合并，而是：
+
+保留有价值的实现和测试；
+
+清楚标记被替代或拒绝的设计；
+
+让长期集成主线具备完整的代码和验收证据；
+
+让生产权威分支只接受经过独立审查和明确授权的成果；
+
+不再因文档过期、PR 仍开放或分支仍存在而重复工作。
+
+**本轮执行边界：**我完成了文档、Git 分支关系、PR 状态的只读核对，没有修改任何仓库文件、代码、测试、workflow，也没有触发 CI。
+
+我建议下一批先做一个集中的文档治理校准批次：刷新分支登记、统一当前工作台账、修正过期计划的指向；随后严格回到权威计划中的 #4029 P0 工作，而不是直接跳入 Listener 实施。
+
+继续
+文档治理校准批次已经完成。两条分支各有一个独立的文档提交，代码、测试和 CI workflow 均未修改。 同时把此前已经完成的功能吸收成果从待办中清理出来，避免重复审计和重复开发。
+
+一、文档已写入两个分支
+生产权威分支
+
+文档更新完成
+feature/lan-p2p-v2-only
+
+提交 2b7f88aa99aaeb181b849ef224f2c2615cdfa640
+
+新增 REPOSITORY_BRANCH_REGISTER_2026-12-26.md：44 个分支的 HEAD 和分类。
+
+GOVERNANCE_MASTER.md：新增 §3.119，明确双分支职责及执行顺序。
+
+WORKSTREAM_REGISTER.md：新增 §76，校准吸收台账和防重复规则。
+
+PROJECT_ROADMAP.md：新增 §24.7，更新执行路线。
+
+GOVERNANCE_EVENTS/2026-12-26.md：新增治理事件 GOV-02。
+
+长期集成分支
+
+文档更新完成
+integration/device-finder-mainline
+
+提交 9ba7d19f52e2fa43b497c018e5a9842ed198a073
+
+GOVERNANCE_MASTER.md：明确标记为 12 月 19 日历史副本，修正旧的权威入口声明。
+
+PROJECT_ROADMAP.md：标记为历史规划副本。
+
+WORKSTREAM_REGISTER.md：保留技术实施与验收记录，新增 §27，指向生产权威计划。
+
+文档入口：
+
+最新 44 分支登记
+
+生产权威工作线登记册
+
+生产权威路线图
+
+集成工作线登记册
+
+二、分支关系已经重新登记
+本次文档写入前的代码基线：
+
+项目
+
+SHA
+
+Production
+
+c26ed6e99c8f7abab081ec2dd7af5529dd094881
+
+Integration
+
+b614d59faebb1f164233c53231313b9e6b38033d
+
+Merge base
+
+6d48010604b84ab0e2e235f703e82c1efdaed69c
+
+代码基线比较结果：
+
+Integration ahead：603 commits
+
+Production ahead：283 commits
+
+状态：DIVERGED
+
+这次两边各增加了一个文档提交，因此当前比较数字会各增加一个。它不代表代码差异扩大，也不代表新增了待吸收功能。
+
+最终核对结果：
+
+远端分支仍为 44 个。
+
+Production 仓库树有 423 个条目，Integration 有 463 个条目。
+
+两边相对于文档校准前的差异都只包含 Markdown 文件。
+
+两个文档提交均没有对应的 Push workflow run。
+
+没有 CI 通过声明。 这次只是文档治理批次，不需要把文档提交包装成 runtime 验收。
+
+三、吸收工作台账重新划分
+这次最重要的是明确哪些工作不能再重复。
+
+工作
+
+当前认定
+
+ZL-03 A/B/D
+
+已选择性吸收，不重复
+
+ZL-03 C
+
+明确不吸收完整 per-peer packet cache
+
+ZL-04 B1–B4/B3.1-C
+
+已是集成起始基线
+
+NSP-01/02
+
+已完成
+
+P19 Peer Backoff
+
+已完成集成和验收
+
+P19 Hotspot Listener Fence
+
+已完成集成和验收
+
+P19 Outbox Eligibility
+
+已完成验收复核，不重做 runtime
+
+BATCH-AVD-01
+
+已完成
+
+PR #19 173 文件 disposition
+
+台账完成，整体吸收仍为部分完成
+
+PR 状态也重新确认：
+
+#17：Open / Draft / Unmerged。
+
+#18：Closed / Unmerged，但 ZL-04 候选已经成为集成主线起始基线。
+
+#19：Open / Draft / Unmerged，不能整包合并。
+
+因此，接下来不重新做 44 个分支的全面清点，也不重新审查 PR #19 的 173 个文件。只处理 ledger 明确指出的剩余差异。
+
+四、校准后的执行方向
+接下来严格按照权威路线图执行：
+
+#4029 Test Escape Review
+
+当前 P0
+先完成原始日志、安装 APK SHA、完整消息时间线、稳定复现和 known-bad red / corrected green。证据不齐，P0 不关闭。
+
+Rescue2 ValueError / 真实分片复现
+
+获取原始 datagram、完整 traceback、fragment metadata/index/reason code，确定根因后再修复。
+
+CI / 双 AVD 综合验收矩阵复核
+
+不重做 N1/N2/N4/N5/N6 已通过测试，重点核对 N3 和实际覆盖缺口、测试 SHA、skipped 状态及 Artifact。
+
+阶段性真机验收
+
+等前置证据满足后，集中验证 OEM、真实无线、Hotspot、STA+AP、VPN、多网络等 AVD 无法替代的场景。
+
+PR #19 剩余跨平台候选
+
+POSIX server2 shutdown → Windows server2 shutdown → Windows UDP Listener/ICMP reset，逐项审查、适配、测试和完整 CI。
+
+WS-ARCH Python Listener 继续暂停。12 月 26 日审计已经入库，但它仍然只是静态审计和设计收敛，不能越过 Stage-0 门禁直接开始实现。
+
+五、下一步
+我建议现在正式结束本次文档治理批次，回到权威路线图的第一项未关闭任务：
+
+#4029 Test Escape Review 原始证据映射。
+
+这才是目前最高优先级。之前大量分支梳理和功能吸收审计的成果已经有了统一的防重复入口，后续应把精力从反复整理分支转向解决真正未关闭的 P0 问题。
+
+大量分支梳理和功能吸收审计完成了吗？
+是的，第一轮大规模分支梳理和功能吸收审计已经完成，并且相关结论已重新校准、写入权威项目文档。
+
+但需要区分“审计完成”和“所有功能全部吸收完成”，两者不是一回事。
+
+1. 大量分支梳理：已完成
+已清点生产仓库和集成主线，共 44 条远端分支。
+
+已建立分支登记册，记录分支 HEAD、分类、PR 状态及其与两条主线的关系。
+
+已明确生产权威分支与长期集成主线的职责边界。
+
+已纠正集成分支旧文档对权威状态入口的错误声明。
+
+已把分支治理结果写入生产权威文档。
+
+2. 功能吸收审计：第一轮已完成，部分成果已吸收
+审计对象
+
+当前结论
+
+ZL-03 A/B/D
+
+已选择性吸收
+
+ZL-03 C
+
+不吸收完整 per-peer packet cache
+
+ZL-04 B1–B4/B3.1-C
+
+已在集成主线起始基线中
+
+NSP-01/02
+
+已完成
+
+P19 Peer Backoff
+
+已集成并验收
+
+P19 Hotspot Listener Fence
+
+已集成并验收
+
+P19 Outbox Eligibility
+
+已完成验收复核
+
+BATCH-AVD-01
+
+已完成
+
+PR #19 的173个文件
+
+已完成 disposition 台账，但整体吸收仍未完成
+
+PR #17、#19 仍然 Open/Draft/Unmerged；PR #18 虽然 Closed/Unmerged，但其中 ZL-04 的候选成果已经进入集成主线起始基线。
+
+3. 还没有完成什么？
+尚未完成的是剩余候选功能的逐项吸收、适配和完整验收，而不是重新做一遍分支清点。
+
+接下来仍需处理：
+
+#4029 Test Escape Review；
+
+Rescue2 ValueError 与真实分片复现；
+
+CI/双 AVD 剩余覆盖缺口；
+
+PR #19 剩余跨平台候选；
+
+满足门禁后的阶段性真机验收。
+
+4. 当前治理结论
+我建议把当前状态正式定义为：
+
+第一轮分支梳理完成 第一轮功能吸收审计完成 剩余候选吸收与验收进行中
+
+以后不再把已经完成的 ZL-03、ZL-04、NSP、P19 和 BATCH-AVD-01 当作待办重新审查。只根据权威台账处理明确剩余项，避免重复劳动和遗漏。
+
+所以，我们现在应该从分支治理阶段转入剩余功能收敛与证据验收阶段，而不是再启动一次大规模分支盘点。
+
+感觉少啊，审计对象全了吗？
+你这个感觉是对的。**上一条列出的不是完整审计对象清单，而是从已完成项目中挑出的摘要。**我不应该把它表述成“第一轮功能吸收审计对象已经完整列出”。
+
+目前至少有两个问题需要纠正：
+
+ZL、NSP、P19、AVD 只是部分已知工作项，不能代表全部候选分支和功能模块。
+
+除了功能吸收，还有工程资产、初始化恢复、跨平台服务、网络路径、消息收发、可靠性和验收工具等专项工作；它们是否属于本轮分支审计、是否已完成 disposition，需要逐项对照权威台账，不能凭摘要推断。
+
+我会以生产权威分支的登记册和治理文档为准，重新核对审计对象总目录、每项审计结论、吸收状态和未完成项，而不是再做一遍无差别的分支盘点。
+
+核对了生产权威分支的 44 分支登记册、工作线登记册，以及 PR #19 的 173 文件吸收台账。现在可以明确回答：
+
+审计对象尚未全部完成语义审查
+上一条确实漏掉了不少对象。更准确的情况是：44 条分支的清点已经完成，但并不代表 44 条分支所包含的功能增量都已经审计完毕。
+
+一、44 条分支中，哪些已经有明确处置？
+目前可以分成三类：
+
+类别
+
+当前状态
+
+已有明确吸收或拒绝结论
+
+ZL-03 A/B/C/D、ZL-04、NSP、P19 部分功能等
+
+已完成文件级 disposition，但功能仍有剩余差异
+
+PR #19 的 173 个文件
+
+只完成分支登记，仍需语义核验
+
+多个专项 fix、test、integration 来源分支
+
+第三类不是少数，而且正是上一条回答没有体现出来的部分。
+
+二、目前仍应纳入审计对象总目录的分支
+以下是登记册中尚有明确语义核验任务的来源分支，不能因为它们已经被登记，就认为功能审计也完成了。
+
+1. Android 网络与多路径
+fix/lan-p2p-vpn-path-filter
+
+fix/p0-ts-net-01-no-wifi-lease-20261209
+
+fix/p0-ts-net-01-primary-ingress-lease-20261203
+
+fix/primary-snapshot-dispatch-20261210
+
+test/lan-ap-path-admission-d-20261213
+
+test/lan-multipath-acceptance-b-20261213
+
+test/lan-multipath-runtime-c-20261213
+
+test/lan-multipath-unified-repair-20261213
+
+test/network-refresh-idempotency-20261212
+
+test/primary-snapshot-base-20261210
+
+涉及 Path、Listener、Route、VPN、AP、STA+AP、网络快照、网络切换与路径准入。
+
+2. ACK、消息可靠性与恢复
+test/r-ack-receipt-race-20261210
+
+test/r-ack-retry-gate-cleanup-20261210
+
+test/r-discovery-resource-characterization-20261210
+
+test/lan-p2p-log3776-recovery-20261215
+
+test/rescue2-fragment-diagnostics-20261222
+
+integration/rescue2-fragment-899-regression-20261225
+
+integration/rescue2-receive-regression-20261225
+
+test/fragment-build-observability-20261222
+
+涉及 ACK 入站所有权、重试门禁、发现资源、分片重传、最终 ACK、接收端恢复及构建成本。
+
+其中 Rescue2 分片相关已有选择性吸收成果，不能全部重新做；但也不能因此把相关分支全部标记为完成。
+
+3. INIT-04、服务生命周期与恢复
+test/init-b01-b12-fault-injection-20261212
+
+test/lan-p2p-recovery-init04-integration-20261217
+
+test/startup-ready-instance-isolation-20261212
+
+test/zte-init04-ready-gate-20261216
+
+test/stage0-three-service-e2e-20261218
+
+fix/dialer-recovery-selfcheck-20261212
+
+integration/ts-reg-03-unregister-cleanup-20261209
+
+涉及初始化状态持久化、READY 门禁、异常恢复、接收器生命周期、服务隔离、三服务集成和注销清理。
+
+4. Listener、注册与发送顺序
+integration/ts-lc-listener-ack-20261209
+
+integration/ts-lc-listener-ack-gate-20261209
+
+test/trackingservice-network-snapshot-extraction-20261212
+
+此外还有 PR #19 中尚未最终处置的 Listener Admission、Instance Token、Retry Backoff、Broadcast Ingress Port、Transmit Order 等增量。
+
+5. 其他专项来源
+feature/lan-p2p-v2-only2
+
+fix/ci-test-lifecycle-races-20261203
+
+fix/rs-ch-minimal-packages-20261213
+
+fix/source-identity-header-safety-20261213
+
+它们也不能仅凭分支名称或历史提交数量判定是否已经吸收。
+
+以上是登记册明确提示需要继续核验的对象，不意味着这些分支中的所有代码都值得吸收。
+
+三、PR #19 也不能算全部功能吸收完成
+这里有一个重要区别：
+
+173/173 文件 disposition：已完成。
+
+PR #19 整体功能吸收：部分完成。
+
+台账已经识别出一批剩余功能域：
+
+功能域
+
+状态
+
+NetworkCallback filter
+
+已吸收
+
+NetworkSnapshotProvider
+
+已吸收并完成双 AVD 验证
+
+Hotspot
+
+已完成选定实现和验收
+
+Outbox eligibility
+
+已完成验收复核
+
+Peer Discovery/Recovery
+
+已完成选定实现和验收
+
+Path / Listener / Route 剩余增量
+
+仍需逐项核验
+
+Broadcast ingress / Transmit Order
+
+仍需定向审查
+
+Fragment Retry Dispatcher
+
+仍需核验
+
+INIT-04 剩余差异
+
+仍需核验
+
+Python Stage-0 三服务跨平台生命周期
+
+仍有后续工作
+
+Build Identity
+
+独立审查
+
+诊断包、Armbian packaging
+
+已明确延后，不是当前 LAN 核心吸收门槛
+
+具体依据是 PR19_FULL_173_FILE_ABSORPTION_LEDGER_20261225.md，不是简单的文件差异统计。
+
+四、还有一层容易遗漏：工作线级审计
+除了分支和 PR，还存在不能与功能吸收混为一谈的长期审计对象：
+
+WS-AUDIT：第三方审计成果复核。
+
+WS-SOURCE-AUDIT：全源码及跨模块审计方法。
+
+WS-THIRD-PARTY：第三方审计制度与审计者评价。
+
+WS-ASSETS：工程资产、缺陷模式、设计规则、测试模式和经验沉淀。
+
+WS-ARCH：Python Listener 生命周期与发送可靠性审计，目前静态审计完成，但实施仍暂停。
+
+尤其 WS-SOURCE-AUDIT 目前还是 PLANNED，不能因为已完成若干专项审计就说全源码审计覆盖完成。
+
+五、我建议纠正当前项目的审计完成度定义
+我们应该把审计分成三个不同的完成度，防止再次混淆：
+
+分支清点完成度：是否所有远端分支都有登记、分类和 HEAD。
+
+功能审计完成度：是否所有有价值的功能增量都经过语义审查，并有明确 disposition。
+
+吸收验收完成度：已决定吸收的功能是否完成集成、测试、CI 和必要的设备验收。
+
+目前只能明确认定第一项完成；第二项仍有未核验对象；第三项则是按已接受范围逐批收敛中。
+
+我的判断：现在不应该直接进入“44 条分支全部审计完成”的结案状态。
+
+下一步应该建立一份真正完整的《分支与功能审计总矩阵》，把44条分支、PR来源、专项工作线和功能域关联起来，每个功能只保留一个主审计条目，逐项记录：
+
+来源分支及 SHA；
+
+功能域和涉及文件；
+
+当前主线是否已有等价实现；
+
+审计结论：ABSORBED / PARTIAL / REJECTED / SUPERSEDED / PENDING / UNKNOWN；
+
+对应测试、CI、AVD 和真机证据；
+
+后续动作及其依赖。
+
+这样才能真正知道哪些已经审完、哪些只是看过、哪些吸收了一半，以及哪些还根本没有审查。
+
+这份总矩阵应当是下一项治理工作，而不是重新开发功能，也不是再做一次只有分支名称和 SHA 的清点。
