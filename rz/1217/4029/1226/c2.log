@@ -1,0 +1,1387 @@
+同意继续
+已按生产权威文档核对，P19 三项确实已经闭环，不会重复启动。接下来需要区分两件事：
+
+P19 实施批次已完成：Peer Backoff、Hotspot Listener Fence、Outbox Eligibility Acceptance 均有对应验收记录。
+
+Outbox 容量与保留策略尚未完成：分池、headroom、Recovery promotion 公平性、TTL 可配置和自动终态清理仍是设计/审计遗留项，不能因为 P19 三项完成就视为已解决。
+
+我会继续核对登记册中的最新状态和集成分支实时 HEAD，再确定下一批的准确范围；这一步先只读，不改代码或生产分支。
+
+实时 GitHub 核对也确认：integration/device-finder-mainline 当前 HEAD 仍是 6866d54，与 P19 完成记录一致；生产分支仍保持 runtime 冻结。
+
+另一个值得优先核实的正式遗留项是 Stage-0：集成分支登记册 §26.14 已明确列出若干跨平台独立进程测试候选，状态为“待下一批按当前服务契约逐项适配并独立运行”。这比直接启动容量分池实现更适合先做只读缺口审查；容量分池目前仍有未冻结的设计细节和测试缺口。### 本轮只读核查结果
+
+Stage-0 三个候选测试文件确实存在于历史候选分支，但不能直接复制到当前集成主线：
+
+候选测试
+
+当前发现
+
+POSIX server2 生命周期
+
+测试依赖可配置 HTTP/Health/UDP 端口；当前集成版 server2.py 没有这些环境变量入口
+
+Windows server2 生命周期
+
+使用固定端口 18080/18081/8887/8888；当前服务也没有对应的端口配置契约
+
+Listener isolation / Windows UDP reset
+
+候选导入 configure_udp_listener_socket；当前集成版 lan_p2p_core.py 没有这个函数
+
+所以，不能把“历史候选测试存在”当作“可以直接吸收”。尤其不能为了让测试通过，未经审查就给服务增加端口配置或 Windows Socket 行为。
+
+下一步的优先级问题
+生产权威文档在 P19 完成记录之后，没有明确登记新的唯一执行批次。目前有两个有依据的方向：
+
+Stage-0 跨平台生命周期测试审计：继续核查当前 Python 服务的真实生命周期契约，判断哪些测试能在不改运行时的前提下适配。
+
+Outbox 容量与保留策略设计：继续完成已提出的 ACTIVE/RECOVERY/RETAINED 分池、headroom、恢复公平性、TTL 可调和自动终态清理设计；先冻结方案和测试矩阵，不直接改代码。
+
+我的建议是先走 1：它有明确的历史候选和待办记录，先做审计可以避免过早扩展运行时；之后再依据证据安排容量策略。
+
+是否按 Stage-0 生命周期测试审计继续？
+
+这轮没有提交、没有触发 CI、没有改生产 runtime，也没有合并 PR #19。
+
+继续
+当前集成版的生命周期契约与历史候选测试有明显差异，关键不只是端口配置：
+
+server2.py 的 UDP 接收循环是常驻线程，启动时绑定固定端口 8887；HTTP 主服务也使用固定端口。
+
+chat.py 有独立/代理两种启动模式，独立模式监听 8890，代理模式不应再绑定该 UDP 端口。
+
+rescue2.py 的 UDP 与 HTTP 接收端由独立后台线程启动，主线程运行交互菜单。
+
+当前 lan_p2p_core.py 的 BoundedPacketDispatcher.close() 只关闭队列工作线程；它不是整个服务的统一停机协调器。
+
+因此，POSIX/Windows 子进程测试若要求“进程收到信号后有序关闭全部监听器”，必须先确认当前服务是否真的承诺这种停机语义，不能只把旧测试的信号和断言搬过来。我发现需要纠正上一轮的排序：集成分支 WORKSTREAM_REGISTER.md 的当前工作线快照明确把 WS-FIELD（手机现场问题调查）列为 P0，而 WS-STAGE0 虽仍是 P1，但其 M1 已因 WS-FIELD 的 P0 专项优先而暂缓。
+
+因此，不能仅因为 Stage-0 有历史候选测试，就越过 P0 继续做它。刚才的 Stage-0 核查可以作为只读审计结果保留，但下一项正式工作应回到 WS-FIELD。我现在按登记册读取 ZTE 现场问题账本和 ZL-03 的既定修复门禁，确认当前唯一下一步，不擅自启动 runtime 修改。
+
+已校准到真正的下一项授权任务：WS-FIELD P0 → PHONE-ISSUE-0001 → BATCH-FIELD-4029-EVIDENCE-01。
+
+先纠正一下刚才的推进方向：Stage-0 和 ZL-03 都不应在这一步抢先启动。你此前明确要求，P19 完成后先解决 #4029 现场证据问题，在证据不足时不改 runtime、不启动新一轮真机测试、不切换到 Stage-0。
+
+当前证据状态
+项目
+
+状态
+
+#4029 CI
+
+Run 49858388723，10/10 Jobs 成功
+
+被测提交
+
+6bd346eb9cbd642e920212b5c62a048d19ce18f4
+
+APK 安装身份
+
+手机实际安装 APK 的 SHA-256 未确认
+
+手机、对端、server2/rescue2 原始日志
+
+尚未取得
+
+受影响的 message_id
+
+尚未确认
+
+精确复现步骤
+
+尚未确认
+
+根因
+
+UNKNOWN
+
+本批唯一任务
+取得原始证据后，选取一条受影响消息，建立完整时间线：
+
+Sender Outbox → Fragment Build/Send → Fragment ACK → Receiver Cache → Inbox Commit → final chat.ack → Sender ACK Ingress → Outbox Terminal State
+
+同时完成 Test Escape Review：解释为什么此前 CI/AVD 没有提前发现现场问题，并确定最小的预防性测试。
+
+请先上传 #4029 测试轮次的手机端原始日志、对端日志，以及同一时段的 server2/rescue2 日志。 最好提供原始文件，不要只给截图。
+
+收到证据后，我会先做只读关联分析，再提出下一步；不会擅自修改代码、安装 APK 或启动新测试。
+
+关于#4029手机运行测试后的问题项目文档没有记录吗？
+有记录，而且不只是简单登记了一个问题。**#4029 的手机运行测试结果已经在项目文档和工作流台账中留下了摘要性证据。**我刚才说“需要用户提供原始日志”，没有把已有记录和仍然缺失的证据区分清楚，容易让你误以为项目文档完全没有记录。这一点需要纠正。
+
+目前能确认的已有记录包括：
+
+1. 问题登记与调查状态
+工作流：WS-FIELD
+
+问题：PHONE-ISSUE-0001（#4029）
+
+优先级：P0
+
+状态：BLOCKED / INVESTIGATING
+
+根因：UNKNOWN
+
+已完成：9 批源码审计。
+
+2. 已记录的手机运行证据
+对象
+
+文档已有记录
+
+ZTE
+
+消息大小 113,186 bytes，分成 378 片，发生 60 次续发
+
+Note8
+
+完整组装、持久化，并发送最终 ACK
+
+ZTE 最终 ACK
+
+接收端证据尚未闭合
+
+ZTE Outbox
+
+终态清理证据尚未闭合
+
+Redmi 4X
+
+尚未找到能与该消息对应的完整记录
+
+rescue2
+
+有部分分片记录，以及 899-byte 数据解码拒绝记录
+
+关键消息 ID 也已经记录：
+
+add4ca81-bd79-4aeb-b558-afcbaf2075e8
+
+3. 真正尚未闭合的是什么？
+不是没有问题记录，而是已有记录还不足以形成完整、可复核的现场证据链：
+
+Outbox → Fragment → Fragment ACK → Receiver Cache → Inbox → chat.ack → ACK ingress → Sender terminal state
+
+此外，仍有几个证据缺口：
+
+原始手机、对端及 server2/rescue2 日志的逐条关联。
+
+ZTE 实际收到最终 ACK 的证据。
+
+ZTE Outbox 最终状态。
+
+Redmi 4X 对同一消息的接收情况。
+
+手机实际安装 APK 的 SHA-256。
+
+完整复现步骤及 CI/AVD 未覆盖该现场问题的原因。
+
+4. 对下一步工作的判断
+所以不应该重新从零调查，也不应该把 #4029 当作一个尚未登记的新问题。
+
+应该以项目中已经记录的 message_id、378 片、60 次续发、Note8 最终 ACK 和 rescue2 解码拒绝等证据为起点，补齐原始日志关联和证据链。
+
+当前仍按原授权执行：只做 #4029 证据审查，不改 Runtime、不启动新真机测试、不切换 Stage-0，也不提前进入修复。
+
+可以先梳理下，#4029之后分支的变化好像基本从代码层解决了相关问题，只差真机测试了
+可以先梳理，而且我认为你的判断有相当一部分是对的：#4029 之后，项目确实没有停留在“只做源码审计”的阶段，后续集成分支已经围绕发送准入、分片可靠性、ACK、网络路径和资源消耗做了多轮代码与自动化验收。
+
+但需要把两个问题分开：
+
+代码层是否已经补上了原问题暴露出的机制缺口？ 有不少后续改进，部分已有 CI 和双 AVD 证据。
+
+能否据此认定 #4029 现场故障已经解决，只差真机复测？ 目前还不能一概而论。尤其要核对原始故障究竟发生在 Android 发送端，还是 Rescue2 接收端；这两条链不能混为一谈。
+
+我先按问题链条梳理，不把历史失败当成当前失败，也不把候选分支测试通过说成生产已修复。
+
+一、#4029 暴露的问题，后来分成了几条修复线
+先看最重要的现场基线。项目在 12 月 22 日形成的长消息证据索引，固定了消息：
+
+a9047ddc-3468-4c33-8dbe-8255c5e7ec61
+
+它有 378 个分片，三个目标的结果并不相同：
+
+接收目标
+
+分片确认
+
+最终 chat.ack
+
+现场结论
+
+Redmi 4X
+
+378/378
+
+已持久化
+
+完整交付已确认
+
+Note8
+
+378/378
+
+已持久化
+
+完整交付已确认
+
+Rescue2
+
+仅 31 个唯一分片索引
+
+未发现
+
+完整交付未确认
+
+因此，原始问题至少包含两类：
+
+Android 发送端效率和调度问题：大量重复构建分片、无路由目标也参与预构建、Outbox 唤醒被目标状态牵连。
+
+Rescue2 接收端可靠性问题：旧日志出现 899/660-byte 数据报的 ValueError，但缺少 message_id、fragment_index 和具体拒绝原因，无法锁定解码失败点。
+
+这一区分很重要：后续 Android 发送端优化做得再完整，也不能自动证明 Rescue2 已经能够正确解码、持久化并回送最终 ACK。
+
+二、后续代码层已经做了哪些实质改进
+1. ZL-03：发送端资源准入与重复构建
+这条线直接对应现场日志中重复构建和无效工作的问题。它分为 A、B、C、D 四批。
+
+批次
+
+代码层变化
+
+已有验收证据
+
+A：发送准入
+
+入队只做低成本校验；先判断目标路由、ACK、预算和冷却状态，再构建短包或分片包
+
+Run #4273，8/8 Jobs 成功；旧实现红灯对照
+
+B：Outbox 调度
+
+按目标计算最早有效重试时间；单一 Timer 支持提前替换、取消和 generation 防旧回调
+
+Run #4284，8/8 Jobs 成功
+
+C：分片包复用
+
+同一消息、同一 Peer 的认证分片包有界复用；有 TTL、LRU、容量和身份校验
+
+Run #4288，8/8 Jobs 成功
+
+D：日志 I/O
+
+单线程批量写入、有界队列、合并 flush、降低目录清理频率，保留轮转和保留策略
+
+Run #4298，8/8 Jobs 成功
+
+这里不是只改了日志或参数：
+
+A 有真实 TrackingService 发送入口测试，覆盖短消息、长消息、混合可达/不可达目标、ACK 竞态，以及 Path A 真实发送失败后走 Path B。
+
+B 保留网络、Peer、Path 事件驱动恢复，同时给丢失首次 peer.ack 留了低频、有界补偿探测。
+
+C 的缓存按 messageId × peerId 隔离，不跨 Peer 复用带目标身份和 HMAC 的认证包。
+
+D 保留日志证据，但改变文件写入和清理方式；没有靠降低日志级别或删除日志来换取表面改善。
+
+这四批的候选级代码和测试证据已经相当完整。 不过，A/B/C/D 各自通过，并不等于已经完成统一基线上的跨批次组合验收，更不等于已经进入生产分支。
+
+2. P19：Peer、Hotspot Listener 和 Outbox 的后续集成
+这部分在 integration/device-finder-mainline 已完成：
+
+P19-PEER-BACKOFF：区分预约与真实失败，只有当前 Path/Listener Lease 上真实发送且挑战窗口结束后才结算 miss；退避 60/300/900 秒，复用原有 Outbox wake timer。
+
+P19-HOTSPOT-LISTENER-FENCE：只接受系统当前报告的 active tether 接口；广播接收使用独立 Lease，限制来源，只允许通过同 Path/Generation 的单播 Lease 回复。
+
+P19-OUTBOX-ELIGIBILITY-ACCEPTANCE：复核 200 条 Pending 快照、每轮最多 9 条、单一 Service-owned wake timer，以及 ACKed、耗尽、终态等对象不占用发送名额。
+
+验收证据：
+
+E4 Gate 1 #132：Run 51738828779 成功。
+
+Build APK #4626：Run 51740000314 成功。
+
+E4 Gate 1 #133：Run 51742315143 成功。
+
+Build APK #4630：Run 51744126132，10/10 Jobs 成功，包含 632 项 Python 测试（1 项跳过）、Android 单测、Debug/Release 构建和双冷启动 AVD UDP 验收。
+
+这些不是纸面设计，已经有真实 Service 测试和双 AVD 验收支撑。
+
+三、为什么我还不能把结论定为“只差真机测试”
+关键是分支状态和证据层级。
+
+ZL-03 A–D 候选分支
+
+各批候选 CI 已通过
+分支：integration/zl03-a-d-20261223
+
+HEAD：5cadabf54fd4ae5dcb345bb9dcf2f920298570b1
+
+PR：#17
+
+PR 聚合 Build Run：51297326082，8/8 Jobs 成功。
+
+当前状态：Draft / Open / Unmerged。
+
+A–D 的实现已经集中到一个候选分支，但还需要完成跨批次组合审查。尤其 C 批尚未验证完整的“认证 ACK 入账 → 窗口续发 → 实际 UDP 发送”链路。
+
+integration/device-finder-mainline
+
+P19 已完成集成验收
+HEAD：6866d54bf82490a9494e544d69c2b49ee6408b52
+
+P19 的 Peer Backoff、Hotspot Listener Fence、Outbox Eligibility 已完成。
+
+双 AVD 和 CI 有通过证据。
+
+但它不等于 ZL-03 A–D 已经全部合入这条主线。
+
+生产分支
+
+Runtime 尚未同步
+feature/lan-p2p-v2-only
+
+ZL-03 A–D 和 P19 的上述候选成果均不能直接视为生产已部署。
+
+没有证据证明现场手机已经安装这些候选版本。
+
+Rescue2 接收端
+
+根因仍未闭合
+PR #16 增加了拒绝原因诊断和真实 UDP 接收进程重启测试。
+
+Run 51054382293：7 Jobs 成功、1 个 Build Job 跳过；Python 625 项测试、1 项跳过。
+
+PR 已关闭但未合并，不能视为现场 Rescue2 已修复。
+
+这里有一个特别重要的区别：
+
+Rescue2 的问题不只是“缺少真机测试”。
+
+候选测试已经证明了受控环境下的分片接收、进程重启后续收和最终 ACK 恢复能力，但原现场 899/660-byte ValueError 究竟是哪种解码或结构校验失败，尚未用带 reason_code 的现场证据复现并闭合。
+
+所以目前还存在服务端代码问题的证据缺口，而不只是 Android 硬件适配问题。
+
+四、我的综合判断
+我会把当前进展分成三档：
+
+领域
+
+当前判断
+
+Android 发送端无效预构建
+
+候选代码已修复并通过专项 CI
+
+Outbox 目标级调度
+
+候选代码已改进并通过专项 CI
+
+ACK 窗口重复构建
+
+候选有界缓存已实现并通过专项 CI，但完整真实续发链仍需补验
+
+FileLogger 高频 I/O
+
+候选批量写入已实现并通过专项 CI，真实设备负载未测
+
+Peer Backoff / Hotspot Listener / Outbox 准入
+
+integration 主线已通过 CI/双 AVD
+
+Rescue2 分片解码与现场最终 ACK
+
+尚未闭合
+
+ZTE OEM、STA+AP、VPN、多网络
+
+仍需真实设备验收
+
+生产同步与实际安装版本
+
+尚未证明
+
+还有一个证据管理细节：a9047ddc-... 和 add4ca81-... 是不同的消息 ID，虽然都出现过 378 分片相关记录，后续关联时不能混成同一条消息。
+
+五、建议的当前工作判断
+我倾向于接受你判断中的主方向：
+
+Android 侧已经经过多轮改进，问题从“需要继续大规模改代码”转向“候选成果整合、接收端剩余缺口核实、现场版本验证”。
+
+但不建议现在就把全部工作状态改成“代码已解决，只待真机”。更准确的说法是：
+
+Android 发送端主要机制缺陷已有候选修复和较强自动化证据；集成主线已有 P19 验收成果；ZL-03 A–D 尚需跨批次整合审查；Rescue2 现场解码问题仍需闭合。生产同步、实际安装版本及 OEM 真机验证尚未完成。
+
+我建议下一步先做一件只读工作：以 #4029 原始问题为索引，把 ZL-03 A–D、P19、Rescue2 和双 AVD 的测试证据逐项映射到原问题及其关闭条件，形成一张“已由代码解决 / 已由自动化验证 / 仍需真机验证 / 尚有代码缺口”的总表。
+
+这一步不需要改代码，也不需要重新跑测试。完成后才能准确判断哪些事情确实只剩真机验收，避免重复修复已经解决的问题。
+
+同意，继续
+梳理完成。结论比刚才更清楚了：
+
+你的判断基本成立：#4029 之后，Android 发送、ACK、Listener 生命周期和资源消耗方面，已经有大量代码级修复及自动化验证。当前主要工作确实正在从继续寻找 Android 代码缺陷，转向候选成果整合和现场验证。
+
+但有两个不能忽略的例外：ZL-03 A–D 尚未完成跨批次整合；Rescue2 的现场分片解码失败仍然没有根因结论。
+
+以下是按原问题拆解后的证据映射。
+
+1. #4029 问题与后续修复映射
+状态含义：候选已验证 ≠ 已进入生产；自动化通过 ≠ 真机通过。
+
+原问题或风险
+
+后续代码工作
+
+自动化证据
+
+当前判断
+
+无资格目标也执行昂贵消息构建
+
+ZL-03 Batch A
+
+#4273，8/8；旧实现负向对照 #4267
+
+候选已验证
+
+无路由目标拖动整个 Outbox 唤醒
+
+ZL-03 Batch B
+
+#4284，8/8；虚拟时间调度测试
+
+候选已验证
+
+ACK 窗口重复构建全部分片
+
+ZL-03 Batch C
+
+#4288，8/8；缓存身份、HMAC、容量和生命周期测试
+
+候选已验证
+
+FileLogger 逐条写入、重复清理目录
+
+ZL-03 Batch D
+
+#4298，8/8；批量写入、队列、轮转、保留测试
+
+候选已验证
+
+主 Listener 空闲周期唤醒
+
+ZL-05B-12
+
+#4228，8/8；阻塞接收、关闭唤醒测试
+
+候选已验证
+
+两个 Service 之间的消息与最终 ACK 闭环
+
+ZL-05B-12
+
+#4228，双 Service 对象、双向 UDP、Inbox/Outbox 持久化
+
+E3 已验证
+
+Peer Backoff、Hotspot Listener、Outbox 准入
+
+P19
+
+E4 #132、#133；Build #4626、#4630
+
+双 AVD 已验证
+
+Rescue2 长消息分片接收和诊断
+
+PR #16 的诊断成果及后续选择性集成
+
+原始 #4137；集成线 #4414
+
+诊断增强，不等于根因修复
+
+Rescue2 899/660-byte ValueError
+
+尚未形成现场根因闭环
+
+缺原始 datagram、reason_code、完整堆栈和新一轮关联日志
+
+仍未闭合
+
+ZTE/Note8/4X、VPN、热点、STA+AP 等真实网络互操作
+
+真实设备验收
+
+目前没有对应修复版安装和复测证据
+
+待真机
+
+2. 各条修复线具体完成到什么程度
+A. ZL-03：发送端资源优化
+这是最直接针对日志中大量重复构建和无效工作的一条线。
+
+批次
+
+最终候选 SHA
+
+最终 CI
+
+A
+
+bd45f12a...
+
+#4273 / 51261595705
+
+B
+
+bacdec84...
+
+#4284 / 51275824332
+
+C
+
+115451c1...
+
+#4288 / 51280081514
+
+D
+
+41af6b6f...
+
+#4298 / 51289131055
+
+这些批次不是简单地增加重试间隔或减少日志输出，而是分别改变了：
+
+消息构建前的目标准入。
+
+目标级重试期限和单一 Timer 管理。
+
+ACK 窗口内目标专属认证分片包的复用。
+
+FileLogger 的有界队列和批量文件写入。
+
+特别值得肯定的是 Batch A：它有旧实现负向对照，证明旧代码确实会触发无资格目标的多余构建，而新代码能过滤掉这些工作。
+
+不过，这里有一个重要的集成风险。
+
+PR #17：ZL-03 A–D 选择性集成 当前仍为 Draft、Open、Unmerged。
+
+它的描述明确要求：
+
+保留 ZL-04 已有的 B3.1 按需构建 8 片 ACK 窗口机制。
+
+不直接引入 ZL-03 的完整 per-peer packet cache。
+
+对 16 个重叠变更路径逐项进行语义协调。
+
+分别评估最坏情况 envelope preflight、TrackingService 混合目标构建测试、FileLogger 和调度改动。
+
+PR #17 当前候选 SHA 为 5cadabf54fd4ae5dcb345bb9dcf2f920298570b1，Run 51297326082 的 8 个 Jobs 全部成功。
+
+这意味着 A–D 的单批成果已经有较强证据，但不能把四个独立候选简单叠加，直接认为已经形成可发布的统一版本。
+
+B. ZL-05B-12：消息和 ACK 的核心生命周期
+这条线同样有实质成果。
+
+最终候选 14f3dd92d99b4b6301adcab68182b6971db0b6a9 对应 Run #4228：
+
+空闲 Listener 阻塞接收，不再固定周期醒来。
+
+Listener Lease 撤销后关闭 socket，唤醒阻塞 worker。
+
+两个独立 TrackingService 对象进行双向消息和 ACK 会话。
+
+接收方 Inbox 持久化成功后才发送最终 chat.ack。
+
+发送方收到 ACK 后持久化 Outbox 目标完成状态。
+
+这里已经超出了普通 helper 单测，达到了 E3 同进程真实 UDP 会话验证。
+
+但是仍然不是两个独立 Android 进程，也不是两台真实手机，更不是 Android 与 Rescue2 的现场互操作。
+
+C. P19：网络和 Peer 生命周期治理
+P19 已在 integration/device-finder-mainline 完成：
+
+Peer Backoff。
+
+Hotspot Listener Fence。
+
+Outbox Eligibility。
+
+双 AVD 和 CI 已有通过证据。
+
+这条线解决的是网络路径、监听器所有权和 Peer 恢复方面的问题。它能够降低网络环境导致的发现、监听和发送不可靠风险，但不能替代长消息的 Rescue2 解码验收。
+
+D. Rescue2：目前最明显的剩余代码证据缺口
+这里需要谨慎区分：
+
+PR #16 已关闭，原因是其诊断成果被选择性集成替代；它不是生产合并。
+
+集成线的 Run #4414 对应 SHA 31ef81a9896ed72b6485607c31e7df300be8baa2，但 8 个 Jobs 中有 1 个 Build Job 被跳过，不能写成 Android APK 构建通过。
+
+诊断方面的进展是有价值的：现在可以沿着分片接收、存储、重组、Inbox 持久化和最终 ACK 的阶段建立更细的事件链。
+
+但旧现场日志仍然缺少：
+
+具体 message_id。
+
+fragment_index。
+
+明确的 reason_code。
+
+完整异常堆栈。
+
+因此 899/660-byte ValueError 的具体失败条件依然未知。这不是单纯增加一轮 Android 真机测试就能自动解决的问题，需要先明确 Rescue2 接收端的诊断和复现证据。
+
+3. 现场长消息证据与后续修复的关系
+项目中的 ZTE_LONG_MESSAGE_E2E_EVIDENCE_20261222.md 有一条重要现场样本：
+
+a9047ddc-3468-4c33-8dbe-8255c5e7ec61
+
+378 片长消息的现场结果
+
+378/378
+Redmi 4X
+
+最终 ACK 已持久化
+378/378
+Note8
+
+最终 ACK 已持久化
+31/378
+Rescue2
+
+未发现最终 ACK
+Rescue2 同一时间窗口有 39 个分片接收记录和 7 个 899-byte ValueError reject；但旧日志没有消息 ID 和片索引，不能逐包确认对应关系。
+
+这个样本说明：
+
+Android 分片发送并非对所有目标都失败。
+
+4X 和 Note8 已经完成了完整消息交付确认。
+
+Rescue2 是这个样本中明确未闭合的接收目标。
+
+后续 ZL-03 的发送端优化能够减少无效构建和资源放大，但不能证明 Rescue2 的解码失败已经修复。
+
+还要特别说明：这条 a9047ddc... 现场消息不能未经核对就等同于 PHONE-ISSUE-0001 的原始 #4029 故障消息。项目台账仍要求绑定原始测试轮、设备和消息 ID。
+
+4. 当前最重要的文档一致性问题
+我发现了一处值得在正式关闭工作线前纠正的状态漂移：
+
+WORKSTREAM_REGISTER.md §20–§22 仍然记载：
+
+ZL-03 处于 IMPLEMENTATION_NOT_STARTED。
+
+ZL-05B 仍待统一路由准入和测试。
+
+但同一候选文档树中的：
+
+ZTE 问题登记册 §27–§30；
+
+ZL-03 Batch A–D 四份验收报告；
+
+ZL-05B-12 验收报告；
+
+已经记录了候选实现、完整 CI 和测试边界。
+
+这属于工作线总登记状态没有跟上专题验收进度，不应继续用旧状态指导下一步工作。
+
+不过，生产权威分支、integration 主线和候选分支之间的状态也不能混写。这里应当先做一致性核对，再决定正式状态如何更新。
+
+5. 汇总判断：哪些事情还需要做？
+已经有较强代码及自动化证据
+
+ZL-03 A–D 各批候选实现。
+
+ZL-05B-12 Listener 与双 Service 会话。
+
+P19 Peer/Hotspot/Outbox 集成验收。
+
+进入下一阶段前还需要做
+
+ZL-03 A–D 与 ZL-04 B3.1 的跨批次语义整合。
+
+Rescue2 ValueError 的诊断闭环和真实分片复现。
+
+将候选成果、集成主线和工作线登记册状态统一。
+
+完成 #4029 原始问题的 Test Escape Review。
+
+最终仍需要真机
+
+Android↔Android 双向消息与最终 ACK。
+
+Android↔Rescue2 长消息完整交付。
+
+ZTE OEM、热点、STA+AP、VPN、多网络和网络切换。
+
+实际安装 APK 身份、日志、资源与电量表现。
+
+6. 我建议的工作结论
+不需要重新启动大规模源码审计，也不应该把已经通过的 A–D、P19 和 ZL-05B-12 再做一遍。
+
+更合理的阶段划分是：
+
+阶段一：候选成果整合和证据对齐。
+
+确认哪些代码已经进入 integration 主线，哪些仍是独立候选，特别解决 ZL-03 与 ZL-04 B3.1 的冲突。
+
+阶段二：Rescue2 剩余问题闭环。
+
+围绕 899/660-byte ValueError 建立可复现、可识别、可追踪的接收失败证据。
+
+阶段三：准备一次有明确目标的真机验收。
+
+只针对尚未被 CI/双 AVD 覆盖的 OEM、真实进程边界和无线网络场景测试，而不是重复执行已经有充分自动化证据的项目。
+
+当前仍保持只读，不修改代码、不安装 APK、不启动新真机测试。
+
+我的判断是：项目已经有条件进入“候选整合与现场验收准备阶段”，不应再把它描述成还处于大规模源码修复初期。
+
+建议：基本同意“
+
+进入下一阶段前还需要做
+
+ZL-03 A–D 与 ZL-04 B3.1 的跨批次语义整合。
+Rescue2 ValueError 的诊断闭环和真实分片复现。
+将候选成果、集成主线和工作线登记册状态统一。
+完成 #4029 原始问题的 Test Escape Review。
+”完成阶段一发送端（A. ZL-03 、B. ZL-05B-12 、C. P19  集成后复核验证  ）、阶段二（test/rescue2-fragment-diagnostics-20261222   分支验证吸收修复）、CI/双（多） AVD验收工具综合验收、真机验收。
+
+基本同意这个阶段划分。我建议将其正式整理为 两个实施阶段、一个综合验收阶段、一个真机验收阶段，但要增加明确的准入门槛，避免候选成果未经语义整合就直接合入集成主线。
+
+总体安排
+阶段一：发送端候选集成与复核
+
+A. ZL-03 A–D
+
+B. ZL-05B-12
+
+C. P19
+
+重点不是简单合并，而是跨批次语义整合，尤其核对 ZL-03 与 ZL-04 B3.1 的分片 ACK 窗口、缓存生命周期、重试和 Outbox 调度关系。
+
+阶段门槛： 完成设计审查、集成、针对性回归和 CI 验证；确认没有破坏既有 ACK、路由及低功耗机制。
+
+阶段二：Rescue2 分片诊断与修复吸收
+
+目标分支：test/rescue2-fragment-diagnostics-20261222
+
+追踪 899/660 字节 ValueError 的真实触发条件。
+
+补齐原始数据、分片索引、拒绝原因和异常堆栈。
+
+建立可重复的真实分片复现。
+
+验证修复不会扩大普通 HELLO/路由发现的接收范围，也不会改变 ACK 语义。
+
+完成候选验证后再决定吸收范围。
+
+阶段门槛： ValueError 有明确根因、修复证据和回归证据，不能仅以诊断日志增加作为闭环。
+
+综合验收：CI + 双/多 AVD
+
+CI：协议边界、异常注入、并发、生命周期、回归。
+
+双 AVD：独立设备通信、分片传输、ACK、重试、重启和网络状态变化。
+
+多 AVD：必要时验证多节点发现、群发和路由竞争。
+
+验收工具本身也要验收：结果可重复、失败可定位、证据可追溯。
+
+阶段门槛： 所有必需 CI 工作完成；AVD 场景有明确通过记录；失败项全部闭环。
+
+真机验收
+
+ZTE、Note8、Redmi 4X 等既有设备组合。
+
+Android ↔ Android、Android ↔ Rescue2。
+
+长消息、分片 ACK、断网恢复、热点、STA+AP、VPN、多网络路径。
+
+记录 APK SHA-256、安装版本、设备环境、原始日志和完整消息链路。
+
+阶段门槛： 真机证据能够对应到具体候选代码和 APK，不能只记录“通信成功”。
+
+我建议额外设置三个前置条件
+1. #4029 Test Escape Review 不应被后置。
+
+它是当前 P0 原始问题的证据门槛。应先完成只读审查，明确原始问题与后续候选修复之间的对应关系，避免把后续测试通过误认为原始问题已经解决。
+
+2. 阶段一不能把 ZL-03 A–D 当成四个互不相关的补丁叠加。
+
+特别是：
+
+ZL-03 C 的分片包缓存与 ZL-04 B3.1 的按需 8-fragment ACK 窗口必须统一设计。
+
+ZL-03 B 的调度器不能与 P19 的 Peer Backoff、Outbox Eligibility 形成重复调度。
+
+ZL-03 D 的日志异步写入必须验证队列边界、关闭和异常退出行为。
+
+ZL-05B-12 的阻塞监听及 Lease 撤销行为要与 P19 Hotspot Listener Fence 一起复核。
+
+3. 文档登记册必须跟随真实集成状态更新。
+
+统一区分：
+
+状态
+
+含义
+
+Candidate Verified
+
+独立候选分支验证通过
+
+Integration Verified
+
+已进入集成主线并完成集成验证
+
+Production Integrated
+
+已进入生产权威分支
+
+Field Verified
+
+对应 APK 已完成真机验收
+
+不能把候选 CI 通过写成生产集成完成，也不能把 AVD 通过写成真机通过。
+
+建议的执行顺序
+#4029 原始证据与 Test Escape Review。
+
+阶段一跨批次语义整合、集成和复核。
+
+阶段二 Rescue2 根因诊断、复现和修复吸收。
+
+综合 CI/双（多）AVD 验收。
+
+真机验收。
+
+最后统一更新工作线登记册、路线图和验收证据索引。
+
+执行边界： 目前我们已经完成的是只读梳理。上述方案可以作为下一阶段工作计划，但还不能据此认定已经授权代码修改、分支合并、APK 安装或新增设备测试。当前 #4029 的 P0 证据门槛仍然有效。
+
+我建议把这套安排作为下一阶段的正式执行框架，按批次完成、按门槛放行，不并行铺开多个未闭环批次。
+
+阶段一吸收整合应该是基本已经完成了，剩下审查和复核了，继续
+明白。阶段一不再按“待吸收实施”处理，而调整为：
+
+阶段一：吸收整合基本完成，当前进入审查与复核。
+
+我会先只读核对实际分支、提交祖先关系、PR 状态和现有 CI/AVD 证据，重点确认 ZL-03 A–D、ZL-05B-12、P19 与 ZL-04 B3.1 的真实整合边界；不把“候选分支验证通过”误记成“集成主线已验证”，也不擅自改代码、合并或启动新测试。
+
+先核实到一个重要事实：当前 GitHub 状态与“阶段一已基本完成”的判断相符，但还不能把它写成全部验收完成。
+
+integration/device-finder-mainline 当前 HEAD 仍为 6866d54。
+
+P19 已有独立的 integration 实施与 CI/双 AVD 验收记录；生产 runtime 未改。
+
+ZL-03 A–D 的整合载体是 PR #17，当前仍为 Draft/Open/Unmerged，目标是 integration 主线，不是生产分支。PR 描述明确要求保留 ZL-04 B3.1 的按需 8 分片 ACK 窗口语义，不能直接整体搬入 ZL-03 的全量 per-peer packet cache。
+
+因此我接下来核对的是：PR #17 是否已在主线形成实际吸收结果、ZL-05B-12 是否已进入同一集成基线，以及跨批次语义有没有遗留冲突。
+
+阶段一只读复核结果
+结论：你的判断基本成立。阶段一的主要运行时代码已经选择性进入 integration 主线，不应再按“等待整体吸收”处理。现在的重点是语义复核、验收证据复核和登记册纠偏。
+
+1. 实际吸收情况
+内容
+
+当前核对结果
+
+判断
+
+ZL-03 A 目标准入
+
+主线存在 LanChatTargetBuildAdmission，具备逐目标准入后才构建的逻辑
+
+已吸收，待集成语义复核
+
+ZL-03 B 调度
+
+主线 LanChatOutboxWakePlanner 已有逐目标 deadline，并与 P19 单一 Outbox wake 机制衔接
+
+已吸收，待复核调度边界
+
+ZL-03 C 分片复用
+
+主线 LanP2pFragments 有 message-scoped PreparedMessage；没有引入完整 LanChatFragmentPacketCache
+
+选择性吸收，符合避免全量缓存的方向
+
+ZL-03 D 日志
+
+主线 FileLogger 已是单写入线程、批量写入、有限队列方案
+
+已吸收，待复核关闭与异常边界
+
+ZL-05B-12
+
+候选分支 dfd5f6a 是当前 integration 主线的祖先
+
+已进入集成历史
+
+P19
+
+主线 HEAD 6866d54，专项报告记录三项完成
+
+已完成 integration 验收
+
+特别说明：ZL-03 C 不是把候选分支的缓存类原样搬进主线，而是保留消息级准备结果，避免把全量 per-peer packet cache 与 ZL-04 B3.1 的按需 ACK 窗口机制混为一谈。
+
+2. CI/AVD 证据
+当前主线验收通过
+当前 integration HEAD 6866d54 对应 Build Run 51744126132：
+
+10/10 Jobs 全部成功。
+
+Android E4 Debug 进程与 SQLite 隔离成功。
+
+Android 双 AVD UDP 拓扑 smoke 成功。
+
+Windows socket binding、Python、Linux/Windows 三节点模拟均成功。
+
+APK Build 成功。
+
+ZL-03 候选源分支的 Run 51297326082 也有 8/8 成功记录。
+
+但这两个结果的含义不同：候选 CI 证明候选分支自身通过；当前主线 CI 证明当前集成快照通过。它们都不能替代后续真机和现场问题验收。
+
+3. 仍需审查的关键点
+我把阶段一剩余工作收敛成四项，不再重复实施：
+
+1. ZL-03 C × ZL-04 B3.1
+
+确认 ACK continuation 仍然只构建、发送当前 8 片窗口。
+
+确认 message-scoped PreparedMessage 不会演变成不必要的全量 per-peer 缓存。
+
+检查缓存生命周期、消息身份和目标身份边界。
+
+2. ZL-03 B × P19
+
+确认只有一个 Service-owned Outbox wake timer。
+
+Peer backoff、target retry、route probe 的 deadline 能正确合并。
+
+不因无路由目标或未到期目标引入额外唤醒。
+
+3. ZL-03 D
+
+复核有界队列满载、丢弃统计、写入异常、调度失败和进程关闭。
+
+不能只凭批量写入测试就认定真实设备 CPU、磁盘 I/O 和能耗已改善。
+
+4. ZL-03 A × ZL-05B-12
+
+检查预构建准入与最终 markAttempt、RouteBinding、Listener Lease 的一致性。
+
+确认预检查不会绕过最终发送门禁，也不会造成重复构建或错误跳过。
+
+4. PR 与文档状态需要纠偏
+这里发现两个容易误判的地方：
+
+PR #17 仍是 Draft/Open/Unmerged；PR #18 已关闭但未合并。不能把 PR 状态当成主线吸收状态。实际主线已经有相应的选择性代码变化。
+
+integration/device-finder-mainline 的 WORKSTREAM_REGISTER.md 仍保留 ZL-03 IMPLEMENTATION_NOT_STARTED 的旧状态，和当前代码、CI 证据不一致。需要统一登记，但目前没有修改文档。
+
+相关链接：
+
+PR #17：ZL-03 选择性整合
+
+PR #18：ZL-04/ZL-05 整合尝试
+
+当前 integration 主线
+
+阶段一当前状态
+主要吸收已完成 语义复核未结案
+
+我建议后续顺序调整为：
+
+完成上面四项跨批次语义审查，形成阶段一复核结论。
+
+完成 #4029 原始问题的 Test Escape Review，继续保持 P0 证据门禁。
+
+Rescue2 ValueError 诊断闭环和真实分片复现。
+
+CI/双（多）AVD 综合验收复核。
+
+真机验收。
+
+最后统一候选成果、集成主线和工作线登记册。
+
+本轮没有修改代码、文档、PR，也没有启动新测试或设备操作。
+
+下一步我会先做阶段一四项跨批次语义的只读源码审查，尤其是 B3.1 的 8 片 ACK 窗口与 ZL-03 C 的关系；不重新实施已经吸收的功能。
+
+同意，下一步
+阶段一跨批次语义审查：第一轮结论
+核查基线：integration/device-finder-mainline @ 6866d54。本轮只读源码和测试，没有执行新测试或修改文件。
+
+整体判断：四项功能的主要设计能够共存，没有发现必须推翻现有整合的结构性冲突。但有一个明确的集成验收缺口，以及两个需要补充验证的边界。
+
+A. ZL-03 C × ZL-04 B3.1：设计方向正确，端到端证据不足
+当前主线实际采用的是：
+
+LanChatFragmentPayloadCache：按 messageId 缓存消息级 PreparedMessage，不缓存目标专属的认证数据包。
+
+缓存上限 4 条、Base64 字符预算 768 KiB、TTL 2 分钟，惰性过期，没有独立清理定时器。
+
+LanChatFragmentWindowBuilder：每次只构建当前 ACK 窗口，窗口最大 8 片；已 ACK 的片不再构建。
+
+TrackingService：读取持久化 ACK bitmap，计算首个缺失片所在窗口，再构建该窗口；全部 ACK 后只发送最后一片 completion probe。
+
+源码语义符合预期
+这里有一个重要区别：缓存的是原始分片准备结果，不是每个 peer 的 JSON/HMAC 数据包。因此不同接收目标仍会独立认证，符合 ZL-04 B3.1 的设计方向。
+
+但测试覆盖存在缺口：
+
+LanChatFragmentWindowBuilderTest 已验证 378 片消息的首窗口、部分 ACK、跨窗口推进和 completion probe。
+
+LanChatFragmentPayloadCacheTest 已验证缓存复用、TTL、LRU、关闭行为。
+
+TrackingServiceAuthenticatedAckUdpIntegrationTest 验证了真实 UDP 接收、Inbox 持久化和 ACK，但没有完整验证发送端收到真实 fragment ACK 后，经过生产 continuation 路径只发送当前缺失窗口。
+
+结论：实现可以保留，但不能仅凭两个独立单元测试宣布 C 与 B3.1 的集成链路已经完全验收。
+
+B. ZL-03 B × P19：单一调度器语义基本成立
+当前主线的关键组件：
+
+LanChatOutboxWakePlanner
+
+LanChatOutboxWakeTimer
+
+LanChatRetryPolicy
+
+LanPeerDiscoveryBackoff
+
+我核对到：
+
+Peer probe deadline 与 target retry deadline 合并为一个最早唤醒时间。
+
+使用 elapsed realtime 计算 peer backoff，最后转换为 wall-clock deadline 交给现有调度器。
+
+LanChatOutboxWakeTimer 采用 generation token，取消或替换旧任务后，过期回调不能触发唤醒。
+
+定时器只有一个有效 deadline；更早的任务替换更晚的任务。
+
+真实网络恢复和已认证 peer 恢复可以事件驱动唤醒，不必等待离线探测周期。
+
+未发现重复 Outbox 主调度器
+另外，scheduleLanChatRetryPlan() 和 scheduleLanChatRetryAfterFailure() 是合并请求及失败恢复机制，不是另起一个周期性 Outbox 扫描器。
+
+剩余需要重点检查的是：调度器拒绝、队列饱和、失败恢复与正常 wake 同时发生时，是否可能产生不必要的重复规划或丢失唤醒。现有单元测试覆盖了 timer 替换、取消、过期回调和 deadline 合并，但尚不足以完全证明所有并发组合。
+
+C. ZL-03 A × ZL-05B-12：准入与最终发送门禁没有被混淆
+当前 LanChatTargetBuildAdmission 做的是：
+
+先检查目标状态。
+
+检查是否有候选路由。
+
+检查是否已经 ACK。
+
+检查该目标的 retry budget 和 endpoint deadline。
+
+只有通过这些检查，才执行昂贵的数据包构建。
+
+随后 TrackingService 仍然使用 markAttempt() 做最终事务性发送记账，实际发送还经过目标级 dispatch gate 和当前路径/Lease 检查。
+
+这很重要：预构建准入只是减少无效计算，不是发送授权。
+
+现有测试覆盖了不可路由、ACK、预算耗尽、路由恢复以及构建失败不进入 ACK wait 集合。
+
+未发现绕过最终发送门禁的直接证据
+但还需要核实一个具体边界：预构建完成后到真正发送之间，目标 ACK、endpoint、RouteBinding 或 Listener Lease 发生变化时，所有发送路径是否都能正确拒绝旧快照。不能只检查主路径，还要包括 Path A → Path B 的失败转移。
+
+D. ZL-03 D：正常批量写入成立，异常和关闭语义尚未完全闭环
+FileLogger 当前使用：
+
+单写入线程。
+
+100ms 合并。
+
+最大 2048 条、1 MiB 队列。
+
+每批最多 64 条、约 64 KiB。
+
+24 小时清理间隔。
+
+队列溢出有明确统计和日志标记。
+
+现有测试覆盖了批量顺序、一次 open/flush、队列溢出、内存预算和归档失败。
+
+不过源码还显示两个值得补查的地方：
+
+drainPendingLogs() 会先从队列取出批次，再写文件。写入异常后不会重放该批次。这是为了避免部分写入后重放造成重复，但意味着磁盘写入失败可能造成日志记录丢失。
+
+调度器拒绝时会把 drainScheduled 复位，等待后续日志再次触发调度。如果之后没有新日志，原队列可能暂时留存；当前测试没有完整覆盖这一情形。
+
+目前未看到 FileLogger 对自身静态 writer executor 的显式关闭/flush 生命周期。Service 关闭 LAN executor 不等于 FileLogger writer 已经完成持久化。
+
+结论：正常运行路径可以接受，异常写入和关闭时的日志完整性还不能宣称完全闭环。
+
+第一轮审查汇总
+项目
+
+源码审查
+
+现有测试
+
+剩余工作
+
+A × ZL-05B-12
+
+基本通过
+
+准入测试覆盖较好
+
+复核最终发送门禁
+
+B × P19
+
+基本通过
+
+Timer/Planner 有针对性测试
+
+并发失败恢复组合
+
+C × B3.1
+
+设计通过
+
+单元测试较好
+
+生产 ACK continuation 端到端
+
+D
+
+正常路径通过
+
+队列及批量测试
+
+写入异常、调度拒绝、关闭
+
+下一步：阶段一复核补缺
+我建议不改现有运行时代码，先把剩余验证集中为三个明确项目：
+
+C/B3.1： 补齐现有测试证据审查，确认是否已有其他测试能覆盖真实 ACK → bitmap 更新 → continuation → 当前 8 片窗口发送。如果没有，登记为明确验收缺口。
+
+A/B/P19： 审查 ACK、路由变化、Lease 撤销和 Path A→B 之间的并发边界，尤其是预构建后目标状态发生变化的情形。
+
+D： 确认日志写入失败、调度拒绝和 Service 销毁时的持久化边界，区分有意允许的日志丢失与意外丢失。
+
+这三个项目完成后，才能给阶段一一个正式的 INTEGRATION_REVIEWED 结论。
+
+本轮不建议立即启动新 CI 或 AVD。 先确认现有测试是否已经覆盖这些缺口，再决定是否需要增加最小化的定向测试，避免重复建设测试资产。
+
+同意，继续
+继续按只读方式核查，不改代码、不改文档、不触发 CI/AVD，也不推进新的合并。先把上一轮指出的三个边界逐一查清：现有测试是否已经覆盖完整 ACK 续发链路、发送前状态变化是否会被最终门禁拦截，以及 FileLogger 异常与服务退出时的持久化行为。
+
+本轮已找到一项需要修正上一轮“端到端覆盖不足”表述的证据：现有 ACK UDP 集成测试不只验证 ACK 入站和持久化，还专门验证了已捕获的分片 ACK 在 Listener Lease 撤销后可以完成位图持久化，但不能继续授权发送下一窗口。因此，Lease 撤销竞态已有真实 UDP/服务级测试覆盖；但这还不能等同于完整验证“正常有效 ACK 到达后，生产发送调度自动推进并只发送下一组最多 8 个分片”。这两个验收命题需要分开判断。
+进一步核对后，C/B3.1 的结论可以收窄：
+
+生产链路确实存在：有效分片 ACK 写入持久化位图后，会调用 scheduleLanChatFragmentWindowAdvance()；该调度有同键合并和一次补跑机制，续发前重新验证 ACK 位图、RouteBinding 与 Listener Lease，并按首个未确认分片计算 8 片窗口。
+
+Path A 失败转 Path B 的续发分支也存在：只在原 Lease 和 RouteBinding 仍有效时转移当前窗口，且不额外消耗整条消息的重试轮次。
+
+测试缺口仍成立，但范围更准确：当前找到的测试覆盖了真实 UDP ACK 入站、位图持久化、撤销后禁止续发；窗口构建器测试覆盖了 8 片边界。尚未找到一项测试把“正常 ACK 入站 → 位图提交 → 自动调度续发 → 对端真实 UDP 收到下一窗口”完整串起来。不能把现有分段覆盖算作完整闭环验收。
+
+FileLogger 也确认了两个真实边界：批次从队列取出后，写盘失败不会重新入队，这是代码明确选择的“避免部分写入后重复追加”策略，但意味着该批日志可能丢失；调度器拒绝时只复位 drainScheduled，等待下一条日志再次触发。当前测试覆盖正常异步落盘、顺序、队列溢出和归档失败，没有覆盖写入失败后的队列语义或调度拒绝后无新日志的情形。
+
+A × ZL-05B-12：最终发送门禁
+这部分核查结果比上一轮更扎实。
+
+LanChatTargetBuildAdmission 只负责提前筛掉不具备发送条件的目标，它不授权发送。
+
+生产发送路径在真正发包前再次检查目标 RouteBinding；markAttempt() 负责事务性重验目标状态和发送预算。
+
+dispatchLanChatTargetPacket() 再进入按 message × peer 隔离的 LanChatTargetDispatchCoordinator，在同一目标门禁内检查最终 ACK 状态并执行单个 UDP 发送。
+
+sendLanUdpPacket() 仍通过 Path Gate 和 LanChatDispatchContext 验证当前路径及 Listener Lease。
+
+已有测试并非只有纯单元测试：LanChatTargetDatagramDispatcherTest 使用真实 UDP Socket，覆盖 ACK 与在途发送竞争、ACK 后阻止重复发送、不同 peer 并行，以及 Lease 撤销后拒绝发送。
+
+判断：正常路径的最终门禁覆盖较好。 但我不会把它扩大解释成所有 Path A→B 交接竞态都已闭环；特别是 RouteBinding 在预构建、markAttempt() 和实际发送之间变化的组合，还需要逐条对照现有 Path B 集成测试的断言。
+
+B × P19：事件唤醒与失败恢复
+结合前一轮对调度器和当前目标门禁的核查：
+
+正常 Outbox 唤醒和 peer 探测截止时间合并为最早唤醒时间。
+
+Timer generation 能阻止旧回调在新计划生效后继续触发。
+
+失败恢复和队列拥塞有独立的合并/退避机制，不是另设周期扫描器。
+
+目标级门禁不会把一个 peer 的 ACK 或发送阻塞扩散到其他 peer。
+
+判断：整体设计相容，没有发现必须返工的结构性冲突。 尚未完全证明的是调度器拒绝、队列饱和、失败恢复与正常唤醒同时发生时，既不会丢失唯一一次有效唤醒，也不会产生不必要的重复规划。现有测试覆盖了各组件行为，但不能替代这个组合竞态证明。
+
+D：FileLogger 生命周期
+这里需要区分两种情况：
+
+情况
+
+当前代码行为
+
+判断
+
+正常写入
+
+单写线程、合并批次、顺序写入
+
+已有测试覆盖
+
+队列溢出
+
+丢弃旧记录并留下统计标记
+
+已有测试覆盖
+
+文件写入异常
+
+已取出的批次不重放
+
+有意避免重复追加，但可能丢日志
+
+调度拒绝
+
+复位调度标志，等待后续日志触发
+
+没有无后续日志时的恢复保证
+
+Service 销毁
+
+FileLogger 使用独立静态 writer executor，不随 Service 的 LAN executor 一起关闭
+
+没有显式的服务级 flush/等待保证
+
+这里不应直接判定为运行故障：静态单线程 executor 当前没有发现被 Service 销毁流程关闭。但也不能声称服务退出前所有日志都已落盘。
+
+本轮只读审查结论
+项目
+
+结论
+
+主要剩余边界
+
+ZL-03 A × ZL-05B-12
+
+基本通过
+
+Path A→B 与目标状态变化的组合竞态
+
+ZL-03 B × P19
+
+基本通过
+
+多种唤醒同时竞争时的拒绝/恢复语义
+
+ZL-03 C × ZL-04 B3.1
+
+闭环测试待补证
+
+正常 ACK 自动续发的真实 UDP 端到端测试
+
+ZL-03 D
+
+异常语义待确认
+
+写入失败、调度拒绝和退出时的日志持久化边界
+
+当前没有发现需要撤回 Stage 1 集成结果的结构性问题。 但也不宜把四项全部标成完整验收通过。
+
+建议下一步仍然只读：把 A/B 的剩余竞态与 D 的异常语义逐项对照现有测试，形成一份精确的“已有覆盖 / 未覆盖 / 有意接受的风险”清单。完成这一步后，再决定哪些缺口值得补测试；在此之前不启动新 CI 或 AVD。
+
+继续
+重要更正：我找到了此前漏检的完整端到端测试。 TrackingServiceLanFallbackIntegrationTest.longOutboxDeliveryAdvancesWindowsProbesCompletionAndPersistsFinalAck() 已经把真实 Service、双路径发送、真实 UDP 分片 ACK、8 片窗口推进、最后分片完成探测、接收端 Inbox 持久化以及发送端最终 ACK 持久化串在同一测试中。
+
+另外还有 continuationWindowPathAFailureFallsBackWithIdenticalDatagramBytes()：它验证首窗口 ACK 后，Path A 发送续发分片失败时，Path B 收到的是相同编码字节，而且不会额外消耗 Outbox 重试轮次。
+
+因此，上一轮所说“缺少正常 ACK 自动续发的真实 UDP 端到端测试”是错误的，应撤销。当前 C/B3.1 的证据强度明显高于上一轮判断。
+
+A：Path A→Path B 与状态变化竞态
+继续查到的测试覆盖比上一轮更完整：
+
+LanChatDispatchContextTest：捕获的发送上下文在 Path Owner 撤销后不能再发送。
+
+LanChatListenerRuntimeTest：旧 Lease 不能删除同路径的新 Lease；旧接收线程延迟退出也不能误删恢复后的资源。
+
+LanChatPathRegistryTest：旧 Listener 世代、旧 Socket、旧 RouteBinding 不能被提升为当前有效路径；STA/AP 路由互相独立。
+
+LanChatTargetDatagramDispatcherTest：真实 UDP 发送与 ACK 竞争时，目标 ACK 门禁和 Path Lease 门禁都能阻止后续无效发送。
+
+TrackingServiceLanFallbackIntegrationTest：真实 Service 入口执行 Path A 失败、Path B 成功，并检查两次 endpoint attempt 记账、Path A Listener 仍然有效、Path B Lease 仍然有效。
+
+判断：A 的关键安全边界已有分层测试和真实 Service/UDP 测试支撑。 仍然没有找到一个专门把“预构建后 ACK 状态变化、RouteBinding 替换、Lease 撤销、Path A→B 交接”全部安排在同一精确并发时序中的测试。但这些状态各自的失效门禁已有覆盖，现阶段不应把这个更强的组合测试缺口描述成已发现的生产缺陷。
+
+B：P19 唤醒与服务生命周期
+又找到 TrackingServiceLanFallbackIntegrationTest 中的三个直接证据：
+
+serviceOutboxPlannerArmsOneDeadlineAndCancelsItAfterFinalAck()：验证 Service 实际规划器只保留更早的唤醒时间，最终 ACK 后取消旧唤醒并推进 generation。
+
+realServiceScheduledWakeRunsRetryAndUsesPathBFallback()：验证真实 Service 定时唤醒确实触发重试，并走 Path B。
+
+serviceDestroyClosesItsOutboxWakeTimerAndInvalidatesCallback()：验证 Service 销毁会关闭自己的 Outbox Timer，并使旧回调失效。
+
+判断：正常唤醒、重试、最终 ACK 取消和 Service 销毁的生命周期已有集成测试。
+
+剩余边界是调度器拒绝与其他唤醒同时发生的组合场景。当前 Timer 测试使用手动 Scheduler，没有模拟 schedule() 抛出拒绝异常；但 FileLogger 的调度器与 Outbox Timer 是不同对象，不能把 FileLogger 的调度拒绝问题直接套到 P19 上。
+
+D：FileLogger 异常语义最终核对
+补充看完 writeBatchToFile() 后，需要把风险说得更精确：
+
+批次先从内存队列移除，再执行写盘。
+
+普通写入异常被捕获并记录到 Logcat；失败批次不会重新入队。
+
+如果当天日志归档失败，writeBatchToFile() 会直接返回，调用方仍继续处理后续批次。当前批次不会自动恢复。
+
+如果 getExternalFilesDir() 返回 null，也会直接返回，已经取出的批次不会恢复。
+
+fileExecutor 是静态单线程 ScheduledExecutorService，没有发现 Service 销毁时关闭它的代码。因此，Service 销毁本身不会主动停止 FileLogger writer；但也没有显式 flush/await 保证进程退出前全部日志落盘。
+
+现有 FileLoggerTest 覆盖归档失败时保留原日志文件，但没有覆盖队列批次在归档失败后是否保留。调度拒绝也没有专门测试；由于 writer executor 是静态且没有关闭入口，这更像防御性异常分支，而不是正常运行中容易触发的路径。
+
+判断：D 的正常路径通过；异常情况下允许日志丢失是当前实现的实际语义，但还没有完整测试证明这种丢失边界。 这属于可观测性可靠性问题，不应与 LAN 消息投递可靠性混为一谈。
+
+修正后的 Stage 1 审查结论
+未发现需要回退集成的结构性问题
+项目
+
+修正后的判断
+
+证据状态
+
+A × ZL-05B-12
+
+基本通过
+
+分层竞态测试 + 真实 UDP/Service fallback
+
+B × P19
+
+基本通过
+
+Timer、Service 唤醒、重试、销毁测试
+
+C × B3.1
+
+通过
+
+已找到完整真实 UDP ACK→窗口推进→完成探测→最终 ACK 闭环测试
+
+D FileLogger
+
+正常路径通过
+
+异常写入和队列持久化语义仍有边界
+
+需要特别纠正：C/B3.1 不再是“缺少端到端测试”的项目。 完整测试已经存在，只是上一轮检索不充分，没有找到该测试的后半部分。
+
+当前我建议把 Stage 1 定性为：集成基本完成，主要功能和关键链路已有测试证据；剩余事项集中在 FileLogger 异常持久化语义，以及少数更强的组合竞态测试，而不是架构吸收或生产代码返工。
+
+本轮仍然没有修改任何文件、创建提交、触发 CI 或运行 AVD。下一步最有价值的是核对当前分支的 CI 历史：确认这些关键测试在集成分支上是否实际执行并通过，而不只是存在于源码中。
+
