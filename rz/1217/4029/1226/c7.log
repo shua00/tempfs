@@ -1,0 +1,4377 @@
+继续
+先纠正上一轮结论中的一个重要过度判断：当前 integration 并非完全缺少 Service READY 和销毁隔离机制。
+
+刚才重新读取两个分支的实际源码后，确认当前主线 TrackingService.java 已经有：
+
+serviceDestroyed 销毁标志；
+
+startupReady；
+
+serviceInstanceId；
+
+延迟任务执行前的销毁检查；
+
+独立的 LAN Chat Scheduler；
+
+基于 Path Generation 的部分重试状态重置。
+
+因此，不能把这些机制整体列为待移植成果。真正需要查清的是：这些检查是否覆盖了已经出队的回调、延迟任务和异步 Listener Worker，以及它们是否在状态发布的最后一步仍然验证 Service 实例身份。
+
+1. 两个分支的 Service 销毁顺序有实质差异
+这是本轮最明确的发现。
+
+当前主线的优先缺口
+Cross-Platform 的 onDestroy()：
+
+先关闭 registrationGate。
+
+进入 rescueLock。
+
+设置 serviceDestroyed = true。
+
+在同一临界区发布 LAN Listener 的 DESTROYED 状态。
+
+取消 Listener Retry。
+
+再关闭 Path Plan、撤销资源、停止线程和执行其他清理。
+
+当前 integration 的 onDestroy() 则是：
+
+关闭 registrationGate。
+
+调用 super.onDestroy()。
+
+先进入 lanDispatchGate.closeService()。
+
+等待 Path Write 相关工作完成后，才设置 serviceDestroyed = true。
+
+随后才撤销资源。
+
+这意味着当前主线存在一个值得修复的时间窗口：Service 已经进入销毁流程，但 serviceDestroyed 还没有发布。
+
+在这个窗口里，已经进入执行阶段的 Listener Worker 或其他回调，仍可能通过尚未关闭的 Service 生命周期检查。
+
+这不代表它们一定会造成资源泄漏，但销毁门禁的线性化点不够靠前。Cross-Platform 的实现更稳妥：先宣布当前 Service 失效，再等待和清理资源。
+
+2. 已出队的 Retry Runnable：当前主线保护不足
+当前主线在 Listener 失败后的处理方式仍然是匿名延迟回调：
+
+handler.postDelayed(() -> {
+    boolean needRestart;
+    synchronized (rescueLock) {
+        needRestart = !isListeningForRescue && !serviceDestroyed;
+    }
+    if (needRestart) {
+        triggerRescueListener();
+    }
+}, retryDelayMs);
+
+它有两个保护：
+
+执行时检查 Listener 是否已经运行；
+
+执行时检查 Service 是否销毁。
+
+但缺少：
+
+当前 Runnable 是否仍然拥有 Retry 槽位；
+
+这次 Retry 是否已经被新路径事件取代；
+
+它是否属于当前 Listener Generation；
+
+是否已经存在一个更新的 Retry 决策。
+
+Cross-Platform 引入了 pendingLanChatListenerRetry 和 lanChatListenerRetryLock：
+
+同一时间只允许一个权威 Retry Runnable；
+
+取消时清除对应身份；
+
+即使 removeCallbacks() 无法阻止已经出队的 Runnable，执行时也会验证自身是否仍拥有 Retry 槽位；
+
+新 Listener 替代旧 Listener 时取消旧 Retry；
+
+Service 销毁时取消 Retry。
+
+这属于值得吸收的生命周期保护，不是简单地增加一个 removeCallbacks() 就能解决。
+
+3. Service Epoch 和 Path Generation 的隔离
+这一部分需要区分已经存在和仍然不足的机制。
+
+机制
+
+当前 integration
+
+Cross-Platform
+
+serviceInstanceId
+
+有
+
+有
+
+serviceDestroyed
+
+有，但销毁时发布较晚
+
+先发布销毁状态
+
+LanPathLifecycle
+
+有
+
+有
+
+Resource Owner / Runtime Lease
+
+有
+
+有
+
+Listener 实例 READY
+
+缺少
+
+有
+
+Core READY / LAN READY 分离
+
+缺少
+
+有
+
+旧失败状态发布的原子保护
+
+不完整
+
+有
+
+Retry Runnable 身份管理
+
+缺少
+
+有
+
+特别说明：当前主线已经有 LanChatListenerRuntime、Resource Owner、Path Generation 等机制。它们可以隔离旧资源与新资源，但不能代替 Service 层的生命周期状态和 Retry 决策所有权。
+
+例如，旧 Listener 的 Lease 即使已经被正确撤销，旧线程的 finally 仍然可能在资源清理后增加全局 Retry Failure Count。资源所有权正确，不等于失败状态发布也正确。
+
+4. 测试覆盖对比
+Cross-Platform 具有当前主线尚未具备的独立测试资产：
+
+测试
+
+Cross-Platform
+
+当前 integration
+
+Service READY 属于各自实例
+
+有
+
+无对应测试
+
+销毁时 READY 变为 DESTROYED
+
+有
+
+无对应状态模型
+
+销毁后迟到回调不能覆盖 DESTROYED
+
+有
+
+无对应测试
+
+旧 Listener 延迟清理不能破坏替代 Lease
+
+有
+
+有部分相近 Runtime 测试
+
+Path 删除再重建，旧 ACK 和旧清理失效
+
+有专门测试
+
+无同名测试
+
+Network Callback 注册与销毁竞态
+
+有专门测试
+
+有其他注册清理测试，但缺少该独立测试文件
+
+Listener READY / STARTING 状态边界
+
+有
+
+无
+
+其中 Cross-Platform 的 TrackingServiceLifecycleTest 已经包含：
+
+startupReadyBelongsToItsServiceInstanceAndIsClearedOnDestroy
+
+销毁后迟到回调不能覆盖 DESTROYED 的断言
+
+延迟旧 Listener 清理与替代 Lease 并发的测试
+
+对实际 Socket、Runtime Lease 和替代 Listener 的检查
+
+这些是可以直接作为主线回归验收目标的测试资产。
+
+5. 纠正前一轮 Retry Budget 的表述
+当前主线的 LanChatListenerRetryBackoff 并不是完全没有指数退避。它已经有：
+
+初始 5 秒；
+
+乘数 3；
+
+最大单次延迟 300 秒；
+
+READY 后清零。
+
+但它没有 Cross-Platform 的：
+
+MAX_CONSECUTIVE_FAILURES = 5；
+
+NO_RETRY；
+
+shouldRetry()；
+
+主 Listener 的失败次数终止条件。
+
+所以更准确的缺口是：当前主线限制了单次退避时间，却没有限制连续失败总次数。
+
+Cross-Platform 通过有界预算避免 Listener 在长期不可用时持续无限重试。这符合项目的低空闲资源原则，应当保留。
+
+6. 本批次最终处置
+已经具备，不重复移植
+
+serviceInstanceId
+
+serviceDestroyed 基础门禁
+
+registrationGate
+
+LanPathLifecycle
+
+Resource Owner / Runtime Lease
+
+Path Generation 隔离
+
+基础指数退避
+
+优先吸收
+
+将 serviceDestroyed 发布提前到销毁流程入口，并与 Listener 终态发布协调。
+
+引入 Retry Runnable 身份所有权，保护已经出队的旧回调。
+
+旧 Listener 的 FAILED 状态和 Retry Failure Count 必须在同一个所有权临界区内验证当前实例、Generation 和替代 Listener 状态。
+
+补齐最多 5 次的主 Listener 有界失败预算。
+
+补齐 Core READY / LAN READY 的分离状态模型和 Listener 实例 READY 状态。
+
+选择性吸收测试
+
+Service READY / DESTROYED 测试；
+
+迟到回调不能覆盖 DESTROYED；
+
+旧 Listener 延迟清理与替代 Listener 并发测试；
+
+Retry Runnable 已出队后的替代与销毁竞态；
+
+Path Generation 删除、重建和旧 ACK 测试。
+
+7. CI 和分支状态
+当前检查到：
+
+Cross-Platform HEAD：4331df0185300fc3ccc3e00cb03c8de0e6f03a29
+
+PR #15：仍是 Draft / Open，目标是 Three-Service 分支。
+
+该精确 SHA 当前查询到的 Push / Pull Request Workflow Runs 均为空。
+
+Combined Status 也没有检查记录。
+
+因此，本轮只能认定源码和测试资产存在，不能认定 Cross-Platform 这一批测试已经通过 CI。
+
+阶段结论与下一批
+本轮发现的关键问题不只是 Listener 本身，而是三个生命周期所有权之间的边界：
+
+Service Epoch：Service 已销毁，旧工作是否还能继续发布状态？
+
+Listener Generation：旧 Listener 已被替代，旧失败是否还能影响新 Listener？
+
+Retry Ownership：旧 Retry 已经过时，是否还能触发新的启动行为？
+
+Cross-Platform 对这三个边界的处理明显更完整，但当前主线已经有部分底层机制，后续应该选择性融合，而不是整体覆盖。
+
+下一批进入 Fragment / ACK / Retry 生命周期审计：重点比较 Cross-Platform 的 Fragment Retry Dispatcher、ACK 接收和重试窗口，与当前主线已经具备的 Fragment Window Builder、payload cache、ACK Receipt 和 Outbox 状态机，避免重复吸收旧实现。
+
+仍然只读，不修改任何代码、文档或分支。
+
+下一批
+下一批：Fragment / ACK / Retry 生命周期审计
+本批次的核心结论先说在前面：
+
+Cross-Platform 的 Fragment Retry Dispatcher 和 Transmit Order Gate 有独立实现及测试价值，但当前 integration 已经发展出另一套更完整的分片发送架构。不能把 Cross-Platform 的旧分片实现直接移植过来。
+
+当前主线已经具备：
+
+LanChatFragmentWindowBuilder：按目标和 ACK 窗口按需构建认证数据包；
+
+LanChatFragmentPayloadCache：有界、惰性的消息分片载荷缓存；
+
+LanChatAckIngressReceipt：对已认证 ACK 的精确接收凭据；
+
+LanChatFragmentReceiveCoordinator：接收、持久化、ACK 与完整消息交付分离；
+
+Outbox 持久化分片 ACK 位图及发送预算。
+
+这意味着本轮的重点应该从“移植几个类”转向：检查这些机制在真实发送、ACK 异步处理、路径切换和失败重试之间能否保持一致。
+
+1. 分片窗口：当前主线已经替代旧实现
+两个分支的实现差异很明确：
+
+能力
+
+Cross-Platform
+
+当前 integration
+
+8片窗口策略
+
+LanChatFragmentWindowPolicy
+
+LanChatFragmentWindowBuilder
+
+选择性重传
+
+LanChatFragmentRetryDispatcher
+
+TrackingService 中按编码窗口逐片派发
+
+目标专属认证数据包
+
+有
+
+有，且按需构建
+
+载荷缓存
+
+没有当前主线这种实现
+
+有界 LanChatFragmentPayloadCache
+
+完成探测
+
+旧窗口策略
+
+独立 Completion Probe
+
+Listener Lease 失效停止后续发送
+
+Dispatcher 每片检查
+
+发送循环每片检查 RouteBinding / Context
+
+当前 LanChatFragmentWindowBuilder 有一个很重要的约束：
+
+ACK 位图必须与实际 Fragment Count 一致；
+
+窗口起点必须与第一个未确认 Fragment 所属窗口一致；
+
+已 ACK 的 Fragment 不重新编码；
+
+所有 Fragment 都 ACK 后，只构造最后一片的 Completion Probe；
+
+每个目标分别生成认证数据包，不能把一个目标的认证数据包直接复用给另一个目标。
+
+当前测试还覆盖了 378 片消息、目标隔离、部分 ACK、窗口前进、Completion Probe 和数据包大小限制。
+
+因此：
+
+不重复吸收
+不再移植旧 LanChatFragmentWindowPolicy，也不移植旧 Dispatcher 作为另一套并行发送机制。
+
+2. Fragment Retry Dispatcher：思想值得保留，类本身不必移植
+Cross-Platform 的 LanChatFragmentRetryDispatcher 有一个很好的设计：
+
+每发送一片前检查 Listener 是否仍然有效，一旦 Lease 失效就立即停止剩余发送。
+
+它的测试覆盖：
+
+中间缺片只重传缺失片；
+
+已 ACK 片不重传；
+
+尚未确认的尾部不被误判为丢失；
+
+Listener 失效后停止发送；
+
+单片发送失败不影响后续缺片处理。
+
+当前主线的 TrackingService 已经在窗口派发循环里实现了相近的逐片检查。
+
+所以这里的判断是：
+
+逐片检查的语义已经存在；
+
+旧 Dispatcher 的独立测试资产值得保留；
+
+不必为了保留测试而重新引入旧类；
+
+应把这些测试场景映射到当前 Builder + TrackingService 的实际生产调用路径。
+
+目前缺少的不是一个 Dispatcher 类，而是针对当前生产派发循环的完整故障注入覆盖。
+
+3. ACK Receipt：当前主线是明显更成熟的实现
+已有吸收
+当前 LanChatAckIngressReceipt 的核心语义非常重要：
+
+它只授权一个已经在有效 Listener / Route 上接收到的 ACK，完成对应的持久化操作。
+
+它不能授权：
+
+旧 Listener 继续发送；
+
+旧 Route 继续刷新；
+
+Fragment 窗口继续前进；
+
+继续使用已撤销的路径发送数据。
+
+Receipt 绑定了：
+
+Message ID；
+
+Peer ID；
+
+源 IP 和端口；
+
+ACK 类型和 Fragment Index；
+
+Listener Generation；
+
+Resource Lease ID；
+
+Route Binding。
+
+这比简单地在 ACK Worker 执行时重新检查 context.isCurrent() 更细致，因为 ACK 可能已经通过认证并进入异步队列，随后 Listener 才被撤销。
+
+当前主线的 LanChatAckIngressReceiptTest 已经验证：
+
+普通 ACK 在 Listener 撤销后仍能完成其已授权的持久化。
+
+Fragment ACK 只能写入准确的位图位置。
+
+错误 Message、Peer、Endpoint、Lease、ACK 类型和 Fragment Index 全部拒绝。
+
+Listener 撤销后不能新建 Receipt。
+
+Receipt 不恢复旧 Route 的发送权限。
+
+这里特别值得保留的是持久化授权与后续发送授权分离。
+
+4. ACK 持久化与窗口推进之间的边界
+这是本批次最重要的正确性检查。
+
+当前主线的 Fragment ACK 处理流程是：
+
+第一阶段：接收 ACK
+
+验证 ACK 身份、来源、类型、索引，并捕获 Receipt。
+
+第二阶段：持久化 ACK
+
+使用 Receipt 验证授权，写入指定 Fragment 的 SQLite ACK 位图。
+
+第三阶段：重新检查当前路径
+
+窗口推进前再次检查 Listener Context、Lease 和 Route Binding。
+
+第四阶段：生成和派发新窗口
+
+只构造当前缺失片段；失效路径不能继续发送，必要时才转交已验证的备用路径。
+
+源码里有明确的防护：
+
+if (!ingressContext.isCurrent()) return;
+
+如果旧 ACK 的 Receipt 允许其完成持久化，但 Listener 已经失效，那么后续窗口推进仍然会被阻止。
+
+这正是我们希望的行为：
+
+ACK 已经被可靠接收，不代表旧路径还拥有继续发送的权力。
+
+目前没有发现需要把 Cross-Platform 的旧 ACK 授权模型重新引入主线的理由。
+
+5. Transmit Order Gate：需要谨慎，不建议直接移植
+Cross-Platform 的 LanChatTransmitOrderGate 负责为发送者分配 FIFO ticket：
+
+路由准备可以并行；
+
+真正进入 TX 阶段必须遵守 ticket 顺序；
+
+较晚准备完成的消息不能越过较早的消息；
+
+异常或提前完成的 ticket 需要正确回收。
+
+它有独立的并发测试。
+
+但当前 integration 没有同名类，也没有发现完全等价的 ticket gate。
+
+这不代表当前发送顺序一定有问题。当前主线已有独立的路由准备、发送执行器和 Outbox 状态管理，必须先确认它们实际提供什么顺序保证。
+
+尤其要区分：
+
+同一个 Message 的 Fragment 顺序；
+
+同一个 Peer 的多条 Message 顺序；
+
+多个 Peer 之间的发送顺序；
+
+路由准备完成顺序；
+
+UDP 实际派发顺序。
+
+不应该为了保证所有消息全局 FIFO，而引入一个可能让慢路径阻塞其他目标的全局 Gate。
+
+处置：列为待验证项，不直接吸收。
+
+后续要用真实发送入口验证顺序要求，并特别测试取消、异常、Service 销毁后 ticket 是否释放。
+
+6. 当前主线已有的真实 UDP 证据
+当前主线存在 TrackingServiceAuthenticatedAckUdpIntegrationTest。
+
+它不只是 Mock 测试，实际使用两个 DatagramSocket 验证：
+
+真实 UDP ACK 接收；
+
+持久化 Outbox ACK；
+
+重复 ACK 的幂等性；
+
+生产 Path-Gated Sender 发送数据；
+
+远端 Socket 返回认证 ACK；
+
+长消息分片通过真实 UDP 接收；
+
+每片持久化后发送 Fragment ACK；
+
+完整消息持久化 Inbox 后才发送最终 chat.ack。
+
+特别是最后一项，验证了 Fragment ACK 和消息最终交付 ACK 的语义没有混淆。
+
+不过，这还不等于完整证明了发送端在真实 UDP 环境中经历多个窗口、丢片、重复 ACK、路径切换后仍然正确恢复。这是当前仍值得加强的集成测试方向。
+
+7. 本批次吸收清单
+项目
+
+处置
+
+理由
+
+Fragment Window Policy
+
+不移植
+
+已由 Builder 替代
+
+Fragment Retry Dispatcher
+
+不移植类，保留测试语义
+
+主线已有逐片派发检查
+
+Transmit Order Gate
+
+暂不吸收
+
+需要先确认真实顺序需求
+
+ACK Ingress Receipt
+
+已吸收
+
+当前实现更完整
+
+Payload Cache
+
+已有，不重复移植
+
+当前主线已有有界缓存
+
+Completion Probe
+
+已有
+
+当前 Builder 有独立实现
+
+Fragment Receive Coordinator
+
+已有
+
+当前主线已具备
+
+真实 UDP ACK 测试
+
+已有
+
+还需补多窗口发送端故障场景
+
+需要补齐的测试缺口
+我建议将以下场景列为后续主线验收目标：
+
+ACK 持久化成功后，Listener Lease 被撤销，不能再推进窗口。
+
+ACK 重复到达不能重复增加发送进度或改变已完成状态。
+
+ACK 位图在窗口切换期间发生变化，不能用旧位图构造新窗口。
+
+窗口部分发送后 Path A 失效，只能将尚未确认的部分交给经过验证的 Path B。
+
+Path A 和 Path B 同时发生失败，不能重复扣除同一轮 Outbox Retry Budget。
+
+Completion Probe 丢失、重复到达和最终 ACK 丢失时，消息仍能最终完成。
+
+多目标并行准备时，目标之间不能复用错误的认证数据包或 ACK 位图。
+
+Service 销毁后，已排队的 ACK Worker 只能完成被 Receipt 授权的持久化，不能继续发送。
+
+8. 当前审计结论
+主体架构已具备
+ACK 身份和 Lease 授权边界：已有。
+
+分片窗口构造：已有。
+
+载荷缓存：已有。
+
+真实 UDP 接收与 ACK：已有。
+
+Path A → Path B 的分片发送恢复：已有生产路径。
+
+尚需加强
+
+发送端多窗口故障注入；
+
+ACK 迟到与窗口推进竞态；
+
+多目标发送顺序保证；
+
+Outbox Retry Budget 在部分发送和路径切换时的精确性。
+
+这批工作没有发现需要整体移植 Cross-Platform Fragment 实现的理由。更合适的做法是把它的测试价值转化为当前主线架构的回归验收。
+
+下一批：Stage-0 Python 三服务进程生命周期
+接下来建议进入 Cross-Platform 的另一项核心成果：
+
+server2.py
+
+chat.py
+
+rescue2.py
+
+重点审查 Windows / POSIX 双平台进程启动、独立进程退出和重启、持久化 Outbox 恢复、反向投递、ACK 可靠性、端口隔离、Stop Event 和超时退出。
+
+这一部分与 Android Listener 生命周期不同，不能只看源码；需要同时检查 Stage-0 测试、CI 工作流和实际执行证据。PR #15 的 Windows E2E 是否完成终态验收也要重新核实。
+
+继续保持只读，不修改任何代码、文档、分支或 CI。
+
+继续
+下一批：Stage-0 三服务跨平台进程生命周期审计
+先确认一个关键状态：PR #15（[Draft] Stage-0 cross-platform process recovery and fault gates）目前仍是 Draft / Open，尚未合并。它以 Three-Service 分支为 base，Cross-Platform 分支为 head；PR 描述明确要求 Windows 独立进程 E2E、三服务重启恢复和反向投递 ACK，并将 Armbian 实机部署留作独立验收门槛。
+
+因此，这一批要分别判断：测试代码是否真实覆盖、CI 是否实际执行并终态成功、是否有证据支持跨平台结论。PR 描述本身不能代替执行证据。
+
+1. Stage-0 三服务 E2E：测试本身覆盖了什么
+Cross-Platform 分支的 tests/test_stage0_listener_isolation.py 不只是模拟器测试。它会在临时目录、隔离端口和独立 SQLite 数据库中启动三个真实 Python 子进程：
+
+server2.py
+
+chat.py
+
+rescue2.py
+
+从测试代码看，核心场景确实被执行性地表达出来了：
+
+场景
+
+测试覆盖
+
+三服务独立启动
+
+启动进程、等待 HTTP/health Ready、检查 UDP Listener
+
+Peer 路由建立
+
+三个服务之间建立认证 Peer 路由
+
+chat.py 发送
+
+两个目标分别接收，Outbox 最终变成 delivered，两个目标均 ACK
+
+发送端重启
+
+保留一个未 ACK 目标，重启 chat.py 后恢复 Outbox 投递
+
+接收端重启
+
+rescue2 离线时保留未完成目标，重启后自动补投
+
+server2 重启
+
+独立重启 server2，检查其他服务重新建立路由
+
+反向投递
+
+server2 通过控制接口发消息给 chat.py 和 rescue2，验证双向接收及 ACK
+
+数据隔离
+
+检查临时数据库路径，并确认仓库原有数据库未被修改
+
+结论：这是一项有实际业务数据和进程参与的三服务 E2E，不应降格成普通单元测试。
+
+但它仍是 loopback 隔离环境，不证明真实局域网、Armbian systemd 或 Android 无线网络行为。
+
+2. CI 终态核验：有通过证据，但必须绑定正确 SHA
+Run #4100 completed / success
+2026-12-18
+
+已重新核对 GitHub Actions 的实际 Run 和 Jobs：
+
+Run：#4100
+
+被测代码 SHA：da36a6bf371ea9db638de4d018b9bed48cb891fe
+
+结果：10 个 Job success，1 个 Job skipped，0 个 failure
+
+Windows 三服务 E2E：success
+
+Windows server2 生命周期：success
+
+Linux Python 完整测试：success
+
+Linux POSIX server2 生命周期测试：包含在 Python 测试集合中
+
+Armbian 最小部署包：构建及校验 success
+
+Android build：skipped，不能记为 APK 构建通过
+
+这里还有一个重要的 SHA 边界：
+
+PR #15 当前 HEAD 是 4331df0185300fc3ccc3e00cb03c8de0e6f03a29。
+
+它相对 Run #4100 被测 SHA da36a6bf... 的后续差异，已核实为 5 个文档文件的变更，没有代码或测试文件变化。
+
+所以 Run #4100 可以作为当前 PR 代码和测试内容的 CI 证据，但不能说 Run #4100 直接运行在最终文档 HEAD 上。
+
+最终 HEAD 4331df... 当前没有独立的 Actions Run 或 Check Suite 记录。
+
+这也解释了为什么不能只看 PR 页面上的绿色状态就笼统地说“最终 HEAD 已经 CI 验证”。
+
+3. 当前 integration 主线：哪些已经有，哪些仍然缺
+当前 integration 基线：69a035faad62d96dd06499d46d29d7de0b2d80d0。
+
+我重新检查了它的测试目录和 Build workflow。
+
+已有相关覆盖：
+
+tests/test_rescue2_udp_receiver_process_restart.py 已经真实启动 Rescue2 UDP 接收子进程，先接收并持久化部分分片，再终止旧进程、启动新解释器，使用同一 SQLite 数据库续收剩余分片，最终验证完整消息和 ACK。
+
+这是有价值的接收端持久化恢复证据。
+
+但它不能替代 Stage-0 三服务生命周期测试。
+
+当前 integration 没有找到以下三个候选测试文件：
+
+tests/test_stage0_listener_isolation.py
+
+tests/test_server2_windows_lifecycle.py
+
+tests/test_server2_posix_shutdown_lifecycle.py
+
+当前 Build workflow 也没有 Stage-0 三服务 Windows E2E Job、Windows server2 原生进程生命周期 Job 或 POSIX server2 信号关闭专项 Job。
+
+因此，当前主线仍存在一个明确的验收缺口：
+
+Android Rescue2 接收端进程恢复已经有证据，但 Python 三服务独立进程、server2 跨平台关闭及服务间反向投递的完整生命周期证据尚未进入主线。
+
+这与之前 PR #19 选择性吸收审计的记录一致；不是新发现一个可以直接整体合并的功能。参见当前 integration 的 PR #19 Stage-0 选择性吸收审计。
+
+4. 进一步审查发现的边界和风险
+A. Windows 与 POSIX 关闭测试不能混为一谈
+Cross-Platform 候选中有两项独立测试：
+
+test_server2_windows_lifecycle.py：Windows 原生进程控制、CTRL_BREAK、HTTP/UDP Listener、Peer HELLO/ACK challenge。
+
+test_server2_posix_shutdown_lifecycle.py：POSIX SIGTERM/SIGINT、退出码、TCP/UDP 端口释放和 SQLite integrity。
+
+两者互补，不能用 Linux 信号测试代替 Windows 进程控制，也不能用 Windows CTRL_BREAK 代替 POSIX 信号验收。
+
+B. 三服务 E2E 的 terminate 不等于优雅关闭
+主 E2E 在模拟进程重启时使用 terminate()，主要验证进程死亡后的持久化恢复。
+
+真正的优雅关闭证据来自独立的 server2 生命周期测试，而不是三服务 E2E 本身。
+
+目前没有看到同等粒度的 chat.py、rescue2.py 优雅关闭和资源释放测试。后续若要声称三服务均具备完整 graceful shutdown 验收，还需要单独补证据。
+
+C. Windows server2 专项测试存在固定端口问题
+test_server2_windows_lifecycle.py 使用固定的 18080、18081、8887、8888，运行前检查这些端口是否空闲。
+
+这能避免静默抢占已有端口，但如果 Runner 上端口被其他任务占用，测试会直接失败。相比之下，三服务 E2E 主测试使用动态分配的隔离端口。
+
+建议在后续吸收时改成动态端口，并确保所有服务环境变量引用同一组分配结果，避免并行测试和端口碰撞。
+
+D. Windows UDP ICMP Reset 仍缺真实行为验证
+当前候选使用 Winsock WSAIoctl(SIO_UDP_CONNRESET) 规避 UDP ICMP Connection Reset 对接收循环的影响。
+
+已有 Mock 单测检查了：
+
+Socket handle
+
+Control code
+
+DWORD disabled value
+
+Buffer length
+
+但这些只证明调用参数，不证明 Windows 系统真实 UDP 行为。
+
+候选审计已经指出：还需要真实 Windows loopback 测试，证明向未监听 UDP 端口发送数据后，接收循环仍然存活，并能继续接收后续有效数据报。
+
+E. Armbian 仍然是独立阻断门槛
+Run #4100 的 POSIX 子进程测试和最小包构建成功，不能代替真实 Armbian 主机上的：
+
+systemd unit 配置审查
+
+WorkingDirectory / ExecStart / Restart / TimeoutStopSec
+
+服务停止与重启
+
+现场 sender process restart
+
+这些继续保持 DEFERRED，不因为 CI 通过而升级状态。
+
+5. 本批结论与处置建议
+只读审计完成
+事项
+
+当前结论
+
+建议处置
+
+三服务 Windows E2E
+
+精确代码 SHA 有完整 CI 通过证据
+
+保留并选择性吸收测试资产
+
+sender/receiver/server2 独立重启
+
+候选已有实际子进程场景
+
+保留测试语义，不复制旧服务实现
+
+POSIX server2 shutdown
+
+候选有 SIGTERM/SIGINT 证据
+
+适配当前主线后单独运行 Linux CI
+
+Windows server2 shutdown
+
+候选有 CTRL_BREAK 证据
+
+改动态端口后单独运行 Windows CI
+
+Windows UDP ICMP Reset
+
+参数测试通过，真实行为缺证据
+
+补真实 Winsock 行为测试
+
+Armbian systemd
+
+未完成
+
+继续 DEFERRED
+
+Android 双 AVD
+
+不适合验证 Python 进程信号语义
+
+不增加形式化重复验收
+
+我的建议是：不要移植 server2.py、chat.py、rescue2.py 的旧版本，也不要整体合并 PR #15。
+
+将这批成果作为一个独立的 Python 服务生命周期验收资产，后续只吸收必要测试和最小 CI Job：
+
+先以当前 integration 的服务实现为准，调整测试的端口、环境变量、启动和退出契约。
+
+将 POSIX、Windows 生命周期测试分别纳入对应 Runner。
+
+将三服务 Windows E2E 纳入主线，但不重复引入旧服务实现。
+
+再补真实 Windows UDP ICMP Reset 行为测试。
+
+所有 Job 到终态后，才形成这一批的验收结论。
+
+本轮没有修改代码、测试、workflow、PR 或生产分支；PR #15 仍保持 Draft/Open，Stage-0 仍不能判定 Exit。
+
+下一批我建议继续做 R4-WIN-01 / R4-WIN-02 的只读深入审查：逐一核对当前主线三个 UDP Listener 的 socket 初始化、异常清理、重试和 READY 发布路径，确定最小修复边界及真实 Windows 行为测试设计，再决定是否进入隔离实现。
+
+继续
+R4-WIN-01 / R4-WIN-02：UDP Listener 初始化与 Windows 行为审查
+这一批仍按只读审查处理。我对照了当前 integration 主线和 Cross-Platform 候选的 server2.py、rescue2.py、chat.py、lan_p2p_core.py，重点检查了 Socket 配置、READY 发布、异常重试和关闭路径。
+
+先给出一个重要判断：Cross-Platform 候选确实补上了 Windows UDP ICMP Reset 配置和三服务停止信号处理，但候选实现本身仍有值得修正的初始化异常边界，不能原样吸收。
+
+1. 发现一：Windows Socket 配置失败时，Listener 可能直接死亡
+候选分支中三个 Listener 的初始化位置并不一致：
+
+服务
+
+配置调用位置
+
+异常处理情况
+
+server2
+
+configure_udp_listener_socket() 在 try 之前
+
+配置失败逃出重试循环
+
+chat.py
+
+同样在 try 之前
+
+配置失败逃出重试循环
+
+rescue2.py
+
+在 try 内
+
+能进入异常处理和清理路径
+
+这不是纯理论问题。Windows 的 WSAIoctl(SIO_UDP_CONNRESET) 可能因 Socket 状态或系统调用失败而返回错误。
+
+对 server2 和 chat.py 而言，一旦配置失败：
+
+Listener 线程可能直接退出；
+
+不会进入现有重试逻辑；
+
+没有可靠的显式 Socket 清理路径；
+
+HTTP 服务可能还活着，但 UDP 服务长期处于不可用状态。
+
+候选的 Mock 测试只验证了 WSAIoctl 的参数和成功调用，没有验证失败时 Listener 是否能够清理、重试并恢复。
+
+建议： Socket 创建、Windows 配置、setsockopt、bind 和 dispatcher 启动全部纳入统一的异常清理范围。配置失败必须保持 NOT_READY，并由有界重试恢复，不能让 Listener 线程静默消失。
+
+2. 发现二：候选的 READY 改进可能引入常驻轮询开销
+这是我认为需要特别谨慎处理的架构问题。
+
+当前 integration 的 BoundedPacketDispatcher 是按需启动 Worker：第一次提交数据包时才启动三个处理线程。
+
+Cross-Platform 候选则在 Listener 启动时显式执行：
+
+_V2_PACKET_DISPATCHER.start()
+
+目的很合理：只有三个 Worker 全部启动后才发布 READY。
+
+但是，当前 Dispatcher Worker 使用：
+
+target_queue.get(timeout=0.1)
+
+也就是说，队列空闲时每个 Worker 仍会周期性醒来检查状态。
+
+候选在每个服务启动时就启动三个 Worker。三服务同时运行，意味着最多有九个这样的常驻轮询 Worker。
+
+低空闲资源风险
+这与项目既定的 event-driven、低空闲能耗原则存在冲突。
+
+我不建议简单删除 READY 检查，因为它解决了真实的启动状态问题。更合适的方向是：
+
+保留 Worker 明确启动和 READY 确认；
+
+让空队列 Worker 阻塞等待，而不是每 100ms 超时轮询；
+
+关闭时通过明确的唤醒机制退出；
+
+不引入额外常驻线程或定时器。
+
+这样才能同时保留 READY 语义和低空闲开销。
+
+3. 发现三：READY 发布顺序有改善，但三服务还没有完全统一
+Cross-Platform 候选的 server2 顺序是：
+
+创建 UDP Socket；
+
+配置 Windows UDP 行为；
+
+bind；
+
+设置接收超时；
+
+启动 Dispatcher 并等待 Worker READY；
+
+发布 UDP_LISTENER_SOCKET；
+
+发布 _V2_LISTENER_READY_EVENT；
+
+设置 UDP_LISTENING=True；
+
+发送启动 Beacon。
+
+相比当前 integration，启动状态更明确。
+
+当前 integration 的 server2 在 bind 成功后就发布 UDP_LISTENER_SOCKET 和 UDP_LISTENING=True，没有在 Listener 启动阶段等待 Dispatcher READY。其 health 判断也没有采用候选中的完整 Dispatcher READY 条件。
+
+chat.py 和 rescue2.py 候选同样增加了 Dispatcher READY 检查，但各自的 Socket 发布、停止信号和健康状态仍需要分别审查。
+
+建议保留候选的 READY 语义，但统一为明确的状态边界：
+
+SOCKET_BOUND → DISPATCHER_READY → LISTENER_PUBLISHED → READY
+
+出现任何初始化失败时，都不能残留 READY 状态。
+
+4. 发现四：Windows 停止信号处理不一致
+候选中的信号处理情况：
+
+服务
+
+SIGTERM
+
+SIGINT
+
+SIGBREAK
+
+server2
+
+有
+
+有
+
+有
+
+chat.py
+
+有
+
+有
+
+未注册
+
+rescue2.py
+
+有
+
+有
+
+未注册
+
+server2 专门注册了 Windows SIGBREAK，用于响应 CTRL_BREAK_EVENT。
+
+chat.py 和 rescue2.py 没有对应注册。
+
+因此，不能把 server2 的 Windows 原生关闭测试通过，扩大解释成三服务都具备相同的 Windows 优雅关闭能力。
+
+另外，候选主要验证 UDP Listener Socket 释放和服务进程退出；没有充分证明所有 HTTP Handler、线程池任务和 Dispatcher Worker 都能在严格时间预算内退出。POSIX 测试通过不代表这些更复杂的退出场景已经覆盖。
+
+5. Windows UDP ICMP Reset：应该怎样验收
+当前候选的 configure_udp_listener_socket() 实现方向合理：
+
+非 Windows 平台不改变 Socket 行为；
+
+Windows 使用 Winsock WSAIoctl；
+
+禁用 UDP ICMP Connection Reset 的异常传递。
+
+但是现有证据分成三个层级：
+
+证据
+
+状态
+
+Mock 检查 WSAIoctl 参数
+
+已有
+
+Windows Runner 实际启动三服务并走过 Socket 配置
+
+Run #4100 有通过证据
+
+主动制造 ICMP 错误后，真实 Listener 仍能继续收包
+
+尚缺独立测试
+
+最后一项应该补成真正的行为测试：
+
+创建并绑定真实 Windows UDP Listener。
+通过同一个 Socket 向一个没有 Listener 的 UDP 端口发送数据，制造可能产生 ICMP 错误的条件。
+随后向实际 Listener 发送有效数据报。
+验证 Listener 没有因 WSAECONNRESET 退出，并能正常接收后续数据。
+
+关闭 Socket，验证端口释放。
+这样才能把“调用成功”升级为“系统行为正确”。
+
+6. 本批审计结论
+只读审查完成
+编号
+
+发现
+
+处置建议
+
+R4-WIN-01
+
+Windows UDP ICMP Reset 配置缺失于当前主线
+
+保留候选机制，修正初始化异常边界
+
+R4-WIN-02
+
+三服务停止信号和 Socket 释放行为不统一
+
+分服务补足关闭测试
+
+R4-WIN-03
+
+候选 Dispatcher 提前启动造成空闲轮询
+
+优先改进阻塞等待机制
+
+R4-WIN-04
+
+READY 发布语义尚未在三服务统一
+
+保留状态门槛，统一发布与撤销顺序
+
+R4-WIN-05
+
+Windows ICMP Reset 缺少真实行为测试
+
+增加 Windows 原生 UDP 行为测试
+
+我建议不要把这些发现立即合并成一个大修复批次。
+
+下一步按下面顺序处理更稳妥：
+
+先处理 Dispatcher 空闲轮询问题，避免为 READY 验收引入长期能耗回归。
+
+再修正三个 Listener 的初始化异常清理与重试边界。
+
+统一 READY 发布和撤销顺序。
+
+最后补 Windows ICMP Reset 行为测试及三服务 Windows 关闭测试。
+
+每一项都应在当前 integration 基线上做最小差异，不复制 Stage-0 的旧运行时代码，也不整文件覆盖 server2.py、chat.py 或 rescue2.py。
+
+当前状态：
+
+审计基线：integration 69a035fa...
+
+候选基线：Cross-Platform 4331df018...
+
+Run #4100：精确代码 SHA da36a6bf... 的既有 CI 证据仍有效。
+
+未修改代码、测试、CI、文档或 PR。
+
+未触碰生产权威分支。
+
+未授权生产同步。
+
+我建议下一批先深入处理 Dispatcher 的启动、空闲等待和关闭生命周期，因为它会影响三个 Python 服务，应该先确定一个不增加空闲能耗的公共方案，再处理各 Listener 的 Windows 初始化问题。
+
+继续
+R4-WIN-03：Dispatcher 启动、空闲等待与关闭生命周期审计
+本批仍是只读审计，固定比较：
+
+Integration 主线：69a035faad62d96dd06499d46d29d7de0b2d80d0
+
+Cross-Platform 候选：4331df0185300fc3ccc3e00cb03c8de0e6f03a29
+
+1. 两边的 Dispatcher 实际结构基本相同
+BoundedPacketDispatcher 都有三个独立的有界队列：
+
+Lane
+
+默认容量
+
+用途
+
+ACK
+
+64
+
+chat.ack、chat.fragment.ack
+
+Peer
+
+64
+
+peer.hello、peer.ack
+
+Message
+
+128
+
+其他消息
+
+每个 lane 一个 Worker，因此每个服务最多三个 Dispatcher Worker。三个服务分别创建自己的 Dispatcher 实例，不是跨进程共享同一实例。
+
+两边都保留了 ACK 与发现/消息处理的队列隔离，以及队列满时拒绝入队的行为。这部分应继续保留。
+
+2. 候选增加了 READY 门槛，但没有消除空闲轮询
+候选新增：
+
+start(timeout_seconds=2.0)：启动所有 lane Worker，并等待各自的 READY Event。
+
+is_ready：要求三个 Worker 的 READY Event 全部置位，且 Dispatcher 尚未关闭。
+
+三个服务都在 UDP socket bind 后、发布 Listener READY 前调用 start()。
+
+这比主线“第一次收到数据包时才懒启动 Worker”更明确地表达了 Dispatcher READY 状态。
+
+但关键问题是：候选 Worker 仍然使用 target_queue.get(timeout=0.1)。
+
+也就是说，READY 虽然更明确了，空闲时却仍每 100ms 醒来检查一次关闭状态。候选在 Listener 启动时就启动三个 Worker，因此三个服务合计最多有九个这样的常驻空闲 Worker。
+
+这没有达到项目要求的 near-zero-idle-energy。不能把候选现有 READY 实现原样吸收。
+
+3. 当前关闭实现存在三个具体问题
+主线和候选的 close() 都是：
+
+设置 _closed。
+
+逐个 Worker 调用 join(timeout_seconds)。
+
+Worker 则通过“Dispatcher 已关闭且队列为空”判断退出。
+
+这意味着：
+
+问题 A：关闭依赖 100ms 超时唤醒。
+
+Worker 正在空队列上等待时，close() 没有直接唤醒它，只能等 get(timeout=0.1) 超时后发现关闭状态。
+
+问题 B：关闭超时不是整个 Dispatcher 的总预算。
+
+三个 Worker 逐个 join(timeout_seconds)。默认参数为 1 秒，因此最坏情况下，关闭等待时间可能接近 3 秒，而不是 1 秒。若某个 handler 本身阻塞，join 超时也不会终止该 Worker。
+
+问题 C：submit 与 close 存在关闭竞态。
+
+submit() 对 _closed 的检查、Worker 启动和队列入队，与 close() 设置 _closed 并不是一个统一的互斥操作。
+
+因此可能出现这样的交错：
+
+submit 检查时 Dispatcher 尚未关闭。
+
+close 设置 _closed。
+
+Worker 发现队列为空并退出。
+
+submit 随后才完成入队。
+
+这样任务可能进入一个已经没有 Worker 消费的队列。现有代码没有明确封住这个窗口。
+
+4. 现有任务处理语义
+当前实现的关闭策略实际上是：
+
+已经进入队列的任务：Worker 尽量继续处理，直到队列为空。
+
+正在执行的 handler：不会被强制终止。
+
+新任务：通常会因 _closed 检查而拒绝，但存在上面所说的竞态。
+
+handler 抛异常：调用 on_error，随后 task_done()，不会自动重新入队。
+
+所以当前行为更接近“尽力 drain”，而不是明确的强制取消或可靠 drain。
+
+这里还有一个需要特别注意的边界：task_done() 只表示当前任务已完成处理尝试，并不代表业务操作一定成功。不能把 Queue.join() 当作业务投递成功证明。
+
+5. 推荐的目标设计
+我不建议简单地把 get(timeout=0.1) 改成无限阻塞的 get()，却保留当前关闭逻辑。那样 Worker 会一直睡眠，关闭时反而无法及时唤醒。
+
+建议采用以下设计：
+
+第一，保留三个独立有界队列和每 lane 一个 Worker。
+
+不改变 ACK 优先隔离、Peer FIFO、Message 独立处理的现有结构。
+
+第二，Worker 使用阻塞式 get()。
+
+空闲时不周期醒来，不使用 100ms 轮询。
+
+第三，使用明确的关闭唤醒机制。
+
+优先考虑每个 lane 的独立停止信号/哨兵机制。关闭时必须保证每个 Worker 都能被唤醒，即使正常队列已经满了。
+
+需要特别处理：
+
+哨兵不能被正常队列容量限制卡住。
+
+每个 Worker 都必须收到足够的停止信号。
+
+不能因为一个 lane 队列满，就导致其他 lane 无法关闭。
+
+关闭期间不能再接受新任务。
+
+Python 兼容范围如果仍包含 3.8+，不应依赖 Python 3.13 才有的 Queue.shutdown()。
+
+第四，统一 submit 与 close 的状态切换。
+
+应通过明确的生命周期锁或等价状态机，保证关闭开始后：
+
+新任务不能入队；
+
+关闭前已接受的任务有确定的处理策略；
+
+不会出现 Worker 已退出但任务仍被接受的情况。
+
+第五，明确关闭预算。
+
+close(timeout_seconds=...) 应使用一个整体 deadline，而不是每个 Worker 都重新获得完整 timeout。到期后报告仍存活的 Worker，不能假装已经全部关闭。
+
+6. 建议补齐的测试
+测试
+
+需要证明的结果
+
+空闲等待
+
+Worker 在无任务时阻塞，不靠固定间隔轮询
+
+READY
+
+三个 Worker 全部进入接收状态后才发布 Dispatcher READY
+
+队列满时关闭
+
+ACK、Peer、Message 任一队列满，仍能唤醒全部 Worker
+
+关闭竞态
+
+submit 与 close 并发时，不会接受无人消费的任务
+
+Drain
+
+关闭前已接受的任务按约定处理，未完成任务状态可识别
+
+阻塞 handler
+
+超过总关闭预算时及时返回，并准确报告仍存活 Worker
+
+重复 close
+
+多次调用安全，不重复注入停止信号或破坏状态
+
+启动失败
+
+任意一个 Worker 启动失败，Dispatcher 不得报告 READY
+
+部分启动
+
+第二或第三个 Worker 启动失败时，已启动 Worker 能被清理
+
+本批结论
+不建议原样吸收候选 Dispatcher
+保留：三 lane 隔离、有界队列、ACK 独立处理、明确 READY 门槛。
+
+需要改进：阻塞式空闲等待、关闭唤醒、submit/close 原子性、整体关闭 deadline。
+
+暂不采用：候选现有的 100ms 超时轮询 Worker。
+
+不建议：为了引入 READY 而让三个服务长期多出九个周期唤醒 Worker。
+
+这批没有修改任何代码、测试、workflow、文档或 PR。
+
+下一批建议转向 Dispatcher 生命周期与 Listener 生命周期的交界：重点检查三个服务在 Listener 重绑、启动失败重试、进程关闭时，Dispatcher 是否会被重复启动、提前关闭后无法恢复，或与 Listener READY 状态脱节。这样可以先把生命周期契约厘清，再设计一次性、可测试的实现方案。
+
+继续
+R4-WIN-04：Dispatcher 与 Listener 生命周期交界审计
+这一批重点不是重复检查 READY 本身，而是确认：UDP Listener 发生异常、关闭、重新 bind 时，Dispatcher 是否能保持正确状态，是否存在“Listener 已恢复，但 Dispatcher 实际不可用”的情况。
+
+先确认一个重要事实：三个服务的 Dispatcher 都是进程级单例，在模块初始化时创建；UDP Listener 则在循环中创建和关闭 socket。两者生命周期并不相同。
+
+因此，正常的 Listener socket 重绑不应该重新创建 Dispatcher，也不应该随意关闭 Dispatcher。真正需要保证的是：Dispatcher 的 Worker 始终存活，且 READY 不能只代表“曾经启动成功”。
+
+1. 正常 Listener 重绑：Dispatcher 不会重复创建，也不会被关闭
+三个服务的 Listener 都采用循环：
+
+创建 UDP socket。
+
+bind。
+
+调用 _V2_PACKET_DISPATCHER.start()。
+
+发布 socket / Listener 状态。
+
+接收数据报并提交 Dispatcher。
+
+异常或退出时，在 finally 中关闭当前 socket。
+
+如果进程没有停止，外层循环尝试重新 bind。
+
+候选中的 Dispatcher 是进程级单例，Listener 重绑时再次调用 start()。因为 _workers 已存在，正常情况下不会重复创建三个 Worker。
+
+这是合理的生命周期划分：Listener socket 可以反复替换，Dispatcher 不应跟着每次 socket 重绑而重建。
+
+2. 发现一个更重要的问题：排队任务持有旧 Socket
+三个服务提交任务时都把当前 Listener socket 传入队列：
+
+dispatcher.submit(envelope, sock, addr)
+
+而各服务的消息处理器会使用这个 sock 发送 ACK、Peer 响应等。
+
+这产生一个实际的生命周期竞态：
+
+Listener 收到数据报并提交任务。
+
+Dispatcher 尚未处理完，任务仍在队列中。
+
+Listener 因 socket 异常退出。
+
+Listener 的 finally 关闭旧 socket。
+
+Dispatcher 随后处理旧任务，仍使用已经关闭的 socket 发送响应。
+
+可能结果：
+
+消息已经成功持久化，但 ACK 发送失败。
+
+Peer challenge/ACK 响应失败。
+
+发送方需要重试，依赖重复包恢复。
+
+如果重试窗口有限，可能增加发现或消息交付延迟。
+
+这里不能简单地让旧任务改用“当前最新 socket”：必须考虑任务所属的 Listener 实例、源端点和响应路径是否合法，不能把旧任务不加验证地交给新 Listener。
+
+建议方向：给 Listener socket 建立明确的实例身份/生命周期租约。 Dispatcher 接收任务时记录该身份；处理时检查它是否仍有效。对于已持久化但响应失败的任务，保留现有重试/重复包恢复语义。更进一步，可以评估让处理器通过受控的发送接口取得有效响应路径，而不是长期持有裸 socket 引用。
+
+3. Dispatcher 自身还有两个恢复问题
+问题 A：Worker 启动部分失败后，可能无法恢复。
+
+候选 _start_workers() 会逐个创建 Worker，并把它们加入 _workers 和 _worker_ready_events，再调用 worker.start()。
+
+如果第二或第三个 Worker 的 Thread.start() 抛异常，之前创建的 Worker 和列表记录不会回滚。后续调用 _start_workers() 时，由于 _workers 已非空，不会再创建缺失 Worker。
+
+这可能造成：
+
+Listener 每次重试都无法通过 start()；
+
+READY 永远不完整；
+
+服务 UDP Listener 无法恢复。
+
+问题 B：Worker 意外退出后，READY 可能仍为 True。
+
+候选 is_ready 只检查三个 READY Event 是否置位，以及 Dispatcher 是否关闭；没有检查 worker.is_alive()。
+
+READY Event 一旦置位，就不会因 Worker 意外退出而自动清除。因此健康检查可能报告 Dispatcher READY，但某个 lane 已经没有消费者。
+
+需要区分：
+
+Worker 正常处理完任务后仍在等待；
+
+Worker 因未捕获的异常或其他 BaseException 退出；
+
+Worker 启动失败；
+
+Worker 被关闭。
+
+这几种情况不能用同一个 READY 标志表示。
+
+4. 测试覆盖现状
+我检查了候选 tests/test_lan_p2p_core.py 中 Dispatcher 相关测试：
+
+已有测试
+
+覆盖情况
+
+显式启动三个 Worker 并等待 READY
+
+有
+
+三个 Listener 在发布 socket 前等待 Dispatcher READY
+
+有
+
+ACK lane 不被 Peer/Message 阻塞
+
+有
+
+有界队列满时拒绝新任务
+
+有
+
+三个服务真实子进程启动、握手、SIGTERM 退出
+
+有
+
+Listener 异常后重新 bind
+
+未发现专门测试
+
+队列中仍有任务时旧 socket 被关闭
+
+未发现专门测试
+
+Worker 部分启动失败后恢复
+
+未发现专门测试
+
+Worker 意外退出后 READY 撤销
+
+未发现专门测试
+
+Listener 重绑期间旧任务的响应路径
+
+未发现专门测试
+
+因此，现有测试证明了正常启动和正常进程退出，但还不能证明 Listener 重绑与 Dispatcher 之间的生命周期竞态已经解决。
+
+5. 本批结论和建议优先级
+发现需要补齐的生命周期边界
+优先级
+
+问题
+
+建议
+
+P0
+
+旧 Socket 被关闭后，排队任务仍使用它
+
+增加 Listener 实例身份/租约，明确旧任务响应策略
+
+P0
+
+Worker 部分启动失败后 Dispatcher 无法恢复
+
+启动事务化，失败回滚并允许重新启动
+
+P1
+
+Worker 意外退出但 READY 仍为 True
+
+READY 同时校验 Worker 存活状态
+
+P1
+
+Listener 重绑与 Dispatcher 复用缺少专门验收
+
+增加真实 UDP 重绑/队列积压故障注入
+
+P1
+
+空闲轮询与关闭唤醒问题
+
+沿用上一批结论，改为阻塞等待和可靠唤醒
+
+一个重要的设计判断：不要让 Listener 重绑就销毁并重建整个 Dispatcher。 这会增加队列 drain、任务丢失、Worker 重复启动等问题。更稳妥的是让 Dispatcher 作为进程级组件持续运行，Listener 作为可替换的 socket 实例，并通过明确的实例身份约束任务的响应能力。
+
+本批仍未修改代码、测试、workflow、文档或 PR，也没有把候选分支视为已吸收。
+
+下一批我建议深入审查 旧 Socket 任务、ACK 持久化和 Peer challenge 的实际处理顺序，判断哪些任务可以安全地在 Listener 重绑后继续处理，哪些必须依靠发送方重试恢复。这样可以把 P0 的修复边界定得足够准确，避免误伤已有消息可靠性。
+
+继续
+本批继续沿用只读审计边界，固定比较基线为：
+
+集成主线：69a035faad62d96dd06499d46d29d7de0b2d80d0
+
+Cross-Platform 候选：4331df0185300fc3ccc3e00cb03c8de0e6f03a29
+
+这次重点不是再确认“旧 Socket 可能失效”，而是沿真实处理顺序拆开判断：包是否已持久化、响应是否已经发出、旧 Socket 失效后重试能否幂等补救。尤其要区分接收端发出的 ACK 与发送端收到 ACK 后更新 Outbox 的操作，不能把它们混为一类。
+
+先确认一个关键事实：候选 Dispatcher 把收到的 envelope、接收时的原始 sock 对象和源地址 addr 一起放入队列。Worker 处理时仍使用这个 Socket，而不是自动切换到重绑后的新 Socket。因此，队列中的任务即使已经排队，也不代表它还能成功发送响应。
+
+另一个重要区别已经从 rescue2.py 的处理路径得到确认：
+
+peer.hello：先持久化为 suspect，再通过收到该包的 Socket 回 peer.ack；普通 HELLO 后还会发起反向 challenge。
+
+peer.ack：消费本地 nonce 并激活路由，之后唤醒恢复 Worker；这个分支本身不需要用收到包的 Socket 回包。
+
+chat.ack、chat.fragment.ack：属于发送端接收确认并更新 Outbox，不是接收端用原 Socket 回 ACK。
+
+接下来要核对另外两个服务和消息分片路径，特别是“持久化成功但响应发送失败”时，发送方重试是否确实能补救。
+
+一、三类服务的处理顺序基本一致
+在候选 SHA 4331df... 上，server2.py、chat.py、rescue2.py 的 _handle_authenticated_v2_packet() 采用相同的核心协议顺序。服务间主要差异是数据库、身份标识和日志，不改变这里的 Socket 生命周期问题。
+
+包类型
+
+持久化操作
+
+是否使用接收 Socket 发送响应
+
+旧 Socket 失效的后果
+
+peer.hello
+
+record_peer(..., suspect)
+
+是，发送 peer.ack；普通 HELLO 还发起反向 challenge
+
+路由记录可能已写入，但对端收不到 ACK，反向 challenge 也不会执行
+
+peer.ack
+
+complete_peer_challenge()
+
+否
+
+不受旧 Socket 发送能力影响，主要依赖数据库事务
+
+chat.ack
+
+acknowledge_outgoing_message()
+
+否
+
+不受旧 Socket 发送能力影响，重复 ACK 可幂等处理
+
+chat.fragment.ack
+
+record_outgoing_fragment_ack()
+
+否
+
+不受旧 Socket 发送能力影响，重复片 ACK 可幂等处理
+
+chat.message
+
+_claim_chat_message()
+
+是，发送 chat.ack
+
+消息可能已持久化，对端暂时认为未送达
+
+chat.fragment
+
+store_incoming_chat_fragment()，完整后再 _claim_chat_message()
+
+是，发送片 ACK 和最终消息 ACK
+
+分片可能已持久化，但发送方可能继续重试
+
+二、逐类判断：哪些可以靠重试恢复
+1. chat.message：有较好的恢复基础
+候选代码的顺序是：
+
+_claim_chat_message() 在 SQLite 事务中执行 INSERT OR IGNORE。
+
+使用 validate_incoming_message_claim() 检查同一个 message ID 是否对应一致的消息内容。
+
+提交事务。
+
+发送 chat.ack。
+
+如果是新消息，才更新显示状态。
+
+这意味着：
+
+ACK 发送失败不会撤销已经提交的消息。
+
+同一消息重发时，数据库识别为重复消息。
+
+重复消息仍会重新尝试发送 chat.ack。
+
+重复消息不会再次进入正常显示流程。
+
+message ID 对应不同内容时拒绝确认。
+
+判断：持久化与重复交付保护较完整。 旧 Socket 导致的 ACK 丢失，能够由发送方重试同一 message ID 补救。
+
+但这不等于无需修复旧 Socket：重试会增加延迟和无效 UDP 流量。
+
+2. chat.fragment：比普通消息更完整，但需要注意两个 ACK 层次
+分片接收有两个阶段。
+
+第一阶段：单片确认
+
+store_incoming_chat_fragment() 使用 SQLite 事务：
+
+校验消息元数据、分片长度和摘要字段。
+
+校验同一消息的分片会话参数一致。
+
+同一分片重复到达且内容相同，返回 duplicate 或 complete_duplicate。
+
+新分片写入后提交事务，再由服务发送 chat.fragment.ack。
+
+因此，单片 ACK 丢失时：
+
+尚未完成的分片重发，会命中 duplicate，再次发送片 ACK。
+
+已经完整的会话重发尾片，会命中 complete_duplicate，进入完整消息重组路径。
+
+第二阶段：完整消息确认
+
+完整分片会被重新组装，再通过 _claim_chat_message() 持久化完整消息，最后发送 chat.ack。
+
+值得肯定的是：即使最终 chat.ack 丢失，完整会话的短期 tombstone 仍允许重复尾片重新触发完整消息处理。此时 _claim_chat_message() 返回重复结果，但代码仍会尝试发送最终 ACK。
+
+恢复路径明确
+判断：分片数据、单片 ACK、最终消息 ACK 已经形成可恢复链条。 旧 Socket 导致的响应失败通常不需要重新发送全部消息，但仍需要发送方重试触发接收端再次确认。
+
+3. peer.hello：这是当前更值得警惕的地方
+候选代码顺序：
+
+record_peer(..., "suspect") 写入发现记录。
+
+使用收到 HELLO 的 Socket 发送 peer.ack。
+
+如果不是 challenge_only，再调用 send_directed_peer_challenge()。
+
+challenge nonce 及预期 Peer/IP/端口写入 SQLite，随后通过同一 Socket 发送 challenge。
+
+这里有一个明确的失败窗口：
+
+如果第 2 步 ACK 发送失败，处理函数直接返回，第 3 步反向 challenge 不会发生。
+
+这不会直接激活错误路由，因为 HELLO 只写入 suspect。但它会使发现过程停在中间状态。
+
+恢复依赖新的 HELLO 或后续 challenge，而不是单纯依靠已经写入的 suspect 记录。
+
+nonce 的消费语义也值得区分
+complete_peer_challenge() 在事务中完成：
+
+nonce 查询；
+
+过期检查；
+
+预期 Peer、IP、端口校验；
+
+路由激活；
+
+对定向 challenge nonce 的删除。
+
+定向 challenge 绑定了 Peer/IP/端口，并且在事务中消费 nonce，具备一次性验证特征。
+
+但启动广播 beacon 使用的是没有绑定具体 Peer 的 nonce。代码仅在 expected_peer_id 非空时删除 nonce，所以广播 nonce 会保留到过期，允许多个响应方在有效期内完成发现。这是广播发现与定向验证的不同语义，不应简单把它改成所有 nonce 一律一次性消费。
+
+判断：Peer 发现路径对 Socket 失效的恢复保障弱于消息交付路径。 特别是 ACK 发送失败后，反向 challenge 没有执行，不能仅凭数据库已有 suspect 记录认为发现流程完成。
+
+三、旧 Socket 任务的安全边界
+现在可以更明确地划分：
+
+可独立完成
+不需要旧 Socket 的任务
+
+peer.ack：验证 nonce、激活路由、唤醒恢复 Worker。
+
+chat.ack：验证并持久化 Outbox 确认。
+
+chat.fragment.ack：更新 Outbox 分片确认位图。
+
+这些任务可以在旧 Socket 已失效后继续完成，只要数据库操作成功。
+
+依赖旧 Socket
+需要发送响应的任务
+
+peer.hello：回复 peer.ack，并可能发出反向 challenge。
+
+chat.message：发送 chat.ack。
+
+chat.fragment：发送片 ACK 和最终消息 ACK。
+
+不能因为数据处理已经成功，就假设响应也成功。
+
+特别要注意：当前队列保存的是 (envelope, sock, addr)。Worker 处理时不会自动判断 sock 是否仍属于当前 Listener，也不会自动改用新 Socket。
+
+四、P0 修复边界建议
+我认为这批审计已经足以把修复边界收窄，不需要推翻 Dispatcher 或消息持久化架构。
+
+优先级
+
+建议处理
+
+原因
+
+P0
+
+给 Listener Socket 建立明确实例身份和生命周期状态
+
+防止旧 Listener 的任务被误认为仍可发送
+
+P0
+
+让任务处理明确区分“持久化成功”和“响应发送成功”
+
+避免任务完成状态掩盖 ACK 丢失
+
+P0
+
+规定旧 Socket 失效后的响应补偿语义
+
+消息 ACK 可以由发送方重试补救，Peer challenge 需要单独处理
+
+P1
+
+验证旧 Socket 任务是否能在重绑后安全完成
+
+不应无条件把旧任务改用新 Socket
+
+P1
+
+增加 Listener 重绑与队列积压交错测试
+
+当前测试未充分覆盖这个生命周期交界
+
+不建议采用的方案： 把所有旧 Socket 任务简单切换到全局最新 Socket。尤其是 Peer ACK、challenge 和消息 ACK 都带有源地址、协议身份及会话上下文，不能只因为新 Socket 已经绑定就把旧任务的响应迁移过去。
+
+更稳妥的方向是：任务携带 Listener 实例身份；处理阶段识别其是否仍有效；响应路径通过受控接口发送；旧实例失效时，按消息类型明确交由发送方重试或安全终止。这样既不会破坏现有的持久化幂等机制，也不会让旧任务跨越 Listener 生命周期边界。
+
+五、本批审计结论与下一批
+本批只读审计完成
+已核对三个 Python 服务的实际处理分支。
+
+已核对 record_peer()、complete_peer_challenge()、store_incoming_chat_fragment()、acknowledge_outgoing_message()、record_outgoing_fragment_ack() 的事务和幂等行为。
+
+已确认普通消息与分片消息具有明确的 ACK 丢失补救路径。
+
+已确认 Peer HELLO 存在“持久化成功、ACK 失败、反向 challenge 未执行”的窗口。
+
+没有修改代码、测试、workflow、文档或 PR。
+
+下一批我建议直接审查发送端的真实重试调度：验证 chat.message、分片窗口、Peer challenge 在 ACK 丢失、Listener 重绑和进程重启后，是否真的会按预期重发；特别是确认是否存在“接收端已经持久化，但发送端因某个状态提前停止重试”的情况。这样才能把 P0 从风险判断落实为可复现的故障场景。
+
+下一批
+本批：发送端重试与恢复调度审计
+审计基线仍为 Cross-Platform 候选 4331df0185300fc3ccc3e00cb03c8de0e6f03a29。检查了 lan_p2p_core.py 的持久化重试账本，以及 server2.py、chat.py、rescue2.py 的恢复 Worker 和发送入口。
+
+一、消息重试机制确实存在，不是只靠发送方碰运气
+候选实现有一套持久化的 Outbox 重试账本：
+
+项目
+
+当前机制
+
+重试次数
+
+每个目标最多 8 次自动尝试
+
+退避间隔
+
+1.5s、4s、10s、20s、40s，之后最高 60s
+
+ACK 状态
+
+每个目标独立持久化
+
+长消息
+
+每个目标独立保存分片 ACK bitmap
+
+恢复事件
+
+Peer challenge 成功后唤醒恢复 Worker
+
+耗尽预算
+
+恢复事件可在冷却期后开启新重试 epoch
+
+空闲调度
+
+按持久化的下一次到期时间等待，不做固定周期数据库轮询
+
+三种 Python 服务均有恢复 Worker，发送前会通过 mark_outgoing_attempt() 先持久化尝试记录，再执行 UDP 发送。
+
+这点很重要：进程在发送前后崩溃，不会让内存中的重试次数与数据库账本失去一致性。
+
+二、发现三个值得区分的恢复边界
+1. 已知目标、ACK 丢失：有明确恢复机制。
+
+当目标 Peer 仍有有效路由时，恢复 Worker 会按重试时间重新发送未确认消息。
+
+如果 Peer 重新完成 challenge，peer.ack 会唤醒恢复 Worker，必要时通过 prepare_outgoing_peer_recovery() 重开已耗尽的重试预算。
+
+所以普通消息的情况比较完整：
+
+接收端已经持久化，但 ACK 丢失；
+
+发送端没有收到 ACK；
+
+Outbox 仍保持未确认；
+
+重试发送相同 message ID；
+
+接收端识别重复消息，再次发送 ACK。
+
+目前没有发现“接收端已经持久化，发送端却因为一次发送成功就错误地把 Outbox 标记 delivered”的证据。
+
+2. 长消息：分片重试有独立账本，但路由恢复策略需要重点验证。
+
+send_outgoing_fragment_window() 的行为是：
+
+读取持久化 ACK bitmap；
+
+找到尚未确认的分片窗口；
+
+只发送未确认分片；
+
+当前窗口完成后，ACK 驱动推进下一窗口；
+
+全部分片已经确认但最终 ACK 未到时，重试阶段发送最后一片作为 Completion Probe。
+
+这里还有一个重要设计：分片消息可以使用 last_endpoint 保存的消息级路由证据，即使当前 Peer Lease 不再有效，也可能继续尝试原端点。
+
+这能在短暂路由状态波动时避免丢失消息，但也带来风险：
+
+原端点可能已经变化；
+
+原 Socket 或旧网络路径可能不可用；
+
+重试仍可能向旧端点发送；
+
+是否能及时切换到新验证路由，需要专门的竞态测试。
+
+这不是已经确认的错误，而是目前尚未充分验证的路径。
+
+3. 没有目标 Peer 的广播消息：有意设置了终止边界。
+
+这是本批最重要的语义发现。
+
+_finalize_expired_discovery_windows() 会在发现窗口结束时：
+
+有目标且全部确认：标记 delivered；
+
+有目标但未全部确认：转为 pending；
+
+没有任何目标：转为 waiting_peers。
+
+而后续重试查询明确排除了 waiting_peers。
+
+同时，未知目标只能在 discovery_pending 窗口内通过经过认证的消息 ACK 或分片 ACK 加入目标列表。
+
+因此：
+
+如果发送消息时没有任何 Peer 在发现窗口内响应，消息最终会进入 waiting_peers，后续 Peer 才上线并完成 challenge，也不会自动把这条旧消息重新纳入发送。
+
+这是有意的有界发现策略，不应直接认定为 Bug。但必须确认产品语义：广播消息究竟只对发送时在线的设备负责，还是也应投递给稍后恢复上线的设备？
+
+如果要求后者，就需要单独设计有限期离线投递策略，不能简单取消 waiting_peers 的终止保护。
+
+三、Peer Challenge 的自动重试仍是明显薄弱点
+与消息 Outbox 不同，Peer challenge 没有看到同等完整的持久化重试账本。
+
+当前：
+
+send_startup_peer_beacon() 为启动广播生成 nonce；
+
+nonce 有效期为 5 秒；
+
+send_directed_peer_challenge() 为定向验证生成 nonce；
+
+定向 challenge 发送失败时返回失败；
+
+收到有效 peer.ack 后才激活路由并唤醒消息恢复 Worker。
+
+但目前审查到的启动广播和定向 challenge 路径，没有发现一个与 Outbox 类似、持久化到期时间并自动重发 challenge 的机制。
+
+这会产生一个重要场景：
+
+A、B 启动并交换 HELLO。
+
+B 已将 A 记录为 suspect。
+
+B 发出的 peer.ack 丢失，或者 A 的反向 challenge 发送失败。
+
+A、B 都没有完成有效路由验证。
+
+如果之后没有新的 HELLO、Listener 重启或其他触发事件，双方可能长期停留在未验证状态。
+
+消息恢复依赖 Peer 验证事件，但 Peer 验证本身没有同等完善的独立恢复调度。这是一个值得优先处理的闭环问题。
+
+四、风险优先级
+优先级
+
+问题
+
+当前判断
+
+P0
+
+Challenge 丢包或发送失败后缺乏独立、有限的恢复触发
+
+应优先验证
+
+P0
+
+Listener 重绑后，消息恢复 Worker 可能持有旧 Socket 快照
+
+与上一批发现的 Socket 生命周期问题直接相关
+
+P1
+
+分片重试使用消息级旧端点的场景
+
+需要路由切换测试
+
+P1
+
+waiting_peers 是否应允许有限期离线投递
+
+需要产品语义决策
+
+P1
+
+8 次预算耗尽后的恢复 epoch
+
+应验证冷却、重新 challenge、重试之间的联动
+
+五、下一批应做的验证
+我建议先不动代码，下一批做四个故障注入场景：
+
+Peer ACK 丢失：两服务完成 HELLO 交换，但丢弃一侧 ACK，验证是否会自动再次验证。
+
+Challenge 发送失败：模拟旧 Socket 关闭，确认是否有后续有效 Listener 能触发重新 challenge。
+
+消息 ACK 丢失 + Listener 重绑：接收端已持久化消息，发送端重绑 Socket，验证 Outbox 是否恢复并最终收到 ACK。
+
+分片中途断网 + Peer 换 IP：已确认部分分片，恢复后只发送未确认部分，并验证是否使用新验证路由。
+
+验收必须看最终数据库状态和实际 UDP 收发，不只看 Worker 日志或函数返回值。
+
+本批只读审计完成
+本批没有修改代码、测试、workflow、文档或 PR。
+
+我的建议：下一批先做这四个故障注入场景，优先把 Challenge 恢复和 Listener 重绑两个 P0 风险跑出可复现证据，再决定是否需要修改实现。
+
+继续
+本批：四个故障注入场景审计
+继续沿用只读边界，审查基线仍是候选提交 4331df0185300fc3ccc3e00cb03c8de0e6f03a29，并与长期集成主线 69a035faad62d96dd06499d46d29d7de0b2d80d0 区分。
+
+先确认一个重要边界：候选 tests/test_stage0_listener_isolation.py 已有真实三服务子进程、隔离端口和独立 SQLite 的集成测试，也包含发送端进程重启后的 Outbox 恢复场景。但这不等于已经覆盖了“定向丢包、Listener 原位重绑、Peer 换 IP”等故障注入；不能把普通重启恢复测试当成这些场景的通过证据。
+
+一、四个场景的覆盖矩阵
+故障场景
+
+候选已有覆盖
+
+仍缺少的关键验证
+
+判断
+
+1. peer.ack 丢失
+
+nonce 身份、IP/端口绑定、过期、重放保护均有单测
+
+真正丢弃 peer.ack，验证双方能否在没有新 HELLO 的情况下重新建立双向有效路由
+
+P0 潜在缺口
+
+2. Challenge 发送时旧 Socket 关闭
+
+Listener 异常后释放 Socket、重新 bind 有静态契约测试；Recovery Worker 会在新 Listener 发布时唤醒
+
+旧 Socket 关闭与 Challenge 派发并发发生时，验证旧任务是否安全失败、是否保留恢复事件、是否由新 Socket 补做
+
+P0 潜在缺口
+
+3. 消息已持久化但 ACK 丢失，同时 Listener 重绑
+
+有真实 UDP、持久化 Outbox、接收端重启、重复消息幂等等测试
+
+精确丢弃 ACK 后再重绑 Listener，验证发送端最终收到补发 ACK，且接收端没有重复交付
+
+P1 缺口
+
+4. 分片中途断网，Peer 换 IP
+
+有持久化 bitmap、缺片恢复、真实 UDP Listener 重启，以及新验证端点替换旧端点的单测
+
+把“部分 ACK + 换 IP + 新端点真实 UDP 收发 + 最终完整 ACK”组合成一个端到端测试
+
+P1 缺口
+
+下面是各场景的具体证据与边界。
+
+二、场景 1：Peer ACK 丢失
+已有测试：
+
+test_directed_peer_challenge_requires_matching_nonce_identity_and_endpoint：验证错误 nonce、Peer 身份、IP、端口不能激活路由。
+
+test_expired_peer_challenge_cannot_activate_route：过期挑战不能激活路由。
+
+test_directed_peer_challenge_nonce_is_consumed_atomically_under_replay：验证并发重放时 nonce 原子消费。
+
+test_one_broadcast_challenge_can_collect_multiple_distinct_peers：验证广播 nonce 可以被多个不同 Peer 使用。
+
+但这些都是挑战账本和身份校验测试，不是网络丢包测试。
+
+我重新检查了 Python 三个服务的实际路径：
+
+Listener 启动时调用一次 send_startup_peer_beacon()。
+
+收到普通 peer.hello 后，先尝试发送 peer.ack，再发起反向定向 Challenge。
+
+收到有效 peer.ack 后，完成 nonce 校验并唤醒 Outbox Recovery Worker。
+
+没看到 Python 服务拥有独立的、持久化的 Challenge 重试账本或专门的 ACK 超时重发调度。
+
+这意味着：如果一侧的 ACK 丢失，另一侧可能通过反向 Challenge 恢复自己的路由，但不能据此证明双方都会恢复成双向有效状态。特别是没有新的 HELLO 或 Listener 重启时，是否会再次发起挑战，仍缺少证据。
+
+建议补测： 两个真实 UDP 服务完成初次 HELLO 交换，使用代理或测试 Socket 只丢弃一侧的 peer.ack；之后不再发送新的 HELLO，观察双方 lan_peers.status、last_verified_at、lease_expires_at 是否最终都恢复有效。
+
+三、场景 2：Challenge 发送与 Listener 重绑竞态
+这里有一个值得保留的现有设计：
+
+Recovery Worker 在开始一次恢复批次时获取 UDP_LISTENER_SOCKET。
+
+Listener 重新 bind 并发布新 Socket 后，会设置 _V2_RECOVERY_WAKE_EVENT。
+
+如果恢复扫描发现 Socket 已关闭，会保留恢复事件，等待新 Listener 发布，而不是通过固定周期轮询寻找 Socket。
+
+但这里仍有一个生命周期交界问题：
+
+已经开始的任务可能持有旧 Socket。
+
+Listener 关闭旧 Socket 时，队列中或正在执行的任务可能还引用它。
+
+send_directed_peer_challenge() 遇到发送异常会返回失败，但这本身不保证后续一定有新的 Challenge 被调度。
+
+peer.hello 处理中的 peer.ack 发送失败会直接返回，不继续执行反向 Challenge。
+
+现有 test_python_udp_listener_recv_errors_release_socket_and_rebind 主要检查源码中存在异常释放和重新 bind 的结构，不是实际制造“旧 Socket 被关闭、队列任务仍在执行”的竞态测试。
+
+建议补测： 在 Challenge 入队后、实际 sendto() 前关闭旧 Socket，然后让 Listener 在同一进程内重新 bind。验证新 Listener 发布后，旧任务不会误报成功，Challenge 会在有效的新 Socket 上重新发起，最终 Peer 路由恢复。
+
+四、场景 3：消息 ACK 丢失与 Listener 重绑
+这一场景有比我预期更好的现有测试。
+
+候选中有：
+
+test_sender_fragment_bitmap_resumes_missing_flight_after_process_restart
+
+test_receiver_partial_fragments_survive_process_restart_and_final_ack_probe
+
+test_listener_restart_resumes_from_durable_fragment_ack_bitmap
+
+test_fragment_persist_ack_and_final_delivery_use_real_udp
+
+其中 test_listener_restart_resumes_from_durable_fragment_ack_bitmap 很有价值：
+
+对 server2.py、chat.py、rescue2.py 三种服务分别测试。
+
+启动真实生产 UDP Listener 子进程。
+
+发送长消息并收到部分分片 ACK。
+
+终止接收端进程，保留 SQLite 数据库。
+
+重启接收端 Listener。
+
+继续发送未确认分片。
+
+验证最终 ACK、分片确认数量和实际发送数量。
+
+这证明了接收端进程重启后，持久化分片状态可以继续使用。
+
+不过，它不是“接收端已持久化完整消息，但最终 ACK 被网络丢弃”的专门测试；也不是“同一进程 Listener 内部重绑时，旧 Socket 队列任务仍未处理”的测试。
+
+候选 test_stage0_listener_isolation.py 还增加了三服务真实子进程 E2E，覆盖发送端重启、接收端离线后重启、server2 重启以及 Outbox 恢复。它通过最终 SQLite 状态验证消息交付和目标 ACK 状态，不只是看日志。
+
+建议补测： 接收端完成消息持久化后，测试代理丢弃 chat.ack，再触发接收端 Listener 重绑；发送端应使用原 message_id 重发，接收端幂等识别重复消息并重新 ACK，最终 Outbox 为 delivered，接收端仍只有一条消息记录。
+
+五、场景 4：分片断网与 Peer 换 IP
+这一部分已经有较好的分层覆盖。
+
+已有持久化与选择性重发测试
+
+test_python_outgoing_fragment_ack_bitmap_is_persistent_and_target_scoped 验证：
+
+分片 ACK bitmap 持久化；
+
+bitmap 按目标 Peer 隔离；
+
+重复 ACK 不会破坏状态。
+
+test_sender_fragment_bitmap_resumes_missing_flight_after_process_restart 验证发送端重启后只发送未确认片段。
+
+已有端点变更测试
+
+test_python_peer_endpoint_change_bypasses_stale_retry_backoff 验证短消息目标的已验证 Peer 换 IP/端口后，不必等待旧退避时间就能使用新端点。
+
+test_python_broadcast_fragment_target_retries_without_active_peer_lease 则直接覆盖了分片端点选择：
+
+先记录消息使用的端点；
+
+新路由尚未验证时，继续使用消息记录的端点；
+
+新 IP/端口经验证后，改用新验证端点。
+
+这比单纯检查 last_endpoint 是否存在更有价值。
+
+但它们还没有把三个条件放到同一次真实 UDP 测试中：部分分片已确认、Peer 换 IP 并重新验证、剩余分片只发往新端点。
+
+建议补测： 先确认部分分片，再让旧端点失效；以同一 Peer ID 从新 IP/端口完成 Challenge；恢复发送时检查旧 bitmap 不丢失，已确认片不再发送，剩余片只发往新端点，最后由接收端持久化完整消息并返回最终 ACK。
+
+六、候选分支与长期集成主线的差异
+这里有一个治理上的重要结论：这些基础能力并不是候选分支才首次具备的。
+
+长期集成主线 69a035fa... 已经包含：
+
+Peer nonce 身份、端点、过期和重放保护测试；
+
+Python Outbox 持久化退避和端点变更测试；
+
+分片 ACK bitmap 持久化和选择性重发测试；
+
+接收端部分分片跨进程恢复；
+
+真实 UDP 分片收发；
+
+Listener 重启后按持久化 bitmap 恢复的测试。
+
+候选 4331df... 的价值主要在于进一步扩展测试资产，尤其是：
+
+tests/test_stage0_listener_isolation.py 的三服务隔离子进程 E2E；
+
+三服务 Listener 重启后的分片恢复测试；
+
+更多 Python Recovery Worker、端点和错误处理边界测试。
+
+我没有发现本批四个场景已经被候选完整解决的证据，也没有理由仅因为候选测试文件更多，就把候选的 Python 运行时代码整体吸收到主线。
+
+七、本批审计结论与建议
+优先处理：P0
+Challenge ACK 丢失后的双向路由恢复：需要真实丢包测试，确认 Python 服务是否缺少独立的有限 Challenge 重试触发。
+
+旧 Socket 关闭与 Challenge 派发竞态：需要真实同进程 Listener 重绑测试，确认恢复事件不会丢失。
+
+随后处理：P1
+消息 ACK 丢失 + Listener 重绑：补齐“已持久化、ACK 丢失、重复投递、重新 ACK”的完整闭环。
+
+分片部分确认 + Peer 换 IP：把已有 bitmap 和端点更新测试组合为真实 UDP 集成测试。
+
+吸收建议：
+
+保留候选三服务 Stage-0 E2E，作为主线日常集成验收资产的候选。
+
+保留现有分片 Listener 重启测试，不再重复建设同类测试。
+
+不复制已经存在于主线的 Outbox、ACK bitmap、Peer endpoint 逻辑。
+
+先补齐 P0 故障注入，再讨论是否需要改变 Python Challenge 调度机制。
+
+不引入固定周期扫描，也不为了重试增加常驻轮询线程。
+
+本批边界： 完成了 GitHub 源码和测试资产的只读审查，没有实际执行四个故障注入，没有触发 CI，也没有修改代码、测试、workflow、文档或 PR。Run #4100 的既有成功结果仍只能作为其对应 SHA 的历史 CI 证据，不能替代本批尚未执行的故障注入。
+
+下一批建议专门审查 Python Challenge 的有限重试机制是否值得设计，以及如何在不增加常驻轮询和 TrackingService 复杂度的前提下补齐双向路由恢复。
+
+继续
+本批：Python Peer Challenge 有限重试机制审查
+先明确一个关键发现：项目并不是完全没有成熟的重试设计。候选分支的 Android 端已经有一套有限次数、绑定网络路径代际和 Socket Generation 的 Peer Recovery Probe，而 Python 三服务尚未看到等价的独立 Challenge 超时重试机制。
+
+因此，本批重点不是另造一套通用重试框架，而是判断能否复用这套设计思想，并把 Python Challenge 调度纳入现有事件驱动恢复 Worker，避免增加常驻线程或周期扫描。
+
+1. Android 端已经有可复用的设计
+候选分支 4331df... 新增了：
+
+LanPeerRecoveryProbePlan.java
+
+TrackingService.scheduleLanPeerRecoveryProbeBurst()
+
+TrackingService.scheduleSecondaryPathRecoveryProbeBurst()
+
+核心策略是：
+
+有限探测时序
+
+0 秒
+2 秒
+5 秒
+一次启动或路径恢复事件，最多安排三个探测，不持续扫描。
+
+每次执行前重新检查
+
+Path Version 是否仍一致
+
+Listener Instance 是否仍是原实例
+
+Socket Generation 是否仍有效
+
+当前 Path Plan 是否仍有效
+
+Discovery Window 是否已经变化
+
+这套设计很重要，因为它避免了旧路径上的延迟任务在新路径已经接管后继续发送。
+
+不过有一个区别必须说清楚：
+
+Android 这套 0/2/5 秒策略是启动和路径恢复时的有限广播探测，不是每个定向 Challenge 超时后自动重发。
+
+定向 Challenge 仍有独立超时、Peer Backoff 和超时记录。不能把这两种机制混为一谈。
+
+另外，长期集成主线 69a035fa... 尚没有候选中的 LanPeerRecoveryProbePlan 和这两个有限探测调度方法。这是候选值得选择性吸收的一个具体成果，但还不能直接认定已经通过完整故障验收。
+
+2. Python 端应该怎么设计
+我建议采用以下结构：
+
+现有 Python Recovery Worker
+
+ACK / Fragment ACK / HELLO / Listener READY
+统一 Recovery Wake Event
+
+Outbox Recovery
+
+持久化 ACK 超时、退避、分片恢复
+
+Peer Challenge Recovery
+
+有限挑战重试、路由验证
+
+取得当前有效 Listener Socket，再执行发送
+
+不建议再创建一个独立的 Python Challenge 常驻 Worker。
+
+具体原则：
+
+复用现有 Worker。 将 Challenge 的下一个到期时间纳入 Worker 的等待调度，等待最近的 Outbox 或 Challenge deadline。
+
+有限重试。 初次发送后，最多再进行两次探测，例如 2 秒、5 秒；具体时序需要通过丢包实验确定。
+
+每次使用新 nonce。 继续调用现有 remember_peer_challenge()，保证 nonce 先持久化再发送。不能重用已经过期或已消费的 nonce。
+
+按 Peer 去重。 使用 Peer ID、目标端点和 Listener 实例身份区分探测计划；同一 Peer 的重复 HELLO 不应不断创建新计划。
+
+发送前重新验证。 已经存在有效路由则取消；目标端点已经改变则废弃旧计划；Listener 已经重绑则使用当前 Socket，而不是旧快照。
+
+结束必须有边界。 两次补充探测后仍无响应，结束本轮并记录失败。等待新的 HELLO、Listener READY、网络变化或后续恢复事件再启动新一轮。
+
+这里还有一个实现细节：Outbox 的 deadline 是持久化时间，而 Challenge 的短期重试计划可以只存在于进程内存。后者不必额外建立 SQLite 持久化账本，因为进程重启后 Listener READY 会重新触发发现。内存中的短期 deadline 应使用单调时钟，避免系统时间调整影响重试。
+
+3. 不应该引入的设计
+设计
+
+判断
+
+原因
+
+每秒扫描所有 Peer
+
+不采用
+
+违反事件驱动和低空闲能耗
+
+每个 Peer 创建一个 Timer/线程
+
+不采用
+
+Peer 增多会增加线程与调度负担
+
+每次 Outbox 重试都广播 HELLO
+
+不采用
+
+消息重试和路由发现是两个不同责任
+
+Listener 重绑后继续使用旧 Socket
+
+不允许
+
+可能发送失败或造成错误状态
+
+Challenge 失败直接激活 Peer
+
+不允许
+
+破坏 nonce 认证边界
+
+无限重发 Challenge
+
+不允许
+
+可能形成持续网络流量和挑战风暴
+
+尤其不能让 chat.py、rescue2.py、server2.py 三套恢复逻辑各自发展成不同的定时重试机制。它们应共享核心策略，服务只负责提供自己的 DB、身份、Socket 和发送上下文。
+
+4. 下一轮应建立的测试门槛
+测试
+
+通过条件
+
+丢弃第一次 peer.ack
+
+有限重试后双方路由均有效
+
+连续丢弃所有 peer.ack
+
+达到预算后停止，不持续发包
+
+第一次 Challenge 的 Socket 发送失败
+
+新 Listener READY 后能够恢复
+
+旧计划执行前 Peer 已换 IP
+
+旧端点不再发送 Challenge
+
+Challenge 已成功，但延迟任务尚未执行
+
+取消多余 Challenge
+
+多次重复 HELLO
+
+不产生无界重复计划
+
+进程重启
+
+新 Listener 启动后可以重新发现，不依赖旧进程的内存计划
+
+多 Peer 同时恢复
+
+一个 Peer 的失败不阻塞其他 Peer
+
+每个测试必须同时检查：
+
+实际 UDP 包数量和目的端点；
+
+SQLite 中 lan_peer_challenges 的 nonce 消费情况；
+
+lan_peers 最终状态、IP、端口和验证时间；
+
+是否出现超过预算的重试；
+
+Listener 重新绑定后是否使用新 Socket。
+
+不能只检查日志中出现了 challenge retry scheduled 就算通过。
+
+5. 本批结论
+设计方向明确
+我建议后续按这个顺序推进：
+
+先补 Python Challenge 有限恢复策略的纯策略测试，不碰三服务运行时代码。
+
+再给三个 Python 服务补真实 UDP 故障注入测试，验证现有机制的真实缺口。
+
+确认测试证明确实需要后，再把调度纳入现有 Recovery Worker。
+
+最后与 Android 有限探测策略统一设计原则，避免两端行为越来越分散。
+
+当前主线已经有 Outbox 恢复、Peer endpoint 更新、分片 bitmap 等基础能力；真正值得补齐的是 Challenge 丢包后有限、可恢复、不会污染新 Listener 的闭环。
+
+本批仍是只读审计和设计建议，没有修改代码、测试、workflow、文档或 PR，也没有触发 CI。
+
+下一批我建议先做第 1 项：审查现有 Python Recovery Worker 的等待与唤醒模型，确定如何容纳 Challenge deadline，同时不破坏现有 Outbox deadline、事件保留和 Listener 重绑语义。
+
+下一批直接依次做1、2、3、4项
+本批按顺序完成 1—4项：先定位三服务 Recovery Worker 的实现与调用入口，再核查等待/唤醒、deadline、事件竞争及 Listener 重绑交界，最后比较可行的调度设计。
+
+继续以 Cross-Platform 候选 4331df0185300fc3ccc3e00cb03c8de0e6f03a29 为审查对象，以 integration 主线 69a035faad62d96dd06499d46d29d7de0b2d80d0 为对照。本批保持只读，不改代码、测试、文档、workflow 或 PR，也不触发 CI。
+
+1. 定位结果：三个服务各有一个 Recovery Worker，核心存储/调度函数共用
+候选提交 4331df0 中，lan_p2p_core.py 提供公共的 Outbox deadline 查询、Peer recovery 冷却、错误退避和批处理函数；但 chat.py、rescue2.py、server2.py 各自维护独立的 Worker、事件集合和 Listener Socket。
+
+服务
+
+Recovery Worker
+
+Listener READY 唤醒方式
+
+chat.py
+
+_retry_deferred_v2_peer_recoveries()，552行
+
+发布 Socket 后设置 _V2_RECOVERY_WAKE_EVENT
+
+rescue2.py
+
+_retry_deferred_v2_peer_recoveries()，948行
+
+发布 Socket 后设置 _V2_RECOVERY_WAKE_EVENT
+
+server2.py
+
+_retry_deferred_v2_peer_recoveries()，1705行
+
+独立 _V2_LISTENER_READY_EVENT，另有 Recovery Wake Event
+
+所以这里不是一个跨服务的全局 Worker，而是三个进程内各自一个 Worker，共享同一套核心算法。这点很重要：未来 Challenge deadline 也必须按服务实例隔离，不能把不同数据库、Peer 身份或 Listener 状态混进一个全局计划。
+
+2. 当前等待与唤醒机制
+Outbox deadline
+公共核心函数：
+
+next_outgoing_retry_due_at_ms()：查询下一次 Outbox 重试或耗尽预算后的 recovery cooldown deadline。
+
+recovery_scan_wait_timeout_seconds()：把绝对时间转换为 Event.wait(timeout) 的等待时长。
+
+prepare_outgoing_peer_recovery()：达到最大尝试次数后，在冷却期结束时开启新的 retry epoch。
+
+next_peer_recovery_eligible_at_ms()：查询单个 Peer 的冷却截止时间。
+
+Outbox 重试间隔为约 1.5、4、10、20、40、60 秒；目标尝试预算耗尽后，还有 60 秒 recovery cooldown。deadline 以持久化的 Unix wall-clock 毫秒时间保存，Worker 用 time.time() 计算剩余等待时间。next_scan_at_ms 则是 Worker 内存中的临时扫描/错误退避时间，同样使用 wall-clock 毫秒。
+
+Worker 等待流程
+候选版已经不再像 integration 主线那样每秒固定唤醒扫描：
+
+integration 主线：_V2_RECOVERY_WAKE_EVENT.wait(1.0)，每秒醒来检查一次。
+
+候选版：根据下一次 Outbox deadline 等待；没有 deadline 时可以无限等待。收到 ACK、fragment ACK、Peer challenge 或 Listener 发布事件时提前唤醒。
+
+候选版还将数据库扫描错误的退避纳入 Worker 等待，分为 transient 和 persistent/unknown 类别，使用有界指数退避。正常空闲时不需要固定周期扫描数据库。
+
+唤醒事件的生产者
+事件来源
+
+写入状态
+
+唤醒行为
+
+初次 Peer HELLO
+
+记录 Peer 为 suspect；完成验证前不应当作 active route
+
+HELLO 本身不是恢复成功事件；收到有效 peer.ack 后入队
+
+有效 peer.ack
+
+将 Peer 放入 _V2_RECOVERY_RETRY_PEERS
+
+设置 _V2_RECOVERY_WAKE_EVENT
+
+有效 fragment ACK
+
+持久化分片 ACK bitmap
+
+将 Peer 放入 _V2_FRAGMENT_WINDOW_PEERS 并唤醒
+
+完整 message ACK
+
+持久化 Outbox 目标确认
+
+唤醒 Outbox deadline 重新计算
+
+Listener READY
+
+发布新的 UDP_LISTENER_SOCKET
+
+chat/rescue 设置 Recovery Wake Event；server2 设置 Listener READY Event
+
+Listener 关闭/重绑
+
+清除旧 Socket 引用；server2 清除 READY Event
+
+旧 Socket 任务需要重新判断有效性，不能把旧 Socket 当成新 Listener
+
+Outbox deadline 到期
+
+数据库中的 deadline 已到
+
+Worker 的 timed wait 自然返回
+
+Stop
+
+设置 _V2_STOP_EVENT
+
+chat/rescue 有 Stop-aware 路径；server2 的监督循环仍需单独检查
+
+3. 关键竞态与生命周期检查
+A. Event.clear() 与队列快照：候选版有针对性的防丢唤醒设计
+候选三个 Worker 都采用了这个顺序：
+
+等待 _V2_RECOVERY_WAKE_EVENT。
+
+获取 _V2_RECOVERY_RETRY_LOCK。
+
+在锁内清除 Wake Event。
+
+在锁内取出 Peer 和 fragment Peer 集合，并清空集合。
+
+对应代码在 chat.py:572–592、rescue2.py:970–992、server2.py:1728–1749。
+
+生产者在加入 Peer 集合时也使用同一把锁，并在锁内设置 Event。这样，生产者和消费者对“写入工作状态 + 设置唤醒”以及“清除唤醒 + 取走工作状态”形成了同步关系：
+
+生产者先拿锁：Worker 后续取快照时能看到工作状态。
+
+Worker 先拿锁：生产者之后写入状态并设置 Event，唤醒不会被 Worker 清除。
+
+因此，不能仅因为 threading.Event 是一个 bit，就认定这里存在已证实的丢唤醒 Bug。在这些受同一把锁保护的队列生产路径上，候选版的处理是合理的。
+
+仍需注意：Listener 发布和 Stop 的 Event 设置并非全部都在这把锁内。它们没有对应的 Peer 集合写入，但需要通过 Socket 指针、READY 状态和 Stop 状态本身保证 Worker 不会错过真正的生命周期变化。特别是 Socket 的发布与撤销，需要继续做故障注入验证。
+
+B. Listener 重绑：Worker 仍可能持有旧 Socket 快照
+候选 Worker 在取完队列快照后执行：
+
+sock = UDP_LISTENER_SOCKET
+
+随后将这个局部 sock 传入分片恢复和 Peer 恢复处理。扫描开始时会检查 sock.fileno()，但这不是整个批次期间的有效性保证。
+
+可能出现的时序：
+
+Worker 取得旧 Socket A。
+
+Listener 因错误关闭 A，清除全局引用。
+
+新 Listener 创建并发布 Socket B。
+
+Worker 继续使用局部变量 A 处理尚未完成的批次。
+
+因此，当前代码有“开始处理前检查 Socket 是否打开”，但还没有证明“每次真正发送前都使用当前 Listener 实例”。这与前面审查过的 Dispatcher 队列保留裸 Socket 引用，是同一类生命周期边界问题。
+
+server2 另有 _V2_LISTENER_READY_EVENT，在 Worker 发现 Socket 为空时等待 READY；chat/rescue 则依赖 Listener 发布时设置 Recovery Wake Event。两种方式都能避免常态轮询，但都不能替代批次执行期间的 Listener 身份校验。
+
+C. Worker 启动、异常和停止
+chat.py 使用 supervise_recovery_worker()，传入 Stop Event 和 sleep_fn=_V2_STOP_EVENT.wait，重启等待可被 Stop 打断。
+
+rescue2.py 使用自己的监督循环，异常后 time.sleep(1.0)，不是 Stop-aware 等待。
+
+server2.py 使用公共监督函数，但没有传入 Stop Event；异常重启等待默认走 time.sleep()。
+
+三者的启动函数都对 Thread.start() 失败做了 _V2_RECOVERY_WORKER_STARTED 回滚，这一点是好的。但监督与退出语义并不完全统一。后续如果加入 Challenge deadline，不应顺便增加更多常驻线程或定时器；应先统一 Worker 的 Stop、异常恢复和 Listener 身份检查语义。
+
+另外，候选版 server2.py 在 Socket 关闭后清除 _V2_LISTENER_READY_EVENT，但 Worker 对已失效 Socket 的扫描分支仍存在一个 1 秒临时重试 deadline；这不是固定周期轮询，但比 chat/rescue 的“等待新 Listener 发布”更积极。需要决定是否保留这种差异。
+
+D. Challenge deadline 目前并没有进入 Recovery Worker
+现有 next_outgoing_retry_due_at_ms() 查询的是 Outbox 目标重试和 retry epoch cooldown，不包含 Peer Challenge 的超时或重试时间。
+
+Challenge nonce 的持久化和验证有自己的 TTL（默认 5 秒），但这不等于 Worker 已经持有“挑战超时后重发”的任务。当前 Worker 被唤醒后处理的是：
+
+_V2_RECOVERY_RETRY_PEERS
+
+_V2_FRAGMENT_WINDOW_PEERS
+
+到期的 Outbox retry/cooldown
+
+没有第三类 Challenge deadline 队列。
+
+因此，下一步要做的不是再给每个 Peer 加一个 Timer，而是让同一个 Worker 能够同时看见 Outbox deadline 和 Challenge deadline。
+
+4. 调度设计比较与建议
+我比较了三种方式：
+
+方案
+
+工作方式
+
+主要问题
+
+结论
+
+A. 单 Worker 多 deadline
+
+同一个 Recovery Worker 管理 Outbox、Challenge 和扫描错误 deadline
+
+需要明确优先级、取消和公平性
+
+推荐
+
+B. 单独 Challenge Timer/Worker
+
+Challenge 自己启动线程或定时器
+
+增加线程、关闭、重绑、竞态和去重复杂度
+
+不推荐
+
+C. 继续用 Event.wait(timeout)
+
+在现有 Worker 中根据最早 deadline 等待
+
+如果只加入一个 Challenge timeout，而不统一 deadline 管理，容易出现相互覆盖或遗漏
+
+可作为方案 A 的等待机制
+
+推荐方案：一个 Worker，一个最早 deadline
+建议把 Worker 的等待决策抽象成：
+
+D
+next
+=
+min
+⁡
+(
+D
+outbox
+,
+D
+challenge
+,
+D
+scan
+)
+D 
+next
+​
+ =min(D 
+outbox
+​
+ ,D 
+challenge
+​
+ ,D 
+scan
+​
+ )
+其中：
+
+D_outbox：从数据库读取的持久化 Outbox deadline。
+
+D_challenge：当前进程中待重试 Challenge 的短期 deadline。
+
+D_scan：数据库暂时失败等情况下的扫描退避 deadline。
+
+等待时使用 Event.wait(timeout)；没有任何 deadline 时无限等待。事件到达后重新计算最早 deadline，而不是直接执行旧计划。
+
+时间基准需要区分：
+
+Outbox deadline 已持久化，应继续使用 wall-clock 时间，保证进程重启后仍可恢复。
+
+内存中的 Challenge 重试计划使用 time.monotonic()，避免系统时间校准、时区或时钟回拨影响短期计时。
+
+不要把 monotonic 时间写进需要跨进程重启恢复的数据库。
+
+Challenge 计划需要具备的身份与取消条件
+建议以如下组合识别一个计划：
+
+Peer ID + 当前 endpoint + Listener instance/generation
+
+每次发送前重新检查：
+
+Peer 是否仍然处于待验证状态。
+
+当前 endpoint 是否仍与计划一致。
+
+Listener 是否仍是计划创建时对应的有效实例。
+
+是否已有新的有效 peer.ack，使计划失效。
+
+是否已经达到有限重试预算。
+
+重发必须使用新 nonce，不能复用已超时的 nonce。建议最多两次自动重试；超过预算就停止自动挑战，等待新的 HELLO、Listener READY 或网络恢复事件重新启动一个有界计划。
+
+这里还有一个边界：Challenge 成功后必须取消尚未执行的旧计划，而不是只在下一轮处理时忽略它。否则旧计划虽然不会激活错误路由，仍可能产生不必要的 UDP 流量。
+
+事件优先级和公平性
+建议采用以下优先级：
+
+Stop：立即退出，不再派发。
+
+Listener READY / Socket Generation 变化：重新确认当前 Listener 实例。
+
+Challenge deadline：及时完成 Peer 验证恢复。
+
+ACK / fragment ACK 触发的恢复：推进已持久化的消息状态。
+
+Outbox deadline：按持久化退避时间重试消息。
+
+但优先级不能变成无限抢占：Challenge 恢复不能持续压住 Outbox。每轮处理应有明确批量上限，完成一批后重新计算 deadline 和待处理集合，让两类工作都能取得进展。
+
+状态与唤醒矩阵
+状态变化
+
+写入内容
+
+Worker 应做的事
+
+初次 HELLO
+
+Peer suspect、endpoint
+
+等待认证响应；不直接激活路由
+
+有效 peer.ack
+
+Peer active、Challenge nonce 消费
+
+取消该 Peer 旧 Challenge 计划，安排消息恢复
+
+Challenge 超时
+
+更新有限重试计划
+
+检查 Peer、endpoint、Listener 后用新 nonce 重发
+
+Challenge 预算耗尽
+
+结束当前计划
+
+停止自动重试，等待新外部事件
+
+fragment ACK
+
+持久化 bitmap
+
+只推进未确认分片
+
+完整 message ACK
+
+持久化目标确认
+
+重新计算 Outbox deadline
+
+Listener READY
+
+发布新 Listener instance/generation
+
+使旧计划失效，重新评估待恢复 Peer
+
+Listener rebind
+
+撤销旧实例、发布新实例
+
+不使用旧 Socket；重新获取有效发送路径
+
+Outbox deadline
+
+数据库 deadline 到期
+
+执行到期目标，随后重新查询
+
+Stop
+
+设置停止状态
+
+取消所有内存计划并退出
+
+本批审计结论
+1—4项已完成
+我认为现在可以明确三个结论：
+
+候选版的 Recovery Worker 已经具备适合扩展的事件驱动基础。 不需要另建 Challenge Worker，也不应该恢复 integration 主线的 1 秒轮询方式。
+
+最重要的剩余架构风险是 Listener Socket 生命周期。 Worker 仍可能在批次处理期间持有已经关闭的 Socket 快照。加入 Challenge deadline 前，应先确定 Listener 实例身份与实际发送路径的校验边界。
+
+Challenge 与 Outbox deadline 应统一调度，但不能混为同一种持久化任务。 Outbox 是跨进程持久化工作；Challenge 重试计划可以是进程内有界计划，Listener 重启后由新发现事件重新建立。
+
+建议下一批验证顺序
+真实故障注入：Worker 等待 Outbox deadline 时，Challenge 到期能否及时唤醒。
+
+真实故障注入：Challenge 成功与 deadline 同时发生，是否会多发一次旧挑战。
+
+真实故障注入：Listener A 关闭、Listener B READY，旧批次是否仍会使用 A。
+
+多 Peer 同时恢复时，Challenge 与 Outbox 是否都能持续取得进展。
+
+进程重启后，是否能通过新 Listener READY 和 Peer 发现恢复，而不依赖旧内存计划。
+
+审计边界： 本批查看的是候选与 integration 的源码差异，没有运行上述故障注入，没有运行测试或 CI，也没有修改任何文件。源码结构上的判断不能替代这些运行时证据。
+
+下一批我建议先集中验证第 2、3 项竞态，因为它们决定了新增 Challenge deadline 是否会在 Listener 切换或 Challenge 成功后产生过期发送。
+
+下一批
+本批结论：重点竞态已完成源码级审查
+审查基线仍为候选 4331df0，对照 integration 69a035f。本批聚焦 Challenge 成功与重试 deadline 同时发生，以及 Listener A 关闭、Listener B 接管时旧批次是否继续使用 A。
+
+源码审查完成 运行时故障注入未执行
+
+1. Challenge 成功与 deadline 同时发生
+现状：当前 Python 代码尚无独立 Challenge deadline 重试计划，因此这个竞态还没有实际实现可以验证。
+
+不过，已有认证处理路径给出了未来实现必须遵守的约束：
+
+peer.ack 先调用 complete_peer_challenge()。
+
+只有 nonce、Peer ID、源 IP、源端口等校验成功，才会激活 Peer 路由。
+
+成功后才将 Peer 放入 _V2_RECOVERY_RETRY_PEERS 并唤醒 Worker。
+
+迟到、重复或不匹配的 ACK 不应使已过期 Challenge 重新生效。
+
+这意味着未来增加 Challenge deadline 后，不能只依赖“Worker 下一轮检查时发现 Peer 已经 active”来取消计划。
+
+潜在竞态时序：
+
+Worker 判断某 Peer 的 Challenge 已到期。
+
+Worker 取出待发送计划。
+
+同时收到该 Peer 的有效 peer.ack，完成认证。
+
+Worker 仍使用刚才取出的旧计划发送 Challenge。
+
+如果只在计划入队时检查状态，或者只在 Worker 取出计划时检查状态，就可能多发一次过期挑战。
+
+建议的设计约束：
+
+Challenge 计划必须有独立 generation/version。
+
+ACK 成功必须使旧 generation 失效。
+
+发送前必须再次校验计划身份和当前 Peer 状态。
+
+ACK 处理与 Challenge 发送必须有明确的并发线性化边界；不能只靠一个无锁的状态快照。
+
+这里尤其要注意：仅仅在发送前重新查询数据库，也不能完全消除“查询之后、sendto 之前 ACK 到达”的窗口。若产品要求严格禁止成功后再发旧 Challenge，需要把 ACK 完成与发送动作纳入同一套可串行化的 Peer 操作边界。
+
+2. Listener A 关闭、Listener B READY
+发现明确的生命周期风险
+候选版 Worker 仍然采用：
+
+sock = UDP_LISTENER_SOCKET
+
+随后将该局部变量用于整个恢复批次。
+
+Socket 检查发生在批次扫描阶段：
+
+socket_is_open=lambda: sock.fileno() >= 0
+
+这能发现已经关闭的 Socket，但不能保证扫描结束后、每一次真正发送时，局部 Socket 仍然属于当前 Listener。
+
+具体竞态：
+
+Recovery Worker
+
+旧批次
+取得 Socket A，开始扫描和处理 Peer 列表。
+
+Listener
+
+A 失效
+A 关闭，全局 Socket 引用清空。
+
+Listener
+
+B READY
+新 Socket B 发布，全局引用指向 B。
+
+Recovery Worker
+
+仍持有 A
+继续用局部变量 A 执行 _resume_pending_v2_for_peer() 或 _advance_v2_fragment_windows()。
+
+这不是说每次都会失败，而是当前代码没有提供足够的实例身份检查来排除这种情况。
+
+候选版已经在 Listener 重绑时唤醒 Worker，但唤醒新批次不等于旧批次自动失效。
+
+3. 现有 Dispatcher 使问题更值得重视
+三个服务的 UDP Listener 把 udp_sock 作为参数传给：
+
+_V2_PACKET_DISPATCHER.submit(envelope, udp_sock, addr)
+
+因此有两种不同的旧 Socket 风险：
+
+Recovery Worker：局部变量持有旧 Socket。
+
+Dispatcher：已经排队的任务持有旧 Socket。
+
+即使修复 Recovery Worker，Dispatcher 中尚未执行的 peer.hello、chat.message、chat.fragment 任务仍可能在 Listener 重绑后使用旧 Socket 回 ACK。
+
+前面审查已经确认，部分任务可以完成数据库持久化，但随后 ACK 发送可能失败。接收端重试能够提供一定恢复能力，却不能把这个生命周期问题视为已经解决。
+
+4. 建议的修复设计边界
+我建议不要在三个服务中分别加 Socket 检查代码，而是统一一个窄接口：
+
+Listener Send Context / Listener Lease
+
+它至少应包含：
+
+Listener instance ID 或 generation。
+
+当前有效 Socket 的所有权引用。
+
+isCurrent() 一类的实例有效性检查。
+
+受控 sendto()，在真正发送前确认实例仍有效。
+
+Recovery Worker 每轮处理不应长期持有裸 Socket，而应持有 Listener 身份或受控发送上下文。真正派发时通过该上下文完成有效性检查。
+
+Dispatcher 任务也应携带 Listener 身份，而不只是裸 Socket。
+
+需要特别区分：
+
+旧 Listener 的任务不能自动转发到新 Listener。
+
+新 Listener 的 READY 可以触发新的恢复批次。
+
+已经完成持久化的接收任务仍应保留幂等 ACK 重试语义。
+
+不能因为 Listener 替换就重复交付已经持久化的消息。
+
+下一步建议：先补齐可复现的故障注入设计
+测试
+
+注入方式
+
+必须证明的结果
+
+CH-01
+
+Challenge deadline 与有效 ACK 并发
+
+已成功认证的旧计划不会继续发送
+
+CH-02
+
+计划取出后、sendto 前使 Peer 换 IP
+
+不会向旧 endpoint 发送
+
+LS-01
+
+Worker 取得 A 后关闭 A，再发布 B
+
+旧批次不再使用 A
+
+LS-02
+
+A 上排队任务尚未执行时关闭 A、发布 B
+
+旧任务不会未经验证地借用 B
+
+LS-03
+
+A 关闭后 B READY，同时 Outbox deadline 到期
+
+恢复工作使用 B，且不重复扣重试预算
+
+LS-04
+
+Listener 连续多次重绑
+
+不增加常驻 Worker，不遗留失效任务
+
+建议实施顺序：
+
+先建立 Listener instance/generation 与受控发送接口。
+
+把 Recovery Worker 从裸 Socket 快照迁移到受控发送上下文。
+
+再统一 Dispatcher 的任务生命周期。
+
+最后才增加 Challenge deadline 和有限重试。
+
+以真实 UDP 故障注入和完整 CI 验证。
+
+这样可以避免先增加 Challenge 重试机制，随后又因为 Listener 重绑问题重新改写它。
+
+本批仍然只读。 没有修改代码、测试、workflow、文档或 PR；没有触发 CI。源码审查发现的是明确的竞态窗口，尚不能表述为已经由运行时测试复现的故障。
+
+下一批建议进入 Listener instance/generation 与受控发送接口的跨三服务差异审查，先确定最小公共抽象和现有代码可复用部分，再决定如何编写故障注入测试。
+
+下一批
+本批继续只读审计：以候选 4331df0185300fc3ccc3e00cb03c8de0e6f03a29 为主、集成主线 69a035faad62d96dd06499d46d29d7de0b2d80d0 为对照，检查三服务 Listener 实例身份、Socket 生命周期和受控发送路径，并对照 Android 已有的 Listener/Lease 设计。
+
+本批不改代码、测试、文档、workflow 或 PR，也不触发 CI。重点是找出三服务之间真正的差异，避免再造一套与现有生命周期机制重复的抽象。
+
+一、本批核心结论
+存在跨服务一致的旧 Socket 风险
+候选分支的三个 Python 服务都采用了同一种基本模式：
+
+Listener 创建并绑定 UDP Socket。
+
+将 Socket 发布到全局 UDP_LISTENER_SOCKET。
+
+Recovery Worker 从全局变量取得 Socket 快照。
+
+Dispatcher 把收到的数据包连同裸 Socket 对象放入队列。
+
+Worker/Dispatcher 后续直接用该 Socket sendto()。
+
+Listener 异常退出时清空全局引用并关闭 Socket，随后重新绑定。
+
+问题在于：清空全局引用只影响后续读取，不会撤销已经取得 Socket A 的 Worker 局部变量，也不会改变队列中已保存的 Socket A。 因而 A→B 重绑完成后，旧任务仍可能尝试使用 A。
+
+这不是某一个服务独有的问题，而是候选三服务共用的生命周期设计缺口。
+
+二、三服务差异
+项目
+
+chat.py
+
+rescue2.py
+
+server2.py
+
+Listener Stop Event
+
+有
+
+有
+
+有
+
+Socket 创建/配置纳入 try
+
+配置在 try 外
+
+配置在 try 内
+
+配置在 try 外
+
+Dispatcher READY 后发布 Socket
+
+是
+
+是
+
+是
+
+发布时唤醒 Recovery
+
+Wake Event
+
+Wake Event
+
+Listener READY + Wake
+
+独立 Listener READY Event
+
+无
+
+无
+
+有
+
+Recovery 发现 Socket 不可用
+
+归还任务，等待新发布
+
+归还任务，等待新发布
+
+有专用 READY 等待路径
+
+Dispatcher 队列保存
+
+裸 Socket
+
+裸 Socket
+
+裸 Socket
+
+任务发送响应
+
+直接 sock.sendto()
+
+直接 sock.sendto()
+
+直接 sock.sendto()
+
+具体观察
+chat.py：Listener 发布和撤销通过 UDP_LISTENER_SOCKET is udp_sock 做对象身份判断；Recovery Worker 取得局部 sock 后，会在整个批次中继续使用它。配置 Socket 的操作仍位于 try 之外，配置异常不能走统一的 Listener 清理路径。
+
+rescue2.py：Socket 配置位于 try 内，异常清理比 chat.py 更完整；但 Dispatcher 和 Recovery Worker仍持有裸 Socket。Recovery Worker遇到 Socket 不可用时会归还任务并等待后续 Listener 发布。
+
+server2.py：有额外的 _V2_LISTENER_READY_EVENT，Recovery Worker可等待 Listener READY；但这个 Event 只是“当前有 Listener 可用”的信号，并不是 Listener 实例身份。旧批次仍可能持有 A。其 finally 会清除全局引用和 READY Event，再关闭 Socket。
+
+所以，server2 的 READY 语义更明确，但还没有解决旧实例任务的撤销问题。
+
+三、最值得统一的最小接口
+我不建议给三个服务分别增加一套复杂的 Listener 管理器，也不建议让 Dispatcher 自己管理 Socket 创建和重绑。
+
+建议在 lan_p2p_core.py 中形成一个小型、无后台线程的公共抽象：
+
+class ListenerSendContext:
+    # 单次 Listener 实例的身份和发送能力
+    generation: int
+    instance_id: str
+
+    def is_current(self) -> bool:
+        ...
+
+    def sendto(self, data, address) -> bool:
+        ...
+
+配套由 Listener 生命周期持有当前 Context：
+
+每次成功绑定并准备发布时，创建一个新的实例身份和 generation。
+
+关闭 Listener 时，先撤销该实例的有效性，再关闭底层 Socket。
+
+发送前由 Context 验证自身仍是当前有效实例。
+
+Context 内部持有 Socket，不让 Dispatcher 和 Recovery Worker长期直接持有裸 Socket。
+
+这里的关键不是增加 generation 字段本身，而是让验证实例有效性与实际发送之间有明确的并发边界。否则仍会出现“检查时 A 有效，检查后 A 被撤销，发送时使用 A”的竞态。
+
+我建议先把它做成窄接口，不要把 Peer 路由、Path Generation、Outbox 重试预算也塞进去。它只负责 Listener 实例生命周期和发送授权。
+
+四、与 Android 现有设计的关系
+Android 主线已有 LanChatListenerInstance，以及 markIngressReady()、isIngressReady()、isStartingWithinGracePeriod() 等实例状态接口；同时还有 Listener Generation、Lease 和 Path Generation 等概念。
+
+这意味着 Python 侧不必重新发明一套完整的状态机。
+
+但要注意两个概念的边界：
+
+Android 的 Listener Instance / Lease 解决的是 Listener 实例的身份、就绪状态和有效期问题。
+
+Python 这次需要补足的，是 Dispatcher 队列任务和 Recovery Worker 的发送动作如何受到 Listener 实例有效性的约束。
+
+可以借鉴 Android 的生命周期语义，但 Python 仍应使用适合自身线程模型的轻量实现，不需要跨语言复制类结构。
+
+五、旧任务应该如何处理
+我建议明确区分两种发送来源，而不是让所有任务都自动切换到最新 Socket。
+
+任务类型
+
+A 已撤销、B 已 READY 时的处理
+
+A 收到的 peer.hello，尚未发送 peer.ack
+
+不允许直接借用 B；发送方重新发现/挑战
+
+A 收到的 chat.message，已持久化但 ACK 未发送
+
+不重复交付；发送方重发后幂等确认
+
+A 收到的 chat.fragment，分片已持久化但 ACK 未发送
+
+不重复持久化；发送方重发后重新确认
+
+A 收到的 chat.ack / chat.fragment.ack
+
+已完成的持久化可以保留；不应依赖旧 Socket 继续发送
+
+Recovery Worker 已取得 A，尚未发送 Outbox
+
+重新取得当前有效 Context B，重新验证 Peer 和端点后再发送
+
+Recovery Worker 已在 A 上完成部分发送
+
+保留已提交的发送账本；只按现有 ACK/bitmap 和重试预算恢复未确认部分
+
+尤其要区分：
+
+接收任务的回复路径与Outbox 主动发送路径不是同一件事。
+
+接收任务携带 A 的身份，不能擅自换成 B；而 Outbox 恢复是主动发送，应在每次真正派发时取得当前有效 Listener Context。这样既不会让旧接收任务冒用新实例，也不会让正常恢复一直被旧 Socket 拖住。
+
+六、建议的故障注入矩阵
+这批源码审查发现的风险，下一阶段应通过测试确认，而不是直接认定运行时一定会失败。
+
+编号
+
+故障注入
+
+验收要求
+
+LS-01
+
+Recovery Worker 取得 A 后关闭 A、发布 B
+
+旧批次不再使用 A；任务被保留或转交新批次
+
+LS-02
+
+A 上排队一个 chat.message，随后关闭 A 并发布 B
+
+不重复交付；旧任务不能未经授权使用 B；发送方重试可获得 ACK
+
+LS-03
+
+A 上排队一个 peer.hello，随后关闭 A
+
+不向已撤销的 A 发送；后续挑战可以重新建立有效路由
+
+LS-04
+
+A 关闭、B READY，同时 Outbox deadline 到期
+
+使用 B 发送；不重复扣除已经提交的尝试预算
+
+LS-05
+
+A→B→C 连续重绑，旧队列任务尚未处理
+
+不使用 A/B 失效实例，不增加 Dispatcher Worker 数量
+
+LS-06
+
+发送前后并发发生 Listener 撤销
+
+验证与实际发送有明确线性化边界
+
+LS-07
+
+B 的 Socket 配置或 bind 失败
+
+B 不发布 READY；A 已撤销时系统保持明确 NOT_READY，不误报可用
+
+还应增加一个共性检查：三个服务的 Socket 创建、配置、bind、发布、撤销和关闭都必须进入一致的异常清理路径。
+
+七、本批审计结论与下一步
+优先级 P0 候选风险
+本批最重要的发现是：
+
+三服务都存在裸 Socket 被 Dispatcher 队列和 Recovery Worker 持有的问题。
+
+UDP_LISTENER_SOCKET 的对象身份判断只能保护全局引用，不具备撤销旧实例所有使用者的能力。
+
+server2 的 Listener READY Event 是有价值的现有机制，应保留；但它不能替代 Listener Instance 身份和 Lease。
+
+chat.py、rescue2.py、server2.py 的 Listener 初始化异常处理不完全一致，应在统一接口设计时一起收敛。
+
+不应简单地在旧任务执行时把 Socket A 替换成全局 Socket B；接收任务和主动恢复任务必须采用不同策略。
+
+建议下一批进入接口设计与测试映射阶段：先明确 ListenerSendContext 的发布、撤销、获取和发送语义，再把 LS-01～LS-07 映射到现有测试结构，确认哪些已有测试可以复用、哪些确实缺失。
+
+本批只读完成：没有修改代码、测试、workflow、文档或 PR；没有触发 CI。以上属于源码审查和设计建议，尚未通过故障注入验证。
+
+继续
+下一批：ListenerSendContext 接口设计与现有测试映射
+本批继续只读，不直接实现接口。目标是把上一批发现的旧 Socket 风险收敛成一份可执行的设计边界：哪些状态由 Listener 持有，哪些动作由 Dispatcher/Recovery Worker 调用，以及怎样证明 A→B 重绑后不会误用旧实例。
+
+先确立一条约束：ListenerSendContext 只管理本地 UDP Listener 实例及其发送授权，不接管 Peer 身份、Peer 路由、Outbox 状态或重试预算。 这些仍由现有模块负责，避免把一个小型生命周期抽象扩成新的网络调度框架。
+
+一、接口需要补上一个关键约束：发送和撤销必须共用同一把锁
+上一批提出的 is_current() 再 sendto() 仍有一个竞态：
+
+发送线程：检查 A 有效
+Listener：撤销 A，发布 B，关闭 A
+发送线程：继续使用 A.sendto()
+因此不能把“检查有效性”和“实际发送”做成两个独立操作。
+
+我建议最小结构采用一个进程级 ListenerPublication，负责当前实例的发布和撤销；每个具体实例对应一个不可变的 ListenerSendContext。
+
+推荐接口草案
+class ListenerPublication:
+    def publish(self, context) -> bool:
+        ...
+
+    def revoke(self, expected_context) -> bool:
+        ...
+
+    def current(self):
+        ...
+
+
+class ListenerSendContext:
+    def sendto(self, payload, address) -> bool:
+        ...
+
+核心语义：
+
+publish()：只接受已完成 Socket 配置、bind 和 Dispatcher READY 的新实例。
+
+revoke(expected_context)：只有当前实例与 expected_context 是同一个对象时才撤销，避免旧 Listener 清除新 Listener。
+
+sendto()：在 Publication 的同一把锁内检查当前实例身份、有效状态和 Socket 状态，并完成实际 sendto()。
+
+revoke() 与 sendto() 使用同一把锁，因此二者有明确的先后顺序：已经进入发送临界区的发送先完成，撤销随后生效；撤销完成后，旧实例不能再开始发送。
+
+Socket close() 在撤销完成后、锁外执行，避免长时间占用生命周期锁。
+
+注意：这里的锁只保护实例授权和短暂的 UDP sendto，不应覆盖 SQLite 操作、Peer 查询、编码、重试等待或整个消息派发过程。
+
+二、现有代码应该怎样接入
+位置
+
+当前行为
+
+建议接入方式
+
+三服务 udp_listener()
+
+直接发布全局 Socket
+
+发布 ListenerSendContext，保留原有 READY 顺序
+
+BoundedPacketDispatcher.submit()
+
+队列保存 (envelope, sock, addr)
+
+保存 (envelope, ingress_context, addr)
+
+_handle_authenticated_v2_packet()
+
+直接用收到包的 Socket 回复
+
+通过 ingress_context.sendto()
+
+Recovery Worker
+
+批次开始取得全局 Socket 快照
+
+每次真正派发前取得当前 Context
+
+send_outgoing_packet()
+
+接收裸 Socket 并直接发送
+
+接受受控发送接口或兼容适配器
+
+send_directed_peer_challenge()
+
+接收裸 Socket 并直接发送
+
+使用当前有效 Context
+
+send_discovery_broadcast_with_retries()
+
+接收裸 Socket
+
+使用当前有效 Context
+
+这里有一个重要的范围边界：chat.py、rescue2.py、server2.py 还存在旧协议或其他 UDP 发送路径，不应一次性把所有 Socket 都纳入这个接口。第一阶段只覆盖 LAN P2P v2 Listener、Dispatcher 和 Recovery Worker 的发送路径，避免扩大改动范围。
+
+三、已有测试资产与真正缺失的测试
+我对照了候选 4331df... 和集成主线 69a035fa... 的测试结构。
+
+已有，可复用
+测试资产
+
+能证明什么
+
+不能证明什么
+
+test_python_udp_listener_recv_errors_release_socket_and_rebind
+
+三服务异常后关闭 Socket 并重新绑定
+
+旧队列任务是否仍使用旧 Socket
+
+test_bounded_packet_dispatcher_explicit_start_waits_for_all_lane_workers
+
+Dispatcher 三个 Worker READY
+
+Listener 实例撤销
+
+test_bounded_packet_dispatcher_keeps_ack_lane_live_during_peer_and_message_work
+
+ACK lane 不被其他 lane 阻塞
+
+旧 Socket 发送授权
+
+test_bounded_packet_dispatcher_rejects_overflow_without_unbounded_queueing
+
+队列有界、满载拒绝
+
+Listener 重绑时任务如何处理
+
+test_python_recovery_event_survives_unavailable_socket_and_scan_failure
+
+Recovery 事件在 Socket 不可用时保留
+
+A→B 切换后旧批次是否仍发送
+
+test_stage0_listener_isolation.py
+
+三服务真实子进程、持久化、重启恢复和 ACK
+
+同一进程内 Listener A→B 重绑竞态
+
+Android 侧已有更接近目标的测试：
+
+test_chat_listener_runtime_owns_path_scoped_leases_without_background_work
+
+test_authenticated_ack_ingress_uses_receive_loop_path_snapshot_not_global_slot
+
+test_android_udp_socket_generation_rejects_stale_listener_and_send_work
+
+这些测试证明 Android 已经有实例身份、Lease 和异步接收上下文的设计基础，但不能替代 Python 的并发故障注入。
+
+确实缺失，需要新增
+测试
+
+关键断言
+
+Python Context 撤销竞态
+
+撤销完成后旧 Context 的 sendto() 被拒绝
+
+旧 Dispatcher 任务
+
+A 接收的任务不能未经授权转用 B
+
+Recovery A→B
+
+A 失效后恢复任务使用 B
+
+旧 Listener finally
+
+A 的 finally 不能撤销已发布的 B
+
+并发发送与撤销
+
+发送和撤销具有确定的先后顺序
+
+三服务一致性
+
+三个服务使用同样的 Context 语义
+
+重复重绑
+
+A→B→C 不遗留失效发送权限，也不增加常驻 Worker
+
+四、建议的实施顺序
+不建议一次修改四个文件并同时重构全部发送函数。按以下顺序逐步建立证据更稳妥：
+
+公共接口与单元测试
+
+先在 lan_p2p_core.py 实现 Publication / SendContext 的最小状态机，测试发布、撤销、过期发送和并发发送。
+
+Dispatcher 接入
+
+将队列中的裸 Socket 改为 ingress Context。优先验证 peer.hello、chat.message 和 chat.fragment 的回复路径。
+
+Recovery Worker 接入
+
+不再将 Socket 快照作为整个批次的发送授权。每次实际派发重新取得当前 Context，并在派发前重新核验 Peer 和端点。
+
+三服务统一
+
+依次接入 chat.py、rescue2.py、server2.py，保留各自已有 READY、Stop Event 和健康状态语义。
+
+真实 UDP 故障注入
+
+验证 Listener 重绑、旧任务延迟执行、ACK 重发、Outbox 预算和多次重绑。最后才进入完整 CI。
+
+五、本批最终判断
+目前可以确定的是：
+
+Android 已有可借鉴的实例身份、Lease、Generation 和 Dispatch Context 机制。
+
+Python 已有有界 Dispatcher、READY、事件驱动 Recovery 和持久化 Outbox，不需要推翻重建。
+
+Python 目前缺少的是把 Listener 实例身份真正贯穿到异步发送动作的授权边界。
+
+单纯增加 generation 字段，或在 sendto() 前单独检查一次，都不足以消除竞态。
+
+最小可靠方案是：不可变的 Listener Context + 当前实例 Publication + 发送/撤销共享的短临界区。
+
+本批仍然是只读设计审查，没有修改文件、触发 CI 或创建提交。
+
+下一批建议进入更具体的发送路径审计：逐项核对三服务中所有 v2 发送调用，区分接收回复、主动挑战、广播发现和 Outbox 投递，明确每一种调用应该取得哪一种 Context，防止接口接入时漏掉隐蔽路径或误改旧协议。
+
+继续
+本批：三服务 v2 UDP 发送路径逐项审计
+这次把范围从“哪些地方持有 Socket”推进到“每一种实际发送应该使用哪一种 Context”。
+
+有一个重要修正：不能把所有发送都统一成“调用时获取当前 Listener”。收到数据包后的 ACK 必须保留接收实例身份；主动发送和恢复任务则应取得当前有效实例。 两者不能混用。
+
+审查基线仍是候选 4331df0185300fc3ccc3e00cb03c8de0e6f03a29。
+
+一、发送路径分类
+发送类型
+
+具体调用
+
+应使用的发送上下文
+
+peer.ack 接收回复
+
+三服务 _handle_authenticated_v2_packet()
+
+收包时携带的 Ingress Context
+
+chat.fragment.ack
+
+三服务接收分片后回复
+
+Ingress Context
+
+chat.ack
+
+三服务接收完整消息后回复
+
+Ingress Context
+
+反向 peer.hello challenge
+
+send_directed_peer_challenge()
+
+当前有效 Listener Context
+
+启动广播 beacon
+
+send_startup_peer_beacon()
+
+刚发布 READY 的 Listener Context
+
+普通发现广播
+
+send_discovery_broadcast_with_retries()
+
+每次发送时验证当前 Context
+
+发现阶段长消息分片
+
+send_discovery_fragment_window()
+
+每个 Datagram 发送时验证当前 Context
+
+已知 Peer 单播
+
+send_outbox_to_active_peers()
+
+每次发送时验证当前 Context
+
+分片窗口推进
+
+send_outgoing_fragment_window()
+
+每片发送时验证当前 Context
+
+Outbox 恢复重发
+
+send_outgoing_packet()
+
+当前有效 Context，不能沿用批次 Socket 快照
+
+这里有两点尤其重要：
+
+ACK 回复使用接收 Context，不是因为它一定要使用旧 Socket，而是因为它必须明确知道自己属于哪个 Listener 实例；实例失效后应拒绝发送，由对方重试触发幂等确认。
+
+Outbox 恢复任务不能把一个批次开始时取得的 Context 一直传到批次结束。每个实际 Datagram 都应经过当前实例授权。
+
+二、三服务实际调用点
+1. chat.py
+主要 v2 路径：
+
+send_chat_v2()：普通发现广播、发现阶段分片、已知 Peer 单播。
+
+_retry_deferred_v2_peer_recoveries()：分片窗口推进和 Peer Outbox 恢复。
+
+_handle_authenticated_v2_packet()：peer.ack 回复、反向 challenge、分片 ACK、最终消息 ACK。
+
+udp_listener()：启动 beacon、接收并向 Dispatcher 提交数据包。
+
+发现了两个不同层次的旧 Socket 引用：
+
+Dispatcher 的 submit(envelope, udp_sock, addr) 保存接收 Socket。
+
+Recovery Worker 取得 sock = UDP_LISTENER_SOCKET，再将它传给整个批次的回调。
+
+这两处都需要调整，但调整方式不同：第一处保存 Ingress Context，第二处不再保存跨批次的发送授权。
+
+2. rescue2.py
+主要 v2 路径与 chat.py 基本相同：
+
+send_chat_message()：发现广播、分片广播、固定目标单播。
+
+_retry_deferred_v2_peer_recoveries()：分片和 Outbox 恢复。
+
+_handle_authenticated_v2_packet()：三种接收回复和反向 challenge。
+
+udp_listener()：启动 beacon 和 Dispatcher 投递。
+
+另外，rescue2 的 Listener Socket 配置已经放在 try 内，而 chat.py 和 server2.py 的配置仍在 try 外。这是初始化异常处理的独立差异，不能因为新增 Context 就忽略。
+
+3. server2.py
+主要 v2 路径：
+
+send_server2_v2_chat_from_outbox()：发现广播、分片、固定目标单播。
+
+_retry_deferred_v2_peer_recoveries()：分片和 Outbox 恢复。
+
+_handle_authenticated_v2_packet()：接收回复、反向 challenge。
+
+udp_listener()：启动 beacon 和 Dispatcher 投递。
+
+server2 还有一个独立的 _V2_LISTENER_READY_EVENT。建议保留它，作为等待 Listener 发布的事件，不要把它替换成 Context 内部状态，也不要为了统一而删除已有的事件驱动等待机制。
+
+三、一个容易漏掉的细节：不是每次调用都只发送一个包
+lan_p2p_core.py 中的发送封装有循环和重试：
+
+send_outgoing_fragment_window()：最多发送一个窗口内的多片。
+
+send_discovery_fragment_window()：多个分片 × 多个目的地址。
+
+send_discovery_broadcast_with_retries()：多轮广播，并在每次发送前检查发现窗口。
+
+send_outbox_to_active_peers()：多目标 Peer、多轮尝试。
+
+send_broadcast_packet_with_retries()：多目的地址、多轮尝试。
+
+因此，不能只在这些函数入口检查一次 Context。否则函数开始时 A 有效，发送过程中 A 被撤销，后续 Datagram 仍可能继续使用 A。
+
+更稳妥的接入点是最底层的单次发送操作。
+
+建议将 send_outgoing_packet()、send_broadcast_packet_with_retries() 以及分片发现发送中的直接 sock.sendto() 收敛到一个统一的单次发送接口。每个 Datagram 调用一次，完成实例验证和发送；重试、ACK 锁、数据库账本仍留在现有上层。
+
+这样可以保留目前的：
+
+Outbox 先记账、后发包语义；
+
+_ACK_ENDPOINT_LOCK 对 ACK endpoint 证据的保护；
+
+UDP_CHAT_SEND_LOCK 的发送串行化；
+
+发现窗口的每次发送前复核；
+
+分片 bitmap 和重试预算。
+
+不需要重写这些业务逻辑。
+
+四、哪些发送不应纳入第一阶段
+避免扩大改动范围，我建议明确排除：
+
+路径
+
+原因
+
+处理
+
+chat.py 独立旧协议 UDP 发送
+
+使用临时 Socket
+
+暂不改
+
+rescue2.py 旧控制命令 UDP
+
+使用独立临时 Socket
+
+暂不改
+
+server2.py 旧控制命令发送
+
+属于旧协议/控制通道，不是本次 v2 Outbox
+
+单独审计
+
+HTTP、日志上传、健康检查
+
+不使用 LAN v2 Listener 发送路径
+
+不接入
+
+但需要单独留意 server2 的 send_udp_chat_from_listener()：它从 UDP_LISTENER_SOCKET 取 Socket 发送旧协议消息。虽然不属于本次 v2 发送改造，但它同样可能在 Listener 重绑时拿到过期 Socket。建议登记为后续独立审计项，不要悄悄混进本批 v2 改造。
+
+五、我建议的最小兼容接入方案
+不必立即修改所有核心发送函数的参数签名。
+
+让 ListenerSendContext 提供与 Socket 兼容的 sendto(data, address) 接口：
+
+class ListenerSendContext:
+    def sendto(self, data, address):
+        # 原子地检查当前实例并发送
+        ...
+
+这样现有核心函数仍然接收一个类似 Socket 的对象：
+
+send_outgoing_packet(
+    listener_context,
+    packet,
+    destination,
+    db_path,
+    sender_scope,
+    message_id,
+    peer_id,
+)
+
+上层的账本、重试和分片逻辑不必大规模重写。
+
+不过，Recovery Worker 仍然不能把 Context 快照传给整个批次。应当让实际派发路径在每次发送时获取当前 Context，或者在每个 Datagram 的派发回调中重新取得 Context。
+
+Dispatcher 则必须保存原始 Ingress Context，不能用当前 Publication 替换它。
+
+六、最终接入与验收清单
+第一阶段必须覆盖
+
+
+Listener 发布、撤销和关闭
+
+Dispatcher 入队和执行
+
+peer.ack、chat.ack、chat.fragment.ack 回复
+
+peer.hello 反向 challenge
+
+startup peer beacon
+
+发现广播与发现分片
+
+Outbox 单播和分片窗口
+
+Recovery Worker 的每次实际派发
+不得回归的现有语义
+
+
+Outbox attempt 仍先持久化再发送
+
+发送失败不写入成功 endpoint 证据
+
+ACK/fragment ACK 仍然幂等
+
+已持久化接收消息不重复交付
+
+Listener 不可用时 Recovery 事件不丢失
+
+不增加常驻 Worker 或周期性 Socket 扫描
+
+三服务仍保留各自健康状态和 READY 契约
+七、本批结论
+本次发现的关键点是：v2 的发送路径可以统一到一个底层 sendto() 授权接口，但必须保留两种不同的 Context 来源。
+
+接收回复：使用队列携带的 Ingress Context。
+
+主动发送：每次实际派发取得当前有效 Context。
+
+这样可以避免两类相反的错误：旧接收任务未经授权借用新 Socket，以及新 Listener 已 READY、恢复任务却继续困在旧 Socket 上。
+
+建议下一批先做最后一项只读核查：检查 send_lock、_ACK_ENDPOINT_LOCK、Dispatcher Worker 和 Listener 撤销之间是否会形成锁顺序反转或关闭阻塞。 这项核查完成后，接口设计就有较完整的并发边界，可以进入候选实现方案评审。
+
+本批没有修改代码、测试、workflow、文档或 PR，也没有触发 CI。源码路径审查不等于运行时故障注入，仍需后续测试验证。
+
+继续
+八、锁顺序与关闭竞态审计
+未发现现有锁的直接反向嵌套 新接口仍需明确锁契约
+
+1. 当前可确认的锁顺序
+候选 lan_p2p_core.py 中：
+
+_ACK_ENDPOINT_LOCK 是 RLock。
+
+三服务各自有 UDP_CHAT_SEND_LOCK。
+
+三服务各自有 _V2_RECOVERY_RETRY_LOCK。
+
+发现广播还有 _DISCOVERY_DISPATCH_LOCKS，共64把独立锁。
+
+实际发送路径的主要顺序：
+
+固定目标 Outbox 发送
+
+_ACK_ENDPOINT_LOCK
+
+UDP_CHAT_SEND_LOCK（如果配置）
+
+未来的 Listener Publication 锁
+单次 UDP sendto()
+
+记录成功 endpoint，仍在 ACK 锁保护范围内
+发现广播和分片广播
+
+_DISCOVERY_DISPATCH_LOCKS（普通发现广播）
+
+UDP_CHAT_SEND_LOCK（如果配置）
+
+未来的 Listener Publication 锁
+单次 UDP sendto()
+
+普通接收 ACK 的数据库验证会取得 _ACK_ENDPOINT_LOCK，但没有发现它再去获取 UDP_CHAT_SEND_LOCK 的路径。
+
+Recovery Worker 的 _V2_RECOVERY_RETRY_LOCK 主要保护 Peer 集合快照、事件唤醒和集合更新；目前没有发现持有它执行 UDP 发送的路径。
+
+因此，现有代码没有证据表明这些锁已经构成直接的环形等待。
+
+2. 新 Publication 锁必须遵守的约束
+建议把以下约束写进接口设计：
+
+sendto() 只在 Publication 锁内完成实例检查和实际 UDP 发送。
+
+不得在 Publication 锁内执行 SQLite、Peer 查询、编码、日志回调或等待。
+
+publish()、revoke() 不得再获取 _ACK_ENDPOINT_LOCK 或 UDP_CHAT_SEND_LOCK。
+
+revoke() 先撤销实例，再在锁外关闭 Socket。
+
+sendto() 不得通过回调重新进入上层发送流程。
+
+特别是第3条：如果以后某个关闭流程先取得 Publication 锁，再等待 ACK 锁，就可能与 Outbox 的 ACK → send lock → Publication 顺序形成死锁。
+
+建议锁层级固定为：
+
+ACK / Discovery → Send Lock → Publication Lock
+
+而 Listener 发布和撤销只使用 Publication 锁，不向上反向获取其他锁。
+
+3. Listener 撤销和 Dispatcher 关闭不是一回事
+当前 BoundedPacketDispatcher.close()：
+
+设置 _closed；
+
+逐个 Worker 执行 join()；
+
+每个 Worker 默认最多等待1秒；
+
+Worker 正在执行的 handler 不会被强制中断。
+
+因此，不能把 Dispatcher 的 close() 当作 Socket 发送授权撤销。
+
+正确关闭顺序应当是：
+
+撤销 Listener Publication
+
+阻止旧实例开始新的发送。
+
+等待已进入 sendto() 的短临界区结束
+
+不在 Publication 锁内等待 Dispatcher 或数据库。
+
+关闭旧 Socket
+
+关闭动作在 Publication 锁外执行。
+
+保留或清理旧 Dispatcher 任务
+
+已入队任务只能使用原 Ingress Context，不能自动借用新实例。
+
+新 Listener READY 后唤醒 Recovery
+
+新的 Outbox 派发取得新 Context。
+
+这也意味着 Listener A→B 切换时，不需要为了等待所有旧 Dispatcher Worker 完成而阻塞 B 的启动。
+
+4. 还发现一个需要单独处理的预算边界
+这是本批值得特别标记的问题。
+
+当前 send_outbox_to_active_peers() 和分片发送路径会先调用 mark_outgoing_attempt()，再执行网络发送。这是有意的持久化顺序：避免进程在发送后崩溃，导致重试账本忘记这次尝试。
+
+但接入 Listener Context 后，会出现：
+
+已经持久化 attempt；
+
+Listener A 随即被撤销；
+
+Context 拒绝发送；
+
+B READY 后 Recovery 再次执行。
+
+这时账本可能已经消耗一次 attempt，实际却没有成功进入 UDP sendto()。
+
+不能简单把 attempt 改成发送成功后才持久化，否则会破坏原来的崩溃恢复保护。
+
+建议把它作为独立设计问题解决：区分发送尝试预留和实际发送结果，或者定义清楚 Context 拒绝是否计入现有尝试预算。不要为了修复这一点而直接增加无限重试。
+
+九、本批审计结论与下一步
+审查项
+
+结论
+
+现有 ACK / Send Lock 顺序
+
+未发现直接反向嵌套
+
+Recovery 锁与网络发送
+
+未发现持锁发送
+
+Publication 与旧 Socket 关闭
+
+必须采用共享锁线性化
+
+Dispatcher 关闭
+
+不能代替 Listener 撤销
+
+Publication 锁持有范围
+
+必须限制为检查和短 sendto()
+
+Outbox attempt 预算
+
+新增 Context 后存在预留与实际发送不一致风险
+
+多目的地广播
+
+应逐个 Datagram 获取发送授权
+
+三服务差异
+
+chat.py、rescue2.py、server2.py 的锁与关闭结构基本一致，但异常清理仍不完全一致
+
+建议下一批转向 Outbox attempt 账本与 Context 拒绝的交界审计。
+
+具体核实 mark_outgoing_attempt()、send_outgoing_packet()、send_outgoing_fragment_window() 和 Recovery Worker 的预算递增条件，区分：
+
+Context 在发送前已失效；
+
+Context 授权后 Socket 发送失败；
+
+sendto() 成功但 endpoint 证据持久化失败；
+
+发送后进程崩溃；
+
+A→B 切换后由 B 恢复。
+
+目标是确保 Context 接入既不误耗预算，也不削弱崩溃恢复的可靠性。
+
+本批仍为只读源码审计：没有修改代码、测试、workflow、文档或 PR，没有触发 CI，也没有声称这些锁竞态已经通过运行时故障注入。
+
+预计还有多少批次？
+按照目前的审计范围，预计还需要 6～8 批，就能完成这一轮 Python LAN P2P v2 Listener 生命周期与发送可靠性审计，形成可实施的候选方案。
+
+批次
+
+内容
+
+目的
+
+1
+
+Outbox attempt 与 Context 拒绝
+
+防止误耗重试预算
+
+2
+
+Challenge 重试与 Listener 切换
+
+防止旧 Challenge 误发、认证恢复停滞
+
+3
+
+Dispatcher 关闭、排队任务和异常恢复
+
+验证旧任务隔离和关闭可靠性
+
+4
+
+三服务差异与公共核心边界
+
+找出重复实现和不一致行为
+
+5
+
+Android Listener Lease 架构对照
+
+避免 Python 方案与 Android 设计冲突
+
+6
+
+故障注入测试矩阵与覆盖缺口
+
+将源码风险转成可验证测试
+
+7
+
+候选实现拆分与依赖顺序
+
+确定最小改动批次
+
+8（可选）
+
+全量交叉复核
+
+排除遗漏和重复改造
+
+我的建议：按 6 批作为目标，最多 8 批。
+
+这只是源码审计阶段的估算，不包含后续编码、测试、CI 和双 AVD 验收。
+
+我也会控制审计边界：已经确认的内容不再反复检查，不为了凑批次扩大范围。最终应交付一份完整的风险清单、接口设计、实施顺序和验收矩阵，再决定是否进入实现阶段。
+
+合并任务，按两个批次完成怎么样
+可以。我也赞成合并，没必要把相互关联的审计拆成太多轮。
+
+建议将剩余工作压缩为 两个完整批次：
+
+批次一：Python LAN P2P v2 可靠性与生命周期闭环
+合并原计划第1～4批：
+
+Outbox attempt 账本、重试预算与 Listener Context 拒绝的交界。
+
+Challenge 重试、ACK 竞态、Peer endpoint 变化与 Listener 切换。
+
+Dispatcher 排队任务、Socket 关闭、Worker 退出和异常恢复。
+
+chat.py、rescue2.py、server2.py 三服务差异，以及公共核心抽象边界。
+
+交付： 完整调用链、风险分级、三服务差异表、最小公共接口设计，以及需要解决的竞态清单。
+
+批次二：跨平台设计收敛与实施验收方案
+合并原计划第5～8批：
+
+对照 Android Listener Instance、Generation、Lease，明确跨平台一致性和各自实现边界。
+
+汇总所有已发现问题，排除重复问题和已经具备的能力。
+
+建立故障注入测试矩阵，覆盖正常、异常、并发、重启和恢复。
+
+排定候选实现顺序，明确依赖、改动范围、回归测试和CI验收条件。
+
+最终交叉复核，形成完整审计结论。
+
+交付： 一份可直接指导后续实施的方案，包含优先级、实施批次、测试矩阵和验收标准。
+
+继续遵守现有授权边界：两个批次都只读审计，不修改代码、测试、workflow、文档或PR，不触发CI。
+
+这样既能减少来回沟通，也能避免把尚未厘清的设计问题过早转化成代码改动。
+
+下一步直接开始批次一。
+
+下一步
+批次一：Outbox attempt 与 Listener 切换交界审计
+本轮继续以候选提交 4331df0185300fc3ccc3e00cb03c8de0e6f03a29 为审查基线。
+
+先确认一个关键事实：当前候选代码把“发送尝试记账”放在实际 UDP 发送之前，这是有意的崩溃安全设计，不能简单改成发送成功后才扣次数。
+
+mark_outgoing_attempt() 会先持久化增加目标设备的 attempt_count，同时记录尝试时间和端点；只有账本提交成功，后续发送才允许继续。目标最多自动尝试 8 次。这个顺序是为了避免进程在 UDP 已发出、但账本尚未更新时崩溃，重启后又把同一次发送当成从未尝试。
+
+一、Outbox 账本：已确认的真实语义
+1. 记账粒度
+
+lan_outbox_targets 的主键是 (message_id, peer_id)，所以 attempt_count 是每条消息、每个目标设备独立计数，不是每个 UDP 分片分别计数。
+
+短消息：每次目标发送预留一次 attempt。
+
+长消息：每个 8 片发送窗口预留一次 attempt。
+
+所有分片已确认后的 Completion Probe：仍预留一次 attempt。
+
+ACK 驱动的正常窗口推进：mark_attempt=False，不额外消耗重试预算。
+
+已 ACK 的分片由 bitmap 排除，不会因为窗口重试而重复发送。
+
+对应代码：lan_p2p_core.py 第 1211～1252 行。
+
+2. 预算和退避
+
+已预留次数
+
+下一次同端点尝试的最短等待
+
+1
+
+1.5 秒
+
+2
+
+4 秒
+
+3
+
+10 秒
+
+4
+
+20 秒
+
+5
+
+40 秒
+
+6～8
+
+60 秒
+
+最多 8 次。端点变化可以绕过同端点退避，但不能突破 8 次上限。
+
+allow_fast_retry=True 可以绕过退避，主要用于初始发送；后台恢复使用 False，防止过期扫描结果重复派发。
+
+3. 实际发送顺序
+
+send_outgoing_packet() 的顺序是：
+
+attempt 已经提交。
+
+获取 _ACK_ENDPOINT_LOCK。
+
+获取可选的 UDP_CHAT_SEND_LOCK。
+
+执行 sock.sendto()。
+
+成功后持久化 last_sent_endpoint。
+
+释放锁。
+
+因此，last_endpoint 和 last_attempt_endpoint 是发送尝试记录，而 last_sent_endpoint 才是成功发送后的 ACK 来源证据。
+
+如果 sendto() 失败，不会写入成功端点证据；如果 UDP 已成功发出，但成功端点写库失败，则抛出 LanP2PStorageError，attempt 仍然保留。
+
+对应代码：lan_p2p_core.py 第 1927～1947 行。
+
+二、发现的关键问题
+P1：Listener 切换可能误耗重试预算
+这是本批最重要的发现，而且不只是未来引入 ListenerSendContext 才会发生，当前裸 Socket 实现已经存在这个风险。
+
+典型过程：
+
+Recovery Worker 获取 Listener A 的 Socket 快照。
+
+mark_outgoing_attempt() 成功提交，次数增加。
+
+Listener A 被撤销、关闭，Listener B 已经准备接管。
+
+Worker 仍然使用 A 执行 sendto()。
+
+发送失败，成功端点证据没有写入，但 attempt 已经消耗。
+
+B 发布并唤醒恢复 Worker。
+
+问题在第 6 步：如果 Peer 端点没有变化，后台恢复使用 allow_fast_retry=False，会被刚刚写入的退避时间挡住。
+
+也就是说，Listener B 已经可用，但消息可能仍要等待退避时间；如果这次恰好耗尽第 8 次预算，影响更严重。
+
+长消息路径也存在同样问题：send_outgoing_fragment_window() 在窗口发送前记账，然后逐片发送；它会捕获单片发送异常并继续，最终可能返回 0，但预算已经消耗。
+
+三、额外发现：耗尽预算后的恢复闭环存在疑点
+这里发现一个值得优先验证的控制流问题。
+
+prepare_outgoing_peer_recovery() 在收到经过验证的 Peer 恢复事件时，负责重开已耗尽的 retry epoch。
+
+next_outgoing_retry_due_at_ms() 能计算耗尽预算后的 cooldown deadline。
+
+但是 list_due_outgoing_peers() 明确排除 attempt_count >= 8 的目标。
+
+如果某次恢复批次在进入时预算尚未耗尽，却在该批次中刚好消耗掉第 8 次，那么此前读取的 next_peer_recovery_eligible_at_ms() 不会发现这个新状态。
+
+Worker 虽然可能计算出 cooldown deadline，但到期扫描时，普通 due 查询不会重新选中这个耗尽的目标，也不会自动调用 prepare_outgoing_peer_recovery()。
+
+因此，源码存在一种可能：最后一次 attempt 在批次内耗尽后，单靠 cooldown 定时唤醒并不能自动开启下一轮 epoch，需要后续新的 Peer 恢复事件。
+
+这不是说所有耗尽目标都无法恢复，而是当前自动 cooldown 的触发链条不够完整。需要在批次二的测试矩阵中专门验证。
+
+四、三服务一致性
+发送路径
+
+chat.py
+
+rescue2.py
+
+server2.py
+
+短消息首次发送
+
+公共 Outbox helper
+
+公共 Outbox helper
+
+公共 Outbox helper
+
+短消息恢复记账
+
+服务层
+
+服务层
+
+服务层
+
+长消息恢复记账
+
+公共 Fragment helper
+
+公共 Fragment helper
+
+公共 Fragment helper
+
+成功发送端点记录
+
+公共 send_outgoing_packet()
+
+同左
+
+同左
+
+Retry ledger
+
+公共核心
+
+公共核心
+
+公共核心
+
+三服务在这部分没有发现需要维护三套不同预算规则的理由。应当在公共核心解决 attempt 与 Listener Context 的交界问题，避免给 TrackingService 或 Python 服务入口继续堆叠业务状态。
+
+与 integration 主线 69a035fa... 对照，核心 attempt、发送成功端点和恢复 epoch 逻辑基本一致。因此，这不是 Cross-Platform 候选分支新引入的独有问题。
+
+五、现有测试覆盖与缺口
+已有覆盖比较扎实：
+
+attempt 上限和 cooldown：test_python_outbox_retry_attempt_cap_and_verified_recovery_cooldown
+
+退避时间：test_python_outbox_retries_use_persisted_backoff_and_active_peer_scan
+
+Peer 端点变化绕过旧退避：test_python_peer_endpoint_change_bypasses_stale_retry_backoff
+
+过期 Worker 再次检查退避：test_stale_worker_dispatch_rechecks_backoff_atomically
+
+SQLite 记账失败时禁止发送：test_active_target_sender_fails_closed_when_attempt_ledger_fails
+
+成功端点只在 UDP 发送后记录：test_python_ack_endpoint_is_recorded_only_after_successful_udp_send
+
+长消息窗口与 Completion Probe：test_long_chat_recovery_admits_retry_only_inside_fragment_sender、test_completion_probe_requires_durable_recovery_admission
+
+尚缺的关键测试：
+
+Listener A 关闭后，已记账的短消息发送被拒绝，B 发布后不能误耗预算。
+
+长消息窗口发送到一半时 A 关闭，不能错误退还已经部分发送的 attempt。
+
+A→B 同端点切换后，明确没有发送的旧 attempt 能否安全恢复。
+
+第 8 次 attempt 在恢复批次内耗尽后，cooldown 到期是否自动重开 epoch。
+
+发送成功但 last_sent_endpoint 写库失败时，重复发送和 ACK 接受是否保持一致。
+
+Android 侧已有当前 Wi-Fi Socket 检查与 attempt 记账顺序的测试，但不能替代 Python 三服务的故障测试。
+
+六、建议的最小设计方向
+不要把 attempt 改成“UDP 成功以后才记账”。建议保留预先持久化的崩溃安全语义，同时把发送结果明确区分为：
+
+结果
+
+attempt 处理
+
+Listener Context 在发送前明确拒绝
+
+可以安全撤销本次预留
+
+Context 授权后 sendto() 失败
+
+保留 attempt，保守退避
+
+UDP 发送成功，成功端点写库失败
+
+保留 attempt，依赖幂等重发
+
+UDP 发送成功后进程崩溃
+
+保留 attempt
+
+长消息窗口部分分片已发出，之后 Context 失效
+
+保留 attempt，继续依赖 ACK bitmap
+
+实现上建议引入可识别的 attempt reservation/ticket，使得只有当前这一次、且确认尚未发生发送的预留才能被条件撤销。不能简单执行 attempt_count -= 1，否则并发发送可能互相覆盖账本。
+
+另外，Listener Context 的撤销和实际 sendto() 仍需共享 Publication 锁，不能仅仅先检查 is_current() 再发送。
+
+批次一阶段性结论
+源码审计完成
+本批结合前面已经完成的 Dispatcher、Challenge、Listener 生命周期和锁顺序审计，结论汇总如下：
+
+领域
+
+结论
+
+Outbox 持久化预算
+
+基础机制完整，需补充 Context 拒绝处理
+
+Fragment bitmap
+
+基础机制完整，部分发送必须保留 attempt
+
+Listener A→B
+
+存在旧 Socket 快照和误耗预算风险
+
+Challenge 恢复
+
+缺少独立的有限超时重试计划
+
+Dispatcher
+
+旧 Socket 任务可能在重绑后继续执行
+
+锁顺序
+
+现有锁未发现直接反向嵌套；新 Publication 锁必须遵守既定顺序
+
+Retry epoch
+
+cooldown 自动重开存在控制流缺口，需要故障注入确认
+
+优先级建议：
+
+P0：Challenge 丢失后的有限恢复机制。
+
+P0：旧 Listener Socket 与 Recovery/Dispatcher 任务隔离。
+
+P1：Listener Context 拒绝不误耗 Outbox 预算。
+
+P1：耗尽预算后的 cooldown 自动重开。
+
+P1：长消息部分发送、窗口切换和 ACK 竞态。
+
+以上是源码级审计结论，尚未通过运行时故障注入验证。
+
+本批没有修改代码、测试、workflow、文档或 PR，也没有触发 CI。
+
+下一步进入批次二： 对照 Android Listener Instance/Generation/Lease，统一跨平台接口边界，形成去重后的完整故障注入矩阵、实施顺序和验收标准。完成后就可以把这一轮审计收口，不再继续拆小批次。
+
