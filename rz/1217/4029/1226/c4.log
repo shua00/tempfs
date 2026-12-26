@@ -1,0 +1,810 @@
+继续
+继续。本轮不重新做日志分析，而是把 rz/1217/4029/zte18-22 已有结论转成 Test Escape Review 的证据映射。
+
+审查会把两条问题链分开，避免混淆：
+
+Android 发送侧： 固定待 ACK 目标反复进行完整分片预构建，已有日志统计支持，需要确定现有测试是否能捕获这种重复工作及其放大效应。
+
+Rescue2 接收侧： 已记录 899-byte 数据报遭 ValueError 拒绝，但异常发生阶段和原始数据报尚未对齐，不能据此认定具体解析或分片根因。
+
+已有日志和分析作为证据基线保留，不要求你重新提供。
+
+本轮已重新接入原始日志，并核正了几处统计
+我已从 GitHub 直接读取三份原始文件，而不是只沿用历史对话中的摘要：
+
+原始文件
+
+Blob SHA-1
+
+记录范围 / 统计
+
+device_log_2026-12-21_000013_611.txt
+
+701b444ca221143eed9fdd3a17889faf7ca9d7fe
+
+12 月 20 日日志；1,651 次 target-prebuild、144 次 ack-window-continuation
+
+device_log_2026-12-21_115333_832.txt
+
+9611c0f8f0bbb571e1b6373cc1069100732d9c54
+
+1,508 轮 × 5 个目标，共 7,540 次 target-prebuild；另有 22 次续窗构建
+
+rescue2_runtime.log
+
+c79b4edd66e594ab6862a3b53508033e166f1484
+
+38 条分片数据报接收记录、22 条 899-byte ValueError 拒绝记录
+
+这里需要纠正此前摘要中的一个细节：第一份 Android 日志共有 1,798 条 FRAGMENT_BUILD_COMPLETED，其中 3 条是入队校验、1,651 条目标预构建、144 条 ACK 窗口续传。不能把 1,798 条全部算成重复目标预构建。
+
+对长消息 add4ca81-bd79-4aeb-b558-afcbaf2075e8，日志明确记录了 113,186 bytes、378 个分片。第二份日志显示，待 ACK 目标在没有可用发送端点时仍持续进行五目标预构建；这是重复工作和资源放大的直接证据，不是推测。
+
+1. Android 发送侧：已经定位到一个明确的 Test Escape
+现场表现
+
+在第二份日志中，同一条长消息从 00:00:13 持续到 11:53:32：
+
+1,508 次预构建；
+
+每次为 5 个待 ACK 目标构建完整的 378 片分片；
+
+合计 7,540 次目标预构建；
+
+1,508 次发送调度记录；
+
+其中 31 轮没有任何可用发送端点，另外 1,477 轮只有一个可用发送端点。
+
+尤其是第一轮日志同时记录：
+
+待 ACK 目标=5、已验证路径路由=0、可用发送端点=0
+
+但仍然完成五个目标的分片预构建。
+
+这证明：没有可用发送路径时，昂贵的分片预构建仍然发生；而且重试会反复执行。
+
+为什么当时的测试没发现？
+
+我检查了 #4029 对应提交 6bd346eb9cbd642e920212b5c62a048d19ce18f4：
+
+TrackingService.java 在发送准备阶段创建局部 preparedPeerFragmentPackets，遍历未 ACK 目标并构建完整分片列表。
+
+这段逻辑位于实际发送路径判定之前。
+
+ACK 窗口续传路径也会重新构建完整分片列表。
+
+TrackingServiceLifecycleTest.java 没有针对 target-prebuild 次数、无路由时禁止构建、跨重试复用分片数据的断言。
+
+当时的相关测试主要覆盖小消息、有限分片、单次 Path A→B 失败等情况，没有覆盖现场的 113,186 bytes / 378 fragments 和持续重试组合。
+
+因此，这不是简单的“测试场景可能不够真实”，而是可以明确指出的测试缺口：
+
+没有测试约束昂贵的构建必须发生在目标准入之后，也没有测试约束重试不得重复准备同一条消息的分片载荷。
+
+2. 集成分支已经有对应修正，但还不能宣称现场问题闭环
+我继续检查了集成分支精确 SHA：
+
+6866d54bf82490a9494e544d69c2b49ee6408b52
+
+这里已经有针对上述问题的设计和测试。
+
+修正 / 测试
+
+实际覆盖
+
+LanChatTargetBuildAdmission
+
+先检查目标状态、路由、重试预算，再执行昂贵构建
+
+LanChatFragmentPayloadCache
+
+同一 message_id 复用不可变的消息级分片载荷
+
+LanChatTargetBuildAdmissionTest
+
+验证无路由、已 ACK、预算耗尽等目标不触发构建
+
+LanChatFragmentPayloadCacheTest
+
+验证跨目标、跨窗口复用，以及过期、容量和关闭行为
+
+longMixedTargetsBuildFragmentsOnlyForEligiblePeerAndUsePathBFallback
+
+真实 Service/UDP 路径下验证混合目标准入和 Path B fallback
+
+longOutboxDeliveryAdvancesWindowsProbesCompletionAndPersistsFinalAck
+
+验证真实 UDP 分片窗口、逐片 ACK、续窗、丢失最终 ACK 后 completion probe、Inbox 持久化和最终 ACK
+
+这些测试不是空壳。例如，混合目标测试使用 2,000 字符长消息，断言只有符合准入条件的目标触发构建；没有路由的目标构建次数为零。长消息投递测试使用 2,700 字符、9 个分片，验证前 8 片窗口、第二窗口、最终 ACK 丢失后的探测和持久化。
+
+候选修正已有 CI 证据
+集成分支 CI #4630：10/10 Jobs 成功，SHA 与上述集成分支精确一致。
+
+但还存在一个重要边界：这些测试没有直接使用现场的 113,186 bytes / 378 fragments 规模，也没有重放现场 1,508 轮的完整行为。当前只能判定为候选修正覆盖了已定位的机制，尚未完成现场规模的回归证明。
+
+另外，集成分支不是生产权威分支。不能把这份成果说成生产已修复。
+
+3. Rescue2 接收侧：现在可以把问题定位得更精确一些
+这部分我重新核对了两端日志和对应源码。
+
+现场证据
+
+ZTE 发送端记录：
+
+Rescue2 对应目标收到 38 条分片 ACK 记录；
+
+只有 31 个不同的分片索引；
+
+索引范围 0–31，其中缺少 27；
+
+没有后续索引 32–377 的完整 ACK 记录。
+
+Rescue2 接收端记录：
+
+同一时间窗口内收到 38 条 chat.fragment 数据报；
+
+另有 22 条 udp_v2_packet_rejected；
+
+22 条拒绝记录的长度均为 899 bytes，异常类型均为 ValueError；
+
+没有这条长消息对应的最终 chat.ack 发送记录。
+
+两端数量和时间窗口相互吻合，但 Rescue2 日志没有记录 message_id 和 fragment_index，因此不能把每一条 899-byte 拒绝记录精确对应到某个分片。
+
+一个关键的代码路径发现
+
+在我检查的 rescue2.py 源码快照中，udp_v2_packet_rejected 是在 decode_packet() 抛出 ValueError 时记录的，发生在 UDP dispatcher 接收和 chat.fragment 业务处理之前。
+
+对应的 decode_packet() 有 1,200 bytes 的数据报上限，并且还会检查 JSON、协议版本、字段 schema 和 HMAC 等。
+
+因此：
+
+899 bytes 没有超过 1,200 bytes 上限；
+
+不能用数据报长度超限解释这批拒绝；
+
+如果现场运行版本采用相同的代码路径，拒绝发生在解码/认证入口，而不是分片重组阶段。
+
+但现场 Rescue2 启动日志明确记录：
+
+build_version=20261216-1700
+
+git_commit=unavailable
+
+build_identity_status=unavailable
+
+所以我不能证明现场二进制与当前审查的 rescue2.py 源码快照完全一致。899-byte ValueError 的具体原因仍然是 UNKNOWN。
+
+这也纠正了此前可能过早把它归为“分片组装错误”的倾向：目前没有证据支持这个结论。
+
+4. Test Escape Review 结论
+审查项
+
+当前结论
+
+Android 重复分片构建
+
+机制已确认
+
+Android 原始测试逃逸点
+
+已定位
+
+集成分支准入和缓存修正
+
+候选实现及测试存在
+
+现场规模 378 片 / 多轮重试回归
+
+未完成
+
+Rescue2 899-byte ValueError
+
+观察已确认，根因未知
+
+Rescue2 精确构建身份
+
+缺失
+
+Known-bad red proof
+
+尚未形成完整证据链
+
+Corrected-behavior green proof
+
+候选分支已有，现场规模尚未闭合
+
+目前可以确认的 Test Escape 有两个层次：
+
+Android 发送侧的重复构建逃逸，已经有现场日志和原始代码相互印证；集成分支已有对应修正和回归测试。
+
+Rescue2 接收侧的解码拒绝逃逸，已经确认发生，但缺少原始数据报、异常原因和现场构建身份，不能确定根因，也不能据此贸然修改解析逻辑。
+
+所以 #4029 的 Test Escape Review 仍然不能关闭。不过，状态不再是笼统的“缺少原始日志”，而应当是：
+
+PARTIALLY_MAPPED / ANDROID_ESCAPE_CONFIRMED / RESCUE2_ROOT_CAUSE_UNKNOWN / RED_GREEN_PROOF_PENDING
+
+5. 下一步执行
+按原定顺序，下一项就是 Rescue2 ValueError 诊断闭环和真实分片复现。
+
+我会沿用现有 38 条接收、22 条拒绝的日志证据，重点补齐：
+
+现场 Rescue2 运行版本与源码的精确对应关系；
+
+899-byte 数据报的原始字节、长度和 SHA-256；
+
+decode_packet() 的具体拒绝原因，而不只是 ValueError 类型；
+
+message_id、fragment_index、fragment_count 的关联；
+
+同一数据报的 known-bad 重现与修正后的 green 验证。
+
+然后才进入 CI / AVD 综合验收复核。当前不修改 runtime、不合并 PR、不安装 APK，也不启动真机测试。
+
+本轮最重要的进展：Android 发送侧的 Test Escape 已从“怀疑重复构建”升级为“现场日志 + 基线源码双重确认”，而且集成分支已有针对性修正。现在真正卡住闭环的是 Rescue2 的解码拒绝原因和现场版本身份。
+
+身份https://github.com/shua00/rebackmyphone3/blob/refs/heads/test/zte-init04-ready-gate-20261216/rescue2.py 不需要再怀疑；原因也分析过，test/rescue2-fragment-diagnostics-20261222看分支修复测试到了什么程度了
+
+你给出的两个信息都成立，我修正审查方向：
+
+Rescue2 现场身份以你提供的 test/zte-init04-ready-gate-20261216/rescue2.py 为准，不再把“身份未知”作为阻塞理由。
+
+ValueError 的历史原因分析作为已有结论，不重新推翻或从头猜测。本轮重点是检查 test/rescue2-fragment-diagnostics-20261222 把诊断和修复推进到了什么程度，以及测试是否真正覆盖了现场拒绝路径。
+
+我已读取该分支的 rescue2.py 和 tests/test_lan_p2p_core.py。先说一个重要发现：这个分支确实增加了接收端诊断能力，但目前看到的测试证据，和“真实 899-byte 数据报问题已经修复并被回归测试锁定”不是一回事。
+
+一、这个分支实际完成了什么
+分支：test/rescue2-fragment-diagnostics-20261222
+
+已核验的关键文件：
+
+文件
+
+Blob SHA-1
+
+rescue2.py
+
+4818ed89c8faeca91820c4eb84a019e16bd00007
+
+lan_p2p_core.py
+
+a925c722cb5da305bcbda4c5014b92e166684cfb
+
+tests/test_lan_p2p_core.py
+
+5da1068efd199aaa33a24a1e15bdba00c7448c5c
+
+主要增加了四类能力：
+
+接收入口诊断：记录 UDP 数据报接收、拒绝、数据报长度、来源 IP/端口和拒绝原因码。
+
+异常 traceback：_diag_exception() 使用 logger.exception 保存完整异常堆栈。
+
+日志轮转：单文件 4 MiB，保留 4 个备份；敏感字段过滤，不记录原始 payload。
+
+分片业务诊断：增加分片准入拒绝、存储拒绝原因、ACK 发送结果、接收进度、重组结果等事件。
+
+这是一套比较完整的诊断基础设施。尤其重要的是，接收流程现在能区分：
+
+UDP 收到 → decode 拒绝 → packet dispatch → fragment admission → fragment storage → ACK → reassembly → final message persistence
+
+这比原先只有笼统 ValueError 的日志有价值很多。
+
+二、测试覆盖到了什么程度
+我检查了该分支现有测试。
+
+测试
+
+覆盖程度
+
+结论
+
+test_rescue2_has_bounded_rotating_file_diagnostics_and_traceback_hooks
+
+静态检查
+
+确认诊断代码、轮转配置、异常堆栈钩子存在
+
+test_fragment_rejection_reason_classifies_metadata_encoding_and_length
+
+单元测试
+
+验证分片元数据、编码和长度拒绝分类
+
+test_fragment_storage_rejection_reasons_are_specific_and_non_mutating
+
+单元测试
+
+验证 SQLite 分片存储拒绝原因
+
+test_fragment_reassembly_rejects_missing_duplicate_and_tampered_data
+
+单元测试
+
+验证缺片、重复和篡改分片
+
+test_long_message_fragments_reassemble_out_of_order_without_utf8_corruption
+
+单元测试
+
+验证乱序分片重组和 UTF-8 完整性
+
+test_authenticated_v2_packet_round_trip_and_tamper_rejection
+
+单元测试
+
+验证认证数据报编码、解码和篡改拒绝
+
+但有三个关键测试缺口：
+
+没有看到针对 _packet_rejection_reason() 的独立测试，不能证明各种 ValueError 都能被准确分类。
+
+没有看到直接向 Rescue2 UDP 接收入口注入现场 899-byte 原始数据报、验证实际拒绝路径的测试。
+
+没有看到一条测试同时验证拒绝事件、完整 traceback、原因码、数据报长度和后续合法分片仍可正常处理。
+
+因此，目前这些测试能证明诊断代码存在，也能证明底层分片逻辑有一定测试覆盖；不能证明现场异常已经被确定性重现。
+
+三、最关键的判断：诊断修复不等于接收故障修复
+从源码看，接收入口仍然是：
+
+envelope = decode_packet(data, RESCUE_SECRET)
+
+捕获 ValueError 后记录：
+
+bytes
+
+error_type
+
+reason_code
+
+然后跳过该数据报。
+
+这次提交没有改变解码器的接受规则，也没有证明现场 899-byte 数据报现在能成功通过认证和解码。
+
+这是合理的阶段性做法：先增加可观察性，避免在根因已经有历史分析的情况下盲目修改协议。但是，不能将诊断能力的增加登记成接收故障修复。
+
+四、当前成熟度判定
+test/rescue2-fragment-diagnostics-20261222
+
+诊断基础设施已实现
+分片底层单元测试已有
+现场异常重现测试未证实
+真实 899-byte 接收回归未证实
+修正后端到端 green proof 未证实
+总体：DIAGNOSTICS_IMPLEMENTED / ROOT_CAUSE_REGRESSION_NOT_CLOSED
+
+这里还没有把某个 GitHub Actions Run 绑定到该分支精确 HEAD，因此我不把这些测试源码的存在说成 CI 已经执行通过。
+
+五、我建议下一步怎么做
+不需要再增加一套泛化分片测试，也不需要重新分析 Android 发送侧。
+
+这条分支最值得补齐的是三个针对性测试：
+
+解码拒绝分类测试：对已知历史 ValueError 原因建立输入与 reason code 的确定性映射。
+
+现场数据报回归测试：使用历史 899-byte 数据报或等价脱敏 fixture，验证原始解码路径；known-bad 必须能稳定失败，修正后必须通过。
+
+接收连续性测试：异常数据报被拒绝后，后续合法分片仍能入库、ACK、完成重组并产生最终 ACK。
+
+其中第 2 项必须沿用你此前已经分析过的具体原因，不能另造一个不相关的 899-byte 测试包来冒充现场复现。
+
+我的建议是：保留这个分支作为 Rescue2 诊断基础，不推翻现有实现；下一批只补齐现场 ValueError 的 red/green 回归测试和 CI 证据。 暂不需要修改协议、扩大接收上限或改变分片尺寸。
+
+这也意味着原定顺序中的 Rescue2 工作已经有了明确落点：不是从头诊断，而是从已有诊断分支继续完成最后一段测试闭环。
+
+同意，完成后集成吸收即可
+已确认：test/rescue2-fragment-diagnostics-20261222 不只是增加日志，还增加了 _packet_rejection_reason()，并已把它接入 UDP 解码拒绝路径，能输出分类原因码。
+
+但目前看到的仍是诊断增强，不是解码修复：decode_packet() 的拒绝规则没有因此改变；现有新增测试也没有直接验证现场 899-byte 数据报对应的拒绝原因，更没有证明该数据报修复后能通过解码。接下来我会把两条分支的协议校验逻辑和现场已知原因逐项对齐，再判断需要补齐的回归范围。
+
+分支审查结果
+CI 验证通过 根因修复尚未闭环
+
+分支 test/rescue2-fragment-diagnostics-20261222 当前 HEAD：
+
+a9f2658d8d97df2260a9ef65907be15e0d91f212
+
+Actions Run #4137（51054382293）已结束：6 个验证任务成功，APK build 按条件跳过。Python 全量 unittest、Windows socket binding、双平台三节点模拟和诊断模拟器验证均通过。
+
+已有测试覆盖
+覆盖项
+
+当前程度
+
+378 片长消息、乱序、重复、ACK 丢失
+
+有 fault-injection 和真实 UDP 测试
+
+Rescue2 真实 UDP listener 解码、分发、ACK
+
+有集成测试
+
+899-byte 数据报
+
+有同尺寸有效报文通过、篡改 HMAC 后被拒绝的测试
+
+接收进程重启后续收分片
+
+有独立进程测试
+
+分片元数据、Base64 编码、长度拒绝
+
+有分类测试
+
+现场那类 899-byte 报文的精确回归
+
+尚未覆盖
+
+特别说明：899-byte 测试构造的是一个有效 chat.message，再人为篡改 HMAC。它证明了数据报长度本身不是拒绝理由，也证明了认证失败能被分类；但它不是现场 Android 发来的原始报文，也没有证明此前分析出的具体故障条件已被修复。
+
+关键代码对照
+我对照了身份基线 test/zte-init04-ready-gate-20261216 和诊断分支：
+
+两边 decode_packet() 的协议校验规则一致。
+
+MAX_DATAGRAM_BYTES=1200 和 fragment_data 400 字符限制均未改变。
+
+新分支增加 _packet_rejection_reason()，并接入 UDP 接收拒绝日志。
+
+chat_fragment_rejection_reason() 处理的是解码成功后的分片结构检查，不是 UDP 入口 decode_packet() 抛出 ValueError 的修复。
+
+_packet_rejection_reason() 本身缺少独立分类测试；当前 listener 测试只验证了人为篡改 HMAC 的分类结果。
+
+所以，这个分支的诊断能力和接收链路验收已经有相当进展，但不能标记为“现场 899-byte 问题已修复”。
+
+集成方式
+还有一个重要的分支治理问题：它相对 integration/device-finder-mainline 领先 29 个提交、落后 535 个提交，两条分支已经分叉。
+
+因此不应该把整个测试分支直接合并进集成分支。完成修复后，应当按文件和功能选择性吸收，整理成一个完整批次，再跑集成分支 CI；不能把这 29 个提交整体带过去。
+
+**现在只差一个定位信息：**我检索到的历史记录仍没有保存你此前确认的那条具体 ValueError 根因结论。你不用重新解释原因，只需告诉我那段分析所在的消息日期或关键词，我就能避免猜测，按已知根因补齐回归、完成验证，再选择性吸收到 integration/device-finder-mainline。目前没有修改仓库。
+
+同意集成方式，ValueError  不记得了
+
+明白，不需要你再回忆。我查了历史分析记录，必须纠正我上一轮的表述：此前并没有真正确定这 22 条 ValueError 的具体根因。
+
+历史记录能确认的是：
+
+2026-12-19 和 2026-12-22 的分析都定位到 rescue2.py 的 UDP 接收入口，异常发生在 decode_packet(data, RESCUE_SECRET) 阶段。
+
+899 bytes 没有超过当时的 1200-byte 数据报上限。
+
+当时日志只记录 error_type=ValueError，没有异常文本或原始数据报。
+
+因此无法确定究竟是哪项协议校验触发拒绝，也不能断言是 HMAC、字段长度或分片格式问题。
+
+这也意味着，之前所说“原因已经分析过”是不准确的；我不应该把可能的原因说成已经确认的根因。
+
+按你同意的集成方式继续
+我会按以下边界推进：
+
+保留已完成的诊断增强：拒绝原因分类、异常堆栈、接收入口诊断。
+
+补齐真实接收回归：覆盖 899-byte 报文、拒绝原因、拒绝后合法分片继续接收，以及 378 片消息链路。
+
+不伪造根因修复：没有真实报文或可复现的具体校验失败证据，不修改协议限制、不放宽认证、不调整分片尺寸。
+
+选择性吸收到 integration/device-finder-mainline：不整体合并落后 535 个提交的分叉分支；完成一个整合批次后再提交并跑完整 CI。
+
+保留未闭环项：如果仍无法复现现场那类拒绝，就明确标记根因回归未闭环，不把诊断能力提升冒充为故障修复。
+
+授权范围我按你刚才的确认理解为：完成这项 Rescue2 工作后，选择性集成吸收。 不扩大到生产权威分支、部署或真机操作。
+
+同意
+已确认一件重要的事：诊断分支的核心诊断代码、378 片真实 UDP 接收测试，以及 899-byte 有效报文/错误认证测试，此前已经存在于 integration/device-finder-mainline。因此没有把落后 535 个提交的分支整体合并，也没有重复搬运已有代码。
+
+我在集成分支基础上建立了独立验收分支 integration/rescue2-receive-regression-20261225，只增加两项缺口测试：
+
+拒绝一个 899-byte 错误认证报文后，继续发送合法分片，验证接收、持久化和 ACK 仍正常。
+
+独立验证 _packet_rejection_reason() 的各类稳定原因码映射。
+
+两项测试和 CI 分支触发配置已合并为一个提交：ff41c908e252af9f0fba098312925eeb664ad8e3。当前 Actions Run #4631 已启动，正在执行验证；尚未吸收到长期集成分支。
+
+候选验收通过并已吸收到集成分支
+Run #4631 已完成，10/10 个任务全部成功：
+
+Python 全量测试：633 tests passed，日志明确显示新增的两项测试均为 ok。
+
+Windows socket binding、双平台三节点模拟：通过。
+
+Android E4 独立进程/SQLite 验收：通过。
+
+双 AVD 冷启动及双向 UDP topology smoke：通过。
+
+APK build：通过。
+
+PR #20 已 squash merge。
+
+集成提交
+
+69a035faad62d96dd06499d46d29d7de0b2d80d0
+
+已核对 integration/device-finder-mainline 的 HEAD 与该提交完全一致。合并后触发的集成分支 CI Run #4632 正在执行，我会等它结束再确认本轮完成。
+
+本轮完成 Run #4632：10/10 全部成功。
+
+集成分支 HEAD：69a035faad62d96dd06499d46d29d7de0b2d80d0，与合并提交一致。
+
+合并后 Python 全量测试再次通过：633 tests。
+
+两项新增回归测试再次通过。
+
+双 AVD、Android E4、Windows、三节点模拟、APK build 全部通过。
+
+PR #20 已合并：查看 PR #20。
+
+合并后 CI：Run #4632。
+
+最终边界：
+
+Rescue2 诊断和接收连续性测试已进入长期集成分支。
+
+没有修改协议限制、认证规则或分片尺寸。
+
+没有整体合并落后 535 个提交的测试分支。
+
+历史 22 条现场 ValueError 的具体根因仍未被复现确认，因此不能宣称现场故障已修复。
+
+没有修改生产权威分支，没有部署或真机操作。
+
+本轮可以关闭。下一阶段应以现场原始拒绝数据的复现和根因回归为重点，而不是继续重复已有的诊断设施建设。
+
+同意，继续
+继续按“现场根因复现”推进。本轮先锁定已有的 899-byte 现场数据报与当前解码器行为，不重复建设诊断日志，也不先改协议或放宽认证。
+
+目前有一个重要事实：现场日志不是“899-byte 数据报全部失败”——同一接收时段里，895/896-byte 的 chat.fragment 持续被接收，899-byte 数据报被 ValueError 拒绝；此前测试还证明了合法的 899-byte 数据报可以通过。因此，长度本身不是充分的拒绝条件，下一步必须区分数据报内容、编码/认证和解码器的具体拒绝点。
+
+我又核对了现场运行版本对应的代码与长期集成分支的解码实现：两者的解码顺序一致，都是先检查 JSON/协议版本/包类型/字段结构，再校验 HMAC；899 bytes 远低于 1200-byte 上限，所以不能归因于包长限制。
+
+同时发现上一轮回归有一个覆盖偏差：它构造的“合法 899-byte 数据报”是 chat.message，现场被拒绝的却发生在大量 chat.fragment 接收过程中。它证明了接收循环连续性和同长度包的认证拒绝路径，但没有覆盖现场同类型分片包的解码路径。这应作为下一条测试补齐，而不是把上一轮测试误称为现场根因复现。
+
+进一步对齐发送端与接收端日志
+我把 Rescue2 的 22 条拒绝记录与 ZTE 同一时段的 Android 日志逐条按时间对齐，得到更有价值的线索：
+
+证据
+
+结果
+
+Rescue2 收到的合法 chat.fragment
+
+38 条，895/896 bytes
+
+Rescue2 拒绝的数据报
+
+22 条，全部 899 bytes
+
+拒绝来源
+
+全部 192.168.50.82:8888（ZTE）
+
+Android 发送的大消息
+
+add4ca81-bd79-4aeb-b558-afcbaf2075e8，113,186 bytes，378 片
+
+首轮窗口的 ACK
+
+已记录 index 24、25、26、28、29、30、31，缺少 index 27
+
+尤其是 00:24:47，接收端连续出现 899-byte 拒绝；发送端同一时段正在推进上述大消息的分片窗口，ACK 记录恰好缺少 index 27。之后 899-byte 拒绝又反复出现，直到更晚的重试阶段。
+
+当前最值得验证的假设：某个特定分片或某种特定分片包形态被反复拒绝，造成分片 ACK 缺口和重试，而不是 Rescue2 的 UDP 接收循环整体失效。 这与时间和 ACK 缺口吻合，但还不能断言被拒绝的就是 index 27，因为接收端没有记录 message_id 和 fragment_index。
+
+当前结论
+已排除：899 bytes 超过解码器长度上限。
+
+已排除：所有 899-byte 数据报都会被长度规则拒绝。
+
+已确认：拒绝后接收循环仍继续工作；后续普通消息仍能持久化并返回 ACK。
+
+尚未确认：具体是 HMAC 不匹配、字段结构不匹配、JSON/编码问题，还是发送端生成了不同形态的数据报。
+
+当前最关键的证据缺口仍是被拒绝数据报的原始字节或足以重建它的脱敏字段。旧日志只有 ValueError 类型，没有异常文本、message_id、fragment_index，也没有原始 datagram。不能从 899 这个长度反推出具体错误。
+
+本轮处理边界
+本轮完成了源码和历史日志的交叉审查，没有修改代码、协议、生产分支，也没有部署或操作真机。
+
+下一步应围绕 chat.fragment 做一个针对性回归：构造与现场发送端字段结构一致的 899-byte 分片包，分别验证合法包、认证错误包和结构错误包，并确认 ACK 缺口场景下的重试行为。它能缩小候选原因，但在取得现场原始数据报之前，仍不能把测试结果当成现场根因修复。
+
+我会保持这个问题为未关闭状态，不把 PR #20 的测试通过误报成现场故障已修复。
+
+继续
+已补上这处测试缺口，并建立 PR #21，目标仍是长期集成分支 integration/device-finder-mainline。
+
+这次测试不再用 chat.message 代替现场包型，而是通过真实 UDP listener 发送：
+
+合法、完整 300-byte payload 的 899-byte chat.fragment，验证 fragment ACK 和最终 chat ACK；
+
+同长度但 HMAC 被篡改的 chat.fragment，验证认证拒绝；
+
+拒绝后再发送合法分片，验证接收循环继续工作。
+
+没有修改解码器、协议、认证规则或运行时代码。CI #4633 已启动，Windows socket binding、两个 Rescue2 参考模型平台和双平台三节点模拟目前已通过；Android E4 与双 AVD 仍在运行。
+
+当前验收状态
+Python 633 tests passed 6 个检查已通过 CI 尚未结束
+
+Python 全量测试：633 passed，1 skipped。
+
+新增的 899-byte chat.fragment 真实 listener 测试：通过。
+
+Windows socket binding、双平台 Rescue2 参考模型、双平台三节点模拟：通过。
+
+Android E4 独立进程测试、双 AVD 测试和 APK build：仍在执行。
+
+PR：#21
+
+CI：#4633
+
+暂不合并。 按照项目验收规则，CI 未结束就不算这一轮完成；需要等全部 job 得出最终结论，再决定是否吸收进长期集成分支。
+
+另外，即使本轮全部通过，也只能证明 899-byte 分片包的测试路径覆盖完整了，不能证明现场 22 条拒绝的根因已经找到。生产权威分支和真机均未触碰。
+
+ValueError好像就是rescue2拒绝zte长消息后产生的，接收短消息不会有这个记录
+这个观察非常关键。它让我们可以把问题范围进一步收窄：
+
+ValueError 很可能不是 Rescue2 对所有 UDP 消息的普遍拒绝，而是与 ZTE 发出的长消息分片接收路径有关。
+
+结合此前的现场证据：
+
+ZTE 发出一条 113,186 bytes、378 个分片的长消息。
+
+Rescue2 收到的正常 chat.fragment 数据报为 895/896 bytes。
+
+同一时段，Rescue2 连续记录了 22 次 899-byte 数据报的 ValueError 拒绝，来源都是 ZTE 的 192.168.50.82:8888。
+
+短消息能够正常接收、持久化并返回 ACK，没有相应的 ValueError 记录。
+
+长消息首轮 ACK 窗口存在一个缺口，随后出现继续发送和重试。
+
+这比单纯观察到“899 bytes 被拒绝”更有价值：它提示问题可能与长消息分片的特定包内容、字段组合或认证数据有关，而不是长度本身。短消息正常，也不能证明长消息的所有分片都能通过相同的解码和接收路径。
+
+我建议调整当前根因假设
+假设
+
+当前判断
+
+UDP 接收循环整体失效
+
+基本不支持
+
+899 bytes 超过协议长度限制
+
+不支持，低于 1200 bytes
+
+长消息分片中的特定包触发解码/认证异常
+
+值得优先验证
+
+某个分片被拒绝导致 ACK 缺口和重试
+
+有较强关联，但尚未逐包对应
+
+长消息所有分片都存在问题
+
+不支持，现场已有正常分片接收记录
+
+下一步最重要的不是继续改协议
+应该做一次针对性对照：
+
+短消息：确认没有 ValueError。
+
+长消息：使用现场相同的 378 片规模和分片内容结构。
+
+对照合法分片与被拒绝分片的解码结果。
+
+精确记录 ValueError 的异常文本、包类型、字段校验阶段、message_id 和 fragment_index。
+
+验证拒绝一个分片后，后续分片能否继续接收，以及 ACK 窗口能否恢复。
+
+PR #21 的 899-byte chat.fragment 测试正好补上了此前缺失的合法包/错误认证包对照，但它还没有复现现场长消息的具体异常。 不能把测试通过等同于根因解决。
+
+我倾向于把当前调查重点从“899-byte 数据报为什么被拒绝”进一步调整为：“为什么只有 ZTE 长消息传输期间出现这类被拒绝的数据报，而短消息没有？” 这更接近实际故障，也能避免过早修改协议或放宽认证规则。
+
+稍等rescue2现在能接收长消息了吗？
+目前不能确认 Rescue2 已经能够稳定接收完整长消息。
+
+我们现有证据只能说明：
+
+Rescue2 能接收并处理合法的 chat.fragment。
+
+集成分支已有真实 UDP Listener 的 378 片分片接收测试，覆盖完整重组及 ACK。
+
+现场 ZTE 长消息传输期间，Rescue2 确实收到过部分合法分片，但也出现了 22 次 899-byte ValueError 拒绝。
+
+现场日志没有证明这条 113,186 bytes 的消息最终在 Rescue2 完整重组、持久化并返回最终 ACK。
+
+因此要区分：
+
+能力
+
+当前结论
+
+接收单个合法分片
+
+已验证
+
+接收并重组378片长消息（集成测试）
+
+已验证
+
+现场ZTE长消息完整接收
+
+尚未证实
+
+现场异常分片拒绝后恢复完整消息
+
+尚未证实
+
+所以答案是：代码测试层面能接收长消息，但现场运行是否已经恢复，尚不能回答“能”。
+
+我建议暂时不要改动 Rescue2 的协议或认证逻辑，先确认 PR #21 的 CI 完成情况，再针对现场长消息做端到端验证。
+
+是不是我在pc直接更新https://github.com/shua00/rebackmyphone3/blob/refs/heads/integration/device-finder-mainline/lan_p2p_core.py 和rescue2.py就可以直接测试？
+
+可以。如果目的是在 PC 上验证集成分支的 Rescue2 长消息接收能力，直接更新 lan_p2p_core.py 和 rescue2.py，重启 Rescue2 后测试，是可行的。
+
+而且这比直接部署到手机或 Armbian 更适合当前阶段：先用 PC 验证接收、重组、ACK 和异常诊断。
+
+不过有几个条件需要注意：
+
+1. 两个文件必须作为一组更新
+从同一个分支、同一个提交获取：
+
+integration/device-finder-mainline/lan_p2p_core.py
+
+integration/device-finder-mainline/rescue2.py
+
+不要一个取集成分支、另一个取旧测试分支。两个文件的协议处理和诊断逻辑需要保持一致。
+
+2. PC 更新步骤
+建议按这个顺序：
+
+备份 PC 当前运行的两个文件。
+
+停止当前 Rescue2 进程。
+
+更新这两个文件。
+
+确认 Python 环境、配置文件、数据目录和 UDP 端口没有改变。
+
+重新启动 Rescue2。
+
+核对启动日志和文件 SHA256，确认运行的确实是新版本。
+
+3. 测试不要只看短消息
+建议按以下顺序：
+
+测试
+
+需要观察的结果
+
+短消息
+
+正常接收、持久化、ACK
+
+中等长度消息
+
+分片接收、重组、ACK
+
+113,186 bytes 长消息
+
+完整接收378片、重组、持久化、最终 ACK
+
+长消息重复发送
+
+不产生重复消息，不出现异常 ACK
+
+异常分片注入
+
+记录明确拒绝原因，且不影响后续合法分片
+
+尤其要记录 ValueError 的具体异常文本，以及 message_id 和 fragment_index。这样才能判断现场的 899-byte 数据报究竟是什么问题。
+
+4. 有一个重要边界
+PR #21 目前增加的是测试覆盖和 CI 触发配置，不修改 rescue2.py 或 lan_p2p_core.py 的运行逻辑。因此，更新这两个文件测试的是集成分支已有的运行代码，不是 PR #21 带来的运行时修复。
+
+我的建议：可以直接在 PC 上做这轮隔离测试，但保留原文件备份，不要覆盖当前正式运行环境。 如果 PC 测试仍然出现 ValueError，我们就能利用新增诊断信息继续追踪具体分片，而不是再靠 899 bytes 推测原因。
+
