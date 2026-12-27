@@ -1,0 +1,677 @@
+deepseek:
+以下按独立技术审计的方式回答。先给出一个总体判断：此前失败的核心，很可能不是 TAP/Bridge 或 Guest 内核的问题，而是 Android 框架层的 “Ethernet 纳管链” 没有闭合——eth1 在 Linux 层存在，但从未进入 EthernetTracker 的跟踪集合，因此没有 IpClient、没有 DHCP、没有 NetworkAgent、没有 TRANSPORT_ETHERNET Network，Network.bindSocket() 自然也无从绑定。
+
+A. 根因分析：为什么内核看到 eth1，Android 却不创建 Ethernet Network
+Android 的 Ethernet 路径是一条多级过滤器，任何一级不通过，后续全部静默不发生：
+
+text
+内核 netdev eth1 存在
+  → SystemServer 启动 EthernetService
+    → EthernetTracker 的 ifaceMatchRegex 匹配 eth1
+      → EthernetNetworkFactory 创建 IpClient
+        → DHCP / 静态 IP 成功
+          → NetworkAgent 注册，ConnectivityService 看到 TRANSPORT_ETHERNET Network
+            → Network.bindSocket() 可以绑定
+1. 第一级：EthernetService 是否启动
+SystemServer 中启动 EthernetService 的条件是：
+
+java
+if (mPackageManager.hasSystemFeature(PackageManager.FEATURE_ETHERNET)
+        || mPackageManager.hasSystemFeature(PackageManager.FEATURE_USB_HOST)) {
+    mSystemServiceManager.startService(ETHERNET_SERVICE_CLASS);
+}
+也就是说，FEATURE_ETHERNET 和 FEATURE_USB_HOST 至少一个为 true，EthernetService 才会被 startService。
+
+这解释了 dumpsys ethernet 返回 Can't find service: ethernet 的一种直接可能：EthernetService 根本没有注册到 ServiceManager。如果镜像的 feature 声明中两者均为 false，这个服务就不会存在，后面的 Tracker、Factory、NetworkAgent 全部不会发生。
+
+可观测现象区分：
+
+EthernetService 未启动：dumpsys ethernet 报 Can't find service；logcat 中不会出现 EthernetTracker / EthernetNetworkFactory 的初始化日志。
+
+EthernetService 启动但 regex 不匹配：dumpsys ethernet 可以正常返回，但输出中接口列表为空或只包含其他接口；logcat 中可能看到 EthernetTracker 启动，但没有 maybeTrackInterface 对 eth1 的跟踪记录。
+
+regex 匹配但后续 IP 失败：dumpsys ethernet 中能看到接口处于 tracked 状态，但没有 NetworkAgent 注册；/proc/net/dev 的 eth1 流量可能仍为 0（DHCP 未发出）。
+
+现有证据中，“eth1 存在但 /proc/net/dev 流量为 0、无 IPv4、NetworkAgents 只报告 wlan0/eth0、DHCP 服务端未观察到 DISCOVER”这一组现象，指向的是 eth1 在 Android 框架层没有被纳管，而不是内核驱动或 TAP carrier 的物理问题。TAP receiver 显示 NO-CARRIER 可能是另一个独立问题，但它不是 eth1 无 IP 的必要条件——即使 carrier 正常，如果 regex 不匹配或 service 未启动，DHCP 仍然不会发生。
+
+2. 第二级：config_ethernet_iface_regex 是否匹配 eth1
+AOSP 的 EthernetTracker 明确只跟踪名称匹配 config_ethernet_iface_regex 的接口。较早的默认值是 eth\d，理论上会匹配 eth1。但在较新版本中，正则变为 (usb|eth)\d+ 或类似形式，仍然覆盖 eth1。
+
+然而，Automotive 镜像中存在一个明确覆盖：device/generic/car 的 overlay 将 config_ethernet_iface_regex 设置为 do_not_match，注释说明这是为了避免 EthernetTracker 接管 Wi-Fi 默认网络。如果此前使用的 Automotive 镜像继承了这个 overlay，那么即使 EthernetService 启动，eth1 也不会被跟踪。这与此前 “eth1 存在但无任何 Android 网络层活动” 的现象完全一致。
+
+需要区分的事实与推测：
+
+已证实事实：AOSP 源码中存在 do_not_match 的 Automotive overlay；EthernetTracker 的跟踪行为严格依赖该 regex。
+
+待验证假设：此前使用的具体 Automotive 镜像 revision 是否实际继承了这个 overlay，需要直接检查镜像的 framework-res.apk 或 dumpsys 中的 config_ethernet_iface_regex 值。在没有这个值之前，不能把 “regex 不匹配” 说成已证实的根因，但它是与现有现象一致的最高优先级解释。
+
+3. 其他可能原因：哪些可以排除，哪些仍需验证
+Emulator 网络设备模型：-net-tap 提供的 TAP 后端在 Linux 侧是标准的 Ethernet 设备，Guest 内核已看到 eth1，说明设备模型本身没有阻止 eth1 出现。问题不在 “有没有 eth1”，而在 “Android 是否愿意管理它”。
+
+SELinux / 系统权限：如果 EthernetService 已经启动且 regex 匹配，但 IpClient 无法执行 DHCP，SELinux denial 可能导致失败。但这通常会在 logcat 中留下 avc: denied 痕迹，且不会表现为 “NetworkAgents 只报告 wlan0/eth0”。在没有看到相关 denial 的情况下，它不是首选根因。
+
+NetworkFactory / Connectivity 配置：EthernetNetworkFactory 的 start() 会创建 IpClient，并在 IP 层就绪后注册 NetworkAgent。如果接口被跟踪但 DHCP 始终失败，NetworkAgent 不会注册，Connectivity 就不会看到 Ethernet Network。这属于 “regex 匹配后的下游问题”，不是当前第一嫌疑。
+
+DHCP Client 未启动：在 AOSP 中，DHCP 是由 EthernetNetworkFactory 创建的 IpClient 发起的，而不是独立守护进程。因此 “DHCP 服务端没看到 DISCOVER” 与 “eth1 未被 Tracker/Factory 处理” 是自洽的，不能单独证明 DHCP 客户端有 bug。
+
+4. 现有日志能否确定根因
+不能完全确定，但可以把根因压缩到两个检查点：
+
+dumpsys ethernet 是否存在。如果不存在，根因在 SystemServer 的 feature gate。
+
+如果存在，输出中是否包含 eth1。如果不包含，根因在 config_ethernet_iface_regex 或 EthernetTracker 的匹配逻辑。
+
+在此之前的 “TAP receiver NO-CARRIER / tcpdump 0 packets” 是 Host 侧或链路侧的观测，不能直接回答 Guest Android 为什么没有创建 Network。把这两类证据混在一起，是此前诊断无法收敛的原因之一。
+
+B. 替代方案比较
+以下按 “是否可能提供独立 Android Ethernet Network + Network.bindSocket() + 真实 Guest-to-Guest UDP” 来评估。所有方案都标注 GitHub-hosted CI 可行性。
+
+方案 1：AOSP 非 Automotive 的 sdk_phone64_x86_64 / aosp_x86_64 userdebug 镜像 + -net-tap 或 virtio-net
+核心思路：避开 Automotive 的 do_not_match overlay，使用通用 AOSP 模拟器镜像。这类镜像的 config_ethernet_iface_regex 通常是 eth\d 或 (usb|eth)\d+，如果 FEATURE_ETHERNET 或 FEATURE_USB_HOST 为 true，EthernetService 会启动，eth1 会被跟踪。
+
+关键未知：通用模拟器镜像是否声明 FEATURE_ETHERNET 或 FEATURE_USB_HOST。AOSP 的 sdk_phone 目标在历史上主要面向 Wi-Fi/Cellular 验证，不保证 FEATURE_ETHERNET 为 true。但已有第三方项目表明，在 Android Emulator 上附加 virtio-net 作为 eth1 并启用现有 Ethernet 服务，是可以让普通 Android 应用看到 LAN 连接的。这至少证明框架侧的能力存在，不是不可逾越的。
+
+评估：
+
+独立 Android Ethernet Network：可能。取决于镜像的 feature 声明和 regex，但比 Automotive 的 do_not_match 路径更有希望。
+
+需要 root / system image 修改 / Guest reboot：不需要修改系统镜像。adb root 在 userdebug 镜像上可用，但不是必须的；如果 EthernetService 和 regex 正确，配置应自动发生。
+
+Network.bindSocket()：支持，前提是 TRANSPORT_ETHERNET Network 成功注册。
+
+真实 Guest-to-Guest UDP：可以验证，只要两台 Guest 的 eth1 都获得同一 Host bridge 上的 IP，且 bindSocket 绑定到各自的 Ethernet Network。
+
+GitHub-hosted CI 可行性：高。不需要嵌套虚拟化，不需要 AOSP 编译，使用预置 emulator 镜像即可。
+
+实施成本 / 维护成本 / 失败风险：成本低；主要风险是镜像的 feature 声明不确定，失败点集中在 “EthernetService 是否启动” 和 “eth1 是否被 regex 匹配”。
+
+方案 2：Cuttlefish（cf_auto 或通用 Cuttlefish）+ eth1 静态 IP
+Cuttlefish 的 Auto 目标有专门的 ethernet_auto_eth.sh，直接对 eth1 设置静态 IP 和路由：
+
+sh
+IP=$(getprop ro.boot.auto_eth_guest_addr "192.168.98.3")
+ifconfig eth1 "$IP"
+ip route add 192.168.98.0/24 dev eth1
+还有 Cuttlefish 的 “shared bridge” 机制，为每个实例创建独立的 Ethernet bridge，支持 guest Ethernet 流量。
+
+但这里有一个关键区别：上述脚本是通过 ifconfig 直接配置 eth1，绕过了 Android Connectivity 的 EthernetTracker / EthernetNetworkFactory 路径。也就是说，即使 eth1 有 IP 且能通信，不代表 TRANSPORT_ETHERNET Network 被注册，也不代表 Network.bindSocket() 可以绑定到它。Cuttlefish 的 Auto 设计初衷是让 guest 与 Host 上的 VHAL 通信，不是为了让 Android 应用把 eth1 当作一个可绑定的 Ethernet Network。
+
+因此 Cuttlefish 需要区分两个子路径：
+
+Cuttlefish 的 Android Connectivity 是否跟踪 eth1：需要确认其镜像的 config_ethernet_iface_regex 和 FEATURE_ETHERNET，以及是否有 EthernetNetworkFactory 为该接口注册 NetworkAgent。如果只是脚本级静态 IP，它属于第 2 类测试（Guest Socket 可用，但不经过 Android Ethernet Network 抽象），不是第 1 类。
+
+Cuttlefish 在 GitHub-hosted CI 上的资源：已有项目在 GitHub Actions 上运行 Cuttlefish 并将默认内存降到 4096 MB，说明可行性存在，但通常仍需要较多资源，且 Hosted runner 的嵌套虚拟化支持是硬约束。Cuttlefish 的官方要求也高于普通 emulator。
+
+评估：
+
+独立 Android Ethernet Network：有条件。取决于是否使用 Connectivity 路径而非脚本级 ifconfig。
+
+需要 root / 修改 / reboot：Cuttlefish 通常以 userdebug 运行，root 可用；但不应依赖 remount/reboot 来修复。
+
+Network.bindSocket()：如果 NetworkAgent 注册成功则支持；仅脚本配置 eth1 时不支持。
+
+真实 Guest-to-Guest UDP：如果走 Connectivity 路径，可以验证；否则只能证明 Guest 有 socket 连通性。
+
+GitHub-hosted CI：中等，资源需求和嵌套虚拟化是风险。
+
+成本：高于普通 emulator；如果只是把脚本配置的 eth1 误当作第 1 类，会重蹈 “把接口存在当作 Network 存在” 的覆辙。
+
+方案 3：AOSP 通用 emulator 镜像 + 静态 IP 注入（不经 EthernetTracker）
+这是一种低成本诊断/对照方案，但不是目标方案。在确认 eth1 存在后，通过 adb shell 或 boot 脚本直接给 eth1 配置静态 IP，然后让测试 APK 在 “不调用 Network.bindSocket()” 的情况下发送 UDP。
+
+它能证明：Guest 内核 eth1 链路和 QEMU 网络后端是通的；UDP 数据确实经过 Guest 网络栈而不是 Host relay。
+它不能证明：Android Connectivity 识别并注册了 TRANSPORT_ETHERNET Network；Network.bindSocket() 可以绑定到该 Network。
+
+这属于第 2 类：Android Guest Socket 测试，但底层不是 Android Ethernet Network 抽象。可以作为排查 “TAP/virtio-net 本身是否有问题” 的对照，但不能作为最终验收。
+
+方案 4：自定义 AOSP system image 修改 regex 或 feature 声明
+构建成本高，且用户已明确要求不要建议完整 AOSP 编译。不推荐作为首选。只有在方案 1 被证明镜像确实缺少 FEATURE_ETHERNET 且无法通过其他方式启用时，才值得作为一个有限范围的可行性评估。即便如此，也应该优先寻找已有公开镜像，而不是自行构建。
+
+方案 5：Waydroid / Redroid
+Waydroid 和 Redroid 在 GitHub-hosted runner 上需要 NET_ADMIN、网络命名空间、/dev/net/tun 等特权，且已有调研指出在受限容器环境中 “不是再调调就能解决” 的级别。它们不是为 “两个独立 Android Guest 各自拥有可寻址 Ethernet Network” 设计的，CI 可行性低，不推荐。
+
+方案 6：仅验证 Emulator 启动和接口存在
+这是第 4 类测试，不能回答本次评审的任何核心问题。可以作为 sanity check，但不应作为交付目标。
+
+C. 严格区分测试真实性
+类别	内容	本次评审中的位置
+1. 真正的 Android Guest-to-Guest LAN E2E	两台 Guest 各自注册 TRANSPORT_ETHERNET Network；Network.bindSocket() 绑定到各自 Ethernet Network；UDP 数据报经过 Guest Android 网络栈到达对端 Guest。	唯一可接受的最终目标。方案 1 如果成功启动 EthernetService 并注册 NetworkAgent，可以落入此类别。Cuttlefish 只有在 Connectivity 路径完整时才落入此类别。
+2. Android Guest Socket 测试，但底层使用 Host 转发或脚本级静态 IP	Guest 有可用的 UDP socket，但绑定的是默认 Network 或未经过 Android Ethernet Network 抽象；数据可能经过 Host bridge，但没有经过 ConnectivityService 的 Ethernet Network 选择。	方案 3（静态 IP 注入）、Cuttlefish 的纯 ifconfig 脚本路径。不能称为 LAN E2E。
+3. Host UDP relay / port forwarding	Host 进程在两个 Guest 之间转发 UDP；Guest 看到的是回环或 Host 注入的包。	没有提供真正的 Guest 间网络栈路径，明确不可作为验收。
+4. 仅测试 Emulator 启动和接口存在	/sys/class/net/eth1 存在、ip link 看到接口。	必要但不充分；本次失败已经证明第 4 类不能推出第 1 类。
+判断标准：如果测试 APK 在 Guest 上调用 ConnectivityManager.getNetworkCapabilities() 时，返回的 Network 列表中没有 TRANSPORT_ETHERNET，那么无论 UDP 是否通，都不能算第 1 类。
+
+D. 最终建议
+最值得尝试的一个方案
+使用 AOSP 非 Automotive 的 sdk_phone64_x86_64（或 aosp_x86_64）userdebug 镜像，通过 -net-tap 或 virtio-net 附加第二 NIC eth1，让 Android 自身的 EthernetService / EthernetTracker / EthernetNetworkFactory 完成纳管，而不是用脚本绕过。
+
+理由：它直接针对根因——把 eth1 送入 Android 的 Ethernet 管理链——而不需要修改系统镜像或重新编译 AOSP。成本最低，CI 可行性最高，且如果成功，天然落入第 1 类测试。
+
+低成本、限时验证步骤
+第一步（单一 Guest，5–10 分钟内）：启动一台 sdk_phone64_x86_64 userdebug 镜像，附加 eth1（TAP 或 virtio-net）。启动后立即执行：
+
+bash
+adb shell dumpsys ethernet
+adb shell getprop | grep -i ethernet
+adb shell dumpsys connectivity | grep -i -A5 -B5 "TRANSPORT_ETHERNET"
+判据：
+
+如果 dumpsys ethernet 不存在，记录 FEATURE_ETHERNET / FEATURE_USB_HOST 的实际值，停止该镜像路径，不要进入双 AVD 或 Guest-to-Guest。
+
+如果 dumpsys ethernet 存在但输出中没有 eth1，读取 config_ethernet_iface_regex 的实际值；如果是 do_not_match 或不匹配 eth1，停止该镜像路径。
+
+如果 eth1 出现在 dumpsys ethernet 中，并且 dumpsys connectivity 出现 TRANSPORT_ETHERNET Network，进入第二步。
+
+第二步（双 Guest，只做单向 UDP）：两台 Guest 都确认 eth1 被 EthernetTracker 跟踪且 TRANSPORT_ETHERNET Network 存在后，测试 APK 使用 Network.bindSocket(socket, ethernetNetwork) 绑定，Guest A 向 Guest B 的 eth1 地址发送 UDP，Guest B 在绑定到自身 Ethernet Network 的 socket 上接收。
+
+最小成功判据
+以下四条同时成立才算成功：
+
+两台 Guest 的 dumpsys ethernet 中 eth1 处于 tracked / configured 状态。
+
+两台 Guest 的 dumpsys connectivity 中各自存在一个 TRANSPORT_ETHERNET Network，且该 Network 有 IPv4 地址（DHCP 或静态均可，但必须由 Android Connectivity 纳管，不是仅 ifconfig 设置）。
+
+测试 APK 的 Network.bindSocket() 返回成功，且绑定的 Network 的 NetworkCapabilities 包含 TRANSPORT_ETHERNET。
+
+Guest A 发送的 UDP 数据报被 Guest B 在其绑定的 Ethernet socket 上收到，且反向也成立。
+
+失败后停止的条件
+出现以下任一情况，停止该镜像/路径，不要进入无限次 remount/reboot 或镜像试错：
+
+在 sdk_phone64_x86_64 或 aosp_x86_64 上，FEATURE_ETHERNET 和 FEATURE_USB_HOST 均为 false，导致 EthernetService 不启动，且无法通过公开的、非 remount 的方式启用。
+
+dumpsys ethernet 存在但 config_ethernet_iface_regex 明确不匹配 eth1，且镜像没有提供其他可用的 Ethernet 接口命名模式（例如 usb\d+ 也不可用）。
+
+在 eth1 被跟踪后，IpClient 在有限时间（例如 60 秒）内无法获得 IP，且 logcat 中没有可操作的 DHCP 错误信息，只有笼统的超时。
+
+两个 Guest 的 TRANSPORT_ETHERNET Network 都已注册，但 Network.bindSocket() 仍然返回 EACCES，且已确认测试 APK 声明了 INTERNET 权限、目标 Network 确实存在。
+
+明确不值得再投入的方向
+API30 Google APIs writable-system/remount/system-injection 路线：已经证明会破坏 ADB 恢复，继续重复只会消耗 CI 时间。
+
+Automotive 镜像的默认 Ethernet 支持：do_not_match 是有明确源码依据的设计选择，不应期待未修改的 Automotive 镜像自动接管 eth1。
+
+Waydroid / Redroid 在 GitHub-hosted runner 上作为首选：特权模型和网络命名空间要求与 Hosted runner 不匹配，失败风险高于收益。
+
+完整 AOSP 编译或自定义 system image 作为第一步：在方案 1 的低成本验证完成之前，不应投入。
+
+把 Host relay / 端口转发包装成 LAN E2E：违反项目约束，且无法回答 Network.bindSocket() 和 TRANSPORT_ETHERNET 的核心问题。
+- 方案必须有公开源码、具体镜像或可验证实验依据。
+- 明确区分已证实事实、推测和待验证假设。
+
+请以独立技术审计的方式回答，而不是默认认可此前方案，也不要仅重复已有失败记录。
+
+
+
+kimi:
+独立技术评审结论
+结论先行： 现有证据最支持“Guest 内核已拿到第二块 virtio-net/TAP 网卡，但 Android framework 没有进入 Ethernet provisioning 路径”。最关键证据是：eth1 存在于 /sys/class/net 和 /proc/net/dev，但没有 IPv4、DHCP 服务端看不到 DISCOVER、dumpsys ethernet 报 Can't find service: ethernet、Connectivity 只登记 Wi-Fi/Cellular。这已经把根因定位到 EthernetService 未运行或 EthernetTracker 未接管接口 之前，而不是 UDP socket 本身。
+最值得尝试的路线不是继续 API30 system injection，也不是盲试 Automotive，而是：用公开 SDK 的 Android TV/Google TV x86_64 模拟器镜像 + -net-tap + host bridge/dnsmasq，先验证单个 Guest 是否能原生出现 TRANSPORT_ETHERNET，再扩展到双 Guest UDP。Android TV 产品配置有公开 AOSP 证据会复制 android.hardware.ethernet.xml feature 声明；Android Emulator 的 -net-tap 是官方支持的真实 TAP/L2 路径。
+A. 根因分析
+A1. 为什么内核看到 eth1，Android 不创建 Ethernet Network？
+因为这两层是分离的：
+内核层：QEMU/KVM 添加 virtio-net/TAP 后，Linux guest 只需要 NIC 驱动正常，就会创建 eth1。
+Android framework 层：接口要被 EthernetService/EthernetTracker 接管，才会 bring up、启动 IpClient/DHCP、创建 NetworkAgent、注册 TRANSPORT_ETHERNET 网络。
+AOSP EthernetTracker 的公开源码说明：只有接口名匹配 config_ethernet_iface_regex 的接口才会被 track；被 track 后才会 add interface、bring up、进入 IP provisioning。 AOSP 默认 config_ethernet_iface_regex 是 eth\d，所以 eth1 名称本身不匹配默认 regex 的可能性低，除非该镜像有 overlay 改成 do_not_match 或其他值。
+因此当前观察组合：
+eth1 存在；
+无 IPv4；
+无 DHCP DISCOVER；
+NetworkAgents 无 Ethernet；
+dumpsys ethernet 无服务；
+最强解释是：Android 从未把 eth1 当作 Ethernet interface 开始 provisioning。EACCES 是后续 Network.bindSocket() 的独立症状，不足以解释“无 DHCP DISCOVER/无地址/无服务”。
+A2. 三类候选根因的可观测差异
+假设 	可观测现象 	与现有证据吻合度 
+EthernetService 未启动，通常因 feature gate 不满足	dumpsys ethernet = Can't find service: ethernet；service list 无 ethernet；pm list features 无 android.hardware.ethernet 且无 android.hardware.usb.host	高。现有最吻合
+service 已启动但 regex/overlay 不匹配	dumpsys ethernet 存在；logcat/EthernetTracker 无 “Started tracking interface eth1”；接口保持无 IP	中。与 Can't find service 不吻合
+service 启动后崩溃或注册失败	dumpsys ethernet 可能无服务；logcat SystemServer/EthernetService 有 reportWtf/异常	中。需要 logcat 证实
+IpClient/DHCP 已启动但失败	dumpsys ethernet 应存在；接口可能 up；应至少看到 DISCOVER 或 IpClient 日志	低。现有说 DHCP 服务端 0 包
+SELinux/权限	可能影响 socket/bind，不应导致 service 缺失和 0 DISCOVER	低。更像次生问题
+Emulator NIC 模型错误	若内核已见 virtio NIC，则 NIC 基本存在；问题更可能在 framework	低到中
+SystemServer 公开代码路径显示，Android 启动 EthernetService 的 gate 是 FEATURE_ETHERNET || FEATURE_USB_HOST；不满足就不 startService(ETHERNET_SERVICE_CLASS)。 所以 Can't find service: ethernet 的直接含义很强：ServiceManager 里没有 ethernet binder service。这通常就是 feature gate 未满足，或服务启动失败。
+A3. 现有日志能确定什么，不能确定什么
+已能确定：
+TAP/bridge/namespace/host DHCP 基础链路至少部分可用。
+Guest kernel 已识别额外 NIC。
+Android framework 没有为第二接口完成 Ethernet provisioning。
+API30 writable-system/RRO/remount 路线已经带来 ADB offline 高风险，继续重复收益低。
+仍不能确定：
+是 android.hardware.ethernet feature 缺失，还是 android.hardware.usb.host 也缺失，或 service crash。
+镜像 overlay 是否把 config_ethernet_iface_regex 改成不匹配值。
+EACCES 的具体来源： restricted network、非 owner/无 INTERNET permission、非法/已失效 Network、socket 已绑定、SELinux、或测试代码路径问题。
+Run19 的 ADB offline 是 overlay/remount/verified boot/dynamic partition 组合造成，还是 emulator/guest 本身未起来；但已不应继续沿该路线消耗。
+最低限度还应补一轮只读诊断，不应改 system：
+bash
+adb shell pm list features | egrep -i 'ethernet|usb.host'
+adb shell service list | egrep -i 'ethernet|connectivity|network_management'
+adb shell dumpsys connectivity | egrep -i 'Ethernet|eth1|NetworkAgentInfo' -A3 -B3
+adb shell dumpsys network_management | egrep -i 'eth1|interface' -A3 -B3
+adb shell 'for d in /system/etc/permissions /vendor/etc/permissions /product/etc/permissions /system_ext/etc/permissions; do echo $d; ls $d 2>/dev/null | egrep -i "ethernet|usb.host"; done'
+adb shell 'logcat -b all -d | egrep -i "SystemServer|EthernetService|EthernetTracker|EthernetNetworkFactory|ConnectivityService|Netd|IpClient|avc: denied"' 
+B. 替代方案比较
+1. Android TV / Google TV SDK 镜像 + -net-tap：首选
+判断： 最可能在不修改 system image 的情况下得到真正 TRANSPORT_ETHERNET。Android TV AOSP 产品配置公开复制 android.hardware.ethernet.xml；emulator 对 Android TV + VirtioWifi 还有明确的 en0/eth0 virtual Ethernet 开关语义。
+维度 	评估 
+独立 Android Ethernet Network	预期可；必须实测确认 TRANSPORT_ETHERNET 和 NetworkAgentInfo
+root/system image 修改	不应需要；最多诊断时用 adb root，不要 remount/RRO
+Guest reboot	正常冷启动即可；不依赖 writable-system
+Network.bindSocket()	若 Ethernet Network 正常注册且非 restricted，预期支持
+真实 Guest-to-Guest UDP	若两块 TAP 在同一 L2 bridge 且 IP 可直达，可成立
+GitHub-hosted CI	可行；GitHub x86_64 hosted runner 已有 /dev/kvm 探测记录，常规做法是加 udev KVM 权限步骤。
+成本/风险	低到中。主要风险是 TV 镜像 API/包名、默认 MAC 冲突、DHCP/regex 行为
+关键注意：-net-tap 不是 slirp 端口转发，而是 guest frame 直接进入 host TAP；TAP 模式下 slirp 的 10.0.2.x 便利地址不再适用，需要 host bridge/DHCP。 这与“真实 Guest-to-Guest LAN”目标一致。
+2. API32/API35 Automotive 镜像
+不建议作为下一步主线。理由：
+已知 AOSP automotive 设备树可能通过 overlay/vehicle internal network 影响 EthernetTracker 行为；
+不能把“Automotive 属于车机以太网场景”推导为“Google Automotive emulator image 一定声明 FEATURE_ETHERNET 且 regex 匹配 TAP NIC”；
+API31+ Connectivity/Tethering mainline 化后，服务注册路径变化，静态审计必须结合具体 image revision，空矩阵试错成本高。
+只有在 Android TV 路线明确失败后，才用一个已确定 revision 的 Automotive image 做单轮只读审计：pm list features、dumpsys ethernet、dumpsys connectivity、权限 XML、overlay/config 值。
+3. Emulator 其他网络模式
+默认 user-mode/slirp：不适合。两个 emulator 默认各自在隔离的 10.0.2.0/24，地址会相同且互相不可见；官方旧文档也明确说明实例间 isolated。 这只能做 Host 转发或受限 outbound，不算 LAN E2E。
+-net-socket：理论可让两块 NIC 点对点互联，但文档少，DHCP/ARP/MAC 管理更绕；作为 TAP/bridge 失败后的备选，不作为首选。
+-wifi-tap / -wifi-server-port / -wifi-client-port：可能解决 emulator-to-emulator Wi-Fi/多播发现，但 transport 是 Wi-Fi，不满足本项目“独立 Ethernet Network + Network.bindSocket() 到 Ethernet”的核心判据。
+4. 自定义 AOSP system image
+能根治：声明 feature、设置 regex、预置 config、构建 aosp_tv/aosp_car 或 Connectivity mainline 对应版本。但完整 AOSP 编译不适合放进 GitHub-hosted 常规验证流程；维护成本、镜像签名/verified boot/dynamic partition 风险都高。只有在需要长期产品化、且 TV 镜像路线无法稳定满足判据时才考虑，并应输出预构建 SDK system image zip，而不是在 CI 里现场编译。
+5. 其他 Android 虚拟化/容器方案
+Cuttlefish、Redroid/container Android、云真机等不应默认等同本目标：
+Redroid/container 共享 host kernel/netns 时，未必形成 Android framework 眼中的独立 Ethernet NIC 与 TRANSPORT_ETHERNET。
+云真机/设备农场可能能做真实 UDP，但 two devices on same controllable L2、GitHub-hosted 可复现性、成本与权限都较差。
+这类方案若使用，必须重新证明 TRANSPORT_ETHERNET、NetworkAgentInfo、TAP/bridge frame capture，而不是只证明 socket 通。
+C. 测试真实性分类
+必须严格分开命名和验收。
+第 1 类：真正的 Android Guest-to-Guest LAN E2E
+满足全部条件才可宣称：
+每个 Guest 独立识别第二网络接口或 TV 的 Ethernet interface。
+ConnectivityManager/dumpsys connectivity 中存在独立 NetworkAgentInfo，capabilities 含 TRANSPORT_ETHERNET。
+每个 Guest 可通过 Network.openConnection() 或 Network.bindSocket() 显式使用该 Network。
+Guest A 的 UDP socket 发出 payload，Guest B 的 Android socket 收到；反向也验证。
+host bridge/TAP 抓包看到 Guest MAC/IP 与 payload，且没有 Host 进程代为 listen/relay。
+测试期间关闭或不启动任何 host UDP relay/port-forward；adb forward/emulator redir 不参与该测试路径。
+第 2 类：Android Guest Socket 测试，但底层 Host 转发
+例如 Guest App 用 Android socket API，但实际经 adb forward、emulator redir、Host proxy、共享 socket backend 到 Host 进程，再由 Host 转发到另一 Guest。可以测应用层逻辑，不能叫 LAN E2E。
+第 3 类：Host UDP relay / port forwarding
+Host 上 UDP server/relay 收发包，Android 侧只与 Host 通信。可用于冒烟，不满足 Device Finder 的“不冒充 LAN E2E”约束。
+第 4 类：仅 Emulator 启动和接口存在
+只看到 /sys/class/net/eth1、ip addr、emulator 进程存活、TAP 存在，不能证明 Android Network、DHCP、bindSocket 或 Guest-to-Guest UDP。
+D. 最终建议
+D1. 最值得尝试的一个方案
+单 Runner 双 Android TV x86_64 AVD + TAP/Bridge + dnsmasq + 显式 Network.bindSocket() UDP 测试。
+执行原则：
+使用 SDK Manager 可下载的 Android TV/Google TV x86_64 image；不要 Automotive；不要 API30 writable-system。
+两个 AVD 各自接独立 TAP：tap0/tap1，都加入同一个 host bridge。
+host 跑 dnsmasq 为两块 TAP 提供独立 IPv4 lease；不要让 Guest 依赖 slirp 10.0.2.x。
+每个 Guest 验证：
+pm list features 有 android.hardware.ethernet；
+service list 有 ethernet；
+dumpsys ethernet 正常；
+dumpsys connectivity 有 TRANSPORT_ETHERNET；
+UDP send/receive 显式调用 network.bindSocket(socket)。
+host 侧在 tap0/tap1 同时 tcpdump，证明 frame 从 Guest A TAP 到 bridge 再到 Guest B TAP。
+记录每个 guest eth0 MAC；若相同，必须先解决 MAC 唯一性。没有受支持参数时，停止，不进入 system/RRO/remount 泥潭。
+D2. 低成本限时验证步骤
+先只做单 Guest 30–45 分钟验证，不要直接上双 AVD：
+GitHub ubuntu-latest 加 KVM 权限步骤。
+下载 Android TV x86_64 image，创建 TV AVD。
+host 创建 tap0/br0，挂 dnsmasq。
+emulator -avd tv0 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader -net-tap tap0。
+跑只读诊断：
+bash
+adb shell pm list features | grep -i ethernet
+adb shell service list | grep -i ethernet
+adb shell dumpsys ethernet
+adb shell dumpsys connectivity | grep -i -A4 -B4 'ETHERNET\|eth0\|en0'
+adb shell ip addr show
+若 Ethernet Network 成立，再启动第二 TV AVD，接 tap1，跑双向 UDP 与双 TAP 抓包。
+D3. 最小成功判据
+同时满足：
+pm list features 含 feature:name=android.hardware.ethernet；
+dumpsys ethernet 不再 Can't find service；
+dumpsys connectivity 出现独立 NetworkAgentInfo，transport 为 ETHERNET；
+Guest interface 从 host dnsmasq 拿到 IPv4；
+Guest App 使用 Network.bindSocket() 后，A→B 与 B→A 各收到至少 10 个带序列号 UDP 包；
+tap0/tap1 抓包能看到相同 payload，且无任何 host UDP relay/listener 参与；
+两个 Guest MAC 不同。
+D4. 失败后停止条件
+满足任一条即停止该路线：
+单 TV Guest 第一/第二次冷启动后仍无 android.hardware.ethernet；
+dumpsys ethernet 仍 Can't find service；
+Ethernet Network 存在但接口 0 DHCP、0 IP，且已确认 dnsmasq/bridge 对 Android x86 Linux TAP 工作正常；
+两 Guest 默认 MAC 相同且无受支持方式区分；
+需要 RRO/remount/OverlayFS/system image patch 才能继续；
+只能证明 socket 通，但 TRANSPORT_ETHERNET 或 Network.bindSocket() 不成立。
+D5. 明确不值得再投入
+API30 Google APIs writable-system/RRO/system-injection：已导致 Run19 ADB offline，继续重复无审计价值。
+盲试 API32/API35 Automotive 镜像矩阵：缺少 feature/regex/revision 正向证据。
+在 GitHub-hosted CI 中完整 AOSP 编译：成本和维护风险与当前验证目标不匹配。
+Host UDP relay、emulator redir、adb forward 包装成 LAN E2E：违反项目约束。
+只以 /sys/class/net/eth1 存在或 ping 通作为成功标准：最多第 4 类证据。
+
+
+perplexity:
+结论
+最值得投入的方案是 Cuttlefish(AOSP aosp_cf 镜像)双实例,前提是先做一次限时的可行性验证。它没有已证实的成功先例,所以只作为最后一次有限尝试。
+
+Emulator 加 -net-tap 加 API30 system injection 这条路,证据不足,也不值得再投入。AOSP 的 EthernetTracker 只跟踪名字匹配 config_ethernet_iface_regex 的接口。默认值是 eth\d,新版本中 T/U 为 eth\d+。 所以 eth1 的名字本身不是问题。
+
+下面说明依据。我只用公开 AOSP 源码和一般机制推断,没有用你们的日志去验证。
+
+A. 根因分析
+已证实(来自 AOSP 源码和你们的观测)
+
+SystemServer 在设备有 FEATURE_ETHERNET 或 FEATURE_USB_HOST 时才启动 EthernetService。
+
+你们的日志显示 Can't find service: ethernet,所以服务没有启动。
+
+服务没启动,就没有 EthernetTracker、NetworkFactory 和 TRANSPORT_ETHERNET 的 NetworkAgent。这与 dumpsys 里只有 wlan0 和 eth0 的现象一致。
+
+内核能看到接口,并不代表 Android 会为它建 Network。接口只有通过 Ethernet 服务(或 Tethering 等其他路径)被接管,才会变成 Network。
+
+三种门槛对应的现象
+
+原因	可观测现象
+Feature gate 不满足	dumpsys ethernet 报 Can't find service。你们现在就是这个现象。
+服务已启动但 regex 不匹配	dumpsys ethernet 有输出,但 tracked interfaces 为空。
+regex 匹配但接口无 carrier 或无 DHCP	接口会被跟踪,Network 停在 CONNECTING。
+在 Android 上,eth1 无 IPv4、无 DHCP 报文,与"服务根本没启动"完全一致,不需要再引入其他解释。
+
+仍是推测的部分
+
+eth0 在 Emulator 里本来是 Cellular(radio)路径,第二块 NIC 可能是 Emulator 的 virtio 或 goldfish 设备,也可能带不带 carrier 都不确定。TAP 接收端显示 NO-CARRIER,说明链路层可能也没有真正建立。这两点都只是推测。
+
+SELinux 和 EACCES:bindSocket 的 EACCES 更可能是因为没有对应 Network,或者 UID 对该 Network 没有权限。目前没有 avc: denied 日志,不能归因到 SELinux。
+
+Run19 之后的 ADB offline 是工具链问题,不能说明网络根因。
+
+日志能确定的:Ethernet 服务没起来。
+日志不能确定的:Emulator 的 NIC 模型是否能在补上 Ethernet 服务之后正常通信。这点只能靠实验验证。
+
+B. 方案比较
+方案	独立 Ethernet Network	是否要 root/改镜像	bindSocket	真实 G2G UDP	CI 可行性	风险
+官方 Google 镜像加 TAP(现状)	否	需要注入	无 Network 可绑	否	可运行但已失败	高,已停止
+API32/35 Automotive	无证据	否	未知	未知	可运行	中高,config 可能是 do_not_match
+Cuttlefish	未证实,但可能性最高	否,可用 launch 参数	是,如果有 Network	可能	需要 KVM,Linux runner 有	中,镜像大,资源消耗大
+自定义 AOSP 镜像	是	是	是	是	构建成本太高	高成本
+Host relay 或端口转发	否	否	否	否	容易	低,但不是 LAN E2E
+要点
+
+Cuttlefish:公开源码,有多实例和 TAP 网络配置。它的 Ethernet 是否会被 Android 识别,取决于镜像是否声明 FEATURE_ETHERNET。这点我没有检索到证据,是待验证假设。
+
+Automotive:AOSP car 配置曾把 regex 设为 do_not_match,所以不能默认它支持。
+
+自定义 AOSP:技术上最确定,但你们明确不要完整编译,不建议。
+
+其他虚拟化(如 Waydroid、Redroid 容器):它们共享 Host 内核,能做网络隔离,但不是"Android Guest 带完整虚拟 NIC"。能做 bindSocket,但 Ethernet Network 仍要靠同样的 feature 和 regex,不确定。
+
+C. 测试真实性分级
+真正的 Guest-to-Guest LAN E2E:每台 Guest 都有 TRANSPORT_ETHERNET Network,bindSocket 绑定它,UDP 经 TAP 和 Bridge 到另一台 Guest。目前没有任何方案达到。
+
+Guest Socket 加 Host 转发:Guest 内用 Socket,但底层走 Emulator 的 NAT 或 adb forward。只能叫"Guest 内网络栈测试"。
+
+Host UDP relay:不属于 Guest 网络栈验证。
+
+仅验证接口存在:只能证明环境,不能证明通信。
+
+D. 最终建议
+方案:Cuttlefish 双实例,使用公开的 AOSP CI 镜像(最新稳定分支),每个实例接一块 TAP。
+
+限时验证(建议单次 CI 不超过约 30 分钟)
+
+启动一个 Cuttlefish 实例。
+
+运行 pm has-feature android.hardware.ethernet,再运行 dumpsys ethernet,检查服务是否存在、是否跟踪了 eth1。
+
+只有第 2 步通过,再启动第二个实例并做 UDP 测试。
+
+最小成功判据
+
+两台 Guest 的 dumpsys connectivity 里各有一个 TRANSPORT_ETHERNET Network。
+
+该 Network 有独立的 IPv4 地址,并在 DHCP 服务端日志里看到对应 DISCOVER 和 ACK。
+
+在 Guest 里用 Network.bindSocket(),A 到 B 和 B 到 A 的 UDP 都成功。
+
+Bridge 或 TAP 上的 tcpdump 能看到这些报文,而且发送者是 Guest 的 MAC。
+
+停止条件
+
+第 2 步里 Ethernet 服务不存在,或 feature 没声明,或 eth1 不被跟踪,就直接停止。
+
+总共只做一两次尝试。不要换更多镜像去碰运气。
+
+不再投入的方向
+
+API30 的 remount、RRO、overlay 和 reboot。
+
+没有 feature 证据的 Automotive 镜像试错。
+
+完整 AOSP 编译。
+
+把 Host relay 或端口转发当成 LAN E2E 报告。
+
+如果 Cuttlefish 失败,诚实的结论是:GitHub-hosted CI 目前无法在不改镜像的情况下做真正的 Android Ethernet G2G 测试。这时应只保留第 2 类测试,并在报告里明确标注它不是 LAN E2E。
+
+
+
+
+google ai:
+核心结论：dumpsys ethernet 返回 Can't find service: ethernet 已直接证实 Android Framework 根本未启动 EthernetService，根因在于标准 Phone/Tablet AVD 镜像在编译期缺少 android.hardware.ethernet 特性声明，导致 eth1 仅停留在 Linux 内核网卡层面；最值得尝试的低成本真实 LAN E2E 方案是利用 Android Emulator 36.5+ 原生多实例共享虚拟网络（或通过 adb root 临时在标准 AVD 上验证 EthernetService 之外的方案，如 Cuttlefish）。
+以下为针对该问题的独立技术审计报告。
+
+A. 根因分析
+
+
+1. 为什么 Linux 内核能看到 eth1，Android 却不创建 Ethernet Network？
+
+在 Android 网络架构中，Linux 内核网络接口（Netdev）与 Android ConnectivityService 管理的 Network 是解耦的：
+• 内核层：QEMU -net-tap 挂载虚拟网卡（virtio-net/e1000）后，Linux 内核驱动将其识别为 eth1，并在 /sys/class/net/eth1 生成节点。但内核默认不会主动将网卡 UP 或发起 DHCP 请求。
+• Framework 层：Android 必须通过 EthernetService（内部的 EthernetTracker）监听 netd 上报的接口事件，拉起接口状态并调用 IpClient 启动 DHCPv4/SLAAC，最后向 ConnectivityService 注册 TRANSPORT_ETHERNET 类型的 NetworkAgent。由于 EthernetService 未启动，没有任何系统组件去初始化 eth1。
+
+2. 不同失败点的可观测现象对比
+
+
+失败层级	触发条件	可观测现象	与当前日志匹配度
+EthernetService 未启动	SystemServer 启动条件（FEATURE_ETHERNET 或 FEATURE_USB_HOST）不满足	dumpsys ethernet 返回 Can't find service: ethernet；/proc/net/dev 中 eth1 收发包为 0	完全匹配（已证实）
+Feature Gate 满足但 Regex 不匹配	服务已启动，但 config_ethernet_iface_regex 设为 do_not_match 或仅匹配 usb\d	dumpsys ethernet 有输出（显示 Tracking interfaces 为空）；eth1 依然无 IP	不匹配
+接口识别但 DHCP 失败	EthernetTracker 追踪到 eth1，但网桥/DHCP 异常	dumpsys ethernet 显示 eth1 状态为 LINK_UP 但无 IP；DHCP 服务端能抓到 DISCOVER 包	不匹配
+
+2. 不同失败点的可观测现象对比导出到 Google 表格中
+
+3. 其他潜在阻碍（即使绕过 EthernetService 也会遇到）
+
+• Emulator 虚拟网络模型：Android Emulator 默认的 eth0 是提供给内部 Wi-Fi/Cellular 模拟层（virtio_wifi / goldfish_pipe）使用的底层通道，而非暴露给 App 的标准以太网。
+• Network.bindSocket() 返回 EACCES：在 Android 多网络路由（netd 策略路由 + fwmark）下，如果目标网络未在 ConnectivityService 注册且未配置正确的 NETID 路由表与权限，或者 App 尝试通过非标准方式绑定未授权的 Network 句柄，netd 会直接拒绝套接字标记并返回 EACCES。
+• SELinux 与 RRO 陷阱：在 Android 11+ (API 30+) 上，ServiceConnectivityResources 作为 Mainline APEX 模块存在，adb remount 破坏 APEX 签名或分区完整性极易导致 system_server 崩溃或 ADB 守护进程挂死（这正是 Run19 重启后离线的原因）。
+
+4. 证据置信度划分
+
+• 已证实事实：
+	1. EthernetService 在目标 API30 镜像中未运行（Can't find service: ethernet 具有决定性）。
+	2. Linux 内核层虚拟网卡驱动已正常加载（/sys/class/net/eth1 存在）。
+	3. 流量从未进入 eth1 协议栈（/proc/net/dev 计数为 0，宿主抓包为空）。
+• 高概率推断：
+	1. API30 镜像的 /system/etc/permissions/ 或 /vendor/etc/permissions/ 中既无 android.hardware.ethernet.xml，也无 android.hardware.usb.host.xml。
+	2. Run19 的离线是因为 remount + OverlayFS 修改系统分区后触发了 init 阶段关键服务（adbd 或 servicemanager）异常退出。
+• 待验证假设：
+	1. 即使通过修改镜像强行启动 EthernetService，Emulator 37.3.10 的网络后端是否会与 eth0（虚拟蜂窝/Wi-Fi 底层）产生路由或 DNS 冲突。
+
+B. 替代方案搜索与对比
+
+在寻找无需破坏系统分区即可实现双实例隔离通信的方案时，需要重点关注 Google 官方多实例网络栈 以及 原生支持虚拟以太网的 AOSP 虚拟化平台。
+
+1. Android Emulator 36.5+ 原生多实例虚拟网络（推荐优先评估）
+
+从 Android Emulator 36.5 开始，官方引入了零配置多实例虚拟网络背板，同一宿主机上的多个 AVD 自动处于共享虚拟局域网中（分配 10.0.2.16、10.0.2.17 等独立 IP），原生支持局域网发现（NSD/mDNS）与点对点通信，无需 TAP/Bridge 或修改系统镜像。
+• 网络类型限制：该方案提供的是 TRANSPORT_WIFI 而非 TRANSPORT_ETHERNET。如果 Device Finder 的业务代码硬编码要求 NetworkCapabilities.TRANSPORT_ETHERNET，则不适用；如果代码只需任意局域网接口（TRANSPORT_WIFI 或 TRANSPORT_ETHERNET）并调用 Network.bindSocket()，这是成本最低的方案。
+
+2. Google Cuttlefish（原生支持虚拟以太网与多设备拓扑）
+
+Google Cuttlefish 是 AOSP 官方云端与 CI 测试主力虚拟设备（支持在 GitHub Actions Ubuntu Runner 上通过 KVM 运行），其底层基于 crosvm 和虚拟 TAP 设备（cvd-ebr 网桥），镜像默认开启 FEATURE_ETHERNET 且原生注册 TRANSPORT_ETHERNET 网络。
+• 优势：无需 remount、无需 RRO、支持原生多实例组网（--num_instances=2），自带完整的 ConnectivityService 以太网栈。
+
+3. 方案综合对比表
+
+
+评估维度	方案 1：Emulator 36.5+ 原生共享网络	方案 2：Google Cuttlefish 双实例 (cvd)	方案 3：预置 Ethernet 的 AOSP 定制镜像	方案 4：Android-x86 / BlissOS QEMU
+独立 TRANSPORT_ETHERNET	否（提供独立 TRANSPORT_WIFI）	是（原生支持，无需修改）	是	是（默认开启以太网）
+是否需要 Root / 修改镜像	否（开箱即用）	否（官方预编译镜像）	需要（需编译或改包）	否（标准 ISO/QCOW2）
+支持 Network.bindSocket()	是（绑定至各自 Wi-Fi Network）	是（绑定至各自 Ethernet Network）	是	是
+真实 Guest-to-Guest UDP	是（经过完整 Guest 协议栈）	是（经过完整 Guest 协议栈）	是	是
+GitHub-hosted CI 可行性	极高（已验证 KVM 可用）	高（有成熟 GitHub Actions 模板）	中（镜像体积大，下载慢）	中（ADB 连接与启动脚本较非标）
+实施与维护成本	极低（几乎零配置）	中（需安装 cuttlefish-base deb 包）	极高（AOSP 编译耗时数小时）	中（非官方工具链，维护性差）
+失败风险	仅限于业务层是否强依赖 ETHERNET 常量	镜像下载耗时及 GitHub Runner 磁盘空间	极高（维护成本不可控）	驱动与现代 Android API 兼容性差
+
+3. 方案综合对比表导出到 Google 表格中
+
+C. 测试真实性严格分级
+
+为防止测试结果失真，所有候选路径严格归类如下：
+1. 第 1 类：真正的 Android Guest-to-Guest LAN E2E（符合要求）
+	• Google Cuttlefish 双实例组网：两台 Guest 各自拥有独立的 TRANSPORT_ETHERNET Network 对象，通过 Network.bindSocket() 绑定 UDP Socket，数据包经 Guest A 内核 -> cvd-ebr 虚拟网桥 -> Guest B 内核 -> Guest B Android 协议栈。
+	• Emulator 36.5+ 原生多实例共享网络：两台 Guest 各自拥有独立 IP（10.0.2.16 / 10.0.2.17）的 TRANSPORT_WIFI Network 对象，经 Emulator 虚拟背板直接进行 Guest-to-Guest UDP 通信。
+2. 第 2 类：Android Guest Socket 测试，但底层使用 Host 转发
+	• Emulator 传统 redir add 端口映射：在宿主机通过控制台指令 redir add udp:5000:5000 将发往 Host 10.0.2.2:5000 的包转发至另一台实例的 10.0.2.15:5000。虽然走了 Guest Socket，但无法验证广播/组播发现（Broadcast/Multicast），且目的 IP 被篡改为网关地址。
+3. 第 3 类：Host UDP relay / port forwarding
+	• 在 Ubuntu 宿主机上运行 socat 或 Python 脚本监听两个 TAP/端口并互相转发字节流。完全绕过了真实二层/三层局域网拓扑，严禁用于替代 LAN E2E。
+4. 第 4 类：仅测试 Emulator 启动和网络接口存在
+	• 仅通过 adb shell ip addr 检查 eth1 存在或宿主机 ping 通 Guest IP，未验证 ConnectivityManager 与 Network.bindSocket() 行为。
+
+D. 最终建议
+
+
+1. 最值得尝试的一个方案
+
+• 如果 Device Finder 仅依赖“局域网传输（Wi-Fi 或 Ethernet 均可）”：直接采用 Emulator 37.3.10（已包含 36.5+ 特性）的原生多实例共享网络，彻底移除 TAP、Bridge、Namespace 和 RRO 注入脚本。
+• 如果 Device Finder 必须严格验证 TRANSPORT_ETHERNET：转向 Google Cuttlefish（aosp_cf_x86_64_only_phone）双实例模式。它是 Google 官方在无真实硬件下测试 TRANSPORT_ETHERNET 与多机互联的标准方案，原生自带 EthernetService，无需任何系统分区修改。
+
+2. 低成本、限时验证步骤（单次验证 ≤ 30 分钟）
+
+针对路径一（Emulator 原生多实例，15 分钟验证）：
+1. 在 GitHub Actions 中直接启动两台标准 AVD（不加任何 -net-tap 参数）。
+2. 通过 adb -s emulator-5554 shell ip addr show wlan0 和 emulator-5556 检查是否已自动分配同网段不同 IP（如 10.0.2.16 与 10.0.2.17）。
+3. 运行最小测试 APK，通过 ConnectivityManager 获取 TRANSPORT_WIFI 的 Network 实例并调用 network.bindSocket(datagramSocket)，向对端 IP 发送 UDP 报文（含单播与局域网广播）。
+针对路径二（Cuttlefish 双实例，30 分钟验证）：
+1. 复用开源的 jonathanpeppers/cuttlefish Action 安装 cuttlefish-base 并拉取 aosp-android14-gsi 或最新分支预编译镜像。
+2. 使用 launch_cvd --num_instances=2 启动双实例。
+3. 执行 adb -s 0.0.0.0:6520 shell dumpsys ethernet 验证服务存活及独立 IP 分配，随后运行相同的 bindSocket() 测试 APK。
+
+3. 最小成功判据（MVP）
+
+必须同时满足以下 4 项（缺一不可）：
+1. 两台 Guest 各自通过 ConnectivityManager.getAllNetworks() 查询到状态为 CONNECTED 的目标 Network（TRANSPORT_ETHERNET 或 TRANSPORT_WIFI）。
+2. 测试 App 调用 network.bindSocket(socket) 无 EACCES 或 SocketException 抛出。
+3. Guest A 发送的带有唯一 Payload 的 UDP 数据报，被 Guest B 绑定在对应 Network 上的接收端完整收到（且反向测试通过）。
+4. 接收端读取的 DatagramPacket.getAddress() 为 发送端 Guest 的真实内网 IP，而非 10.0.2.2（宿主机网关）。
+
+4. 失败后停止的条件（止损线）
+
+• Emulator 原生网络路径：若在 Emulator 37.3.10 上两台实例仍获取到相同的 10.0.2.15/10.0.2.16 隔离 IP，或 bindSocket() 后的局域网 UDP 报文在 2 次调试内无法互通，立即停止在标准 AVD 上的探索。
+• Cuttlefish 路径：若 GitHub-hosted Ubuntu 22.04/24.04 Runner 出现嵌套虚拟化权限不足（/dev/kvm 或 vhost_net 缺失）、磁盘空间耗尽（超过 14GB 限制），或单次镜像下载与启动超过 12 分钟，立即停止该方向（说明免费版 GitHub-hosted Runner 硬件配额不足以支撑双实例虚拟化，需改用 Self-hosted Runner）。
+
+5. 明确不值得再投入的方向
+
+• 禁止继续尝试 adb remount / RRO / OverlayFS 修改官方 Google APIs 镜像：APEX 模块签名机制与动态分区校验决定了该路径在现代 Android 镜像上极不稳定，且维护成本极高。
+• 禁止在无源码审计证据前盲目轮询不同 API 版本的 Automotive / TV 镜像：不同版本的 config_ethernet_iface_regex 行为差异大，且 Automotive 镜像的 SystemUI 与权限模型和手机端差异巨大，容易引入无关的业务兼容性噪音。
+• 禁止自行从头编译完整 AOSP 镜像：单次编译需数百 GB 磁盘与数小时算力，完全违背 CI 轻量化与低维护成本原则。
+为了帮你锁定最终落地脚本，请确认以下两点：
+• Device Finder 的代码约束：业务层是否硬编码过滤了 NetworkCapabilities.TRANSPORT_ETHERNET，还是只要能发现同局域网设备（TRANSPORT_WIFI 亦可）即可？
+• GitHub Runner 规格：目前使用的是 免费版标准 Runner（通常可用磁盘约 14GB），还是 较大规格的团队版 Runner？
+
+
+
+
+qianwen:
+独立技术审计：双 AVD 独立 Android Ethernet Network 可行性
+0. 审计结论（先给判断）
+当前失败不是"配置没调对"，而是目标与 Android 模拟器网络模型、Android 以太网框架的启用条件相冲突：eth1 只是内核 netdev，Android 网络栈从未接管它。dumpsys ethernet 返回 Can't find service: ethernet 已经把根因锁定在最顶层的 feature gate，而不是 SELinux、DHCP 或 bindSocket 权限。
+三条需要修正的认知：
+Network.bindSocket() 的 EACCES 是下游必然结果，不是独立障碍——没有注册的 NetworkAgent 就没有 netId，netd 不可能允许该 UID 绑定到不存在的网络。
+RRO 叠加原理上不可能修复 feature 缺失（RRO 只能改资源值，不能新增 android.hardware.ethernet 特性声明或 HAL），因此 Run19 的失败不能否证 regex 假设，只能否证"在 Google APIs 可写系统镜像上做注入"这条工程路径。
+-net-tap 在模拟器语义里是网络模式切换（并显式禁用 -dns-server/-http-proxy/-tcpdump/-shared-net-id），不是"追加一块受 Android 管理的第二网卡"，这与"独立第二 Ethernet 网络"的目标存在结构性张力 23。
+A. 根因分析
+A1. 内核有 eth1、Android 无 Ethernet Network 的机制原因
+Android 的 Network 不是 netdev 的自动投影。完整链路是：
+文本
+
+编辑
+
+
+
+netdev(eth1) → EthernetService/EthernetNetworkFactory（或 wifi/telephony 的 NetworkAgent）
+→ ConnectivityService 注册 Network(netId) → netd 路由/防火墙/UID 授权
+→ 应用侧 getNetworkCapabilities / bindSocket
+任一环缺失，netdev 就只是"内核对象"。/proc/net/dev 计数为 0、无 IPv4、无 DHCP 报文，与"无人接管"完全自洽：没有 EthernetTracker，就没有 IpClient/DhcpClient，也就没有 DISCOVER。
+而 EthernetService 的启动是被 feature 硬门控的：SystemServer.startOtherServices() 中仅当 hasSystemFeature(FEATURE_ETHERNET)（较新版本为 FEATURE_ETHERNET || FEATURE_USB_HOST）时才 startService(EthernetService)，特性由 /vendor/etc/permissions/android.hardware.ethernet.xml 一类文件声明 412。模拟器手机/平板 Google APIs 镜像不声明该特性，因此服务根本不存在——这正是你观测到的现象。
+A2. 三类失败模式的可观测差异（判定表）
+失败层	直接证据	DHCP 侧	Network 侧	与你的观测
+失败层	直接证据	DHCP 侧	Network 侧	与你的观测
+feature gate 不满足（服务未启动）	dumpsys ethernet → Can't find service；pm list features 无 android.hardware.ethernet；logcat 无 EthernetService/EthernetTracker	无 DISCOVER	无 Ethernet NetworkFactory 条目	完全吻合
+服务在、regex 不匹配	dumpsys ethernet 有服务/EthernetTracker；getAvailableInterfaces() 不含 eth1	无 DISCOVER（接口未被跟踪）	有 Factory 无 NetworkAgent	未观测到（服务都不存在）
+服务在、接口被跟踪、链路/DHCP 失败	logcat 有 EthernetTracker/DhcpClient 活动	有 DISCOVER，无 ACK/超时	有 Agent 或注册失败	未观测到
+第三层的判据在源码上很明确：EthernetTracker.isTrackingInterface() 委托 EthernetNetworkFactory.hasInterface()，接口名必须先进入跟踪表 ；跟踪表由 config_ethernet_iface_regex / config_ethernet_interfaces 决定，且这些资源在 Android 12+ 属于可 RRO 覆盖的 com.android.connectivity.resources 837。
+A3. 其他可能原因（按可能性排序，并标注证据强度）
+FEATURE_ETHERNET 缺失（已证实到"服务不存在"这一层）——dumpsys ethernet 是直接证据 39。
+模拟器网络设备模型不匹配（强推断）：-net-tap 语义是"用 TAP 取代 user-mode networking，由 Android 自行 DHCP/SLAAC 配置该 TAP 网络" ；社区实践也表明通过 -qemu -netdev tap 追加的 NIC 在 guest 中表现为 eth1，需要自己在 guest 内跑 dhcpclient 或配静态路由，且即使配好 IP，Android 默认路由仍走 slirp 121。也就是说"第二块受 Android 管理的独立 Ethernet 网卡"不在官方支持面内。
+regex / interfaces 配置不匹配（待验证，未被现有日志否证）：AOSP 与车机产品对此资源取值差异很大，车机侧曾用不匹配任何接口的取值以避免 EthernetTracker 抢默认网络；AAOS 文档给出的正是 config_ethernet_iface_regex + config_ethernet_interfaces 的 overlay 配置范式 2527。
+Ethernet HAL / netd 依赖（代码路径推断，需 logcat 验证）：以太网栈还依赖 android.hardware.ethernet HAL 与 netd 接口管理；仅补 feature 文件而不补 HAL/sepolicy，服务可能启动即异常。这条我没有拿到可直接引用的镜像级证据，标注为待验证假设。
+SELinux（当前不足以判定）：服务缺失发生在 SELinux 判定之前，现有日志无法区分。
+bindSocket EACCES（下游症状）：绑定要求调用 UID 已被授予该 netId（bindProcessToNetwork/addUidRange 建立的授权），netId 必须来自已注册网络。把它列为独立根因会持续误导排查。
+A4. 现有日志能确定什么、不能确定什么
+已证实：guest 内核存在 netdev；Android 侧无 ethernet 服务；无 DHCP 交互；emulator/TAP 侧无流量（NO-CARRIER、0 packets）；默认网络由 emulator 自身的 wifi/cellular Agent 报告。
+仍是推测：根因究竟是 feature 缺失还是 regex/HAL（缺 pm list features 与 logcat -s Ethernet*）；Automotive 镜像是否声明 ethernet 特性（无任何 revision 级证据）；TAP NIC 是否可能被 Android 管理；Run19 ADB offline 的根因（reboot 后授权、镜像损坏、adb 端口竞争均未排除）。
+最低成本的证据补齐（现有 AVD 上几分钟，只读）：
+pm list features | grep -i ethernet、ls /vendor/etc/permissions /system/etc/permissions | grep -i ethernet、dumpsys ethernet、dumpsys connectivity | grep -iE "Ethernet|NetworkFactory"、logcat -b all | grep -i ethernet、ip -d addr、ip route、cat /proc/net/dev。这组能把"feature 缺失"从推断变为事实，是所有后续投入的前置门禁。
+B. 替代方案比较
+方案	独立 Android Ethernet Network	需 root/改镜像/reboot	bindSocket	可验证真实 G2G UDP	GitHub-hosted 可行性	成本/风险
+方案	独立 Android Ethernet Network	需 root/改镜像/reboot	bindSocket	可验证真实 G2G UDP	GitHub-hosted 可行性	成本/风险
+1. 现镜像 + TAP 作第二网卡（已试）	✗（无 Ethernet 服务）	需 root/注入	✗	✗	可跑但结论无效	已投入，边际收益≈0
+2. 预置声明 ethernet 的镜像（AAOS emulator 镜像等）做只读探测	可能✓（未证实）	不需要	若成立则✓	若成立则✓	高（一次 AVD + 探测）	低；风险是镜像未声明特性 → 快速失败
+3. -net-tap 作主网络（替换 user-mode networking，Android 既有 Agent 跑在桥接 LAN 上）	✗（transport 是 wifi/cellular，非 ETHERNET）	不需要	对既有网络✓	数据路径可✓（真 L2），语义不符	中（无 KVM 时启动慢、adb 语义变化、-tcpdump/-shared-net-id 不可用 ）	中；需诚实降级标注
+4. 自建 AOSP emulator 镜像（feature + HAL + overlay + sepolicy）	✓（最正统）	需构建/签名，通常需换镜像	✓	✓	低（构建时长、缓存、维护）	高；除非强制要求 ETHERNET 语义
+5. Cuttlefish（aosp_cf，真实 virtio-net）	✓	不需注入	✓	✓	不可行：依赖 KVM，GitHub-hosted 不支持嵌套虚拟化	需换带 KVM 的 runner，违反约束
+6. Host 中继（redir / adb forward / DNAT）	✗	不需要	对既有网络✓	✗（类 2/3）	高	低；易被误报为 LAN
+7. 单 Guest + host 对端（10.0.2.2）	✗	不需要	✓	✗	高	最低；适合协议回归
+8. 真机/带以太网 Android 设备 + 真实 LAN	✓	不涉及	✓	✓	违反"不装 APK 到真机"	仅作最终验收备注
+补充两点事实性约束：模拟器默认每个实例在虚拟路由器后、地址均为 10.0.2.15、实例间互相不可见，官方给出的实例互访手段就是端口重定向 ；AAOS 模拟器镜像在 SDK 中确实存在多个 API 级别与架构变体（含 x86_64） ，但其是否声明 android.hardware.ethernet 没有证据，必须实测1747。
+C. 测试真实性分级（禁止跨级表述）
+类 1｜真正的 Android Guest-to-Guest LAN E2E
+两端各自拥有独立 Android Network（不同 netId、各自 IP 与路由），UDP 经 host bridge 的 L2 转发，无任何用户态中继进程。
+证据要求（缺一不可）：两端 ip -d addr/ip route；dumpsys connectivity 显示两个不同 Network 及 capabilities；bridge 上 tcpdump 抓到两 MAC 之间的 UDP 报文；应用日志显示收到对端 IP:port 数据报；杀掉 host 侧任何转发/中继进程后仍通。
+类 1′｜数据路径真实、接口语义不符（新增，需明确标注）
+通过 -net-tap 主网络模式获得真实 L2 互通，但 transport 为 emulator 报告的 wifi/cellular，不是 TRANSPORT_ETHERNET。可证明 Socket 与协议栈行为，不可用于宣称 Ethernet 支持。
+类 2｜Guest Socket 测试 + Host 转发
+Socket 在 Android 内，但对端地址是 10.0.2.2 / redir / forward。只证明应用与 Android 网络栈行为。
+类 3｜Host relay / 端口转发
+只证明 host 能力与 CI 编排能力。
+类 4｜仅启动 + 接口存在
+只证明 emulator 与内核。
+审计判定：目前所有已获结果属于类 4（TAP/bridge 打通的部分至多算类 3 的基础设施），尚无任何类 1 或类 1′ 证据。任何把 redir/forward 结果写成 "LAN E2E" 的报告都应视为无效结论。
+D. 最终建议
+D1. 最值得尝试的一个方案
+方案 2：以"只读探测门禁"验证预置镜像是否具备 Ethernet 能力（不注入、不 remount、不 reboot、不改生产代码）。理由：它是唯一可能同时满足 TRANSPORT_ETHERNET + bindSocket + 真实 LAN，且在 GitHub-hosted 上低成本、可判定、可快速失败的方向。
+D2. 低成本限时验证步骤（单 job，建议 ≤60 分钟硬超时）
+取一个 Automotive x86_64 镜像（API 34 或 35 任一），创建 AVD，-no-window -no-snapshot -no-audio -gpu off（无 KVM 环境，评估启动耗时）。
+门禁采集（只读）：pm list features、ls /vendor/etc/permissions | grep -i ethernet、dumpsys ethernet、dumpsys connectivity | grep -iE "Ethernet|NetworkFactory"、ip -d addr、cat /proc/net/dev。
+仅当 FEATURE_ETHERNET 存在且 dumpsys ethernet 有服务时，才进入网络阶段：-net-tap + bridge + host DHCP，观察 eth1 是否被 EthernetTracker 接管、是否出现 DHCP DISCOVER、dumpsys connectivity 是否出现第二个 TRANSPORT_ETHERNET Network。
+仅当第 3 步成立，再做双向 bindSocket UDP 与 tcpdump 取证（按类 1 证据清单）。
+D3. 最小成功判据（三条同时满足）
+两端各有一个 netId 不同、capabilities 含 TRANSPORT_ETHERNET 的 Network；
+两端 eth1 有 IPv4，且 bridge 上 tcpdump 抓到两 MAC 之间的 UDP 报文；
+应用层双向收到数据报，且停用 host 侧中继/转发进程后仍通（仅保留 bridge 转发）。
+D4. 失败后停止条件
+门禁步骤中 FEATURE_ETHERNET 缺失或 dumpsys ethernet 仍无服务 → 立即终止该镜像线，不尝试 RRO/remount/injection、不做"reboot 恢复 ADB"式重试；
+连续 2 个镜像变体（如 automotive 与 automotive distant display）均无 ethernet 特性 → 关闭"预置镜像"方向；
+出现 Ethernet Network 但 bindSocket 仍 EACCES → 停止，转为 UID 授权/netId 生命周期专项分析，不再改镜像；
+单 job 超过硬超时或需第二次 ADB server 重启才能推进 → 判为不可复现，停止。
+D5. 明确不值得再投入的方向
+API30 Google APIs writable-system / remount / system-injection 全线（已被 verity、adb 生命周期对抗，且与"不修改生产运行时"的约束相斥）；
+在 feature 缺失前提下的 RRO 叠加（原理上不解决 feature/HAL）；
+无 pm list features 门禁的镜像盲目试错；
+在 GitHub-hosted 上尝试 Cuttlefish/KVM 依赖方案 ；
+完整 AOSP 编译（除非验收强制要求 TRANSPORT_ETHERNET 且愿意长期承担镜像维护）；
+把 redir/adb forward 结果包装成 LAN E2E28。
+D6. 需求侧建议（避免语义造假）
+把验收拆成两级：L1（CI 常态）——Socket/协议行为、双实例编排、失败可诊断，允许类 2/3 并显式标注；L2（发布前验收）——TRANSPORT_ETHERNET + 真实 LAN，需要具备 ethernet 特性的镜像或带 KVM/真机的环境。用 CI 便利性去倒逼"Ethernet E2E"结论，是当前所有返工的共同根源。
+附：证据与不确定性清单
+已证实（有材料或命令输出支撑）：模拟器默认网络模型与实例隔离、官方互访为端口重定向 ；-net-tap 的模式切换语义与互斥选项 ；TAP 追加 NIC 在 guest 表现为 eth1 且需自行配置 ；EthernetService 的 feature gate ；接口跟踪由 regex/overlay 决定 ；AAOS 以太网配置范式 ；GitHub-hosted 无嵌套虚拟化、Cuttlefish 依赖 KVM 133。
+待验证假设（不得当作结论）：AAOS emulator 镜像是否声明 android.hardware.ethernet；emulator 的 TAP NIC 能否被 EthernetTracker 接管；Ethernet HAL/sepolicy 是否构成第二道阻塞；-net-tap 主网络模式下 adb 与 CI 稳定性。
+明确否证不了的事：Run19 的失败不能证明 regex 路线不可行，只能证明"可写系统镜像注入"路径不可靠——这两者在后续决策中必须分开记录。
