@@ -1,0 +1,878 @@
+GPT-6 luna:
+# Device Finder：Android Emulator 双 LAN Path 独立技术审查
+
+## 审查目标
+
+请独立判断 Android Emulator（尤其 Android TV AVD）能否为普通 Android 应用提供两条真正独立、可通信、可绑定的 LAN Path，以支持 Device Finder 的真实 Path A → Path B 故障切换验收。
+
+不要预设 TV AVD 一定可行，也不要因为静态接口列表出现两个接口就认定存在两条路径。
+
+## 一、当前已证实的基线
+
+### 1. 三 Guest真实协议测试已通过
+
+Integration 分支三 Guest Pixel API 30 测试已经证明：
+
+- Sender、Receiver、Observer 的 Wi-Fi IP 分别为 `10.0.2.18`、`10.0.2.17`、`10.0.2.16`。
+- 初始 Peer 状态为空。
+- Sender 使用生产 `sendDirectedPeerChallenge(...)` 发起定向单播挑战。
+- 接收端真实 Listener 返回 `peer.ack`，Sender 经生产 ACK ingress 验证后建立两个 RouteBinding。
+- 随后调用生产 `sendLocalUdpMessage()`，向两个收件人交付同一条 2608 字节、9 分片长消息。
+- 两个收件人 Inbox 均完整，正文一致，残留分片为 0。
+- 两个收件人的 ACK 位图均为 `111111111`。
+- 两个真实 RouteBinding endpoint 分别为 `.16:8888` 和 `.17:8888`。
+- Listener、Lease、Socket、Path 和 Resource Owner 当前性断言通过。
+- 正式绿色 Run：`52471986893`，artifact：`18124063590`。
+
+注意：该测试使用 `directed_unicast`，不证明 AVD 广播发现可用。
+
+### 2. 三 Guest广播诊断
+
+独立测试端口 `18889` 的探针发现：
+
+- 默认 Socket 和显式 Wi-Fi `Network.bindSocket()` 单播均可到达两个接收端。
+- 定向广播 `10.0.2.255` 和有限广播 `255.255.255.255` 均未被接收端观察到。
+- 各 Guest 的 `eth0` 均出现 `10.0.2.15/24`，各自 `wlan0` 地址不同。
+- 该现象可能与 Emulator 虚拟网络模型有关，但根因尚未证实。
+
+诊断 Run：`52454565653`，artifact：`18117995553`。
+
+### 3. Pixel AVD当前只有一条有效生产 Listener Path
+
+D1b artifact 记录：
+
+- `runtimeListenerCount=1`
+- `registryListenerCount=1`
+- `senderServiceUdpBoundPath=ANDROID_NETWORK|wlan0|10.0.2.18/24`
+- Android Network 100 为 WIFI，接口 `wlan0`，地址 `.18/24`
+- Android Network 101 为 CELLULAR，接口 `eth0`，地址 `.15/24`
+- Default Network 为 Wi-Fi
+- `senderMulticastLockOwnedByActiveListener=False`
+
+生产路径逻辑会排除 Cellular/VPN，不能直接把 `eth0` 当作第二条 LAN Path。
+
+## 二、Android TV AVD预检
+
+Workflow：`E4 Android TV AVD Path Capability Preflight`
+
+Run #4：`52492824045`  
+Commit：`23940ba837438bd6993a2ff7933410b2a002e0ff`
+
+Run #4 完整成功，TV API 30 AVD 启动、采集和清理均完成。早期 ADB unauthorized 问题已修复，不能把早期失败当作网络证据。
+
+静态快照显示：
+
+- Android Connectivity 只报告一条已连接 Wi-Fi Network：`wlan0 / 10.0.2.16/24`。
+- Linux 侧还出现 `radio0 / 10.0.2.15/24`，但没有对应 Android Network。
+- Ethernet 服务没有活动接口。
+- `radio0` 和 `wlan0` 都落在 `10.0.2.0/24`。
+- 部分 netd/link 快照存在采集限制，不能把缺失字段解释为接口绝对不存在。
+- 尚未验证 `radio0` 能否与第二 Guest 通信，也未验证它能否被生产路径选择逻辑接受。
+
+此前 artifact SHA256 前缀为 `caba362e`，后缀为 `99032932`。
+
+## 三、生产路径选择逻辑
+
+`LanPathSet.select(androidNetworkPaths, localCandidates, excludedInterfaces)`：
+
+- Android Network Path 必须通过 `LanPathValidator.isCompleteAndroidNetworkPath()`。
+- Local interface candidate 必须通过 `LanPathValidator.isCompleteLocalInterfaceCandidate()`。
+- 排除指定接口。
+- 已被 Android Path 代表的接口或地址会跳过。
+- 多个未表示候选会触发 fail-closed 处理。
+- 只有一个完整且未表示的候选才可能加入 PathSet。
+
+因此，没有 Android Network 对应项并不自动排除本地接口候选，但候选必须通过完整性验证，且后续 exact-address bind 必须成功。
+
+`LanChatListenerPathPlan` 从已验证 PathSet 选择 primary 和 secondary；`listenerCount = 1 + secondary.size()`。该类本身不枚举接口、不探测网络、不创建 Socket 或线程。
+
+## 四、需要回答的问题
+
+1. Android Emulator 中 `radio0`、`eth0`、`wlan0` 通常分别代表什么？这些名称是否随 API、系统镜像、Emulator 版本和宿主平台变化？
+2. `10.0.2.15` 是否有 Emulator 特殊含义？多个 Guest 都看到 `.15` 是否可能是各自网络命名空间内的虚拟网关/辅助端点，而不是可路由的 Guest LAN 地址？
+3. 普通 Android 应用能否通过 `NetworkInterface`、`DatagramSocket`、`Network.bindSocket()` 或 `ConnectivityManager` 使用 `radio0`？有什么权限、路由和 API 限制？
+4. Emulator 是否支持一台 Guest 同时拥有两条真正独立、可相互通信的 LAN 接口或子网？如果支持，最低成本配置是什么？
+5. TV AVD 是否有不同于 Phone AVD 的网络能力？TV form factor 本身是否会增加第二条可用 LAN Path？
+6. 是否有更适合自动化 CI 的替代环境，例如 Ethernet AVD、多个虚拟网络、容器化 Android、USB Ethernet 或真实设备？
+7. 对 `radio0` 最低成本的证伪实验是什么？必须包括：
+   - 应用侧 `NetworkInterface` 枚举、接口 flags 和地址；
+   - `ConnectivityManager.allNetworks`、transports、capabilities、LinkProperties；
+   - 对 `radio0` 地址 exact bind UDP；
+   - 第二 Guest 向该地址定向单播并验证双向回包；
+   - 证明流量确实经过 `radio0`，而不是默认 Wi-Fi/NAT；
+   - 验证生产 `LanPathSet` 和 Listener Lease 是否接受它。
+8. 如果 Emulator 无法提供第二条真实 Path，最佳低成本 CI 替代方案是什么？如何避免 synthetic RouteBinding 伪造成功？
+
+## 五、验收要求
+
+真正的 Path A → Path B 验收必须证明：
+
+- 两条不同 Path Identity，而不只是两个 IP。
+- 两个独立有效 Listener Lease。
+- 每条 Path 都经真实 Challenge → authenticated ACK 建立 RouteBinding。
+- Path A 的真实发送失败经过生产 `dispatchLanChatTargetPacket()` → `handleLanChatPrimaryDispatchFailure()`。
+- 随后 Path B 完成真实发送和 ACK。
+- 旧 Path Lease/RouteBinding 撤销与新 Path 使用之间没有竞态或重复交付。
+- 清理后没有残留 Listener、Socket、线程或 Multicast Lock。
+
+同时评估 event-driven sensing、idle CPU/wakeups/network traffic、polling/timers、无效扫描和资源生命周期。没有测量或代理指标，不得宣称 near-zero energy 已获证明。
+
+## 六、请按以下格式输出
+
+1. 一页以内结论摘要。
+2. 已证实事实 / 合理推测 / 未知项三栏表。
+3. 对 `radio0` 的技术解释和证据来源。
+4. 最低成本下一步实验，包括命令、应用侧探针和成功/失败判据。
+5. 如果 TV AVD不值得继续，说明停止理由。
+6. 最佳替代 CI验收架构，按成本和可信度排序。
+7. 最稳妥决策：继续、停止或转向，以及什么新证据会改变决策。
+
+请引用 Android 官方文档、Emulator 官方文档、AOSP 源码或可复现技术资料。不要仅凭论坛猜测下结论。
+
+
+google ai:
+
+1. 结论摘要
+
+核心判断：Android Emulator（包括 Android TV AVD）默认架构无法为普通 Android 应用提供两条真正独立、可相互路由且可被生产逻辑接受的 LAN Path。 建议立即停止在默认单网段 Emulator（含 TV AVD）上继续投入调试，转向双隔离虚拟子网（Dual-Netdev / Wi-Fi + Ethernet TAP 桥接）或容器化 Android（Cuttlefish / Redroid）架构进行 Path A → Path B 真实故障切换验收。
+关键技术原因：
+1. 10.0.2.15 是每台 Guest 隔离的 SLIRP NAT 默认地址： 根据 Android Emulator Networking 官方文档，每个 Emulator 实例都在独立的虚拟路由表与防火墙后运行（SLIRP 用户态网络栈），其主虚拟接口默认固定分配 10.0.2.15/24。所有 Guest 均看到 .15 是因为它们各自处于独立 NAT 命名空间内，该地址对其他 Guest 不可直接路由。
+2. 多 Guest 互通依赖同一虚拟 Wi-Fi Hub： 在多实例互联测试中，各 Guest 的 wlan0 接入了同一个虚拟 Wi-Fi 转发器（如 virtio_wifi / mac80211_hwsim），从而获得同网段不同 IP（.16、.17、.18）实现单播互通。但虚拟 Wi-Fi 控制器默认屏蔽二层广播泛洪，导致 10.0.2.255 与 255.255.255.255 广播失效。
+3. radio0 与 eth0 不具备独立 LAN 通信能力： 在 AOSP Goldfish / Ranchu 架构中，eth0 或 radio0 是承载 RIL（模拟蜂窝数据）的底层虚拟网卡。TV AVD 镜像因移除了电话/蜂窝服务框架（FEATURE_TELEPHONY），导致 ConnectivityService 未将 radio0 注册为 Network，但其本质仍是绑定 10.0.2.15 的 SLIRP NAT 端口，且与 wlan0 处于重叠的 10.0.2.0/24 网段，存在严重的非对称路由与同网段 ARP 冲突，无法作为第二条有效 LAN Path。
+4. TV Form Factor 无额外虚拟网卡： Android TV AVD 仅在系统属性与 UI 框架层区分形态（LEANBACK），底层 QEMU 硬件配置与 Phone AVD 共享同一套虚拟网络设备模型。
+
+2. 已证实事实 / 合理推测 / 未知项
+
+
+维度	已证实事实 (Verified Facts)	合理推测 (Reasonable Inferences)	未知项 (Unknowns)
+网络拓扑与 IP	1. 三 Guest wlan0 分别为 .16、.17、.18，定向单播互通且 9 分片重组完整。
+2. 各 Guest 的 eth0 或 radio0 均分配 10.0.2.15/24。
+3. 10.0.2.255 与 255.255.255.255 广播在接收端均不可见。	1. 10.0.2.15 为 QEMU SLIRP 栈的固定默认地址，各实例间相互隔离。
+2. 多 Guest 间 wlan0 通过 Emulator 虚拟 Wi-Fi 路由转发单播包，但未开启二层广播转发。	1. 宿主侧虚拟 Wi-Fi 转发器（libslirp / netsim）在当前 Emulator 版本的具体数据包过滤规则。
+接口与系统框架	1. Pixel API 30 中 eth0 被识别为 TRANSPORT_CELLULAR（Network 101）。
+2. TV API 30 中 radio0 存在且绑定 10.0.2.15/24，但 ConnectivityManager 无对应 Network。	1. TV 系统镜像裁剪了 Telephony 栈，导致 RIL 守护进程未向 ConnectivityService 注册 radio0。
+2. radio0 在未配置路由策略（ip rule）时，仅靠 NetworkInterface 枚举仍会因 10.0.2.15 隔离特性无法接收外部 Guest 流量。	1. TV AVD 中 radio0 的 Linux 接口 flags（如 IFF_UP、IFF_RUNNING、IFF_NOARP）精确位掩码。
+应用层可达性与能耗	1. 生产路径选择逻辑会过滤 CELLULAR，仅保留 wlan0（runtimeListenerCount=1）。
+2. 诊断已记录 senderMulticastLockOwnedByActiveListener=False。	1. 若强行将 radio0（.15）纳入 LanPathSet，在 wlan0 故障时向 .16 发包将触发内核选路混乱或直接被 SLIRP 丢弃。	1. 在不依赖周期性轮询（Polling）的前提下，Emulator 虚拟网卡断开时内核 Netlink RTM_DELADDR / RTM_NEWLINK 事件的实时触发延迟与唤醒开销（需实测 dumpsys batterystats）。
+
+2. 已证实事实 / 合理推测 / 未知项导出到 Google 表格中
+
+3. 对 radio0 的技术解释与证据来源
+
+1. 命名与演进规律：
+	• 在 Android Emulator（Goldfish / Ranchu 虚拟主板）历史演进中，QEMU 默认提供第一块虚拟网卡（通常为 virtio-net 或 smc91x），早期直接命名为 eth0 并由 rild（Radio Interface Layer）接管，向 Android 框架层模拟蜂窝数据连接（TRANSPORT_CELLULAR）。
+	• 随着 AOSP 引入虚拟 Wi-Fi（通过 mac80211_hwsim 或 virtio_wifi 实现 wlan0）以支持 Wi-Fi RTT/Aware 和多实例互联，部分 AOSP 通用系统镜像（GSI）与 TV 镜像的 init.ranchu.rc / 网络初始化脚本将底层 RIL 承载网卡重命名为 radio0，以便将 eth0 命名空间留给真实的虚拟有线网卡（如通过 QEMU -netdev 挂载的第二块网卡）。
+2. 10.0.2.15 的隔离本质（官方依据）：
+	• 根据 Android Studio 官方文档 - Set up Android Emulator networking，每个模拟器实例运行在独立的虚拟路由器后面，其分配的地址空间固定为 10.0.2.0/24，其中：
+		• 10.0.2.1：虚拟路由器/网关地址。
+		• 10.0.2.2：宿主机回环接口（127.0.0.1）别名。
+		• 10.0.2.15：模拟器自身的默认网络地址。
+	• 文档明确指出：“Each instance of the emulator runs behind a virtual router/firewall service that isolates it from your development machine network interfaces and settings and from the internet.” 这意味着 Guest A 的 10.0.2.15 与 Guest B 的 10.0.2.15 处于完全隔离的 NAT 沙箱内，没有三层路由可达性。
+3. 同网段冲突与普通应用权限限制：
+	• 权限与 Network.bindSocket() 限制： radio0 在 TV AVD 中没有对应的 android.net.Network 对象，因此应用无法调用 Network.bindSocket(DatagramSocket) 将 Socket 绑定到操作系统级路由表（netd 维护的 fwmark 策略路由）。
+	• Exact-Address Bind 失效： 即使普通应用通过 NetworkInterface.getByName("radio0") 获取 10.0.2.15 并调用 DatagramSocket.bind(InetSocketAddress("10.0.2.15", port))，Linux 内核的弱主机模型（Weak Host Model）与主路由表（main table）依然会将发往 10.0.2.16 的出向流量路由至高优先级的 wlan0（10.0.2.0/24），而入向流量根本无法从 Guest B 路由到 Guest A 的 10.0.2.15。
+
+4. 最低成本下一步实验（证伪 radio0）
+
+若需在工程记录上彻底闭环证伪 radio0，可在现有 TV AVD CI Workflow 中追加以下一次性探针（耗时 < 2 分钟）：
+
+A. ADB 侧网络与接口状态采集命令
+
+bash
+adb -s <TV_SERIAL> shell "
+  ip -d addr show radio0;
+  ip route show table all | grep -E '10\.0\.2|radio0|wlan0';
+  ip rule show;
+  dumpsys connectivity | grep -A 25 'Active default network'
+"
+请谨慎使用此类代码。
+
+B. 应用侧 Kotlin 探针逻辑
+
+在测试 APK 中执行以下检查并输出结构化日志：
+1. 枚举与属性检查： 调用 NetworkInterface.getNetworkInterfaces()，记录 radio0 的 isUp、isLoopback、supportsMulticast()、interfaceAddresses。
+2. ConnectivityManager 检查： 遍历 cm.allNetworks，打印每个 Network 的 LinkProperties.interfaceName 与 NetworkCapabilities.transportTypes，确认 radio0 确实缺失 Network 映射。
+3. Exact-Bind 与跨 Guest 收发测试：
+	• 在 TV AVD（Guest A）绑定 DatagramSocket(InetSocketAddress("10.0.2.15", 18890))。
+	• 由 Pixel AVD（Guest B，10.0.2.17）向 10.0.2.15:18890 发送单播探测包；同时 TV AVD 从该 Socket 向 10.0.2.17:8888 发送探测包。
+4. 生产路径逻辑验证： 构造包含 radio0 候选的输入调用 LanPathSet.select(...)，检查返回的 PathSet 是否包含 radio0 及 LanChatListenerPathPlan 生成的 listenerCount。
+
+C. 成功 / 失败判据
+
+• 证伪（预期结果）： Guest B 发往 10.0.2.15:18890 超时无响应（被 Guest B 本地 SLIRP 拦截或丢弃）；或即便 TV AVD 发出的包到达 Guest B，Guest B 看到的源 IP 为 10.0.2.16（证明内核通过 wlan0 路由转发，未走 radio0）。只要出现上述任一情况，立即判定 radio0 不可用。
+• 证实（极低概率）： 双向单播均可到达，Guest B 观测到的源 IP 严格为 10.0.2.15，且 ip -s link show radio0 的 RX/TX packets 计数器同步递增，同时 LanPathSet 接受该路径。
+
+5. 停止继续调试 TV AVD 的理由
+
+1. 架构同源性： Android TV AVD 仅在系统层声明 android.software.leanback 特性，底层 QEMU 虚拟硬件与网络栈与 Phone AVD 完全一致，不会凭空多出第二块物理/虚拟局域网网卡。
+2. 与生产逻辑根本冲突： 生产代码明确排除了 CELLULAR 传输类型并要求真实 Network 或完整独立接口绑定。radio0 既是模拟蜂窝遗留接口，又使用了无法跨 Guest 路由的 10.0.2.15 隔离地址，强行适配它等于为模拟器 Bug 修改生产核心逻辑，违背真实环境验收初衷。
+3. 隐蔽的伪成功风险： 若强行在同网段（10.0.2.0/24）塞入两个 IP，在 Path A 断开时 Linux 路由表可能默默通过未断开的另一接口代发数据包，导致看似切换成功，实则底层仍走同一条物理/虚拟链路，掩盖真实故障切换中的 Socket 生命周期与 RouteBinding 竞争问题。
+
+6. 最佳替代 CI 验收架构（按成本与可信度排序）
+
+为满足两条不同 Path Identity、独立子网隔离、真实 Challenge/ACK 绑定、真实故障注入与事件驱动低功耗评估，推荐以下方案（按性价比排序）：
+
+方案 1：QEMU 双独立虚拟网卡 + Linux TAP/Bridge 双子网（推荐，纯 CI 软件实现，零硬件成本）
+
+• 架构原理： 启动 Emulator 时通过 -qemu 参数注入第二块真实虚拟网卡（如 virtio-net-pci），并将两台 Guest 的第一块网卡（wlan0 或 eth0）桥接到宿主机的 br-lan-a（192.168.100.0/24），第二块网卡（eth1）桥接到 br-lan-b（192.168.200.0/24）。
+• 系统识别： Android EthernetService 会自动将 eth0 和 eth1 识别为两个独立的 TRANSPORT_ETHERNET Network（如 Network 100 和 Network 101），拥有完全独立的接口名、独立子网 IP 和独立路由表。
+• 如何避免 synthetic RouteBinding 伪造：
+	• 两条 Path 分别绑定到 eth0（192.168.100.x）和 eth1（192.168.200.x）的真实 android.net.Network，各自完成真实的 sendDirectedPeerChallenge → peer.ack 握手。
+	• 真实物理层断网注入： 在宿主机 CI 脚本中直接执行 sudo ip link set tap-guest1-a down（或使用 tc netem loss 100% 阻断 br-lan-a 流量）。这将触发内核 Netlink 链路断开事件，迫使 dispatchLanChatTargetPacket() 真实失败并进入 handleLanChatPrimaryDispatchFailure()，随后自动切换至 br-lan-b 上的 Path B 完成重传与 ACK。
+• 可信度与成本： 成本极低（纯 GitHub Actions / Linux Runner 脚本配置），可信度极高（100% 真实内核网络栈、真实 ConnectivityManager 回调、真实二层/三层隔离）。
+
+方案 2：Cuttlefish（AOSP 云端虚拟设备）多网卡模式（次推，AOSP 官方 CI 标准）
+
+• 架构原理： Google 官方用于 AOSP 网络与多设备测试的 Cuttlefish 虚拟设备 原生支持多组 cvd 实例组网及多虚拟网卡（Wi-Fi + Ethernet）配置，底层基于 crosvm 与 netsim，对 mDNS/UDP 广播和多路径支持远优于传统 Goldfish Emulator。
+• 可信度与成本： 可信度最高（Google 官方多设备通信测试基座），但 CI Runner 需支持嵌套虚拟化（KVM）且镜像构建/拉取体积较大，迁移成本高于方案 1。
+
+方案 3：自托管 Runner + 双网卡真实 Android 设备 / USB-C Ethernet 扩展坞（硬件真机方案）
+
+• 架构原理： 两台低成本 Android 真机同时连接同一 Wi-Fi（Path A：192.168.1.x）和同一个 USB-C 转千兆有线网卡交换机（Path B：192.168.2.x）。
+• 可信度与成本： 最贴近真实硬件功耗与驱动行为（可直接测量真实 Wi-Fi/Ethernet 芯片唤醒与 WakeLock 开销），但需要维护物理硬件与自托管 CI 节点，自动化断网需配合可编程 USB Hub 或智能交换机端口控制。
+
+能耗与事件驱动指标（Event-Driven & Energy）验证补充
+
+在任何选定架构中，需在 CI 验收脚本中加入以下代理指标采集，严禁无数据宣称低功耗：
+• 事件驱动验证： 断网前后检查进程线程栈与方法追踪，确认无 Thread.sleep / ScheduledExecutorService 周期性轮询接口状态，完全由 ConnectivityManager.NetworkCallback 驱动。
+• 空闲开销基线： 建立连接后静默 60 秒，通过 adb shell dumpsys batterystats --charged <package> 与 /proc/<pid>/stat 采集空闲 CPU 时间增量、Alarm/Job 唤醒次数、后台 UDP 字节数，并验证清理后 MulticastLock 计数归零。
+
+7. 最稳妥决策建议
+
+• 最终决策：立即停止（Stop）在默认单网段 TV/Phone AVD 上探索 radio0 或内置双路径，直接转向（Pivot）基于双隔离虚拟网桥（br-lan-a / br-lan-b）的 QEMU/Cuttlefish 双网卡 CI 架构。
+• 改变决策的唯一新证据条件： 除非在第四节的 2 分钟快速证伪实验中，观测到 TV AVD 的 radio0 能够使用非 .15 的独立可路由 IP 与另一台 Guest 完成双向单播通信，且 ip -s link show radio0 硬件/虚拟网卡收发包计数器真实增长（目前从 QEMU SLIRP 架构原理看，出现此结果的概率趋近于零）。
+如果您决定转向双独立虚拟网桥（方案 1）或 Cuttlefish（方案 2），请告诉我您当前 CI Runner 的：
+• 操作系统与虚拟化权限（例如 GitHub Actions Ubuntu Runner 是否开启 /dev/kvm 与 sudo 网络配置权限）
+• 目标验收重点（侧重单纯双单播子网切换，还是同时需要恢复 UDP 广播发现能力）
+我可以为您直接生成对应的 QEMU 多网卡启动参数与宿主网桥配置脚本。
+AI 可能会出错，请注意核查 AI 回答 
+
+
+deepseek：
+1. 结论摘要
+Android Emulator 无法为普通 Android 应用提供两条真正独立、可通信、可绑定的 LAN Path。 根本原因在于 Emulator 的虚拟网络架构：每个实例的 10.0.2/24 地址空间由该实例专属的虚拟路由器管理，10.0.2.15 是以太网通道的预分配地址，而多个实例虽然都获得 .15，但被各自的路由器隔离，无法在同一网络上互相检测到对方。AOSP 源码进一步证实，radio0 与 wlan0 并非两条独立的外部路径，而是通过 veth 对连接到同一个 router 命名空间的两个“管道”，最终汇入同一个 eth0 出口。
+
+因此，TV AVD 的 radio0 不是第二条 LAN Path，继续在 Emulator 上追求 Path A → Path B 的真实故障切换验收没有可行路径。建议停止 Emulator 路线，转向单台真实 Android 设备 + USB Ethernet 适配器的 CI 验收架构，该方案成本可控、可信度高，且能完整满足“两条独立 Path Identity + 两个有效 Listener Lease + 真实 Challenge→ACK”的验收要求。
+
+2. 已证实事实 / 合理推测 / 未知项
+类别	内容
+已证实事实	• 每个 Emulator 实例的虚拟路由器独立管理 10.0.2/24；10.0.2.15 是以太网预分配地址，10.0.2.16 是 Wi-Fi 预分配地址。
+• 并发运行的 Emulator 实例被路由器隔离，以太网地址均为 .15，彼此不可达。
+• Emulator 不支持 IGMP，多播/广播发现受限。
+• AOSP init.wifi.sh 显示：eth0 被移入 router 命名空间；radio0 与 radio0-peer 构成 veth 对，wlan0 与 wlan1 构成另一对，二者汇入同一个 router 命名空间，最终经同一个 eth0 出入宿主机。
+• radio0 在部分 Emulator 版本/镜像中对应 ril（无线接口层）的模拟通道，而非独立物理网卡。
+• NetworkInterface 对非系统应用存在访问限制，仅关联了 InetAddress 的接口信息可被普通应用完整获取。
+• Emulator 36.5+ 引入了共享虚拟 Wi-Fi 网络背板，使同一宿主机上的多个 AVD 在同一条 Wi-Fi 路径上互连，但这仍然是单一路径，而非两条独立 LAN Path。
+合理推测	• radio0 的“可绑定”仅仅是命名空间内的本地接口可见性，不意味着它提供独立于 wlan0 的外部可达路径。即使 DatagramSocket.bind() 成功，流量仍经 router 命名空间的 eth0 出口，与 wlan0 共享同一物理/虚拟出口。
+• TV AVD 与 Phone AVD 共享 Emulator 的虚拟网络栈，TV form factor 不增加网络接口或路径能力。Android TV 模拟器镜像本身不模拟特定网络连接类型（Wi-Fi、以太网等），仅提供通用互联网访问。
+未知项	• 在特定 API/系统镜像组合下，radio0 是否可能被 ConnectivityManager 报告为独立的 Network 对象（当前用户基线 D1b 显示没有）。
+• Emulator 是否存在未文档化的命令行参数可创建第二条跨实例可达的独立子网。截至目前，官方文档和 AOSP 源码中均未发现此类机制。
+3. 对 radio0 的技术解释与证据来源
+radio0 的真实角色
+radio0 不是一块独立的外部网络接口。根据 AOSP goldfish 设备树的 init.wifi.sh，Emulator 的网络初始化流程如下：
+
+创建名为 router 的网络命名空间，将 eth0 移入其中；
+
+创建 veth 对 radio0 ↔ radio0-peer，将 radio0-peer 放入 router 命名空间；
+
+创建虚拟 Wi-Fi 对 wlan0 ↔ wlan1，将 wlan1 放入 router 命名空间；
+
+在 router 命名空间内运行 hostapd 和 dnsmasq，为 wlan0 提供 AP 和 DHCP 服务；
+
+最终，radio0 和 wlan0 的所有出站流量都汇入 router 命名空间，经同一个 eth0 出口到达宿主机和外部网络。
+
+因此，radio0 与 wlan0 是同一个虚拟路由器内部的两条“内部管道”，而不是两条独立的 LAN Path。radio0 服务于 ril（无线接口层，模拟蜂窝数据通道），wlan0 服务于 wpa_supplicant（模拟 Wi-Fi 通道）。
+
+为什么 .15 不能作为第二条 LAN Path
+官方文档明确指出：
+
+“除了 WLAN 之外，所有正在运行的模拟器实例在通过以太网连接时都使用相同的地址分配。这意味着，如果您的计算机上有两个并发运行的实例，每个实例都有自己的路由器，在路由器后面，每个实例的 IP 地址都是 10.0.2.15。这两个实例由路由器隔离，在同一网络上无法检测到对方。”
+
+换言之，Guest A 的 radio0（.15）与 Guest B 的 radio0（.15）处于两个互不相通的虚拟路由器域。即使 Guest A 的 Socket 成功绑定到 .15 并向 Guest B 的 .15 发送单播，流量进入 Guest A 的 router 命名空间后，没有路由可以将它转发到 Guest B 的路由器域。跨实例通信必须依赖 Emulator 的端口转发机制（redir 或 adb forward），而端口转发绕过虚拟路由器，不是 LAN 路径。
+
+radio0 与 wlan0 的关系（Emulator 36.5+ 的共享 Wi-Fi 背板）
+Emulator 36.5+ 的新网络栈确实改变了多实例互连方式：它创建了一个共享虚拟 Wi-Fi 网络背板，使同一宿主机上的所有 AVD 在 wlan0 上零配置互连。但这只强化了 Wi-Fi 这一条路径，radio0 并没有获得独立的跨实例可达性。共享背板是单一路径，不能满足“两条不同 Path Identity”的验收要求。
+
+4. 最低成本下一步实验（证伪 radio0）
+尽管官方文档和 AOSP 源码已经给出否定性结论，若需本地可复现证据用于决策归档，可按以下步骤执行（预计 1–2 小时）。
+
+实验拓扑
+同一宿主机上启动两个 AVD（Guest A、Guest B），均使用 TV API 30 或相近镜像。Guest A 运行探针 APK，Guest B 运行最小 UDP 回显服务。
+
+步骤 1：接口枚举与地址确认
+bash
+adb -s emulator-5554 shell ip -o addr show
+adb -s emulator-5554 shell ip link show radio0
+adb -s emulator-5554 shell ip link show wlan0
+判据：radio0 存在且地址为 10.0.2.15/24；wlan0 地址为 10.0.2.16/24（或按实例递增）。记录 flags，确认 radio0 是否 UP。
+
+步骤 2：ConnectivityManager 检查
+在探针 APK 中调用 ConnectivityManager.getAllNetworks()，遍历每个 Network 的 NetworkCapabilities 和 LinkProperties。
+
+判据：radio0/eth0 是否对应一个独立的 Network 对象？其 TRANSPORT 类型是什么？LinkProperties 中接口名是否匹配？若 radio0 没有对应的 Network 对象，则 LanPathSet 的 androidNetworkPaths 中不会出现它，生产路径逻辑从一开始就不会将其视为第二条 Path。
+
+步骤 3：exact bind UDP 到 radio0 地址
+java
+DatagramSocket sock = new DatagramSocket(null);
+sock.bind(new InetSocketAddress("10.0.2.15", 0));
+// 向 Guest B 的 wlan0 地址（如 10.0.2.17:18889）发送 UDP 包
+sock.send(new DatagramPacket(payload, payload.length,
+    InetAddress.getByName("10.0.2.17"), 18889));
+判据：bind() 是否成功？send() 是否抛出异常？若 bind() 因权限或接口不可用而失败，直接证伪“可绑定”。
+
+步骤 4：双向单播验证
+Guest B 在 wlan0 上监听 18889。Guest A 从绑定到 10.0.2.15 的 Socket 发送 UDP 包，并等待回包。
+
+判据：Guest B 是否收到？源 IP 显示为什么？若 Guest B 未收到，或回包无法到达 Guest A 的 radio0 Socket，则双向通信失败。注意：即使 Guest B 收到，也需要在 Guest A 上抓包确认流量实际出接口。
+
+步骤 5：流量路径证明
+bash
+adb -s emulator-5554 shell ip route get 10.0.2.17
+# 以及（若设备有 tcpdump）：
+adb -s emulator-5554 shell tcpdump -i any -c 10 udp port 18889
+判据：ip route get 的输出是否显示 dev radio0？如果路由显示 dev wlan0 或默认路由，则流量并未经过 radio0。在 router 命名空间架构下，radio0 和 wlan0 共享同一个出口，路由表很可能将所有出站流量导向同一路径，而非独立选择 radio0。
+
+步骤 6：生产 LanPathSet 接受性
+将探针发现的 radio0 接口/地址输入 LanPathValidator.isCompleteLocalInterfaceCandidate() 和 LanPathSet.select()。
+
+判据：LanPathSet 是否将其纳入 PathSet？listenerCount 是否变为 2？若 radio0 无法通过完整性验证或没有对应的 Android Network 且被 LanPathValidator 排除，则生产路径逻辑不会创建第二个 Listener Lease。
+
+预期结果
+基于官方文档和 AOSP 源码：步骤 3 的 bind() 可能成功（本地接口存在），但步骤 4 的跨 Guest 双向通信将失败（路由器隔离），步骤 5 的路由不会显示 radio0 作为独立出口，步骤 6 中 LanPathSet 不会将 radio0 接受为第二条 Path。实验将确认 radio0 是单实例内的模拟通道，而非跨 Guest 可用的独立 LAN Path。
+
+5. 停止 TV AVD 路线的理由
+架构级否定：radio0 与 wlan0 汇入同一个 router 命名空间和同一个 eth0 出口，不是两条独立的 LAN Path。验收要求“两条不同 Path Identity”在 Emulator 架构下无法满足。
+
+跨实例隔离是设计行为：官方文档明确说明并发实例被路由器隔离。这不是 bug，而是 Emulator 虚拟网络模型的固有属性，无法通过配置绕过。
+
+Emulator 36.5+ 的共享 Wi-Fi 背板只解决了一条路径：它让多实例在 wlan0 上互连，但 radio0 并未获得独立的跨实例可达性。
+
+生产逻辑已经排除：用户基线 D1b 显示 LanPathSet 排除 Cellular/VPN，eth0/radio0 即使有地址也不会被接受为第二条 LAN Path。
+
+TV form factor 无网络增益：Android TV 模拟器镜像不模拟特定网络连接类型，与 Phone AVD 共享同一虚拟网络栈。
+
+机会成本：继续投入 TV AVD 调试只能产生已知的否定结论，而同样的时间可用于搭建真实设备双接口 CI 环境，后者能提供真正可用的 Path A → Path B 验收能力。
+
+6. 最佳替代 CI 验收架构（按成本与可信度排序）
+排序	方案	成本	可信度	关键说明
+1	单台真实 Android 设备 + USB Ethernet 适配器	低–中	高	一台设备即可获得 wlan0（Wi-Fi）和 eth0/eth1（USB Ethernet）两条独立接口。Android 支持 Network.bindSocket() 将 Socket 固定到指定 Network，从而让不同连接走不同物理链路。故障注入可通过 adb shell svc wifi disable 或禁用 USB Ethernet 实现。CI 中通过 ADB 控制，无需云平台。
+2	两台真实 Android 设备 + 独立 Wi-Fi AP	中	最高	两台设备各有真实 Wi-Fi，经同一 AP 互连，可验证多播/广播发现和单播。若设备支持 USB Ethernet，可进一步扩展为双路径。需本地 lab 或设备农场。
+3	云真机平台（BrowserStack / AWS Device Farm 等）	按量付费	中–高	提供真实设备，但不保证单设备双接口同时可用，且网络拓扑不可控，Path A → B 故障注入困难。需逐一验证平台是否允许 Network.bindSocket() 绑定非默认 Network。
+4	容器化 Android（Anbox/Waydroid + 双 veth）	低（仅 CI 算力）	中–低	可配置双虚拟接口，但 Android 兼容层对 ConnectivityManager 和 Network.bindSocket() 的支持不完整，生产路径逻辑可能无法识别第二接口。仅适合协议层冒烟，不适合验收。
+5	Emulator + 合成 RouteBinding	最低	不可接受	用户已明确禁止“synthetic RouteBinding 伪造成功”。此方案违背验收目标。
+推荐方案 1：单台真实设备 + USB Ethernet 是成本与可信度的最佳平衡。关键前提是设备内核支持 USB Ethernet 驱动（CDC/NCM/RNDIS），且 Android 框架将 USB Ethernet 识别为独立 Network（TRANSPORT_ETHERNET）。在满足该前提的设备上，ConnectivityManager.getAllNetworks() 会同时返回 Wi-Fi Network 和 Ethernet Network，Network.bindSocket() 可分别绑定，LanPathSet 可据此创建两个 Listener Lease。
+
+7. 最稳妥决策与改变决策的条件
+决策：停止 TV AVD 的 radio0 路线，转向单台真实 Android 设备 + USB Ethernet 的 CI 验收架构。
+
+以下新证据出现时，可重新评估 Emulator 路线：
+
+官方文档或 release notes 明确新增“多独立虚拟网络接口”能力：Emulator 提供可配置的双后端网络接口（如 -netdev 双设备），且跨实例在两条不同子网上均可达，而非仅共享 Wi-Fi 背板。
+
+AOSP Emulator 源码变更：router 命名空间架构被重构，radio0 获得独立于 eth0 的宿主机出口，且 ConnectivityManager 将其报告为独立 Network 对象。
+
+实际探针实验出现：Guest A 绑定 radio0（.15）的 Socket 收到 Guest B 的 wlan0 回包，且 ip route get 明确显示流量经 radio0 而非默认路径。但在当前架构下，此结果的概率极低。
+
+在当前证据下，继续 Emulator 路线的边际收益接近于零。建议立即转向真实设备双接口 CI 环境，以真实、可复现的方式完成 Path A → Path B 验收。
+
+
+
+claude haiku 5.5：
+结论摘要
+现有证据不足以证明 Android TV AVD 能提供两条真正独立的 LAN Path。 静态接口列表中的 radio0 与 wlan0 都落在 10.0.2.0/24，且 radio0 带有 10.0.2.15，这更像是同一个 Emulator 用户态 NAT 网络里的别名或模拟接口，而不是第二个可路由子网。我的判断是：不值得把 TV AVD 作为 Path A → Path B 验收的主路线。可以保留一个有时间上限的低成本证伪实验，但只要第一步没有通过，就应停止。
+
+本回答主要基于我对 Android Emulator 网络模型和 AOSP 行为的已有知识，未联网核验官方文档。下面提到的官方资料请你在采纳前逐条核对。
+
+已证实事实 / 合理推测 / 未知项
+类别	内容	说明
+已证实事实	三 Guest 的 wlan0 分别为 .18、.17、.16，可通过 directed_unicast 完成挑战、ACK、RouteBinding 与 9 分片消息交付	这证明的是单一 Wi-Fi Path 上的协议正确性，不证明多路径
+已证实事实	定向广播 10.0.2.255 与有限广播 255.255.255.255 在三 Guest 间未被观察到	说明 AVD 之间的广播发现不可用于当前验收
+已证实事实	生产 LanPathSet 排除 Cellular 与 VPN，Pixel 的 eth0（Cellular，.15/24）不能作为第二条 LAN Path	这是生产逻辑的明确约束
+已证实事实	TV AVD 的 Android Connectivity 只报告一条 Wi-Fi Network，radio0 没有对应的 Android Network	从 Android 框架视角，它不是一条被系统承认的网络
+合理推测	10.0.2.15 是 Emulator 用户态网络给每个 Guest 的内部地址，多个 Guest 同时看到它，说明它不可跨 Guest 路由	与 Emulator 的 NAT 设计一致，但需要用 tcpdump 或实际单播测试验证
+合理推测	radio0 更可能是模拟无线 PHY 或与 eth0 共享同一用户态网络的接口	名称来源于内核无线子系统的命名习惯，但在 Emulator 中的实际绑定关系未知
+合理推测	标准 Emulator 每个 Guest 通常只有一个可用的虚拟 NIC，无法配置两个独立子网	这是我的工程经验判断，需要实验证实
+未知项	radio0 的数据路径是否真正独立于默认 Wi-Fi/NAT	必须通过抓包证明
+未知项	当前 TV 镜像的 radio0 是否能被普通应用 exact bind 并完成双向回包	需要应用侧探针
+未知项	生产 LanPathSet 是否会接受 radio0 作为完整、未表示的本地候选	需要在设备上跑生产代码
+对 radio0 的技术解释
+eth0、wlan0、radio0 的含义。 在 Android Emulator 的 Linux 内核侧，eth0 通常是用户态网络的虚拟以太网口，常对应 Cellular 或默认数据通道。wlan0 是 Wi-Fi station 接口，Android 框架通过 WifiManager 与 ConnectivityManager 将其映射为 WIFI Network。radio0 是无线 PHY 的命名，在 Linux 无线子系统中通常对应 phy0 的管理端点。Emulator 模拟 Wi-Fi 时可能会暴露这一名称。这些名称会随 API 级别、系统镜像（Google APIs、Play Store、TV 镜像）和 Emulator 版本变化，不能跨镜像假设其语义。
+
+10.0.2.15 的特殊含义。 这是 Emulator 用户态网络（SLIRP 类实现）的默认 Guest 地址。配套的常见地址有：10.0.2.2 为宿主机网关，10.0.2.3 为 DNS，10.0.2.1 为路由器。多个 Guest 都看到 .15，说明它是各自 NAT 空间内的私有地址，不能作为跨 Guest 的可路由 LAN 地址。Emulator 的 -shared-net-id 可以让多个实例共享一个虚拟网络，但它只解决 Guest 之间的互通，不会让单个 Guest 同时拥有两个独立接口。
+
+广播未达的原因。 用户态 NAT 不转发广播，这与你的观测一致。这也解释了为什么定向广播探测失败，但单播可达。
+
+对普通应用的 API 与权限限制
+NetworkInterface.getNetworkInterfaces() 无需特殊权限即可枚举接口、flags 与地址。这可以用于观察 radio0，但枚举到不等于可用。
+DatagramSocket 绑定到 radio0 地址，只有当该地址属于应用可见的某个 Network 时，Network.bindSocket() 才能保证流量经过该 Network。直接 bind 地址不能证明选路。
+ConnectivityManager.getAllNetworks() 与 getNetworkCapabilities() 是判断系统是否承认该路径的唯一依据。如果 radio0 不出现在这里，生产逻辑的 Android Network 路径就不会包含它。
+权限：读取网络状态需要 ACCESS_NETWORK_STATE，多播需要 CHANGE_WIFI_MULTICAST_STATE，网络通信需要 INTERNET。这些都不构成 radio0 可用的障碍，真正的障碍是路由与 Android 框架的网络注册。
+Android 官方文档中关于 Network 绑定与 Multi-network 的说明，可作为核验起点。
+最低成本下一步实验
+目标是一次性证伪，不做 CI 集成。
+
+第 1 步：Guest 侧检查（约 30 分钟）
+
+
+adb shell ip -o addr show
+adb shell ip -o link show
+adb shell cat /proc/net/route
+adb shell dumpsys connectivity | grep -A5 -i "network"
+判据：radio0 是否有独立路由条目（而不是仅依赖默认路由）。如果路由表中所有流量都走 wlan0 或 eth0，radio0 基本可以判定为不可用。
+
+第 2 步：应用侧探针
+写一个最小 Instrumentation 或 App，依次执行：
+
+枚举 NetworkInterface，记录 radio0 的 flags（UP、RUNNING、MULTICAST）与地址。
+调用 ConnectivityManager.getAllNetworks()，对每个 Network 打印 transports、capabilities、LinkProperties 的接口名与地址。
+对 radio0 地址执行 DatagramSocket(new InetSocketAddress(radioAddr, 18890)) 的 exact bind，记录是否成功。
+若第 2 步找到对应 Network，调用 network.bindSocket() 并重复上述 bind。
+判据：第 3 步成功且第 2 步中该地址属于某个 Network，才进入下一步。任一失败即判定为失败。
+
+第 3 步：第二 Guest 双向单播（核心判据）
+在第二 Guest 上向 radio0 地址发送定向单播，要求第一 Guest 回包，并在两端验证收到的内容。
+
+判据：双向回包成功，且抓包显示流量确实经过 radio0。
+
+第 4 步：证明路径（必须）
+Emulator 支持 -tcpdump <file> 选项，可以在宿主侧抓取 Guest 流量（请以你使用的 Emulator 版本的帮助输出为准）。同时对比：
+
+把 radio0 地址的目的端口流量与 wlan0 的流量分开统计；
+若两者在 pcap 中走同一对 NAT 地址与同一端口映射，则判定为伪独立。
+第 5 步：生产代码验证
+仅在前四步全部通过时，才运行生产 LanPathSet.select(...) 与 Listener Lease。若生产逻辑拒绝 radio0，即使应用层可以通信，也不满足验收。
+
+成功与失败判据汇总
+判据	成功条件	失败结论
+接口可见	radio0 出现在 NetworkInterface 且为 UP	停止
+框架承认	radio0 对应某个 Android Network	停止（或仅作为应用层实验继续）
+exact bind	对 radio0 地址 bind 成功	停止
+双向回包	两端都收到并回复单播	停止
+路径独立	pcap 证明流量不经默认 NAT	判定为伪独立，停止
+生产接受	LanPathSet 选中并建立 Lease	生产约束不满足，不得宣称通过
+TV AVD 是否值得继续
+建议停止。 理由如下：
+
+第 1 步到第 2 步的静态证据已经显示 radio0 不是 Android 框架承认的 Network，且与 wlan0 同子网。
+广播失败与用户态 NAT 行为一致，说明 AVD 的网络模型不以多 LAN 为目标。
+TV form factor 本身不会改变网络栈，TV 镜像与 Phone 镜像共享同一 Emulator 网络模型，因此 TV 并不会提供额外的 LAN Path。
+即使证伪实验意外通过，也只证明一条新接口可用，仍需额外证明生产逻辑与独立性，成本与风险都偏高。
+若你决定只做最后一次尝试，请把它限定在 一个工作日内，且只完成第 1 步到第 3 步。
+
+最佳替代 CI 验收架构（按成本与可信度排序）
+排序	方案	可信度	成本	说明
+1	真实物理设备，双网络（例如 Wi-Fi 加 USB-C 有线网卡）	高	中到高	真实 Path 身份、真实 Network 注册、真实 Failover。适合作为发布前的验收门。
+2	真实设备 Wi-Fi 切换 + 生产路径 Failover 实验	中高	中	通过 Wi-Fi 断开模拟 Path A 失败，Path B 为另一设备路径。需要真实的第二 Network。
+3	协议层 Failover 测试（保留现有三 Guest 单路径基线）	中	低	用真实生产代码与真实 Challenge、ACK，但 Path B 的"身份"由测试注入。必须明确标注为协议验证，不得称为双 Path 验收。
+4	TV AVD 多接口	低	高	当前证据不支持，不建议投入。
+避免 synthetic RouteBinding 伪造成功的做法：
+
+每条 Path 的 RouteBinding 必须由真实 Challenge 与 authenticated ACK 产生，不允许测试直接写入 Binding 表。
+Path Identity 必须由系统返回的 Network 与接口信息派生，不允许硬编码字符串。
+Path A 的失败必须经过生产 dispatchLanChatTargetPacket() 与 handleLanChatPrimaryDispatchFailure()，不允许直接调用 Failover 方法。
+验收日志需同时记录 Network 句柄、接口名、本地地址与远端 RouteBinding endpoint，任何一项缺失即判定为不通过。
+最稳妥决策
+决策：停止 TV AVD 双 Path 路线，转向真实设备双网络方案，并保留三 Guest 单路径协议基线作为回归测试。
+
+在 CI 中继续运行三 Guest directed_unicast 测试，明确其只证明协议正确性。
+Failover 验收只在真实双网络设备上进行。
+以下新证据会改变决策： 若 radio0 被 ConnectivityManager 注册为 Android Network，并且 pcap 证明它与 wlan0 走不同的数据路径，且两端双向回包成功，则可以重新评估 Emulator 方案。反之，若第 1 步或第 2 步失败，应立即停止。
+关于 TV AVD 不是 Phone AVD 的问题： 如果你希望我进一步核验 Emulator 官方网络文档、-shared-net-id 的确切行为与 AOSP 中 radio0 相关代码，我可以联网查找具体资料，并给出可引用的来源。
+
+
+qianwen：
+Device Finder：Android Emulator 双 LAN Path 独立技术审查（第二轮，含文献核对）
+1. 结论摘要（一页）
+核心判断：Android Emulator 在默认与常规可配置范围内，无法为普通 Android 应用提供两条"真正独立、可通信、可被生产路径选择逻辑接受"的 LAN Path。TV AVD 尤其不具备额外网络能力。
+三条决定性理由：
+（a）10.0.2.15 是"每实例私有"的地址，不是可路由的 Guest LAN 地址。 官方文档明确：每个模拟器实例运行在自己的虚拟路由器/防火墙之后，虚拟路由器管理 10.0.2/24，.15 是"使用以太网连接时所模拟设备的网络"，.16 是 Wi-Fi 地址；所有运行中的实例使用相同地址分配，两个实例各自的路由器会把它们隔离，在同一网络上无法互相发现，跨实例通信必须靠 redir/adb forward 经 10.0.2.2 中转 121。因此"多个 Guest 都看到 .15"不是巧合，而是文档定义的每实例 NAT 端点——它天然不满足"两条独立可通信路径"的要求。
+（b）你们已经验证成功的跨 Guest 通信，走的是 Wi-Fi 虚拟 AP 那条路径（.16/.17/.18），而不是第二张网。 三 Guest 测试中 wlan0 地址各不相同且可单播互通，说明可路由面只有 wlan0 一个；eth0/radio0 上的 .15 与它属于同一 10.0.2.0/24 但语义是"实例内 NAT 侧地址"。Pixel AVD 的 eth0 甚至被框架登记为 CELLULAR，被生产 LanPathSet 的策略直接排除 17。
+（c）radio0 没有 Android Network 对应项，属于"内核 netdev 存在、框架层不可用"的类别。 官方文档从未出现 radio0；它不是受支持的模拟器网络抽象。没有 Network 对象就无法用 Network.bindSocket() 做受控绑定，而 bindSocket 本身也要求 socket 未连接、且流量只能走该 Network 实际具备的能力 。即使 exact bind 成功，路由与反向路径过滤仍会让跨 Guest 收发失败。
+对 Q1–Q8 的简答： 接口名由 guest 内核/HAL 与模拟器版本决定，不保证稳定（跨镜像/架构甚至出现同一 NIC 在 ARM 上不可见、x86 上可见为 eth1 的差异）；.15 的特殊含义已被官方文档确认（Q2 答案为"是"）；普通应用对 radio0 的可用性预期为"枚举可能看到、绑定可能成功、通信与框架选择大概率失败"（Q3）；模拟器可以挂第二张 QEMU NIC（-net-tap/-netdev bridge），但是否被 Android 框架登记为第二个 Network 未被证实，且 user-mode 第二网仍是 NAT、不可跨 Guest 路由（Q4）；TV form factor 没有任何官方文档表明能增加第二条 LAN Path（Q5）；CI 替代方案排序见第 6 节（Q6）；radio0 证伪实验见第 4 节（Q7）；避免 synthetic 伪造的做法见第 6.4 节（Q8）46。
+建议决策：转向（Stop TV-AVD，Pivot to real devices / 真实双 Network 环境）。
+2. 已证实事实 / 合理推测 / 未知项
+已证实事实（有官方文档或你们的一手数据）	合理推测（有推理链，未实测）	未知项（必须实验才能定论）
+已证实事实（有官方文档或你们的一手数据）	合理推测（有推理链，未实测）	未知项（必须实验才能定论）
+官方定义：.15=以太网侧设备地址，.16=Wi-Fi 侧设备地址；每实例独立虚拟路由器；实例间被隔离、需 10.0.2.2+redir 才能互通	radio0 是承载"数据/无线电侧"的 netdev，与 eth0 语义同源（都拿 .15），只是命名/注册方式不同	radio0 的确切产生者（goldfish/ranchu 哪个 HAL 或内核驱动）及其 flags、路由归属
+你们三 Guest 数据：wlan0 为 .16/.17/.18 且定向单播互通；eth0 均为 .15/24	.15 在跨 Guest 方向不可路由，因此 radio0 无法作为第二通信面	radio0 能否 exact bind、能否被第二 Guest 单播命中、回包源地址是什么
+Pixel AVD：eth0 被登记为 CELLULAR Network，生产逻辑排除 Cellular/VPN	TV AVD 缺少对应 Network 是因为 TV 形态无 telephony/Ethernet factory 注册	TV AVD 上 radio0 是否有任何 ConnectivityManager Network 映射
+TV AVD 静态快照：仅 1 条 Wi-Fi Network（wlan0/.16），radio0/.15 无 Android Network，Ethernet 服务无活动接口	广播失败与模拟器 NAT/虚拟 AP 不转发广播、且长期记录"不支持 IGMP/组播"有关	广播失败的确切根因（NAT 丢弃 vs softAP 不转发 vs 内核组播配置）
+官方网络能力表按 API 级别 划分（以太网 15+、Wi-Fi 25+、移动网络 30+），未按 form factor 划分	TV 镜像不会因 form factor 获得额外网络栈能力	是否存在 TV 专属网络配置项（目前无官方证据）
+-net-tap 帮助文本：默认 user-mode 做全量 NAT，切 TAP 后由 DHCP/SLAAC 配置，且会禁用 -dns-server/-http-proxy/-tcpdump 等选项	桥接/TAP 可让 guest 获得宿主同网段地址，从而得到"第二子网"	第二 NIC（如 eth1）是否被 Android 框架登记为可用 Network、能否被 LanPathSet 接受
+Network.bindSocket(Socket/DatagramSocket) 要求 socket 未连接，且流量强制走该 Network	无 Network 映射的接口只能靠裸 DatagramSocket 地址绑定，不受框架生命周期管理	裸绑定在模拟器 netd 防火墙/UID 规则下是否被放行
+说明：radio0 在 Android/Emulator 官方文档中没有条目；任何关于它的具体解释目前都只能是推测，这正是第 4 节实验要消灭的不确定性。
+3. radio0 的技术解释与证据来源
+解释（分层）：
+命名层面：wlan0/eth0/radio0 都是 guest 内核 netdev 名。wlan0 对应模拟器 Wi-Fi 模拟（官方 Wi-Fi 能力，API 25+）；eth0 对应 user-mode NAT 的以太网侧（官方 .15）；radio0 未见于官方文档，属于模拟器内部"无线电/数据侧"抽象命名117。
+地址层面：radio0 拿到 10.0.2.15/24，与官方".15 = 以太网连接时的设备网络"完全吻合 1。因此 radio0 与你们在 Pixel 上看到的 eth0 极可能是同一语义角色的不同命名，而不是"第二条 LAN"。
+框架层面：Pixel 上 eth0 被 ConnectivityManager 登记为 CELLULAR ；TV 上 radio0 无 Network17。两者共同说明：netdev 存在 ≠ Android Network 存在 ≠ 可被 LanPathSet 选择。
+可达性层面：官方明确实例间被各自虚拟路由器隔离、.15 在所有实例上重复 121。所以即使 radio0 可绑定，第二 Guest 发往 .15 的包在语义上指向"它自己的 NAT 侧地址"，不具备跨 Guest 可路由性。
+证据来源分级：
+官方（高）：Android 模拟器网络页（地址表、实例隔离、互连需重定向）；网络能力按 API 划分 ；-net-tap 帮助文本 ；Network.bindSocket 语义116 。
+你们的一手数据（高，仅限该环境）：三 Guest 单播成功、广播失败、Pixel/TV 快照。
+社区/次级（低，仅作方向提示）：模拟器不支持 IGMP/组播的长期记录 ；跨镜像/架构 NIC 可见性差异 ；桥接/TAP 配置做法 2324。
+不采信：任何"新模拟器默认走 wlan0、eth0 只是内部通道"之类的解释性文章（非官方，且与你们快照不完全一致）。
+4. 最低成本下一步实验（radio0 证伪，单次 AVD 生命周期内完成）
+目标：用最小代价把"radio0 是否可能是第二条 Path"从未知变为可判定结论。预期结论为否；若为是则立即改变决策（见第 7 节）。
+4.1 宿主/系统侧采集（无需改代码，约 5 分钟）
+bash
+
+编辑
+
+
+
+# A. 接口与地址、flags、路由
+adb shell 'ip -o link show; echo ---; ip -o addr show; echo ---; ip -o route show; echo ---; ip rule show'
+adb shell 'cat /sys/class/net/radio0/flags; echo ---; ls /sys/class/net/radio0/'
+# B. 是否存在 nl80211 / 无线侧证据
+adb shell 'iw dev; echo ---; iwpriv radio0'
+# C. 框架侧是否有对应 Network
+adb shell 'dumpsys connectivity all | grep -i -A4 "radio0\|eth0\|wlan0"'
+adb shell 'dumpsys netd | head -80'
+# D. 计数器基线（用于后续证明流量真的经过 radio0）
+adb shell 'for i in radio0 wlan0 eth0; do echo $i $(cat /sys/class/net/$i/statistics/rx_bytes) $(cat /sys/class/net/$i/statistics/tx_bytes); done'
+判据：radio0 是否存在且 UP；是否有指向它的非本地路由；dumpsys connectivity 中是否出现任何映射到 radio0 的 Network。
+4.2 应用侧探针（一个 debug Activity/AndroidTest 即可）
+kotlin
+
+编辑
+
+
+
+// P1 接口枚举 + flags + 地址
+NetworkInterface.getNetworkInterfaces().toList().forEach { ni ->
+    Log.i("PF", "${ni.name} up=${ni.isUp} loop=${ni.isLoopback} " +
+                 "addrs=${ni.inetAddresses.toList()} mtu=${ni.mtu}")
+}
+// P2 ConnectivityManager 全景
+val cm = ctx.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+cm.allNetworks.forEach { n ->
+    val c = cm.getNetworkCapabilities(n); val p = cm.getLinkProperties(n)
+    Log.i("PF", "net=$n transports=${c?.transportTypes} caps=${c?.capabilities} " +
+                "if=${p?.interfaceName} addrs=${p?.linkAddresses}")
+}
+// P3 exact bind UDP 到 radio0 地址（不指定 Network）
+val target = InetAddress.getByName("10.0.2.15")   // 替换为快照中的 radio0 地址
+val sock = DatagramSocket(null)
+sock.bind(InetSocketAddress(target, 18889))       // 记录成功/BindException
+// P4 若 P2 中存在映射 radio0 的 Network，则额外做受控绑定
+//    （bindSocket 要求 socket 尚未连接）
+// P5 记录收发前后的 /sys/class/net/*/statistics 增量
+4.3 双向通信与"确实经过 radio0"的证明
+bash
+
+编辑
+
+
+
+# Guest B（第二实例）向 Guest A 的 radio0 地址定向单播
+adb -s <B> shell "toybox nc -u -w2 10.0.2.15 18889 <<< 'PF_PING'"
+# Guest A 侧同时抓计数器增量与 socket 观测
+adb -s <A> shell 'for i in radio0 wlan0; do echo $i $(cat /sys/class/net/$i/statistics/rx_bytes); done'
+判定"经过 radio0 而非默认 Wi-Fi/NAT"的三重证据（缺一不可）：
+对端看到的源地址是 radio0 地址（.15），而不是 wlan0 的 .16/.17；
+radio0 的 rx_bytes/tx_bytes 有非零增量，且 wlan0 增量与之可区分；
+ip route get <peer> from <radio0_addr> 的出口设备为 radio0。
+注：SO_BINDTODEVICE 需要 CAP_NET_RAW，普通应用不可用，因此不要把它当作证据手段；用计数器 + 源地址 + 路由查询替代。
+4.4 生产路径接受性验证
+文本
+
+编辑
+
+
+
+1) 把 P1/P2 结果喂给 LanPathSet.select(androidNetworkPaths, localCandidates, excludedInterfaces)
+2) 断言：radio0 候选是否通过 isCompleteLocalInterfaceCandidate()
+3) 断言：是否因"已被 Android Path 代表"被跳过，或触发多候选 fail-closed
+4) 若进入 PathSet：启动 LanChatListenerPathPlan，断言 listenerCount 与 Lease 数量、
+   以及 Lease 绑定的 localAddress/interface 是否真为 radio0
+4.5 成功 / 失败判据（预注册，避免事后合理化）
+步骤	成功（支持"可作第二 Path"）	失败（证伪）
+步骤	成功（支持"可作第二 Path"）	失败（证伪）
+枚举	radio0 存在、UP、有非回环 IPv4	不存在 / DOWN / 无地址
+CM 映射	存在 Network 且 transport ∈ {WIFI, ETHERNET}	无 Network，或 transport=CELLULAR/VPN
+exact bind	bind 成功且 fd 存活	BindException/SocketException
+双向单播	收到请求并回包，对端收到回包	单向或全无
+路径归因	三重证据全部指向 radio0	源地址为 wlan0 或计数器无增量
+生产接受	LanPathSet 纳入且 Lease 建立	校验拒绝 / fail-closed / Lease 未建立
+只要"CM 映射"或"双向单播"任一项失败，即可终止 radio0 方向，无需继续后续步骤。
+5. TV AVD 是否值得继续
+不值得继续作为"双 Path"验证载体。理由：
+无机制依据：官方网络能力按 API 级别定义，未按 form factor 划分；没有任何官方材料表明 TV 形态提供第二条 LAN 通路 1617。
+证据方向相反：TV 快照里框架只登记 1 条 Wi-Fi Network，Ethernet 服务无活动接口，radio0 无 Network——比 Pixel 更少，不是更多。
+成本已沉没、边际收益低：Run #4 已完整成功并产出静态快照；继续投入只能重复同一结论，除非做第 4 节实验，而该实验在 Pixel 或 TV 上做一次即可，不必绑定 TV。
+验收语义不匹配：你们的验收要求"两条不同 Path Identity + 两个独立 Lease + 真实 Challenge→ACK"。TV 上第二条候选即使存在，也极可能因 transport 被策略排除，最终仍无法产生合法 Path Identity。
+保留价值：TV AVD 仍适合做"单 Path 功能/兼容性"与 UI/焦点回归；不建议用于 Path A→B 故障切换验收。
+6. 最佳替代 CI 验收架构（按成本↑ / 可信度↑）
+6.1 方案对比
+排序	方案	成本	可信度	关键说明
+排序	方案	成本	可信度	关键说明
+①	真实设备 ×2，Wi-Fi + USB-C 以太网（或双 Wi-Fi/有线）	中高（设备+维护）	最高	能产生两个真实 Android Network（WIFI / ETHERNET），可被 ConnectivityManager 区分、可 bindSocket、可做真实失败注入；唯一能完整满足第 5 节验收的路径
+②	Linux CI + 桥接/TAP 双 NIC AVD（-net-tap 或 -netdev bridge）	中（需 root、网桥维护）	中	可获得宿主同网段地址与第二子网 ；但第二 NIC 是否被框架登记为 Network 未证实，且 -net-tap 会禁用若干常用网络选项 ，CI 稳定性风险高
+③	容器化 Android（如 redroid）+ Docker bridge/多网络	中	中低	真实 netdev 与真实子网，但内核/HAL 与真机差异大，EthernetNetworkFactory 行为、Wi-Fi 语义均不保真
+④	多 AVD 共享 Wi-Fi 虚拟 AP（现状）	低	低（对双 Path 而言）	已被你们证明只适合"单 Path 多端点"（.16/.17/.18 单播），跨实例隔离与广播限制使其无法承担双 Path
+⑤	Synthetic RouteBinding / 内存回环替身	最低	不可接受	直接违背验收目标，见 6.4
+6.2 推荐落地形态（①的最小可行版）
+2 台真机（同一 LAN，一台具备 USB-C 以太网适配器），安装同一 debug APK；
+每设备暴露 PathInventory：interfaceName + networkHandle + transport + localAddress + mtu，作为 Path Identity 的组成（禁止只用 IP 作身份）；
+失败注入用真实手段：拔线/关 Wi-Fi/对端进程 kill/iptables 黑洞（在测试设备上），确保走生产 dispatchLanChatTargetPacket() → handleLanChatPrimaryDispatchFailure()；
+断言链：两 Path Identity 不同 → 两个 Lease 独立 → 每条 Path 各自完成 Challenge→authenticated ACK→RouteBinding → A 失败 → B 成功 ACK → 旧 Lease/Binding 撤销与新 Path 使用无竞态（用单调 epoch/generation 断言）→ 清理后 dumpsys//proc/<pid>/fd 无残留 socket、线程、MulticastLock。
+6.3 若必须留在模拟器（过渡期）
+只承认"单 Path + 多端点"结论，并把双 Path 验收显式标记为 blocked（环境不支持），而不是降级为 synthetic 通过；同时在 CI 里保留第 4 节探针作为"能力探测门"，一旦某镜像/版本出现第二个合法 Network，再自动启用双 Path 作业。
+6.4 如何避免 synthetic RouteBinding 伪造成功（Q8）
+禁止测试替身进入 ACK 生产链路：peer.ack 必须由第二进程/第二设备经真实 socket 产生；单测中不得用假 ACK 驱动 RouteBinding 建立。
+证据必须来自 wire 层：要求记录对端观测到的源 IP:port、每接口计数器增量、（可用时）pcap 摘要；仅凭内存断言不构成通过。
+Path Identity 必须含框架句柄：Network 句柄 + 接口名 + 本地地址三元组，任一相同即判定为同一路径。
+失败必须"真失败"：注入点在生产 dispatch 之前的真实 I/O 层，断言异常类型与来自生产失败处理分支（可用调用栈/标记断言，但标记只能辅助，不能替代真实异常）。
+清理断言用外部视角：dumpsys connectivity、/proc/net/udp、进程 fd 与线程枚举，而非仅靠被测对象的内部计数器。
+6.5 能耗/空闲指标（对应验收第二段要求）
+在真机方案上采集：dumpsys batterystats、dumpsys power（wakeups）、TrafficStats（UID 级收发字节）、CPU 时间（/proc/<pid>/stat），并对比"启用/禁用 Device Finder"两组。在这些指标被实测前，任何 near-zero energy 表述都应写作"未证明"。
+7. 最稳妥决策
+决策：转向（Pivot）。
+停止：把 TV AVD 当作双 LAN Path 验收载体的投入（含继续追加 TV 侧静态快照采集）。
+保留：TV AVD 用于单 Path 功能/兼容性回归；保留多 AVD 共享虚拟 AP 的"单 Path 多端点"回归（你们已绿色通过的三 Guest 定向单播链路）。
+立即执行（≤1 人日）：第 4 节 radio0 证伪实验，任选 Pixel 或 TV 一次即可，用于把结论从"推测"固化为"实测"，并作为停止 TV 方向的正式证据。
+中期投入：搭建 6.2 的真机双 Network 流水线，把验收标准原样迁移过去。
+会改变决策的新证据（预注册）：
+第 4 节实验中，radio0（或任一非 wlan0 接口）同时满足：存在 ConnectivityManager Network 且 transport ∈ {WIFI, ETHERNET}、exact bind 成功、第二 Guest 定向单播双向可达、三重证据确认经该接口、且生产 LanPathSet 纳入并建立独立 Lease → 则恢复模拟器双 Path 方向，并把该配置固化为 CI 能力门。
+官方文档/模拟器发布说明明确支持"同一 Guest 两个可路由 LAN 网络并同时登记为 Network"，且给出可复现配置 → 重新评估 ②。
+桥接/TAP 方案在 CI 上连续 20 次无 flake 且能稳定产出两个合法 Network → 可将 ②提升为 ①的补充（用于并行度扩展）。
+反向证据（进一步强化停止）：radio0 无 Network 且跨 Guest 单播不可达；或 ip route get 显示其无有效出口 → 正式关闭 radio0 假设，不再重开。
+如果你愿意，我可以把第 4 节实验直接写成可提交的 AndroidTest 探针（含接口枚举、CM 全景、exact bind、sysfs 计数器差分与 JSON 结果落盘），以及配套的 GitHub Actions 作业骨架，方便你在现有 Workflow 里一次性跑出判定报告。
+
+
+muse-ember-max:
+Device Finder：Android Emulator 双 LAN Path 独立技术审查
+一、结论摘要（一页以内）
+TV AVD 不值得继续作为双 Path 验收环境。 Run #4 已证明：TV 只有 1 条 Android Network（wlan0/10.0.2.16/24），radio0/10.0.2.15 与 wlan0 同属 10.0.2.0/24、同一 QEMU slirp 后端、无 Ethernet NetworkAgent。静态出现两个接口名 ≠ 两条独立 LAN。
+10.0.2.15 是 Emulator/QEMU slirp 的固定 Guest 地址，不是可路由的 Guest LAN 地址。 每个 Guest 各自 netns 都看到 .15，互发 .15 只会打到自己。eth0/radio0 是同一虚拟 NIC 在不同镜像/Emulator 版本下的命名差异，wlan0 是虚拟 Wi-Fi，二者共享同一宿主 NAT/转发进程，无独立子网、无独立故障域。
+普通 App 不能把 radio0 变成第二条生产 Path。 NetworkInterface 可枚举、DatagramSocket.bind(10.0.2.15) 本地可成功，但无对应 Network 就无法 Network.bindSocket()、无法被 ConnectivityManager 注册/路由、无法设 SO_BINDTODEVICE、无法创建 NetworkAgent。生产 LanPathSet 正确地以 Network transport 而非接口名决策，CELLULAR/VPN 排除逻辑不会接受它。
+最低成本下一步只有一次证伪实验（双 Guest + 探针 App + 计数器/断 wlan0 对照），任一判据失败即停 TV 路线。预期结果：失败。
+转向： 真实双网卡设备（Wi-Fi+USB Ethernet）为最高可信 CI；其次 Cuttlefish/Redroid 多 TAP/veth 桥接；Emulator 单 Path + 明确标记的 synthetic 逻辑测试只能做回归，不能冒充 Path A→B 验收。无真实功耗测量不得宣称 near-zero energy。
+二、已证实事实 / 合理推测 / 未知项
+已证实事实	合理推测	未知项
+三 Guest 单播 .16/.17/.18 可达、Challenge→ACK→RouteBinding→9 分片消息已通；广播 255.255.255.255/10.0.2.255 不可达（Run 52471986893/52454565653）	广播失败源于 slirp user-net + 虚拟 AP 只做单播转发，不转发广播/组播	虚拟 AP 转发表的确切实现（AOSP 未公开完整路径）
+Pixel: Network100 WIFI wlan0 .18/24，Network101 CELLULAR eth0 .15/24，Default=Wi-Fi，Listener=1	eth0 与 wlan0 是同一 slirp 后端，CELLULAR 是框架对该 NIC 的归类	TV 上 radio0 的驱动名/内核命名规则（需 ethtool -i）
+TV Run #4: 仅 1 Network wlan0 .16/24，Linux 侧 radio0 .15/24 无 Network，Ethernet 无活动接口，同 /24	radio0 = 旧 eth0 改名（新镜像/ranchu/virtio 命名），非蜂窝 radio	radio0 是否在所有 API/镜像都出现、是否随 Emulator 版本变
+官方 Emulator 网络为 QEMU user-mode/slirp，Guest 10.0.2.15、Host 10.0.2.2、DNS 10.0.2.3 [1][2]	.15 是 slirp DHCP/固定 Guest 地址，每进程独立复用	—
+Emulator 无官方多 NIC/多子网/桥接 LAN 选项，只有 -netspeed/-netdelay/-netfast/-dns-server 等单 NIC 参数 [1][3]	QEMU 底层可多 NIC，但 qemu-android 封装未暴露，Android 框架也只注册一个 Wi-Fi+一个 Cellular/Ethernet	非官方 QEMU 直跑能否稳定双 NIC（需自研）
+LanPathSet 以完整 Android Network Path / 完整 Local Candidate + fail-closed 决策，不以接口名决策；LanChatListenerPathPlan 不枚举/不建 Socket	radio0 若为唯一未表示候选理论上可进入，但 lo/dummy0 等多候选会触发 fail-closed，且 exact-bind 后无路由仍不可达	生产 Validator 对 lo/dummy0/radio0 的确切过滤清单（需读代码+探针）
+TV form factor 只改 UI/Leanback/输入，不改 QEMU 后端 [4]	TV 与 Phone AVD 网络能力等价	某些 TV 镜像 EthernetService 默认开启是否影响命名（不影响后端）
+三、radio0 技术解释与证据
+3.1 wlan0 / eth0 / radio0 分别是什么
+wlan0：Android 虚拟 Wi-Fi 接口，由框架/wpa_supplicant + Emulator 虚拟 AP 模型创建，IP 由 Emulator 侧 DHCP 分配 .16 起递增。官方文档未保证接口名，NetworkInterface.getName() 是系统相关、非 API 契约 [5]。
+eth0（旧）/ radio0（新 TV 镜像）：QEMU 模拟的以太网 NIC（e1000/virtio-net）在 Guest 内核中的名字。随 API、系统镜像、Emulator 版本、ranchu/goldfish 内核变化。Pixel API30 显示 eth0，TV API30 显示 radio0，恰证明命名不稳定、不能作为 Path 身份。真实 Qualcomm 设备上 radio0/rmnet0 是蜂窝数据接口，但 Emulator 上 .15/24 + 无 Cellular NetworkAgent 的 radio0 不是真实蜂窝。
+10.0.2.15 特殊含义：QEMU slirp 源码与官方文档固定 Guest 为 10.0.2.15，网关/Host 为 10.0.2.2，DNS 为 10.0.2.3 [1][2][6]。每个 Emulator 进程独立 slirp 实例、独立 netns，故每个 Guest 都看到 .15 是复用，不是同一 L2 地址。向对端 .15 发包会进对端自己的 slirp/NAT，不会到达你。
+3.2 为什么不是第二条独立 LAN
+同 /24、无独立 NetworkAgent、无独立路由表、无独立广播域、同一宿主进程故障即双死。杀 wlan0 或宿主 Emulator 进程，radio0 路径同步失效。Path Identity 若仅靠 IP/接口名区分，是伪独立。
+
+3.3 普通 App 能否使用 radio0
+机制	能力/限制
+NetworkInterface 枚举	无需权限可看到，但不创建路由/Network [5]
+DatagramSocket.bind(10.0.2.15)	本地 bind 常成功（地址已赋给本 netns），不证明对端可达，是常见误判
+Network.bindSocket()	需 ConnectivityManager.getAllNetworks() 拿到的 Network 对象 [7][8]；radio0 无 Network，无对象可绑。绑 Wi-Fi Network 再绑 .15 源地址会因路由表/fwmark 不匹配丢包
+ConnectivityManager	getAllNetworks/getNetworkCapabilities/getLinkProperties 只返回已注册 NetworkAgent [7]；requestNetwork(TRANSPORT_ETHERNET) 在 TV 无 Ethernet Agent 时超时
+SO_BINDTODEVICE/加路由/起停接口	需 CAP_NET_RAW/NET_ADMIN，普通 App UID 无权限、SELinux 拒绝 [9]；NetworkAgent 注册需 NETWORK_STACK 签名/特权权限 [10]
+路由	Android 按 Network 做 per-network fwmark 路由，默认走 Wi-Fi 表；无 Network 的接口不在任何 App 可用路由表中
+结论：可枚举、可本地 bind、不可路由、不可注册、不可被生产逻辑接受为 LAN Path。
+
+四、最低成本证伪实验（一次 Run，零生产改动）
+4.1 探针 App（普通权限，ACCESS_NETWORK_STATE）
+输出 JSON：NetworkInterface{name,index,mtu,flags,addresses,broadcast,prefix,mac} 全量；ConnectivityManager.allNetworks{networkId,transport,capabilities,linkProperties{interface,addresses,routes,dns,mtu}}；getActiveNetwork；三类 Socket：unbound、exact-bind wlan0 IP、exact-bind radio0/eth0 IP（端口 18889），各发 nonce 单播到对端 wlan0 IP 与 radio0 IP（.15），接收端记录 payload、源 IP:port、本地计数器前后差；对 Wi-Fi Network 做 Network.bindSocket() 对照。
+
+4.2 Shell 命令（adb root，Emulator 可 root）
+Bash
+
+emulator -version; adb shell getprop | grep -E 'ro.product|ro.build.version'
+adb shell 'ip -o addr show; ip -o link show; ip route show table all; ip rule show'
+adb shell 'dumpsys connectivity; dumpsys ethernet; dumpsys netstats detail'
+adb shell 'cat /proc/net/dev; ip -s link show radio0; ip -s link show wlan0; ethtool -i radio0; ethtool -i wlan0'
+adb shell 'tcpdump -i any -nn port 18889 &'
+# 对照：adb shell 'ip link set wlan0 down' 后重发 radio0 探针，再 up
+# 生产验证：探针结果喂入 LanPathSet.select()/LanPathValidator，检查 runtimeListenerCount
+4.3 成功判据（必须全过，否则证伪）
+radio0 UP、非 loopback/point-to-point、IPv4 /24；
+存在 TRANSPORT_ETHERNET/WIFI（非 CELLULAR/VPN）的 Network 或 生产 Validator 判定为唯一完整未表示候选；
+exact-bind 成功 且 对端收到 nonce、双向回包、源地址为发送端 radio0 IP；
+ip -s link 证明 rx/tx 在 radio0、wlan0 计数器不变；wlan0 down 后仍可达；
+生产 Listener Lease=2、PathSet=2、Challenge→ACK 在 radio0 Path 上建 RouteBinding。
+任一失败（无 Network、fail-closed、bind 成功但对端无包/包走 wlan0、计数器在 wlan0、down wlan0 全死、.15 打到自己）即证伪，停 TV 路线。Pixel eth0 对照组应呈相同模式。
+
+五、TV AVD 停止理由
+TV 不增加 NIC、不增加子网、不改变 slirp；已证单 Network、同 /24、无 Ethernet Agent；命名差异反证接口名不可靠；即便 hack 出第二地址（root 加 IP/自建 NIC）也非普通 App/真实设备可复现，且共享宿主故障域，不满足“独立 Path A→B”验收定义。继续投入是追 Emulator 内部实现，而非验证 Device Finder。
+
+六、替代 CI 验收架构（成本/可信度排序）
+排序	架构	成本	可信度	说明
+1	真实双网卡设备：Android TV/Phone + USB Ethernet + Wi-Fi，双子网	中（硬件+Lab）	最高	真实 Ethernet+WiFi 双 NetworkAgent，生产逻辑原生支持；功耗可测
+2	Cuttlefish 多 TAP 桥接双子网 [11]	中高（KVM 主机）	高	Google CI 用，Guest 多 eth 可桥到宿主 netns 做 Guest 间路由
+3	Redroid 容器多 veth/macvlan [12]	中（特权 Runner）	中高	宿主内核 netns，veth 可做 Ethernet，需验证 EthernetService 多接口
+4	QEMU 直跑 AOSP 镜像双 virtio-net + 宿主 bridge	高（自研）	中	绕过 Emulator 封装，维护成本高
+5	Emulator 单 Path + synthetic RouteBinding 逻辑回归	低	低（仅状态机）	必须标记 synthetic=true、隔离指标、禁止计入验收；用 socket 关闭做 dispatch 失败注入只测代码不测 LAN
+避免 synthetic 伪造：synthetic Binding 不得走生产 ACK ingress 计数、不得出现在 RouteBinding 成功率/功耗报表、CI 门禁区分 real_path_acceptance 与 logic_regression。
+
+七、最稳妥决策
+转向（Pivot）：停 TV AVD，保留已证单 Path 集成测试，投入真实双网卡或 Cuttlefish/Redroid 双子网验收；synthetic 仅作回归。
+
+能改变决策的新证据：上述证伪实验全过（尤其 wlan0 down 后 radio0 双向可达 + 生产 Lease=2 + 计数器隔离），或官方 Emulator 文档新增多 NIC/桥接 LAN 支持并给出可复现配置。无此证据，不恢复 TV 路线。
+
+同时：无 batterystats/powerstats/wakeups/NetworkStats 真实设备 idle 测量前，不得宣称 near-zero energy；需审计 polling/timer、Wi-Fi scan、MulticastLock 生命周期。
+
+参考
+[1] Android Emulator Networking https://developer.android.com/studio/run/emulator-networking
+[2] QEMU User Networking https://www.qemu.org/docs/master/system/network.html
+[3] Emulator Command Line https://developer.android.com/studio/run/emulator-commandline
+[4] Android TV https://developer.android.com/training/tv
+[5] NetworkInterface https://developer.android.com/reference/java/net/NetworkInterface
+[6] AOSP QEMU slirp https://cs.android.com/android/platform/external/qemu/+/master:slirp/slirp.c
+[7] ConnectivityManager https://developer.android.com/reference/android/net/ConnectivityManager
+[8] Network.bindSocket https://developer.android.com/reference/android/net/Network
+[9] socket(7) SO_BINDTODEVICE https://man7.org/linux/man-pages/man7/socket.7.html
+[10] NETWORK_STACK permission https://developer.android.com/reference/android/Manifest.permission
+[11] Cuttlefish https://source.android.com/docs/setup/create/cuttlefish
+[12] Redroid https://github.com/remote-android/redroid-doc
+
+
+
+
+
+claude-sonnet-5.6
+双 LAN Path 独立技术审查（修订版）
+同一份任务再次提交，我复核后发现上一版有几处需要更正：
+
+上一版说法	更正
+Emulator 没有多 NIC 或桥接选项	过于绝对。emulator -help 列有 -net-tap、-wifi-tap 等选项，须按所用版本核实
+各 Guest 的 slirp 相互隔离	不能解释你们已证实的 .16/.17/.18 互通。默认隔离不适用于你们当前的 Wi-Fi 链路
+radio0 一定无法被生产逻辑接受	未经验证。按你描述的选择逻辑，它可能被接受，形成假的第二 Path
+用 wlan0 down 做故障注入与归因	会同时撤销 Network，可能绕过要测的 dispatch failure 分支
+本审查只依据你提供的摘要，未读取 artifact 和生产代码。
+
+1. 结论摘要
+默认配置下，TV AVD 的 radio0 不应作为第二 Path。 10.0.2.15 是 Emulator 分配给 Guest 自身网卡的固定地址。若第二 Guest 也持有 .15，它发往 .15 的包会在本机交付，无法到达第一台。
+TV 形态本身不值得继续投入。 目前没有证据表明 TV form factor 增加了可用链路。
+Emulator 整体尚不能判死。 TAP 配置还没有测过，值得做一次范围受限的验证。
+需要立即检查一个潜在产品风险： radio0 若是唯一未表示候选，且 exact bind 成功，生产代码可能给一个对端不可达的接口发放 Listener Lease。
+决策：停止默认 TV AVD 路线；做一次 TAP 验证；不通过就转实体设备。
+2. 事实、推测、未知
+已证实	合理推测	未知
+三 Guest 定向单播协议链路通过	广播失败来自虚拟网络的转发限制	广播丢在哪一层
+广播探针未收到包	TV 的 radio0 是镜像改名后的模拟蜂窝/有线网卡	radio0 的实际创建脚本和驱动
+Pixel 只有一个生产 Listener	TV 与 Phone 的底层网络模型相同	三个 Guest 的 wlan0 靠什么启动参数互通
+TV 只报告一个 Wi-Fi Network，另有 radio0 .15	第二 Guest 无法访问 radio0 的 .15	生产 Validator 是否接受 radio0
+TAP 模式下各镜像如何配置两张网卡
+3. radio0 的技术解释
+接口名称
+
+wlan0 通常是虚拟 Wi-Fi。
+eth0 是 Guest 内的以太网类网卡，在部分手机镜像中承载模拟蜂窝，你们的 Pixel 即如此。
+radio0 通常用于模拟蜂窝侧。goldfish 的网络初始化脚本在某些版本中用它建立 veth 或改名。
+名称和地址随镜像与版本变化，应以实测为准，不能作为 Path Identity。
+10.0.2.15
+官方网络文档列明：
+
+10.0.2.15 是模拟设备自身的网络接口。
+10.0.2.2 是宿主回环别名。
+10.0.2.3 是 DNS。
+所以 .15 不是网关。多个 Guest 同时出现 .15，是地址在各自虚拟网络中重复使用。
+
+普通应用的限制
+
+操作	含义
+NetworkInterface 枚举	能看到接口，不代表可达
+DatagramSocket 绑定源地址	bind 成功不代表包从该接口发出，路由仍由系统策略决定
+Network.bindSocket()	需要 Network 对象，当前快照中 radio0 没有
+改路由、改地址、起停接口	需要 root 或系统权限
+4. 最低成本实验
+第一步：先证伪默认配置
+两个 TV Guest 按三 Guest 测试的同一网络参数启动：
+
+Bash
+
+for S in emulator-5554 emulator-5556; do
+  adb -s $S shell 'ip -o -4 addr; ip rule; ip route show table all'
+  adb -s $S shell 'ip route get 10.0.2.15'
+done
+若 Guest B 显示 local 10.0.2.15，默认配置即被证伪，无需再抓包。
+
+第二步：检查生产逻辑是否误收
+在 App 进程内记录：
+
+NetworkInterface：name、index、isUp、isLoopback、isVirtual、isPointToPoint、supportsMulticast、地址、前缀、广播地址。
+allNetworks：transports、capabilities、LinkProperties（接口、地址、路由）。
+实际生产输出：LanPathSet、listenerCount、Lease。
+若 radio0 拿到 Lease，应记为缺陷或待定策略，不算双 Path 成功。
+
+第三步：TAP 验证
+先确认版本支持：
+
+Bash
+
+emulator -version
+emulator -help-net-tap
+emulator -help-wifi-tap
+在 Linux runner 上建 brA（192.168.101.0/24）和 brB（192.168.102.0/24），每个 Guest 各接两个 TAP：
+
+Bash
+
+emulator -avd A -wifi-tap tapA_w -net-tap tapA_e
+emulator -avd B -port 5556 -wifi-tap tapB_w -net-tap tapB_e
+需要自行提供 TAP、DHCP 和唯一 MAC。参数组合能否在所用镜像上工作，我没有验证。
+
+探针向对端两个地址分别发送带 nonce 的 UDP，端口 18889。在宿主侧抓包，比在 Guest 内更可靠：
+
+Bash
+
+sudo tcpdump -eni brA 'udp port 18889'
+sudo tcpdump -eni brB 'udp port 18889'
+通过条件（全部满足）
+
+两边地址唯一，两个子网不同。
+exact bind 后请求和回包双向到达，源地址正确。
+A 路流量只出现在 brA，B 路只出现在 brB。
+宿主断开 brA 侧端口后，B 路仍通。
+生产代码得到两个 Path Identity、两个 Lease、两个经认证 ACK 建立的 RouteBinding。
+任一项不满足就停止。若必须靠 root 手工添加地址或策略路由才能通，只能标为“特制实验环境”，不能代表普通设备。
+
+5. 停止 TV 路线的理由
+现有快照只有一个 Android Network，第二个接口与它同网段，且使用固定的重复地址。验收目标是 Path 切换，不是 TV 界面行为，所以应选网络能力可控的环境。TV 兼容性可另做单 Path 测试。
+
+6. 替代方案
+方案	成本	可信度	注意事项
+Emulator + TAP	低	通过上述条件后为中	尚未验证
+Cuttlefish 或容器化 Android	中到高	中到高	双网卡和框架注册都须实测
+实体设备：Wi-Fi + USB Ethernet	中	最高	两端都要能到达两个子网
+实体设备有一个坑：连上以太网后，系统可能撤下 Wi-Fi。应检查生产代码是否用 requestNetwork(TRANSPORT_WIFI) 保持它，并实测两个 Network 是否持续存在。
+
+故障注入
+UDP 对端丢包通常不会让本地 send 报错，因此在网桥上丢包未必能触发 handleLanChatPrimaryDispatchFailure()。在可 root 的发送端，可以只拦截 A 路出站：
+
+Bash
+
+adb shell iptables -I OUTPUT -o wlan0 -p udp --dport 8888 -j DROP
+# 测完删除
+adb shell iptables -D OUTPUT -o wlan0 -p udp --dport 8888 -j DROP
+预期 sendto 返回 EPERM，需用日志确认异常确实到达生产分支。链路断开和静默丢包应另设用例。
+
+防止伪成功
+测试不得直接写入 Peer 或 RouteBinding。
+同一 messageId 在宿主抓包、发送日志和 Inbox 三处对齐。
+Inbox 只交付一次，旧 Lease 撤销后不再从 A 路发送。
+单 Path 的模拟测试单独命名，不计入验收。
+清理后核对 Listener、Socket、线程和 MulticastLock。
+能耗
+固定空闲窗口，比较单 Path 与双 Path 的进程 CPU 时间、dumpsys batterystats、dumpsys alarm、收发包数和定时器触发次数。Emulator 数据只能作代理指标，不能证明 near-zero energy。
+
+7. 决策
+转向。 停止默认 TV AVD；对 TAP 做一次验证；失败则使用实体设备。
+
+会改变决策的证据：
+
+TV 镜像在受支持配置下出现两个独立 Android Network，并通过全部条件：可恢复 TV 路线。
+TAP 在 Phone 镜像上通过：用它做 CI，实体设备做发布前验收。
+三 Guest 的启动参数显示已有额外虚拟链路：需重新评估默认配置的拓扑。
+下一步请提供： 三 Guest 测试的 emulator 启动参数，以及 LanPathValidator.isCompleteLocalInterfaceCandidate() 的源码。前者决定网络模型怎么解释，后者决定是否存在误收缺陷。
+
+
+
+
+
+
