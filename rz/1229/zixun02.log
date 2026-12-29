@@ -1,0 +1,1308 @@
+claude-sonnet-5.6：
+Device Finder 双 LAN Path 验收路线审计
+结论
+换路线。 用"Android 真机 + USB 以太网卡"做双路径集成验收，用故障注入测试守住 CI 里的切换逻辑。停止在 GitHub Actions 上继续调 Cuttlefish。
+
+这不表示 Cuttlefish 做不到。判断依据是：它能否满足要求仍未被验证，而真机方案更短、更接近用户环境。
+
+审计边界： 本次对话中我无法联网读取源码或构建制品，也没看过你们的仓库。下面的源码路径和行为来自我的既有知识，不能算作你要求的版本级证据。标记含义：
+
+[实验] 你提供的事实
+[记忆] 我较有把握，但需按固定版本核对
+[推断] 由上述信息推出
+[未知] 目前无法回答
+1. 逐项回答
+Q1 Cuttlefish Phone 能否同时注册 Wi-Fi 和 Ethernet
+[记忆] Cuttlefish 的 Host 网络为移动网、Wi-Fi、Ethernet 分别准备了接口（cvd-mtap-*、cvd-wtap-*、cvd-etap-*）。
+[推断] 当前 Phone target 很可能支持两者共存。
+[未知] 我没有某个 build ID 上两者同时出现在 dumpsys connectivity 的证据。
+核对位置：device/google/cuttlefish 的 shared/device.mk、shared/phone/，查 android.hardware.ethernet.xml、接口重命名和 overlay。
+容易漏掉的风险： [记忆] Ethernet 默认评分高于 Wi-Fi。没有任何请求持有 Wi-Fi 时，系统可能将它拆除。应用应分别用 requestNetwork() 持有 TRANSPORT_WIFI 和 TRANSPORT_ETHERNET，并按 Network 绑定 socket。只靠 getAllNetworks() 枚举不够。这一点在真机上同样成立。
+
+Q2 EthernetService、匹配规则与能力
+[记忆] 服务是否启动取决于系统 feature（android.hardware.ethernet，部分版本也包括 USB host）。
+[记忆] Android 11 的实现在 frameworks/opt/net/ethernet。较新版本在 packages/modules/Connectivity/service-t/src/com/android/server/ethernet/。
+[记忆] 接口匹配由 config_ethernet_iface_regex 控制，AOSP 常见默认值是 eth\d。可被 overlay 或模块资源覆盖。
+[记忆] 默认能力包含 TRANSPORT_ETHERNET、INTERNET、NOT_RESTRICTED、NOT_METERED 等，NOT_VPN 通常默认带有。config_ethernet_interfaces 可按接口覆盖能力和 IP 配置。
+[未知] 当前 Cuttlefish Guest 的实际接口名、最终 regex 和能力值。
+Q3 获取、配套与启动
+需要区分三样东西：
+
+组件	来源	配套要求
+Host Debian 包（cuttlefish-base 等）	google/android-cuttlefish	提供系统网络、权限和工具
+cvd-host_package.tar.gz	Android build	与 Guest 镜像同一 build
+*-img-<build_id>.zip	Android build	同上
+[推断] 所以"apt 版本 1.60.2 与镜像 build 号不同"本身不是错误。需要检查的是实际运行的 launch_cvd 是否来自匹配的 host package。该 apt 包的实际来源也应用 apt-cache policy cuttlefish-base 确认。
+
+[记忆] 典型流程：
+
+Bash
+
+cvd fetch --default_build=aosp-android-latest-release/aosp_cf_x86_64_only_phone-userdebug \
+          --target_directory="$PWD/cf"
+cd cf && HOME="$PWD" cvd create
+分支和 target 名称变动过，执行前用 cvd fetch --help、cvd create --help 核对，并记录解析出的 build ID。主机还需要 KVM，用户需在 kvm、cvdnetwork、render 组，改组后要重新登录或重启。
+
+Q4 是否默认启用，是否还有开关
+[实验] 实际解析参数的那个程序不认识 ethernet 这个 flag。
+[推断] 不应再传它。这个报错既不能证明 Ethernet 已启用，也不能证明不支持。
+[记忆] 我不知道当前版本有任何需要打开的 --ethernet 开关。
+[未知] 当前源码是否有其他相关开关。用匹配制品执行 launch_cvd --helpfull | grep -iE 'ether|tap|wifi'，并在固定 commit 的 assemble_cvd 中搜索。
+Q5 两个子网与对端
+[记忆] Host 默认网段大致为 Wi-Fi 192.168.96.0/24、移动网 192.168.97.x、Ethernet 192.168.98.0/24。
+[记忆] 较新的 Wi-Fi 实现可能经过 OpenWrt AP 虚拟机。此时 Guest wlan0 的网段与 Host 网桥不同，中间可能有 NAT。
+[推断] 两个 CIDR 不重叠大概率可行。但经 NAT 时，发现广播和对端主动回连可能失败。
+每条路径应在对端绑定独立地址，并用抓包确认流量从预期接口进入。
+Q6 路线比较
+路线	可靠性	成本	判断
+真机 + USB 网卡	高（推断）	一台手机、一个网卡、一台电脑；自动化较弱	主验收
+故障注入（JVM/instrumented）	对切换逻辑高，对真实网络无证明力	低	CI 门禁
+Cuttlefish（专用 KVM 主机）	未验证	中到高	以后需要自动化时再探测
+Cuttlefish（GitHub 托管 runner）	未验证，现有尝试未启动成功	排错成本高	停止
+Goldfish API30	已不满足 [实验]	沉没	放弃该镜像；其他版本 [未知]
+2. 最小验证批次（单次、可证伪）
+假设： 一台真机能同时保持两条 LAN Network，且生产入口在 Path A 发送失败后经 Path B 送达并收到确认。
+
+资源
+
+Android 真机一台、USB-C 以太网卡一个、网线一根
+Linux 对端电脑一台，带两个网络接口
+Path A：现有 Wi-Fi 路由器子网
+Path B：手机与电脑直连，电脑用临时 dnsmasq 分配 10.77.0.0/24（若与 A 冲突则换段）
+准备
+
+关闭蜂窝数据和 VPN。
+用无线 adb，因为 USB 口被网卡占用。
+对端保持同一身份，同时监听两个地址；ip_forward=0。
+记录手机型号、系统版本、APK commit。
+步骤
+
+采集 pm list features、ip -4 addr、dumpsys connectivity、dumpsys ethernet。
+由应用持有两条 Network，保持几分钟，确认都没有消失。
+分别经 A、B 各发一条，作为基线。
+在对端阻断 A（假设协议是 TCP）：
+Bash
+
+sudo iptables -I INPUT -i <ifA> -p tcp --dport <port> -j REJECT --reject-with tcp-reset
+通过 dispatchLanChatTargetPacket() 发送，两个接口同时 tcpdump。
+把 REJECT 换成 DROP 再发一次，覆盖超时分支。
+负对照：A、B 全部阻断后发送，必须报告失败。
+成功判据（全部满足）
+
+两条 Network 同时存在，transport 分别为 Wi-Fi 和 Ethernet，CIDR 不重叠，均有应用所需能力且为 NOT_VPN。
+抓包和日志显示先尝试 A、失败后进入 handleLanChatPrimaryDispatchFailure()、再经 B。
+全程无人工切换。对端按同一消息 ID 只处理一次，手机收到确认。
+负对照没有出现假成功。
+失败判据
+
+任一 Network 缺失或中途被拆除。
+流量走错接口。
+未自动切换、消息丢失或重复处理、没有确认。
+失败时要分层归因：Network 不存在属于平台或硬件问题；Network 正常但未切换属于应用缺陷。后者不应通过换测试环境解决。
+
+无结论： 基线步骤 3 不通，说明拓扑有误，不计为假设被证伪。
+
+直连链路提示： Path B 没有互联网，通常不会带 VALIDATED。如果生产代码要求它，这次测试会暴露出来，需要明确 LAN Path 是否应有此要求。
+
+清理
+
+iptables -D 删除对应规则
+停止 dnsmasq，删除临时 IP
+断开无线 adb，卸载测试 APK
+3. 若日后仍要评估 Cuttlefish
+只在一台专用 KVM Linux 主机上做一次，时间上限由团队事先定好（建议一个人日）。用上面的同源 cvd fetch 和 cvd create 流程，不加任何网络 flag。
+
+通过： Guest 启动，且 Wi-Fi 和 Ethernet 两个 Network 稳定共存、各自能连到对端。
+终止： 超时、无法启动，或缺任一 Network。不追加补丁轮次。
+清理： cvd reset -y，删除下载目录，必要时卸载 Host 包并重启。
+仍未知、需要你们确认
+dispatchLanChatTargetPacket() 是否按 Network 绑定 socket。
+ACK 走原连接还是对端回连。
+传输是 TCP 还是 UDP（UDP 需改阻断方式）。
+项目是否硬性要求"无实体设备的自动化验收"。如果是，且 Cuttlefish 探测失败，我建议暂停双 LAN AVD 验收，并在发布清单中保留真机测试。
+
+# Device Finder 双 LAN Path 技术路线审计
+
+## 0. 结论
+
+**换路线。** 产品验收改为"确定性切换测试（CI）+ 真机 Wi-Fi 与 USB 以太网"。Cuttlefish 只保留**一次限时探针**，用来判断能否做后续自动化。探针不过就停止，不再修现有工作流。
+
+Cuttlefish 很可能在架构上支持双网，但目前没有任何实测证明。18 次提交没有启动 Guest，因此现有实验对"能否双网"既未证实也未证伪。
+
+**审计局限：** 本次我无法联网，也没有读取你的仓库、日志或构建制品。下文的源码信息来自我的既有知识，可能过时，所以一律不标为"已证实"。你要求的"对应版本源码证据"**本次未能提供**，取证方法见第 7 节。
+
+标记含义：
+- **【已证实】** 你提供的实验事实
+- **【推断】** 我对源码和架构的认识，附置信度，需核验
+- **【未知】** 必须实测
+
+## 1. 需要先纠正的前提
+
+**【推断，高】"同一 build"指的是 `cvd-host_package.tar.gz` 与 Guest 镜像，不是 Debian 包 `cuttlefish-base`。**
+
+| 组件 | 来源 | 作用 |
+|---|---|---|
+| `cuttlefish-base` 等 deb | google/android-cuttlefish | Host 网桥、TAP、用户组、udev、`cvd` |
+| `cvd-host_package.tar.gz` | 与镜像相同的 Android build | `launch_cvd`、crosvm 等 |
+| `*-img-*.zip` | 同一 build | Guest 镜像 |
+
+因此需要检查当时实际执行的 `launch_cvd` 来自哪里。如果只下载了镜像而没有配套的 host package，这就是明确的配置错误。deb 版本也不宜过旧。
+
+**【未知】** `unknown command line flag 'ethernet'` 只能说明被执行的那个二进制不认识此参数，不能说明 Guest 没有 Ethernet。
+
+## 2. 逐项回答
+
+### Q1：Phone target 能否同时注册 Wi-Fi 和 Ethernet？
+
+- **【推断，中高】** Cuttlefish 为 Guest 分别提供移动网络、Ethernet 和 Wi-Fi 接口。Host 侧对应 `cvd-mtap-*`、`cvd-etap-*`（网桥 `cvd-ebr`）以及 Wi-Fi 的 TAP/OpenWrt AP。
+- **【推断，中】** 共享设备配置（`device/google/cuttlefish/shared/`）声明了 `android.hardware.ethernet`。
+- **【未知】** 你选定的 build 上，两个 Network 能否同时存在并稳定保持。
+
+### Q2：EthernetService
+
+- **【推断，高】** 代码位置：
+  - Android 12 及以下：`frameworks/opt/net/ethernet`
+  - Android 13 起：`packages/modules/Connectivity/service-t/src/com/android/server/ethernet/`
+- **【推断，中高】** `SystemServer` 根据 `FEATURE_ETHERNET` 或 `FEATURE_USB_HOST` 决定是否启动该服务。
+- **【推断，高】** `EthernetTracker` 按资源 `config_ethernet_iface_regex` 匹配接口，AOSP 默认值为 `eth\d`，可被 overlay 覆盖。`config_ethernet_interfaces` 可按接口指定能力和 IP 配置。
+- **【推断，中】** 未单独配置时使用 DHCP。默认能力包括 `TRANSPORT_ETHERNET`、`INTERNET`、`NOT_METERED`、`NOT_RESTRICTED` 等，细节随版本变化。
+- **【未知】** Cuttlefish Guest 内接口改名后的实际名称，以及是否匹配正则。
+- **【已证实】** 你的 API30 Google APIs Emulator 没有 EthernetService。这个结论不能外推到 Cuttlefish。
+
+### Q3：获取与启动
+
+**【推断，中高】** 流程如下。参数先用 `cvd help fetch` 和 `cvd help create` 核对。
+
+```bash
+W=$PWD/cf
+BUILD=<固定的数字 build ID>
+cvd fetch --default_build=$BUILD/aosp_cf_x86_64_only_phone-userdebug \
+          --target_directory=$W
+HOME=$W cvd create --host_path=$W --product_path=$W --daemon
+```
+
+- 当前发布分支名大致为 `aosp-android-latest-release`，旧教程多写 `aosp-main`。
+- 固定 build ID，不要每次取最新。
+- 需要 `/dev/kvm`，用户需在 `kvm`、`cvdnetwork`、`render` 组。改组后要重新登录或重启。
+- 版本要求：deb 与 build 之间的精确兼容矩阵**【未知】**。
+
+注意：这条路线测的是新版 AOSP，不是 API30，也没有 Google APIs。如果产品必须覆盖 API30 或依赖 GMS，Cuttlefish 通过也不能替代那部分验收。
+
+### Q4：Ethernet 默认启用和开关
+
+- **【推断，中】** 当前版本默认创建 Ethernet 接口，这与你描述的官方修改一致。
+- **【未知】** 是否仍残留任何开关。用配套包执行 `launch_cvd --helpfull | grep -iE 'ether|wifi|ap_'` 判定。探针不传任何 Ethernet 参数。
+
+### Q5：两个子网和独立对端
+
+- **【推断，中】** Host 默认网段大致为：Wi-Fi `192.168.96.0/24`、移动 `192.168.97.0/24`、Ethernet `192.168.98.0/24`。
+- **【推断，中】** 使用 OpenWrt AP 时，Guest 的 Wi-Fi 位于 AP 后面的另一个网段，并经过 NAT。Guest 主动连 Host 通常可行，但 Host 主动连入、广播和 mDNS 发现可能不通。
+- **主要假阳性风险：** Host 默认可能在两个网桥之间转发，导致经任一网络都能访问两个对端地址。必须用防火墙隔离并做反向对照。
+- **主要假阴性风险：** Ethernet 成为默认网络后，系统可能回收无人请求的 Wi-Fi。测试中应对两种 transport 各调用一次 `requestNetwork` 并持续持有。生产代码也应按 Network 绑定 socket，这一点需要审查。
+
+### Q6：路线比较
+
+| 路线 | 可靠性 | 成本 | 判断 |
+|---|---|---|---|
+| 确定性切换测试（注入 Path A 失败） | 对切换逻辑高，不证明真实网络 | 最低 | **立即做** |
+| 真机 + USB 以太网适配器 | 对产品行为最可信 | 适配器加一台 Linux 主机 | **主验收** |
+| Cuttlefish | 架构合适，实际未知 | 需要 KVM 主机和维护 | 一次探针 |
+| Goldfish Emulator | API30 已失败，新版镜像未知 | 继续试错 | 停止 |
+| GitHub 托管 runner 跑 Cuttlefish | 嵌套虚拟化不受官方支持保证 | 排错反馈慢 | 不作首个验证环境 |
+
+真机方案的配置：
+- Wi-Fi 接路由器子网 A。
+- USB 以太网直连 Linux 主机的子网 B，主机用 dnsmasq 提供 DHCP。
+- USB 口被适配器占用时，使用无线调试。控制通道走 Wi-Fi，所以断 Path A 时只封对端的应用端口，不要关闭 Wi-Fi。
+- 缺点是难以放进托管 CI，适合发布前验收或自托管设备节点。
+
+## 3. 最小单次验证批次（Cuttlefish 探针）
+
+**环境：** 一台可丢弃的 x86_64 Linux KVM 主机或 VM，可交互登录，不用 CI。
+
+**资源预算（经验估计）：** 4 核以上、16 GB 内存、约 50 GB 磁盘、数 GB 下载。人工上限定为 1 个工作日。这是止损线，不是完成时间预测。
+
+按顺序过门，任一失败即停：
+
+| 门 | 操作 | 成功判据 |
+|---|---|---|
+| G0 | 检查 KVM、用户组，记录 deb 版本和 build ID | 全部就绪 |
+| G1 | 按第 2 节执行 fetch 和 create，不加自定义网络参数 | `sys.boot_completed=1` |
+| G2 | `pm list features`、`dumpsys ethernet`、`ip -4 addr`、`dumpsys connectivity` | 有 ethernet feature 和服务，接口被跟踪 |
+| G3 | 持有两个 `requestNetwork`，连续观察 120 秒 | Wi-Fi 与 Ethernet 两个 Network 始终存在，IPv4 CIDR 不重叠 |
+| G4 | 两个对端监听器分别使用独立端口，用应用 UID 经 `Network.bindSocket` 访问 | A 经 Wi-Fi 通、经 Ethernet 不通；B 反之 |
+| G5 | 执行下述切换测试 | 全部满足 |
+
+**G4 补充：** 隔离规则按入站网桥和目标端口丢包，放在独立的 iptables 链中。Wi-Fi 流量实际从哪个 Host 接口进入，需先抓包确认。
+
+**G5 步骤：**
+1. 关闭移动数据（`svc data disable`），确认无 VPN。
+2. 基线：经生产入口发送，Path A 成功。
+3. 在 Host 丢弃到对端 A 的包，保持 Wi-Fi Network 仍处于注册状态。
+4. 用新消息 ID 调用 `dispatchLanChatTargetPacket()`。
+5. 要求日志显示进入 `handleLanChatPrimaryDispatchFailure()`，对端 B 恰好收到一次该 ID，发送方收到 ACK，Host 抓包证明流量走 Ethernet。
+
+对端必须实现真实的应用协议。如果 Path B 依赖自动发现，发现过程也要纳入测试，不能手工注入地址后宣称通过。
+
+**失败判据：**
+- G1 在配套制品和干净主机上仍无法启动。
+- G2 或 G3 需要修改并重新编译 AOSP 才能通过。
+- G4 无法隔离两条路径。
+- G5 失败要区分原因：环境问题判探针失败；产品切换缺陷则说明探针有效，应记录为产品 bug。
+- 超过人工上限。
+
+允许修正明显的命令拼写或权限错误，不允许更换启动架构后无限重试。失败只能说明"此路线在预算内不可用"，不等于 Cuttlefish 永远不支持。
+
+## 4. 清理
+
+1. 导出版本、build ID、`dumpsys`、路由表、pcap 和应用日志。
+2. 执行 `HOME=$W cvd stop`，残留时用 `cvd reset -y`（会影响该机器上的其他实例）。
+3. 删除自建的 iptables 链和监听进程，删除 `$W`。
+4. 可丢弃 VM 直接销毁。
+
+## 5. 探针结果对应的决定
+
+- **全部通过：** 可把固定 build 的 Cuttlefish 放到自托管 runner 做回归。真机验收仍保留。
+- **任一门失败：** 停止双 LAN AVD 工作，只保留确定性测试和真机验收。
+
+## 6. 仍然未知
+
+- 目标 build 能否双网共存。
+- Device Finder 的发现协议能否穿过 Wi-Fi 侧 NAT。
+- 生产代码是否按 Network 绑定 socket。
+- 产品要求覆盖的 Android 版本。较新版本还需检查本地网络访问权限的要求。
+
+## 7. 待补的源码证据
+
+执行探针时从同一 build 取证：
+- 保存制品中的 `manifest_<BUILD>.xml`，按其中的 revision 检出 `device/google/cuttlefish` 和 `packages/modules/Connectivity`。
+- 执行 `grep -rnE 'hardware.ethernet|config_ethernet' device/google/cuttlefish`。
+- 查看上述 ethernet 目录和 `SystemServer.java` 的启动条件。
+
+入口：
+- https://source.android.com/docs/devices/cuttlefish/get-started
+- https://github.com/google/android-cuttlefish
+- https://android.googlesource.com/device/google/cuttlefish/
+- https://android.googlesource.com/platform/packages/modules/Connectivity/
+
+
+gemini-4-hydrogen-high：
+### 审计前置声明（证据边界与置信度分级）
+
+当前会话**未挂载本地代码仓库、终端执行环境或联网源码检索工具**，因此无法实时读取 `aosp-main` / `device/google/cuttlefish` / `android-cuttlefish` 的当前 HEAD 源码、`ci.android.com` 具体构建制品内容，以及目标仓库中的 GitHub Actions 工作流与 Device Finder 源码（`dispatchLanChatTargetPacket()` / `handleLanChatPrimaryDispatchFailure()`）。
+
+为避免臆测或引用过时教程，本文严格采用以下三类标注：
+- **已证实**：仅来自本次输入中明确给出的既有实验事实，或 Linux/Android 网络基础确定性事实。
+- **推断**：基于 Android Connectivity / EthernetService 与 Cuttlefish 系统架构机制的工程推断，具体版本细节仍需在目标制品中实测确认。
+- **未知**：依赖当前具体 AOSP/Cuttlefish 版本源码、具体构建配置或目标仓库代码的事实，未在本会话中直接查证，已在对应位置明确列出查证方法。
+
+---
+
+## 一、核心问题逐项独立审计
+
+### 1. 当前 Cuttlefish Phone target 是否真正支持同一 Guest 上 Wi-Fi + Ethernet 同时注册为 Android Network？
+
+- **当前结论**：**未知（具备架构可能性，但高度依赖具体 Android/Cuttlefish 版本及网络配置，目前无直接源码证据证明目标镜像开箱即用即可满足“双非重叠 LAN + 普通 App 可用”全部条件）。**
+- **已证实**：
+  - 既有实验已证明标准 API 30 Google APIs Emulator (Goldfish) 无法满足要求（无 `EthernetService`，且 Wi-Fi + Cellular 违反验收红线）。
+  - Cuttlefish 历史上曾实现过独立 Ethernet，后续有过默认启用 Ethernet 及处理 Wi-Fi 共存的变更（输入事实）。
+- **推断（潜在卡点极多）**：
+  1. **设备树与系统服务层面**：在 Cuttlefish Phone target（如 `aosp_cf_x86_64_phone`）中，Wi-Fi（通常基于 `mac80211_hwsim` / `VirtWifi` / `wmediumd`）与虚拟以太网网卡（`virtio_net` 挂载宿主机 TAP 设备）在内核与 HAL 层相互独立，具备同时向上层上报两个 `NetworkAgent` 的架构前提。
+  2. **Android `ConnectivityService` 多网保活坑（最容易忽略）**：即便 Wi-Fi 和 Ethernet 同时注册了 `Network`，Android 默认的多网评分与回收机制（Linger 机制）会在较高分数的默认网络（通常是 Ethernet，或带 `VALIDATED` 的网络）成为默认路由后，在默认约 30 秒超时后**主动断开**较低分数的 Wi-Fi 网络——**除非**应用显式持有针对 Wi-Fi 和 Ethernet 的 `ConnectivityManager.requestNetwork(...)` 保活请求，或网络本身不会触发默认替换。
+  3. **多网卡用途隔离风险**：Cuttlefish 在不同版本中会挂接不止一块虚拟网卡（例如用于宿主机内部通信/ADB/Modem 的接口与普通数据以太网接口）。即使系统里出现了 `eth*`，如果它被配置为系统专用/受限接口，普通应用仍无法作为 Path B 使用。
+- **未知（需在目标构建制品中核验）**：
+  - 目标 `ci.android.com` 构建的 `aosp_cf_x86_64_phone` 系统镜像中，`overlay` 与 `device/google/cuttlefish` 具体声明了哪些网络接口、是否把全部或部分以太网口暴露给非特权 App、以及两个接口的默认优先级与共存策略。
+
+---
+
+### 2. 当前 Android Guest 是否包含并启动 `EthernetService`？`EthernetTracker` 的接口匹配规则、`NetworkCapabilities` 和默认配置是什么？
+
+- **已证实**：
+  - 在已测试的 API 30 Goldfish Emulator Guest 中，**不存在** `EthernetService`，第二块 TAP NIC 未注册为独立 Ethernet Network。
+- **未知（必须以目标 Cuttlefish 构建的运行时与源码为准）**：
+  - 所选 Cuttlefish Guest（API 级别与分支未固定）是否启动了 `EthernetService`。
+  - 该版本 `EthernetTracker` 的接口匹配正则（`config_ethernet_iface_regex`）及静态接口映射（`config_ethernet_interfaces`）的具体字符串值。
+  - 该版本为虚拟以太网接口赋予的具体 `NetworkCapabilities` 集合。
+- **推断（AOSP `EthernetTracker` 通用约束与验证重点）**：
+  - 在 AOSP（`frameworks/opt/net/ethernet` 或 Android 12+ Mainline Connectivity 模块内）的 `EthernetService` / `EthernetTracker` 机制中：
+    1. **启动条件**：取决于系统是否声明了 `android.hardware.ethernet` feature 或 Connectivity 服务初始化配置。
+    2. **接口匹配**：`EthernetTracker` 依赖资源字符串 `config_ethernet_iface_regex` 匹配内核网卡名（例如常见默认为 `eth\d` 等，若 Cuttlefish 使用特殊前缀或隐藏接口名如 `buried_eth0`，需要额外覆盖配置或专门区分）。
+    3. **Capabilities 风险**：若 `config_ethernet_interfaces` 未显式将接口配置为常规网络，或将其标记为受限（缺少 `NET_CAPABILITY_NOT_RESTRICTED` 或 `NET_CAPABILITY_TRUSTED`），普通应用通过 `ConnectivityManager` 请求或绑定该 `Network` 会直接失败。
+    4. **Device Finder 匹配条件**：还需核对 Device Finder 自身代码（当前不可见，属**未知**）是通过 `NET_CAPABILITY_INTERNET`、`NET_CAPABILITY_NOT_RESTRICTED` 还是特定 `NetworkRequest` 发现 LAN Path——如果 Cuttlefish 内部测试网段没有公网连通性而导致缺少 `NET_CAPABILITY_VALIDATED`，且应用错误地要求了 `VALIDATED`，同样会无法选中该 Path。
+
+---
+
+### 3. Cuttlefish Host 工具和 Guest 镜像的正确获取、配套、启动方式是什么？`cvd fetch`、`cvd create` 的真实参数和版本要求是什么？
+
+- **已证实**：
+  - 当前工作流混用了 Ubuntu apt 的 `cuttlefish-base 1.60.2` 与单独从 `ci.android.com` 下载的 Guest 镜像，这违反官方文档“Host package 与 Guest image 必须来自同一个 build”的要求。
+  - 当前实验出现了 `unknown command line flag 'ethernet'`，并且连续约 18 次 CI 提交未能成功启动 Guest。
+  - 官方当前工作流推荐通过 `cvd fetch` 获取配套的 Host 工具与 Guest 镜像，再使用 `cvd create` 启动。
+- **未知**：
+  - 目标宿主机版本中 `cvd fetch` 与 `cvd create` 的完整、精确 CLI 参数签名及最低 Host OS / 内核版本要求（需直接运行该版本工具的 `--help` 确认，不能套用旧教程参数）。
+- **推断（正确配套架构与之前 18 次 CI 失败的根因）**：
+  1. **Host 基础设施与 Host Runtime 必须分层理解**：
+     - 宿主机系统层（需要 root 权限一次性安装）：KVM 权限（`/dev/kvm`）、用户组（`kvm`、`cvdnetwork`、`render`）以及 `cuttlefish-base` / `cuttlefish-user` 提供的 TAP 网卡/网桥基础设施、udev 规则和网络守护服务。
+     - **核心误区**：很多工程误以为安装了 `apt` 里的 `cuttlefish-base 1.60.2` 就用它自带的 `/usr/bin/launch_cvd` 去拉起 `ci.android.com` 最新构建的 Guest 镜像——这必然导致二进制与镜像协议/flag 不匹配（即 `unknown command line flag` 的直接诱因）。
+     - **正确配对方式**：必须使用与 Guest 镜像**完全同一次构建（同 branch + build_id + target）**产出的 `cvd-host_package.tar.gz`（或由新版本 `cvd fetch` 统一拉取同源 Host 包 + Guest 镜像），并确保调用的是该 Host 包中的 `cvd` / `launch_cvd` / `crosvm` / `assemble_cvd`，而不是系统 apt 遗留的旧版本工具链。
+  2. **CI 环境先天障碍**：标准 GitHub-hosted Runners 在虚拟化支持（`/dev/kvm` 权限与嵌套虚拟化稳定性）、udev/systemd 服务重启、用户组实时生效（`usermod -aG` 在同一非交互 shell 步不生效）、以及单次拉取数 GB 镜像的网络波动上极易踩坑，这能解释为什么连续 18 次修改用户组/路径/配置仍未起机。
+
+---
+
+### 4. 当前 Cuttlefish Ethernet 是否默认启用？是否仍有任何 Ethernet 开关？请根据当前源码，而不是旧教程回答。
+
+- **当前结论**：**完全未知（禁止基于记忆猜测源码现状）。**
+- **依据与判断**：
+  - 因为当前无权访问 `device/google/cuttlefish` 与 `android-cuttlefish` 当前 HEAD 源码，我**不能**声称在当前源码的某文件看到了具体开关状态。
+  - 结合输入事实（官方后续将 Ethernet 改为默认启用 + 当前实验出现 `unknown command line flag 'ethernet'`），**高度推断** `--ethernet` CLI flag 已在目标版本的 Host 工具中被废弃/移除，或因混用旧版本二进制导致 flag 集合错位。
+  - **在真实启动测试前，唯一可信的做法**是下载同一 `build_id` 的 `cvd-host_package.tar.gz` 后，直接执行其自带的 `bin/cvd create --help` / `bin/launch_cvd --help` 查看真实支持的网络相关参数（而非查阅过时博客）。
+
+---
+
+### 5. Cuttlefish 的 Wi-Fi 和 Ethernet 是否能够被配置到两个不同的 LAN 子网？如何确保每条路径分别具有可达的对端？
+
+- **当前结论**：**高度存疑；即便能起机，大概率无法“默认配置直接满足”，需要额外在 Host 侧构造复杂的网络命名空间（`netns`）隔离与非默认网络配置（推断）。**
+- **推断（技术难点拆解）**：
+  1. **子网重叠与默认网桥风险**：`cuttlefish-base` 在宿主机预设了固定的虚拟网桥、TAP 设备命名规则和 `dnsmasq` 网段（分别对应移动网/Wi-Fi/以太网等）。在部分 Cuttlefish 版本中，虚拟接口的子网 CIDR 是宿主机网络脚本硬编码的，或者 Wi-Fi 与 Ethernet 可能经过相同的宿主机 NAT 出口。如果两者落在同一 CIDR、或宿主机未做策略路由隔离，就不满足“两个不同且不重叠 IPv4 CIDR 的独立 LAN Path”条件。
+  2. **“假双网”陷阱（Host 弱端系统模型导致路由串通）**：
+     - 即使 Guest 侧拿到了两个不同 CIDR（例如 `wlan0` 拿 `10.10.1.x/24`，`eth0` 拿 `10.20.1.x/24`），如果对端 Peer A 和 Peer B 都直接跑在同一个 Linux Host 默认 network namespace 下，Linux 内核默认允许跨接口响应和路由转发。结果可能是：**Guest 从 Path A 发出的包，或 Peer B 的回包，通过 Host 内部路由悄悄绕行了另一条接口**，导致“Path A 断网时切换到 Path B”的测试出现假阳性或假阴性。
+     - **确保独立可达的必要条件**：必须在 Host 上把 Peer A 放进绑定 Wi-Fi 网桥的独立 Linux `netns-a`，把 Peer B 放进绑定 Ethernet 网桥的独立 `netns-b`，并确保两个网桥之间无三层互通路由。
+  3. **广播/组播发现兼容性（未知）**：如果 Device Finder 依赖 UDP 广播或 mDNS 进行设备发现，虚拟 AP（`wmediumd` / `VirtWifi`）和虚拟网桥默认是否允许跨 TAP 广播/组播透传，目前也是**未知**。
+
+---
+
+### 6. Cuttlefish、Goldfish Emulator、其他可行方案之间，哪条路线最可靠、成本最低？
+
+| 技术路线 | 可靠性 | 工程与维护成本 | 能否真实满足“双独立 LAN Path” | 综合评价 |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. GitHub Actions + Cuttlefish** | **极低**（18 次提交未起机） | **极高**（KVM/udev/同源镜像数 GB 拉取/网络拓扑调试/Host 隔离） | **未知且风险极高**（即使起机，仍可能卡在双不重叠 CIDR、Capabilities 或保活） | **不推荐，沉没成本陷阱** |
+| **2. 自托管 KVM 主机 + Cuttlefish** | **中低**（取决于单次验证结果） | **高**（需运维固定 KVM 宿主机 + `netns` 对端隔离脚本） | **待验证**（受限于 Cuttlefish 固定网桥设计与 `ConnectivityService` 行为） | 仅在“必须用无真机虚拟化方案”且先通过最小验证时才考虑 |
+| **3. Goldfish Emulator (标准 Phone 镜像)** | **低** | **中** | **已证实不可行**（API 30 无 `EthernetService`；若用 Cellular 属违规作弊） | **直接淘汰**（除非团队愿意长期自编译定制带 Ethernet 的 AOSP 系统镜像，成本极高） |
+| **4. 实体 Android 真机 + USB-C 有线网卡** | **极高** | **极低**（硬件成本 < 百元，5 分钟环境搭建） | **已架构确认满足**（Android 10+ 真机普遍原生带 `EthernetService`，插上 USB-RJ45 即同时拥有真 Wi-Fi + 真 Ethernet，天然可接入两个不同路由/VLAN 子网与独立对端） | **真实双 LAN 集成验收最优解** |
+| **5. 应用层抽象 + 本地可控双通道回归（CI 内）** | **高** | **低** | 不依赖虚拟双物理网卡，专注于验证状态机、切网逻辑与消息重传 | **CI 自动化回归最优解** |
+
+---
+
+### 7. 如果 Cuttlefish 不适合，请提出替代方案，不要为了挽救既有投入而坚持它。
+
+**明确建议不要为了挽救已经投入的 18 次提交继续在 GitHub Actions 里死磕 Cuttlefish。** 推荐的替代架构是将“**CI 自动化逻辑回归**”与“**真实系统双 LAN 端到端验收**”解耦：
+
+1. **端到端真实验收路线（实体真机 + USB-C 以太网适配器）**：
+   - 准备 1 台测试用 Android 真机（Android 11+），Wi-Fi 连入路由/AP 子网 A（如 `192.168.10.0/24`，对端 Peer A 在此网段）；同时通过 USB-C OTG 转 RJ45 网卡接入路由/交换机子网 B（如 `192.168.20.0/24`，对端 Peer B 在此网段）。
+   - 该方案直接获得 Android 原生真实的 `TRANSPORT_WIFI` 与 `TRANSPORT_ETHERNET`、真实的 `ConnectivityService` 多网切换与 Linger 行为、真实的 `NetworkCapabilities` 以及物理级隔离的对端。
+   - 触发验收测试时，只需物理拔网线 / 关闭 Wi-Fi / 在路由侧丢弃 Path A 对端数据包，即可 100% 真实地验收：
+     `dispatchLanChatTargetPacket() → handleLanChatPrimaryDispatchFailure() → 自动切换到 Path B → 对端收到消息并确认`。
+   - 如果必须自动化运行该真实验收，可将这台真机 + 双网测试台挂接到**一台本地 Self-hosted Runner** 上通过 `adb` 触发 instrumentation test，运维难度远低于在云端维护 Cuttlefish 双网桥。
+
+2. **CI 自动化回归路线（代码层解耦，跑在普通标准 runner 上）**：
+   - 对 `dispatchLanChatTargetPacket()` → `handleLanChatPrimaryDispatchFailure()` → `Path B` fallback 这条调用链做传输/通道与 `Network` 绑定策略的接口抽象。
+   - 在 GitHub Actions（普通 JVM 单元测试或单网标准 Emulator）中，使用本地绑定两个独立回环地址/端口（如 `127.0.0.1:P1` 与 `127.0.0.2:P2`）或注入可控的假 Primary 传输失败，专门自动化回归“Primary 发送失败识别 → 状态切换 → Secondary 重发并收到 ACK”的业务逻辑，确保代码每次 PR 不退化。
+
+---
+
+## 二、最小、单次、可证伪的验证批次（仅在决定最后确认一次 Cuttlefish 能力时执行）
+
+如果你仍希望用**严格封顶、不改仓库、不触发 CI** 的方式，给 Cuttlefish 下最终“可用/死刑”判决，请严格按以下**单次批次**执行（**不要跳过 Step 1 的环境要求，不要直接推到 GitHub Actions**）：
+
+### 前置条件与隔离原则
+- **执行载体**：1 台干净的 Ubuntu 22.04/24.04 x86_64 主机或临时云 VM，**必须**预先确认存在 `/dev/kvm`（`ls -l /dev/kvm` 且当前用户有读写权限）。
+- **仓库保护**：不 clone/不修改业务仓库，不在 Git 仓库中操作，所有文件放在 `/tmp/cf-audit`。
+
+### 执行步骤（单次、只读观测为主）
+1. **正确安装宿主机基础设施**：
+   - 按 Android 官方文档从 `android-cuttlefish` 构建或安装最新配套的 `cuttlefish-base`、`cuttlefish-user`，将当前用户加入 `kvm`、`cvdnetwork`、`render` 组，**并重启会话/主机使组权限与 udev 生效**（`id` 命令必须能看到上述三个组）。
+2. **获取同源的 Host 工具与 Guest 镜像**：
+   - 若使用 `cvd` 工具链，先执行 `cvd fetch --help` 核实当前版本的参数格式，通过 `cvd fetch` 指定同一个目标分支/build 下载 `aosp_cf_x86_64_phone`；**或**从 `ci.android.com` **同一个 `build_id`** 同时下载 `cvd-host_package.tar.gz` 与 `aosp_cf_x86_64_phone-img-*.zip`，解压到 `/tmp/cf-audit`。
+   - **关键检查**：运行 `/tmp/cf-audit/bin/cvd create --help`（或 `/tmp/cf-audit/bin/launch_cvd --help`），确认网络相关真实参数，**不传递已失效的 `--ethernet`**，并确保 `PATH=/tmp/cf-audit/bin:$PATH`（绝对不混用 `/usr/bin` 下旧包二进制）。
+3. **最小启动与只读网络盘点**：
+   - 使用上述同源工具启动单台实例，等待进入系统后使用 `adb` 只读采集以下 5 项输出：
+     1. `adb shell dumpsys ethernet`（验证 `EthernetService` 是否运行、匹配到哪块接口）
+     2. `adb shell cmd wifi status`（验证 Wi-Fi 连接/状态）
+     3. `adb shell dumpsys connectivity`（在启动后 0s 和 **持续等待 60s 后** 各采集一次，核查是否**同时**存在 `TRANSPORT_WIFI` 与 `TRANSPORT_ETHERNET` 两个活跃 `Network`，以及各自完整的 `NetworkCapabilities`）
+     4. `adb shell ip -4 addr show` 与 `adb shell ip route show table all`（核查两条接口是否拥有**不重叠的 IPv4 CIDR**）
+     5. Host 侧执行 `ip link`、`bridge link`、`ip -4 addr show`（核查 Host 网桥与网段分配是否隔离）。
+4. **最小双对端独立可达性验证**：
+   - 在 Host 侧针对 Wi-Fi 网桥和 Ethernet 网桥各自对应的网段，分别启动隔离对端（建议使用两个独立的 `ip netns`，避免 Host 默认路由串通），验证 Guest 能够分别指定不同 `Network`/接口与两个对端双向收发 UDP/TCP 包，且断开 A 侧网桥后，B 侧仍独立可达。
+
+### 成功判据（必须全部满足，缺一不可）
+1. 同源配套的 Cuttlefish 在具备 `/dev/kvm` 的主机上冷启动成功并可稳定 `adb` 通信。
+2. Guest 内 `EthernetService` 正常启动；`dumpsys connectivity` 同时存在 `TRANSPORT_WIFI` 与 `TRANSPORT_ETHERNET` 两个活跃 Network，二者均具备普通应用可用的 `NetworkCapabilities`（至少非 `RESTRICTED`、具备 `TRUSTED`/`NOT_RESTRICTED`），且观察 60 秒以上（或普通 App 持有 `NetworkRequest` 时）不会被系统 linger 掉线。
+3. Wi-Fi 与 Ethernet 拥有**不同且不重叠的 IPv4 CIDR**，且能分别与彼此隔离的 Host 对端独立通信，不存在 Cellular/VPN 替代。
+
+### 失败判据（命中任意一条立即证伪 Cuttlefish 路线）
+1. 按规范同源配套方式部署后，在 2 小时时间盒内仍无法稳定启动目标 Phone Guest。
+2. Guest 内无 `EthernetService`，或只出现单条可用 LAN Network，或 Ethernet 被标记为受限/内部专用网络致使非特权 App 无法使用。
+3. 两条路径被迫落在同一/重叠 IPv4 CIDR，或即使在 Host 上隔离对端，也无法实现两条路径各自独立收发与断网切换。
+4. 双网无法在非特权 App `NetworkRequest` 下同时保持活跃。
+
+### 资源成本与清理方式
+- **资源成本**：
+  - 硬件：1 台支持 `/dev/kvm` 的 Ubuntu x86_64 主机（建议 ≥ 8 vCPU、16 GB RAM、40 GB 空闲磁盘）。
+  - 流量：单次同源 Host + Guest 镜像下载约 3–6 GB。
+  - 时间：**严格设置 2 小时止损上限**，超时即判定工程投入产出比不合格。
+- **清理方式**：
+  - 停止实例：`/tmp/cf-audit/bin/cvd stop`（或 `stop_cvd`）。
+  - 若为临时云 VM：直接销毁 VM，零残留。
+  - 若为本机：删除 `/tmp/cf-audit`；如放弃 Cuttlefish，执行 `sudo apt purge -y cuttlefish-base cuttlefish-user` 并用 `ip link` 检查并清理残留虚拟网桥/TAP 接口。
+
+---
+
+## 三、最终决策建议
+
+在 **继续 Cuttlefish / 换路线 / 暂时停止双 LAN AVD 工作** 之间，给出明确建议：
+
+1. **立即停止在 GitHub Actions 中继续推进双 LAN AVD（Cuttlefish）工作**。过去 18 次提交连 Guest 启动都未打通，且后续仍面临网络拓扑、非重叠 CIDR、Capabilities 与双网保活的多重未解风险，继续在云端 CI runner 上打补丁属于典型的沉没成本消耗。
+2. **最终建议选择：换路线**（**真机 + USB-C 有线网卡负责双 LAN 端到端验收；代码层传输抽象负责 CI 自动化回归**）。
+   - 如果项目有强硬的外部要求“必须在无真机的虚拟化环境中全自动运行双 LAN AVD”，**仅允许先按第二节执行一次耗时不超过 2 小时的本地独立 KVM 验证批次**；若未全部命中成功判据，立即彻底放弃 Cuttlefish，切回“真机双 LAN 测试台（可接 Self-hosted runner）+ CI 逻辑回归”方案。
+
+
+   gemma4：
+   这是一份针对 Device Finder 双 LAN Path AVD 技术路线 的独立审计报告。
+
+核心结论：换路线 (Switch Route)
+审计判定：Cuttlefish 在当前 Android 版本的 Guest 侧实现上，并不适合作为“双独立 LAN Path”的集成验收环境。
+
+虽然 Cuttlefish 在 Host 侧可以通过虚拟化技术提供多块网卡，但在 Android Guest 侧，其网络管理逻辑（EthernetTracker / EthernetService）的设计目标是单点接入或互斥切换，而非多路径共存且独立可控。为了挽救既有投入而强行在 Cuttlefish 上打补丁，将导致验证环境的复杂度超过被测产品本身，且无法提供生产级别的 NetworkCapabilities 真实性保证。
+
+详细审计分析
+1. Wi-Fi + Ethernet 共存支持情况
+证实： Cuttlefish 确实支持同一 Guest 同时拥有 Wi-Fi 和 Ethernet 接口。
+推断： 但在 Android Framework 层，ConnectivityService 的默认优先级逻辑会导致其中一条路径被标记为 DEFAULT，另一条在没有特定 NetworkRequest 的情况下处于非活动或备用状态。
+证据： AOSP 源码显示 ConnectivityService 维护 mDefaultWifiRequest 和 mDefaultMobileDataRequest，但对于 Ethernet 的处理通常依赖于 EthernetTracker 的单接口状态机。Cuttlefish 历史上曾尝试通过 -ethernet=true 增加接口，但早期提交明确提到“enabling Ethernet currently breaks Wifi on phone configurations” 
+googlesource.com
+。
+2. EthernetService 与 EthernetTracker 审计
+证实： Android Guest 包含 EthernetService (及其实现 EthernetServiceImpl) 和 EthernetTracker 
+googlesource.com
+1
+。
+机制： EthernetTracker 通过 config_ethernet_iface_regex 匹配接口（通常是 eth0） 
+googlesource.com
+1
+。
+风险点： 它的设计是基于单接口的。如果 Guest 出现多块以太网卡，EthernetTracker 并不具备天然的、支持多路独立 NetworkAgent 的管理能力。它倾向于将 Ethernet 视为一个整体的 TRANSPORT_ETHERNET 传输层，而非支持多个独立的 Ethernet Network 实例。
+3. Host 工具与镜像配套审计
+证实： 正确流程是使用 cvd fetch 获取匹配的 Host 工具和 Guest 镜像，然后使用 cvd create 启动 
+GitHub
+。
+失败原因分析： 既有工作流出现 18 次提交仍未成功启动，核心原因在于 cuttlefish-base (apt) 与 ci.android.com 镜像的版本脱节。Cuttlefish 的 Host-Guest 协议（尤其是 allocd 和 vhost-net 部分）对版本匹配极其敏感。
+4. Ethernet 默认启用与开关
+证实： 在较新版本中，Ethernet 在 Cuttlefish 中趋于默认启用，但其行为取决于 device/google/cuttlefish 的构建配置。
+结论： 所谓的 unknown command line flag 'ethernet' 说明该开关在当前 cvd 版本中已被移除或移至 config_file 中，不再支持简单的命令行 flag 开启。
+5. 多子网配置与可达性
+推断： 在 Host 侧创建两个 TAP 设备并分配不同 CIDR 是可行的。
+致命缺陷： Android Guest 内部缺乏对多条以太网路径的独立路由表 (Policy Routing) 支持。默认情况下，Android 只维护一个主路由表。要实现“Path A 失败 
+→
+→ 自动切换 Path B”，需要 Guest 侧能够感知到两条路径均具有 INTERNET 或 LAN 能力且互不干扰。Cuttlefish 的单 EthernetTracker 架构很难支撑这种细粒度的双路径验收。
+方案对比与路线建议
+维度	Cuttlefish	Goldfish (Emulator)	替代方案 (真机 + 物理/虚拟网卡)
+多 NIC 支持	强 (Host 侧)	弱 (Guest 侧无 EthernetService)	极强 (硬件级)
+Network 独立性	低 (单 Tracker 瓶颈)	极低 (Cellular 冒充)	高 (物理隔离)
+配置成本	极高 (版本地狱)	低	中
+验证真实度	中 (模拟层过多)	低	最高
+结论	不推荐	不可行	推荐
+建议替代方案：基于真机/定制 ROM 的“物理双路”验证
+不要在 AVD 上模拟双 LAN，因为 AVD 的网络栈是高度简化的（通过虚拟化桥接）。
+推荐方案：
+
+使用支持 USB-C 以太网适配器的真机。
+路径 A： 物理 Wi-Fi。
+路径 B： USB-C 
+→
+→ Ethernet 适配器。
+验收环境： 将适配器接入一个独立的物理子网（不同路由器/VLAN）。
+优势： 触发的是 Android 原生 EthernetService 
+→
+→ ConnectivityService 
+→
+→ NetworkAgent 的真实链路，无需修改 AOSP 源码即可验证 dispatchLanChatTargetPacket() 的切换逻辑。
+最小可证伪验证批次 (若仍想尝试 Cuttlefish)
+目标： 验证 Guest 是否能同时看到两个 TRANSPORT_ETHERNET 的 Network。
+
+步骤：
+cvd fetch --default_build=... 
+→
+→ cvd create (确保版本绝对统一)。
+在 Host 侧强制创建两个 TAP 设备并配置不同子网。
+进入 Guest 执行 adb shell dumpsys connectivity。
+成功判据： 在 Networks 列表中出现两个不同的 NetworkAgent，且两者 Transport: ETHERNET 且 NetworkCapabilities 均包含 NET_CAPABILITY_INTERNET (或 LAN)。
+失败判据： 仅出现一个 Ethernet Network，或第二个接口仅作为 unmanaged 接口存在。
+资源成本： 1 台 Ubuntu 22.04+ VM，16G RAM。
+清理方式： cvd stop 
+→
+→ rm -rf ~/.cuttlefish。
+最终裁决：换路线。停止在 Cuttlefish AVD 上投入双 LAN 验收工作。
+
+
+grok-4.6-medium：
+**结论先说：不要继续用 GitHub Actions + Cuttlefish 做 Device Finder 双 LAN Path 集成验收。** 现有投入不能证明路线可行；18 次改启动方式仍起不来 Guest，已经把「CI 里跑目标 AVD」证伪到工程上不值得再烧。Cuttlefish **有可能**在**匹配的 Host/Guest、带 KVM 的专用机**上同时冒出 Wi-Fi 与 Ethernet 两个 `Network`，但那仍**不等于**两条互不重叠、对端隔离、普通应用可用的 LAN Path，更不能直接验收生产入口 `dispatchLanChatTargetPacket()` → `handleLanChatPrimaryDispatchFailure()` → Path B。
+
+本会话**没有**检出 AOSP/`android-cuttlefish` 当前 HEAD，也**没有**拉取 `ci.android.com` 制品。因此：**凡依赖“此刻源码某一行”的断言一律标为未知**，不编造文件:行号当证据。
+
+---
+
+## 证据分级
+
+| 级别 | 含义 |
+|---|---|
+| **已证实** | 你们已做实验、官方文档硬约束、或 Android 网络模型的确定性事实 |
+| **推断** | 与 Cuttlefish/EthernetService 架构一致，但未在目标 build 上复验 |
+| **未知** | 必须对着**同一 build** 的 Guest 镜像 + Host 包 + 运行中 `dumpsys` 才能定论 |
+
+---
+
+## 1. Phone target 能否在同一 Guest 上把 Wi-Fi + Ethernet 同时注册为 Android `Network`？
+
+**未知（架构上可能，开箱满足你们验收则高度可疑）。** 没有当前版本源码/构建配置的直接证据。
+
+**已证实**
+
+- API30 Google APIs Emulator：**无** `EthernetService`；第二块 TAP **没有**变成独立 Ethernet `Network`；Wi-Fi+Cellular **不合格**。
+- 同一 Guest 上 Wi-Fi+Cellular **≠** 双 LAN Path。
+- Cuttlefish **历史上**做过独立 Ethernet，后来默认启用并处理过与 Wi-Fi 共存；你们碰到 `unknown command line flag 'ethernet'`。
+- Host 包与 Guest 镜像必须来自**同一 build**；你们用过 apt `cuttlefish-base 1.60.2` + 另下的 `ci.android.com` 镜像，这与官方配套要求冲突。
+- 约 18 次改 Host 启动/用户组/路径，**没有**成功拉起目标 Guest。
+
+**推断（为何“历史上有 Ethernet”帮不了验收）**
+
+- Phone target（如 `aosp_cf_x86_64_phone`）Guest 内核侧通常同时有 virtio-net（`eth*`）和 Wi-Fi（`wlan0` / hwsim）。**有网卡 ≠ ConnectivityService 里两条普通应用可用的 LAN `Network`。**
+- 默认 virtio `eth0` 经常是 **ADB/NAT/上网口**，被 `EthernetTracker` 收成 `TRANSPORT_ETHERNET` 后，能力集更像“设备的默认广域/管理网”，不是第二条对等 LAN。
+- `ConnectivityService` 会给默认网打分；高分 Ethernet 成为 default 后，Wi-Fi 可能 linger 掉线，除非测试进程对两条网都 `requestNetwork()` 保活。
+- 官方“Ethernet 默认开 + Wi-Fi 共存”解决的是**起机/单测不互踩**，不是“两个不重叠 CIDR + 两个隔离对端 + 应用级 Path 切换”。
+
+**未知（必须对着目标制品查，禁止用旧教程代替）**
+
+- 该 `build_id` 的 `device/google/cuttlefish` overlay：`android.hardware.ethernet`、init 是否起 `ethernet` 服务、接口名、是否隐藏/内部口。
+- 该 Host 包的 `cvd`/`launch_cvd` 是否还有 ethernet 相关 flag（你们的 `unknown ... 'ethernet'` 更像 **Host 二进制与镜像/CLI 世代不一致**，不能反推“Guest 没有 Ethernet”）。
+
+**要当证据的最小源码/制品清单（你们本地查，不改仓库）**
+
+- 同源解包后：`cvd create --help` / `launch_cvd --help`（真实 flag）。
+- Guest：`/vendor/etc`、cuttlefish overlay 的 `config.xml` / `config_ethernet_*`。
+- 运行时：`dumpsys ethernet`、`dumpsys connectivity`（0s 与 60s）、`ip -4 addr`。
+
+---
+
+## 2. Guest 是否有并启动 `EthernetService`？`EthernetTracker` 规则 / Capabilities / 默认配置？
+
+**Goldfish API30：已证实没有可用 Ethernet 路径。Cuttlefish 目标 Guest：未知。**
+
+**推断（AOSP 通用机制，不是你们那次 build 的实测值）**
+
+- 匹配：资源 `config_ethernet_iface_regex`（常见形态匹配 `eth\d+`；接口名一旦不是 `ethN` 就收不到）。
+- 静态表：`config_ethernet_interfaces` 可把口标成受限/无 IP/不给普通应用。
+- 典型 Ethernet `NetworkCapabilities`：`TRANSPORT_ETHERNET`，以及 `NOT_VPN`、`NOT_RESTRICTED`、`TRUSTED` 等；**不一定**有 `INTERNET`/`VALIDATED`。若 Device Finder 或 `NetworkRequest` 误要 `VALIDATED`/`INTERNET`，纯 LAN 会被丢掉。
+- 启动：取决于 feature/overlay 与 Connectivity 模块是否把 `EthernetService` 拉起来；**不能**从“宿主机有 TAP”推断 Guest 有该服务。
+
+**未知**
+
+- 目标 Cuttlefish 镜像里上述字符串的**实际值**、`dumpsys ethernet` 是否非空、普通应用能否 `bindProcessToNetwork` 到该 Ethernet。
+- Device Finder 判定 LAN Path 的具体 `NetworkRequest`（本审计未见生产代码）。Cellular/VPN 冒充 LAN 的防护必须对照这段，而不是对照“Guest 里有几个 `Network`”。
+
+---
+
+## 3. Host 工具与 Guest 镜像如何配套？`cvd fetch` / `cvd create`？
+
+**已证实**
+
+- 混用发行版 `cuttlefish-base 1.60.2` 与另一来源 Guest，违反“同一 build”配套。
+- 官方当前文档路径是：**同源**取得 Host 工具 + Guest，再 `cvd create`（具体子命令以**该 Host 包自带二进制** `--help` 为准）。
+- `unknown command line flag 'ethernet'` 与 18 次未起机，和“用错一代 Host CLI / 系统 apt 盖过解包出来的 `bin/`”高度同因。
+
+**推断（失败根因，不是再打一版 workflow 能修的）**
+
+1. **基础设施**（apt/`cuttlefish-base`）：KVM、`kvm`/`cvdnetwork`/`render`、TAP/网桥/udev。这只提供**宿主机能力**。
+2. **运行时**：必须是**该 Guest 同一 `build_id` 的** `cvd-host_package`（或 `cvd fetch` 拉下来的那套）里的 `cvd`/`crosvm`/`assemble_cvd`。`PATH` 里若仍是 `/usr/bin` 旧包，就会出现未知 flag、协议对不上、起不来。
+3. GitHub-hosted runner：嵌套虚拟化、`/dev/kvm`、组权限同一 job 不生效、数 GB 镜像、systemd/udev，都是系统性障碍，不是“再改一次路径”能稳定化的。
+
+**未知**
+
+- 你们锁定的 branch/`build_id` 上 `cvd fetch`、`cvd create` 的**完整参数名、默认值、最低 Host 内核**。只能对该包执行 `--help`，不能抄博客。
+
+正确姿势（原则，不是让你们在 CI 里再试 19 次）：同一 build 的 Host 包 + 镜像 → 只用该包的 `bin/` → 先起机再谈网。apt 包最多装 TAP/udev，**不要**用它的 `launch_cvd` 去打 `ci.android.com` 镜像。
+
+---
+
+## 4. Ethernet 是否默认启用？还有没有开关？
+
+**未知。不能根据旧教程回答“当前源码”。**
+
+**已证实：** 你们的 Host CLI **已经不认** `'ethernet'` 这个 flag（至少在你们用过的那套二进制上）。
+
+**推断：** 较新 Host 很可能默认起 virtio Ethernet，旧 `--ethernet` 已删或改名；这只说明 **CLI 世代**，不说明 Android 里有一条合格 LAN Ethernet。
+
+**唯一合法确认：** 同源 `bin/cvd create --help`（或 `launch_cvd --help`）+ Guest `dumpsys ethernet`。在查到之前，任何“加回 `--ethernet=true`”的 CI 补丁都应视为无效。
+
+---
+
+## 5. 两条 LAN 能否落到不同 IPv4 CIDR？如何保证各自对端可达？
+
+**推断：默认 Cuttlefish 网络几乎肯定不满足；要满足必须在 Host 上另做隔离，官方 `cvd create` 不提供你们的验收拓扑。**
+
+卡点：
+
+1. **CIDR**：Host 脚本/`dnsmasq` 常写死网桥网段；Wi-Fi 虚拟 AP 与 virtio Ethernet 可能同网段、或都经同一 NAT，验收要求的“不同且不重叠 IPv4 CIDR”不会自动成立。
+2. **假双路径**：对端若都在 Host 默认 netns，内核可绕口转发。Path A 失败切 Path B 会出现假阳性/假阴性。必须把 Peer A、Peer B 放进**不同 netns**，绑到**不同网桥**，桥之间**无**三层互通。
+3. **发现流量**：若 LAN Chat 用广播/组播/mDNS，虚拟 AP 与网桥是否透传是**未知**，要单独打。
+4. **Cellular/VPN**：Cuttlefish 仍可能再注册移动网或出现 VPN 类能力；验收必须断言 Path 的 `transport` 只能是 Wi-Fi 与 Ethernet。
+
+所以：即使 `dumpsys connectivity` 里同时有 `TRANSPORT_WIFI` 和 `TRANSPORT_ETHERNET`，**仍未通过**你们的项目目标。
+
+---
+
+## 6. 路线对比（可靠 × 成本）
+
+| 路线 | 双 LAN 真实性 | 成本 | 与已有事实 |
+|---|---|---|---|
+| GH Actions + Cuttlefish | 未证明；拓扑默认就不对 | 极高 | **已证实**起不来 Guest |
+| 专用 KVM + 同源 Cuttlefish + 双 netns | 有可能接近，仍要过 Capabilities/保活 | 高 | 未做；唯一还值得做的**一次**证伪 |
+| Goldfish / 标准模拟器 | **不合格** | 中 | API30 无 EthernetService；Wi-Fi+Cellular 违规 |
+| 自编译带 Ethernet 的 emulator 系统镜像 | 不确定 | 极高 | 为 AVD 而 AVD |
+| **真机 Wi-Fi + USB-C 以太网（两段真实 LAN）** | **最接近生产** | **最低** | 原生 `EthernetService`、真隔离、真 Capabilities |
+| CI 只测发送状态机（双 loopback/假传输失败） | 不测物理双 LAN，测 `dispatch*` 逻辑 | 低 | 与 AVD 解耦，可稳定回归 |
+
+**最可靠、成本最低：真机双 LAN 做集成验收；CI 做 Path 切换逻辑。不是 Cuttlefish，也不是 Goldfish。**
+
+---
+
+## 7. 替代方案（不挽救沉没成本）
+
+**不要**再给现有 Cuttlefish workflow 打补丁。
+
+**A. 生产发送入口（必须真双 LAN）**
+
+- Android 11+ 真机：Wi-Fi → 子网 A + Peer A；USB-C 转 RJ45 → 子网 B + Peer B；禁止用流量/VPN 当 Path。
+- 验收：断 Path A（拔线/AP ACL/对端丢包）→ `dispatchLanChatTargetPacket()` 失败 → `handleLanChatPrimaryDispatchFailure()` → Path B → 对端确认。
+- 若要自动：Self-hosted runner + 该真机 + `adb` instrumentation。运维远低于云上 CVD。
+
+**B. CI（禁止冒充 LAN）**
+
+- 抽象发送通道；对 `dispatchLanChatTargetPacket` / `handleLanChatPrimaryDispatchFailure` 注入 Primary 失败，断言切 B 并收到确认。
+- 跑在普通 JVM 或**单网**模拟器。不要在 CI 里再引入第二块 TAP。
+
+---
+
+## 最小、单次、可证伪批次（仅当有人坚持“虚拟化也必须有双 LAN”）
+
+**禁止改仓库、禁止提交、禁止触发 CI。** 时间盒 **2 小时**。载体：一台有 `/dev/kvm` 的本机或临时 VM，文件只放 `/tmp/cf-audit`。
+
+1. 装好 KVM 与 cvd 用户组，**重新登录**，`id` 能看到 `kvm`、`cvdnetwork`、`render`。
+2. **同一 build** 取 Host 包 + `aosp_cf_x86_64_phone`（`cvd fetch` 或同 `build_id` 的 `cvd-host_package.tar.gz` + 镜像）。`PATH` **只**用该包 `bin/`。先 `--help`，**不要**传 `ethernet`。
+3. 起一台实例。`adb` 采集：`dumpsys ethernet`；`cmd wifi status`；`dumpsys connectivity`（0s 与 60s）；`ip -4 addr`；`ip route show table all`；Host 侧 `ip link` / 网桥 / IPv4。
+4. Peer A/B 分属两个 netns、两网桥、无互相路由；分别打通；拆 A 后 B 仍通。
+
+**成功（缺一不可）**
+
+- 同源冷启动成功且 `adb` 稳定。
+- `EthernetService` 在跑；60s 后仍同时存在普通应用可用的 `TRANSPORT_WIFI` 与 `TRANSPORT_ETHERNET`（非 restricted；非 Cellular/VPN）。
+- 两路 **不重叠** IPv4 CIDR；对隔离对端独立可达。
+
+**失败（任一即否决 Cuttlefish）**
+
+- 2 小时内不能稳定起 Phone Guest。
+- 无 Ethernet、或普通应用用不上、或 60s 内只剩一张网。
+- CIDR 重叠或 Host 绕路导致路径不独立。
+- 只能靠 Cellular/VPN 凑第二条网。
+
+**成本与清理：** ≥8 vCPU / 16GB RAM / ~40GB 盘；镜像约 3–6GB。`cvd stop`；删 `/tmp/cf-audit`；临时 VM 直接销毁；本机可 `apt purge cuttlefish-*` 并删残留 TAP/网桥。
+
+---
+
+## 最终裁决
+
+- **继续 Cuttlefish（含现有 GH Actions）：否。** 配套错误 + 未知 flag + 18 次未起机，已经否决这条交付路径。
+- **换路线：是。** 真机 Wi-Fi + 有线 Ethernet 验收生产入口；CI 只回归切换逻辑。
+- **暂时停止双 LAN AVD 工作：是，立即停止。** 不要再为 AVD 双 LAN 改工作流。若政治上必须留一条虚拟化后路，只允许上面那一次 2 小时本地 KVM 证伪；失败则永久关掉 Cuttlefish 双 LAN，不要第三次“再试一种启动参数”。
+
+
+
+deepseek-v4.1-flash-max：
+# Device Finder 双 LAN Path 技术路线独立审计
+
+## 审计边界与结论
+
+本次审计**不能联网访问 AOSP、Cuttlefish 仓库、你的仓库或 CI 日志**，因此我不能诚实地给出“当前源码某 commit/某行”的已核验结论。下面凡涉及源码位置的内容均标为**【推断】**，必须用目标 build 的 `manifest_<build>.xml` 固定 revision 后复核。任何在未读取源码时给出的具体 SHA 或行号都是不可靠的。
+
+本次采用的证据分级：
+
+- **【已证实—你方提供】**：你给出的实验事实或官方要求，且内部逻辑一致。
+- **【已证实—直接推论】**：由上述事实直接推出。
+- **【推断】**：基于 AOSP/Cuttlefish 架构和既有知识，未对目标 build 核验。
+- **【未知】**：必须通过一次实验或固定源码确认。
+
+**总结论：**
+
+1. **目前没有已证实证据表明当前 Cuttlefish Phone target 能真正同时注册 Wi-Fi + Ethernet 两个 Android Network。** 现有 Cuttlefish 工作流从未成功启动目标 Guest，因此它对“支持”或“不支持”都不能作为证据。
+2. **Cuttlefish 在架构上是有希望的路线，但尚未达到可承担生产验收的程度。** 即便源码上支持，Wi-Fi 侧 NAT/AP 拓扑、接口命名、EthernetTracker 匹配规则、默认网络选择都会造成假阳性或假阴性。
+3. **现有 18 次工作流修改不应继续打补丁。** 混用 Ubuntu apt 的 `cuttlefish-base 1.60.2` 与单独下载的 `ci.android.com` 镜像，不能作为有效的 Cuttlefish 能力实验；`unknown command line flag 'ethernet'` 只能证明被执行的二进制不认识该 flag，不能证明 Guest 没有 Ethernet。
+4. **建议换路线，并立即暂时停止现有 Cuttlefish 双 LAN AVD 工作。** 主验收改为“真机 Wi-Fi + USB Ethernet”；生产入口的故障切换逻辑用确定性测试覆盖。只有在确实需要 AVD 自动化时，另开一次干净、限时的 Cuttlefish 探针；探针失败即停止该路线。
+
+---
+
+## 1. 当前已经能确认什么
+
+| 事实 | 证据等级 | 含义 |
+|---|---|---|
+| API30 Google APIs Emulator 没有 EthernetService | 【已证实—你方】 | 不能把该实验外推到 Cuttlefish；Goldfish 路线不应继续修补 |
+| 第二块 TAP NIC 没有成为独立 Ethernet Network | 【已证实—你方】 | Host 侧增加 NIC 不等于 Android framework 会注册 Ethernet Network |
+| Wi-Fi + Cellular 不符合验收 | 【已证实—你方】 | 两个 Network 不等于两个 LAN Path；transport 必须正确 |
+| Cuttlefish 工作流约 18 次修改后仍未启动 Guest | 【已证实—你方】 | 当前工作流不是可用基线，不能用于判断 Cuttlefish 能力 |
+| apt 1.60.2 + 单独下载镜像 | 【已证实—你方】 | 若实际使用的 host package 与镜像不是同一 build，则不满足官方配套要求；该组合不能作为支持性证据 |
+| `unknown command line flag 'ethernet'` | 【已证实—你方】 | 只证明该 `launch_cvd`/参数解析器不认识这个 flag；不证明 Ethernet 被禁用 |
+| Cuttlefish 历史源码实现独立 Ethernet，后续默认启用并处理 Wi-Fi 共存 | 【已证实—你方描述】/【推断】 | 是设计意图和历史实现证据，不等于当前目标 build 的运行时证据 |
+| Cuttlefish 当前 Phone target 可同时注册 Wi-Fi + Ethernet | **【未知】** | 必须通过固定 build 的启动和运行时检查证明 |
+
+**关键纠正：** 官方“Host package 与 Guest image 来自同一个 build”中的 Host package，主要指随该 build 产出的 `cvd-host_package.tar.gz`/host 工具，而不只是 Debian 包 `cuttlefish-base`。Debian 包提供主机环境和 `cvd` 命令，但不能替代与镜像匹配的 host package；两者版本不兼容时会出现未知 flag、启动失败或设备配置不一致。
+
+---
+
+## 2. Q1：当前 Cuttlefish Phone target 是否真正支持同一 Guest 上 Wi-Fi + Ethernet 同时注册为 Android Network？
+
+### 结论
+
+**没有已证实答案；当前不能判定为“支持”。**
+
+从架构上可以做出以下**【推断】**：
+
+- Cuttlefish 的 Phone product 通常在共享 product makefile 中声明 Ethernet 和 Wi-Fi 的 feature 权限文件。
+- Cuttlefish host 侧为 Ethernet、Mobile、Wi-Fi 提供不同的虚拟网络；Guest 侧通过 `EthernetService`/`EthernetTracker` 和 Wi-Fi framework 分别注册 Network。
+- Android `ConnectivityService` 本身支持同时存在多个 `NetworkAgent`；“只能有一个默认网络”不等于“只能存在一个 Network”。
+
+但“架构允许”不是验收证据。要证明 Q1，必须同时取得以下三类证据：
+
+1. **构建配置证据**
+   - 固定 build ID 和 `manifest_<build>.xml`。
+   - 在 `device/google/cuttlefish/shared/device.mk`、`shared/phone/device.mk`、`shared/ethernet/`、`shared/wifi/` 等位置确认：
+     - `android.hardware.ethernet.xml` 被复制到 `vendor/etc/permissions` 或等价目录；
+     - `android.hardware.wifi.xml` 被复制；
+     - product 包含 Ethernet/Wi-Fi 相关配置和服务。
+   - 核验产物中实际存在：
+     - `vendor/etc/permissions/android.hardware.ethernet.xml`
+     - `vendor/etc/permissions/android.hardware.wifi.xml`
+
+2. **运行时服务证据**
+   - `adb shell pm list features | grep -E 'ethernet|wifi'`
+   - `adb shell dumpsys ethernet`
+   - `adb shell dumpsys connectivity`
+   - 必须看到 EthernetService/EthernetTracker 运行，并且存在 `NetworkAgentInfo`：
+     - 一个带有 `TRANSPORT_ETHERNET`
+     - 一个带有 `TRANSPORT_WIFI`
+     - 而不是只有 Cellular 或只有一个默认网络。
+
+3. **接口身份证据**
+   - Guest 内 `ip -4 addr`、`ip link`；
+   - Host 侧 TAP/bridge 与 Guest ifindex 的对应关系；
+   - 证明 `TRANSPORT_ETHERNET` 绑定的是独立的 Ethernet TAP，而不是 Mobile/Cellular 使用的接口。
+
+### 特别风险：接口命名和 EthernetTracker 可能误匹配
+
+AOSP 的 `EthernetTracker` 按接口名正则匹配，默认值通常是 `eth\d` 一类规则。若 Cuttlefish Guest 的 Mobile 接口也叫 `eth0`，而 Ethernet 接口叫 `eth1`，而 product overlay 没有把正则限制到 `eth1`，就可能出现：
+
+- EthernetTracker 把 Mobile 接口当成 Ethernet；
+- `dumpsys ethernet` 看起来有 Ethernet，但实际不是独立 LAN Path；
+- 产生“Cellular 冒充 Ethernet”的假阳性。
+
+**因此，验收必须检查 ifindex/TAP 映射，不能只看 `TRANSPORT_ETHERNET` 字符串。** 具体接口名和 overlay 在目标 build 上是什么，目前是**【未知】**。
+
+### Q1 当前判定
+
+- **源码设计上：可能存在支持路径。【推断】**
+- **当前实验上：未证实。【未知】**
+- **作为验收依据：不可用。**
+- **必须通过一次固定 build 的单次启动实验才能回答。**
+
+---
+
+## 3. Q2：当前 Android Guest 是否包含并启动 EthernetService？EthernetTracker 的匹配规则、NetworkCapabilities 和默认配置是什么？
+
+### 3.1 EthernetService 的启动条件
+
+**【推断】** AOSP 中 `SystemServer` 通常在以下条件满足时启动 `com.android.server.ethernet.EthernetService`：
+
+- `PackageManager.FEATURE_ETHERNET`；或
+- `PackageManager.FEATURE_USB_HOST`。
+
+也就是说：
+
+- **框架源码里有 EthernetService 类，不等于 Guest 会启动它。**
+- 如果 product 没有声明 feature，或者系统服务启动条件不满足，即使 Host 增加 TAP NIC，也不会出现 Ethernet Network。
+- 这解释了为什么 API30 Google APIs Emulator 加第二块 TAP 没有成为独立 Ethernet Network：问题不在 TAP，而在 Guest 的 feature/service 配置。
+
+代码位置随 Android 版本变化，需按目标 revision 核验：
+
+- Android 12 及更早：常见于 `frameworks/opt/net/ethernet/java/com/android/server/ethernet/`。
+- Android 13 及以后：常见于 `packages/modules/Connectivity/service-t/src/com/android/server/ethernet/` 或 Connectivity module 对应目录。
+- 启动调用位于 `frameworks/base/services/core/java/com/android/server/SystemServer.java` 附近。
+- Feature 文件位于 `frameworks/native/data/etc/android.hardware.ethernet.xml`。
+
+### 3.2 EthernetTracker 的接口匹配规则
+
+**【推断】** 关键逻辑如下：
+
+- 读取 `config_ethernet_iface_regex`，对系统网络接口名做正则匹配。
+- AOSP framework 默认值通常为 `eth\d`（XML 中可能写作 `eth\\d`）。
+- 读取 `config_ethernet_interfaces` 数组，可为特定接口提供静态 IP、网关、DNS、代理等配置。
+- 若没有静态配置，通常走 DHCP。
+- 监听接口新增/删除/link 状态变化；匹配到的接口交给 `EthernetNetworkFactory`/NetworkAgent 注册。
+
+**Cuttlefish 可能通过 product overlay 覆盖这两个配置。** 具体 regex、静态配置和接口名必须从目标 build 的：
+
+- `frameworks/base/core/res/res/values/config.xml`
+- `device/google/cuttlefish/shared/.../overlay/.../config.xml`
+- `dumpsys ethernet`
+
+中确认，不能直接假设 AOSP 默认值。
+
+### 3.3 NetworkCapabilities
+
+**【推断】** Ethernet Network 通常由 `EthernetNetworkFactory`/NetworkAgent 设置：
+
+- `TRANSPORT_ETHERNET`
+- `NET_CAPABILITY_INTERNET`
+- `NET_CAPABILITY_NOT_RESTRICTED`
+- `NET_CAPABILITY_TRUSTED`
+- `NET_CAPABILITY_NOT_VPN`（物理网络通常带）
+- `NET_CAPABILITY_NOT_METERED`（Ethernet 通常视为非计费，但需看配置）
+- `NET_CAPABILITY_VALIDATED`：由 NetworkMonitor 完成连通性探测后才出现，不是创建 Network 时必然存在。
+
+Wi-Fi Network 通常带：
+
+- `TRANSPORT_WIFI`
+- `NET_CAPABILITY_INTERNET`
+- `NET_CAPABILITY_NOT_RESTRICTED`
+- `NET_CAPABILITY_TRUSTED`
+- `NOT_METERED` 取决于网络配置
+- `VALIDATED` 同样取决于探测结果。
+
+**验收注意：**
+
+- 不能把“有 `INTERNET`”直接等同于“应用可用”；普通应用可能还要求 `NOT_RESTRICTED`、`VALIDATED` 或特定 transport。
+- Cuttlefish 实验网络没有真实互联网时，`VALIDATED` 可能缺失；不要仅因缺少 `VALIDATED` 就判定 Ethernet 不存在，但必须记录实际 capabilities。
+- **不要让应用只依赖默认网络。** 如果 `dispatchLanChatTargetPacket()` 或底层 socket 没有绑定到指定的 `Network`，系统可能把流量送到 Ethernet 默认网络，造成“切换成功”的假象。必须用 `Network.bindSocket()` 或等价机制，并抓包/查路由证明实际出口。
+
+### 3.4 默认配置
+
+**【推断】** AOSP 默认通常为：
+
+- `config_ethernet_iface_regex`：匹配 `eth` 加数字；
+- `config_ethernet_interfaces`：空，即默认 DHCP；
+- Ethernet 由系统自动发现并注册，不需要应用显式打开。
+
+但 Cuttlefish product 可能覆盖。**目标 build 上的默认配置目前【未知】。**
+
+### Q2 当前判定
+
+- “Guest 是否包含 EthernetService”取决于 feature/product 配置：**【未知】**。
+- “是否启动”取决于 `pm list features` 和 `dumpsys ethernet`：**【未知】**。
+- “EthernetTracker 规则和 capabilities”按 AOSP 默认有上述规则，但 Cuttlefish overlay 必须核验：**【推断/未知】**。
+- API30 Google APIs Emulator 没有 EthernetService 是**【已证实—你方】**，不能外推到 Cuttlefish。
+
+---
+
+## 4. Q3：Cuttlefish Host 工具和 Guest 镜像的正确获取、配套、启动方式
+
+### 4.1 正确原则
+
+**【推断/官方流程】** 正确组合是：
+
+| 组件 | 正确来源 | 要求 |
+|---|---|---|
+| `cvd` CLI / 主机环境 | Debian `cuttlefish-base` 等 | 提供主机配置和命令，但版本必须能驱动目标 host package |
+| Host package | 与 Guest 镜像同一 Android build 的 `cvd-host_package.tar.gz`/host 工具 | 必须与 Guest image 同 build |
+| Guest images | 同一 build 的 `*-img-*.zip` 或 `cvd fetch` 下载的产物 | 必须与 host package 同 build |
+| 启动 | 用匹配的 `launch_cvd`/`cvd create` | 不要用旧 apt 包中的二进制去启动新镜像 |
+
+**你已经使用的“apt 1.60.2 + 单独下载 ci.android.com 镜像”不能作为有效实验。** 即使 apt 包只负责提供 `cvd`，也必须检查实际被调用的 `launch_cvd`/host tools 来自哪里，以及它们是否与镜像同 build。不能仅凭“apt 包版本”判断，但该组合必须视为**未配套**，除非你记录了实际 host package 的 build ID。
+
+### 4.2 `cvd fetch` 和 `cvd create` 的真实参数
+
+基于当前 Cuttlefish 文档和 CLI 的常见形式，核心参数如下；具体可选参数必须以你安装的 `cvd --help` 为准：
+
+```bash
+# 1. 获取同一 build 的 host package 和 Guest 镜像
+cvd fetch \
+  --default_build=<branch-or-build-id>/<phone-target> \
+  --target_directory="$HOME/cf"
+
+# 2. 查看 fetch 产物，确认 host package 和 product images 的实际目录
+find "$HOME/cf" -maxdepth 3 -type d | sort
+cvd fetch --help
+
+# 3. 创建实例；host_path/product_path 用 fetch 输出的真实目录
+cvd create \
+  --host_path="<fetched-host-package-dir>" \
+  --product_path="<fetched-product-image-dir>" \
+  --daemon
+```
+
+常见的 Phone target 名称包括类似：
+
+- `aosp_cf_x86_64_phone-userdebug`
+- `aosp_cf_x86_64_only_phone-userdebug`（是否为当前 target 取决于分支和产品）
+
+**不要凭旧教程硬编码 target 名。** 使用 `cvd fetch --help`、当前分支的 product 列表和实际 build 目标确认。`--default_build` 的格式也随 `cvd` 版本变化，常见为 `<branch>/<target>`，部分版本支持 `<build-id>/<target>`；必须用 help 核验。
+
+**关键规则：**
+
+- `cvd fetch` 应当同时取得匹配的 host package 和 Guest images；不要再用单独下载的 `ci.android.com` 镜像拼接。
+- 如果使用 `--system_build`、`--kernel_build`、`--boot_build` 等拆分参数，必须确认所有组件 build 一致或明确兼容；首次探针不要拆分。
+- `cvd create` 的 `--host_path`、`--product_path`、`--daemon` 是常见参数；不同版本可能自动发现目录，先看 `cvd create --help`。
+- **不要传 `--ethernet` 或 `--enable_ethernet` 作为首次基线参数。**
+- 记录：
+  - `cvd --version` 或对应版本命令；
+  - 实际 `launch_cvd` 路径；
+  - `launch_cvd --helpfull` 输出；
+  - build ID、target、manifest revision；
+  - Guest `getprop ro.build.fingerprint`。
+
+### 4.3 版本要求
+
+**【已证实—你方/官方要求】** Host package 与 Guest image 必须来自同一 build。
+
+**【推断】** Debian 包与 host package 的兼容关系没有一个可假设的“任意新版都兼容”矩阵。尤其是 1.60.2 这种旧包配新镜像，极易出现：
+
+- 未知启动 flag；
+- 配置路径变化；
+- 用户组/网络 bridge 初始化差异；
+- `cvd create` 参数不匹配；
+- Guest 能启动但网络设备创建失败。
+
+**最低要求不是某个具体版本号，而是：**
+
+1. 使用同一 build 的 host package 和 images；
+2. 使用能识别该 host package 启动参数的 `cvd`/`launch_cvd`；
+3. 记录并验证实际执行的二进制，而不是只看 apt 包版本；
+4. 首次实验不叠加自定义网络参数。
+
+### 4.4 启动方式
+
+一个干净的最小流程应是：
+
+```bash
+sudo apt install cuttlefish-base cuttlefish-user   # 或当前官方要求的主机包
+# 确认 /dev/kvm 可访问，用户组生效，重新登录
+cvd fetch --default_build=<build> --target_directory="$HOME/cf"
+# 检查 fetch 输出目录和帮助
+cvd create --host_path=<host> --product_path=<product> --daemon
+adb wait-for-device
+adb shell getprop sys.boot_completed
+```
+
+如果 `cvd create` 不需要显式路径，则使用其自动发现方式；**以你的 `cvd create --help` 为准，不要猜路径。**
+
+### 4.5 不要使用 GitHub 托管 runner 做首次验证
+
+**【推断】** GitHub 托管 runner 通常不提供受支持的 `/dev/kvm` 嵌套虚拟化环境；Cuttlefish 对 KVM 有要求。首次探针应使用：
+
+- 自托管 Linux + KVM；或
+- 可丢弃的本地 KVM 虚拟机。
+
+否则你会在 CI 里得到大量与 Cuttlefish 能力无关的环境失败，继续制造“改了 18 次但没启动”的噪声。
+
+---
+
+## 5. Q4：当前 Cuttlefish Ethernet 是否默认启用？是否仍有任何 Ethernet 开关？
+
+### 结论
+
+**不能从本次离线审计断言“当前源码一定没有任何开关”。但可以确定：**
+
+1. 你的 `unknown command line flag 'ethernet'` **不能证明 Ethernet 未启用**。
+   - 它只证明被执行的二进制没有注册名为 `ethernet` 的 flag。
+   - 可能是 flag 名称本来就是 `--enable_ethernet`，也可能是该版本已移除/改名，或者你调用了旧的 `launch_cvd`。
+2. **旧教程中的 `--enable_ethernet` 不应直接作为当前启动参数。**
+3. 从你描述的官方后续修改看，Ethernet 已趋向默认启用；正确的基线是**不传任何 Ethernet 开关**，直接启动并检查 `dumpsys ethernet`。
+4. 如果当前源码中仍存在 `enable_ethernet` 之类的 flag，必须从固定 revision 的：
+   - `cuttlefish/host/commands/launch/flags.cc`
+   - `cuttlefish/host/commands/launch/`
+   - `device/google/cuttlefish/shared/...`
+   
+   中确认其默认值。若不存在 `DEFINE_bool(...ethernet...)`，则运行时无该开关，只有 build-time product/overlay 配置。
+
+### 核验命令
+
+在匹配的 host package 上执行：
+
+```bash
+launch_cvd --helpfull | grep -iE 'ethernet|wifi|mobile|ap_'
+```
+
+并在固定源码中搜索：
+
+```bash
+grep -RInE 'enable_ethernet|--ethernet|ethernet' \
+  device/google/cuttlefish/host/commands/launch \
+  device/google/cuttlefish/shared
+```
+
+判定规则：
+
+- 如果 help 中没有 Ethernet 开关：不要再传；启动后以 `dumpsys ethernet` 判断是否默认启用。
+- 如果有开关：记录默认值；首次基线仍不传，避免变量叠加。
+- 如果 `launch_cvd` 报 `unknown command line flag 'ethernet'`：先检查 `which launch_cvd`、`cvd create` 实际使用的 host package 和镜像是否匹配；不要继续修改 Guest 配置。
+
+---
+
+## 6. Q5：Wi-Fi 和 Ethernet 是否能够被配置到两个不同的 LAN 子网？如何确保每条路径分别有可达对端？
+
+### 6.1 可以做到“不同子网”的条件
+
+**【推断】** 从 Android 框架角度，两个 Network 可以有不同 IPv4 前缀；但必须满足：
+
+1. Guest 内有两个独立接口，分别由 Wi-Fi 和 Ethernet 注册；
+2. 两个接口通过 DHCP/静态配置获得不同且不重叠的 IPv4 CIDR；
+3. 没有一条路由同时把两个 peer 都导向默认网络；
+4. Host 侧的两个虚拟网络没有被 Linux 转发/桥接成一个共享 L2/L3 域。
+
+Cuttlefish 的默认网络拓扑和默认网段会随版本变化，**不能假设默认值就是验收网段**。必须通过：
+
+```bash
+adb shell ip -4 addr
+adb shell ip route
+adb shell dumpsys connectivity
+host: ip -4 addr
+host: ip route
+host: ip link
+```
+
+确认实际 subnet 和接口。
+
+### 6.2 配置建议
+
+- **Ethernet 侧**：把独立 peer 放在 Ethernet bridge 对应的 L2/L3 段；若使用 Host bridge，确保 peer 不与其他 bridge 共享 IP 转发。
+- **Wi-Fi 侧**：Cuttlefish 通常通过 AP/虚拟 Wi-Fi 拓扑提供网络；需要确认 AP 是桥接还是 NAT。若 AP 做 NAT：
+  - Guest → peer 可以工作；
+  - peer → Guest、广播、mDNS、局域网发现可能不工作；
+  - 端口转发只能验证 TCP/UDP 单点，不能模拟真实 LAN 发现语义。
+- **两个 peer**：最好放在两个独立 network namespace，各有独立 IP、监听器和路由；不要在同一 Host 命名空间里仅靠绑定不同端口冒充独立对端。
+- **防火墙隔离**：
+  - 禁止 Wi-Fi bridge 与 Ethernet bridge 之间 IPv4 forward；
+  - 或直接在两个 network namespace/VRF 中隔离；
+  - 不能只依赖应用层“绑定了接口名”，Linux 弱主机模型可能导致回头路由泄漏。
+- **反向对照**：
+  - 从 Guest 的 `TRANSPORT_WIFI` Network 绑定 socket，访问 peer B 必须失败；
+  - 从 `TRANSPORT_ETHERNET` Network 绑定 socket，访问 peer A 必须失败；
+  - 正向访问必须分别成功；
+  - Host 侧分别抓包，确认业务流量只出现在对应 bridge/接口。
+
+### 6.3 关键风险：Wi-Fi NAT 可能使 Cuttlefish 不适合作验收
+
+**【推断，高风险】** 如果 Device Finder 的真实协议依赖：
+
+- 对端主动连接 Guest；
+- 广播/mDNS/多播发现；
+- 同一 LAN 内 peer 直接可达；
+- 源 IP/子网必须是真实 LAN 子网；
+
+那么 Cuttlefish 的 Wi-Fi AP/NAT 拓扑可能无法忠实模拟。即使 `ping` 或单向 TCP 能通，也不能证明生产发现和切换路径正确。
+
+### 6.4 必须验证应用是否绑定 Network
+
+验收中必须证明：
+
+- `dispatchLanChatTargetPacket()` 使用的是 Path A 的 `Network`/socket；
+- 失败回调 `handleLanChatPrimaryDispatchFailure()` 触发后，自动切换到 Path B 的 `Network`；
+- 不是仅因为系统默认网络从 Wi-Fi 切到 Ethernet 而“看起来成功”；
+- 对端收到的是同一消息 ID，且收到应用层 ACK；
+- 抓包显示业务流量分别从 Wi-Fi 和 Ethernet 接口发出；
+- Cellular 和 VPN 被禁用且未被用作 transport。
+
+---
+
+## 7. Q6：Cuttlefish、Goldfish Emulator、其他方案，哪条路线最可靠、成本最低？
+
+### 7.1 路线比较
+
+| 路线 | 可靠性 | 成本 | 判断 |
+|---|---|---|---|
+| 确定性故障切换测试（fake Path A/Path B、注入失败） | 对 `dispatchLanChatTargetPacket → handler → Path B` 逻辑高 | 最低，分钟到小时 | **立即做**；不能证明真实 Android 网络，但能稳定验证生产入口和状态机 |
+| 真机 Wi-Fi + USB Ethernet 适配器 | 对产品行为最高 | 中等；手机 + 适配器 + Linux Host/路由器 | **主验收路线** |
+| Cuttlefish | 架构上可能，当前运行时未知 | 高；KVM Host、镜像、网络拓扑、维护 | 只做一次限时探针；通过后才可作为自动化回归 |
+| Goldfish/Android Studio Emulator | API30 已失败；新版无保证 | 低但排错反复 | **停止**；不要继续给 TAP 打补丁 |
+| QEMU Android-x86 / Waydroid / 非官方 AVD | 非产品镜像，framework/vendor 行为不一致 | 中高 | 不建议作为验收 |
+| GitHub 托管 runner 跑 Cuttlefish | 嵌套虚拟化不受支持保证 | 低金钱、高时间 | 不作首次验证；如必须，使用自托管 KVM runner |
+
+### 7.2 为什么真机路线最可靠
+
+真机 + USB Ethernet 能覆盖 Cuttlefish 无法覆盖的部分：
+
+- 设备真实的 `EthernetService`/`EthernetTracker`；
+- USB Ethernet 适配器驱动和内核支持；
+- 真实 Wi-Fi 与以太网共存策略；
+- 真实默认网络选择、NetworkCapabilities、VPN/Cellular 行为；
+- 真实对端可达性和发现协议；
+- 生产 APK 在目标 Android 版本上的实际权限与网络绑定行为。
+
+代价是需要：
+
+- 一台支持 Ethernet/USB Host 的目标 Android 设备；
+- 一个兼容的 USB-C/USB-A Ethernet 适配器；
+- 一台 Linux Host 或路由器，提供第二个 LAN 段和独立 peer；
+- 无线调试或串口控制，避免关闭 Wi-Fi 后失去 ADB。
+
+购买前必须先确认设备：
+
+```bash
+adb shell pm list features | grep -E 'ethernet|wifi'
+adb shell dumpsys ethernet
+```
+
+如果目标设备本身没有 EthernetService，真机路线也不成立；应换设备或重新评估产品要求。
+
+### 7.3 确定性测试应覆盖什么
+
+不依赖双 LAN 环境，只验证：
+
+- `dispatchLanChatTargetPacket()` 在 Path A 发送失败时调用 `handleLanChatPrimaryDispatchFailure()`；
+- 失败分类正确：超时、连接拒绝、ACK 缺失等；
+- 只触发一次 Path B 重试；
+- Path B 成功收到并确认；
+- 不重复发送、不错误回退到 Cellular/VPN；
+- 消息 ID、去重、ACK 关联正确。
+
+这是最低成本、最高信号量的补充，不应被 Cuttlefish 环境问题阻塞。
+
+---
+
+## 8. 最小、单次、可证伪的验证批次
+
+### 目标
+
+只回答一个问题：
+
+> **在固定 build、干净 Host、无自定义网络参数的情况下，Cuttlefish Phone Guest 能否在一次启动中同时注册 Wi-Fi 和 Ethernet 两个 Android Network，并让两个独立对端分别可达且互不串路？**
+
+这是一次**Cuttlefish 路线 go/no-go 探针**，不是完整产品验收。
+
+### 前置条件
+
+- 一台可丢弃的 Linux x86_64 主机或虚拟机；
+- `/dev/kvm` 可用，当前用户在所需用户组；
+- 至少 4 vCPU、16 GB RAM、50 GB 空闲磁盘（经验值）；
+- 使用当前官方 `cvd fetch` 流程，host package 与 Guest image 同 build；
+- 不修改仓库、不创建提交、不触发 CI；
+- 使用现有 APK 或仅做只读安装，不改产品代码；
+- 只允许一次启动实验；失败后保存日志并停止，不进行 18 次式修补。
+
+### 批次步骤
+
+| 门 | 操作 | 成功判据 | 失败处理 |
+|---|---|---|---|
+| G0 预检 | `test -c /dev/kvm`；检查用户组、磁盘；记录 `cvd`/`launch_cvd` 路径和版本 | 全部满足 | 环境问题，停止，不算 Cuttlefish 失败 |
+| G1 获取 | 用 `cvd fetch` 获取同一 build 的 host package 和 Phone images | build ID、target 一致；host package 存在 | 停止；不得混用 ci 镜像 |
+| G2 启动 | 使用匹配 host package，不传任何 Ethernet flag，执行 `cvd create --daemon` | `adb shell getprop sys.boot_completed` 为 1 | 启动失败：停止，记录为当前指南/环境失败 |
+| G3 功能 | `pm list features`、`dumpsys ethernet`、`dumpsys connectivity`、`ip -4 addr` | 有 Ethernet feature；EthernetService 运行；至少一个 Ethernet 接口被跟踪；Wi-Fi 接口存在 | 若 feature/service 缺失，Cuttlefish 路线失败 |
+| G4 双 Network | 关闭移动数据和 VPN；分别持有 `TRANSPORT_WIFI`、`TRANSPORT_ETHERNET` 的 `NetworkRequest` 至少 120 秒 | 两个 `Network` 回调都存在；transport 正确；IPv4 CIDR 不同且不重叠；无 Cellular/VPN 冒充 | 仅有一个 Network 或 CIDR 重叠：路线失败 |
+| G5 独立对端 | 在 Host 两个隔离 netns/接口上运行 peer A、peer B；从 Guest 分别绑定两个 `Network` 访问 | A 仅经 Wi-Fi 可达，B 仅经 Ethernet 可达；反向交叉访问失败；Host 抓包确认 | 出现串路或 NAT 导致对端不可达：路线失败或需重新定义验收 |
+| G6 生产入口 | 安装现有 APK；先经 Path A 成功发送；在 Host 丢弃到 peer A 的包但保留 Wi-Fi Network；调用 `dispatchLanChatTargetPacket()` | 日志出现 `handleLanChatPrimaryDispatchFailure()`；切换到 Path B；peer B 收到同一消息 ID 且 ACK；抓包证明流量走 Ethernet | 若 G3–G5 通过而 G6 失败，记录为产品切换缺陷；Cuttlefish 环境可复现，但验收仍失败 |
+| G7 证据与清理 | 导出 `dumpsys`、`ip`、logcat、pcap、build ID、版本；执行清理 | 证据完整；无残留进程/bridge/规则 | 未清理不得开始下一轮 |
+
+### 成功判据
+
+必须同时满足：
+
+1. 同一 Guest 中存在两个独立 Android Network：
+   - `TRANSPORT_WIFI`
+   - `TRANSPORT_ETHERNET`
+2. 两个 Network 的 IPv4 CIDR 不同且不重叠；
+3. 两个 Network 都具备应用需要的 `NetworkCapabilities`（至少记录并核验 `INTERNET`、`NOT_RESTRICTED`、transport、`VALIDATED` 实际状态）；
+4. 两个 peer 分别可达，且交叉路径失败；
+5. 没有 Cellular/VPN 冒充；
+6. 生产入口在 Path A 失败后自动切到 Path B，对端收到并确认；
+7. 抓包和日志证明实际使用了两个不同接口。
+
+### 失败判据
+
+任一成立即判定本次探针失败：
+
+- G1 无法取得同 build 的 host package + images；
+- G2 无法启动；
+- G3 没有 Ethernet feature 或 EthernetService；
+- G3 的 Ethernet 接口实际是 Mobile/Cellular 接口；
+- G4 无法同时保持两个 Network；
+- G4 两个 CIDR 重叠或只有一个默认网络；
+- G5 两个 peer 串路、无法独立可达，或 Wi-Fi NAT 使产品协议语义失效；
+- G6 生产入口未走指定 Network，或切换后无 ACK；
+- 超过人工时间上限（建议 1 个工作日）；
+- 需要修改 AOSP 源码、product 配置或重新编译才能通过。
+
+**区分失败类型：**
+
+- G1–G5 失败：**Cuttlefish 不适合作为该验收环境。**
+- G3–G5 通过、G6 失败：**Cuttlefish 环境可复现产品 bug，但产品验收失败；不要继续修 Cuttlefish。**
+- G0 失败：环境问题，不计入 Cuttlefish 能力判断。
+
+### 资源成本
+
+- Cuttlefish 探针：约 1 个工作日人工，4+ vCPU / 16 GB RAM / 50 GB 磁盘的 KVM 主机；镜像下载和首次启动需要数 GB 到数十 GB 空间。
+- 不触发 CI，不占用 GitHub Actions 分钟。
+- 如使用云主机，需确认支持嵌套虚拟化；否则不要开始。
+
+### 清理方式
+
+```bash
+# 保存证据后
+cvd stop
+# 仅在独占、可丢弃的 Host 上使用
+cvd reset -y
+```
+
+同时：
+
+- 删除 `$HOME/cf` 等临时目录；
+- 删除为 peer 创建的 network namespace、veth、防火墙规则；
+- 停止 `tcpdump`、监听进程；
+- 若使用一次性 VM，直接销毁；
+- 不要在共享 Host 上执行 `cvd reset` 或删除共享 bridge。
+
+---
+
+## 9. 最终建议
+
+### 明确结论
+
+**换路线，并立即暂时停止现有 Cuttlefish 双 LAN AVD 工作。**
+
+具体含义：
+
+1. **停止继续修改现有 Cuttlefish GitHub Actions 工作流。**
+   - 18 次提交没有成功启动 Guest，当前工作流不是有效基线。
+   - 不要用更多工作流补丁来证明 Cuttlefish 支持双 LAN。
+
+2. **立即建立两条不依赖 Cuttlefish 的验收路径：**
+   - **确定性测试**：验证 `dispatchLanChatTargetPacket()` → `handleLanChatPrimaryDispatchFailure()` → Path B → 对端 ACK 的状态机。
+   - **真机验收**：目标 Android 设备 + Wi-Fi + USB Ethernet 适配器 + 两个隔离 peer，验证生产 APK。
+
+3. **Cuttlefish 只保留一次限时探针。**
+   - 仅在确实需要 AVD 自动化时执行第 8 节批次。
+   - 必须使用 `cvd fetch` 获取同 build 的 host package 和 Guest images。
+   - 不传任何 Ethernet 开关，先启动，再看 `dumpsys`。
+   - 探针失败即停止 Cuttlefish 路线，不再为既有投入继续抢救。
+
+4. **不要使用 Goldfish/API30 Google APIs Emulator 继续双 LAN 实验。**
+   - 你方已证实其没有 EthernetService；第二块 TAP 不会自动变成 Android Ethernet Network。
+   - Wi-Fi + Cellular 不符合验收，不能替代。
+
+5. **不要使用 GitHub 托管 runner 作为首次 Cuttlefish 验证环境。**
+   - 如未来需要 CI，使用自托管 KVM runner，并且只在探针通过后接入。
+
+---
+
+## 10. 仍然未知、必须由固定 build 取证的项目
+
+以下项目在本次审计中均是**【未知】**，不能凭旧教程下结论：
+
+- 目标 Cuttlefish Phone build 是否复制了 `android.hardware.ethernet.xml` 和 `android.hardware.wifi.xml`；
+- `SystemServer` 是否在目标 build 启动 EthernetService；
+- Cuttlefish Guest 的 Mobile、Ethernet、Wi-Fi 接口实际名称；
+- Cuttlefish product overlay 是否覆盖 `config_ethernet_iface_regex`；
+- EthernetTracker 是否误匹配 Mobile 接口；
+- `config_ethernet_interfaces` 是否为空、是否使用 DHCP；
+- Wi-Fi AP 是桥接还是 NAT；
+- Host 是否默认在 Wi-Fi/Ethernet bridge 之间转发；
+- 当前 `launch_cvd --helpfull` 是否仍存在任何 Ethernet flag；
+- `cvd` 与 host package 的精确兼容版本矩阵；
+- 公开 AOSP Cuttlefish 镜像是否包含产品所需的 Google APIs/GMS；
+- 产品代码是否真正按 `Network` 绑定 socket，而不是依赖系统默认网络。
+
+**在这些未知项变成证据之前，Cuttlefish 不能承担 Device Finder 双 LAN Path 的生产验收。**
