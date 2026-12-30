@@ -1,0 +1,356 @@
+deepseek-v4.1-flash-max
+
+Thought for 5 seconds
+
+L3-B01 独立审计报告（完整版重发）
+Android 局域网 Network / Path 基础
+审计边界：仅使用任务书指定的证据包（MANIFEST.md、01-network-path/source/、01-network-path/tests/）。未访问 Git 历史，未搜索或访问任何外部仓库，未修改代码，未执行构建或设备操作。
+取证方式：文件内容按抓取原文行号引用；MANIFEST 行数比抓取内容多 1 行，故行号可能有 1–2 行偏移；测试以方法名定位更可靠。
+取回限制：TrackingService.network-path-excerpts.txt 中段在取回时被截断（可见 3260–3296、5369–5410；3280–3455、5280–5368 未读到）；LanNetworkEventFilterTest.java 第 4 个用例起截断；NetworkSnapshotProviderTest.java 尾部辅助方法截断。依赖这些部分的结论本报告不作。
+标注：【事实】证据包中可直接复核或有明确平台依据；【推断】由证据推演未验证；【建议】架构或产品判断；【待验证】证据不足。证据等级：源码存在／调用路径可见／机制闭环得到证明／测试得到证明／真机证据得到证明。
+
+1 总体结论
+【事实·高】本地事实层自洽且不可变：LanPathReconcileSnapshot.capture 每次只做一次全 Network 枚举、一次本地接口枚举，任何部分不完整即抛异常，不发布部分路径集合；LanNetworkPath、LanPathSet、LanPathLifecycle.Snapshot 均为不可变值对象。证据：LanPathReconcileSnapshot.java L18–22、L70–165；LanPathSet.java L17–32；LanPathLifecycle.java L18–43、L63–65；测试 LanPathReconcileSnapshotTest（调用计数与失败关闭断言）、LanPathLifecycleTest。等级：源码存在＋测试得到证明；不含真机证据。
+【事实·高】“完整计划或失败”与单一提交点成立：reconcileCompletePlan 为 synchronized，先全部校验与计算，只在末尾写 currentSnapshot；null、重复 Path 身份、超过 1024 上限都抛异常且旧计划保留；指纹相同直接返回旧计划；只有身份消失才退役并推进代次（Generation），仅快照变化不推进。LanPathLifecycle.java L72–123（L93–94、L100–101、L107–122）；LanPathGenerationRegistry.java L34–65。
+【事实·高】候选准入不等于可路由：LOCAL_INTERFACE_CANDIDATE 进集合只需静态本地事实（类别、network==null、接口名、可用私有 IPv4、前缀 1–30、广播地址与重算一致、接口/地址/子网不与已选冲突）；Listener 计划按集合生成绑定计划；证据包内没有 Socket 绑定执行代码或绑定结果。LanPathSet.java L59–84；LanPathValidator.java L18–25；LanChatListenerPathPlan.java L9–13、L84–100；LanNetworkPath.java L18–21 注释亦自述“不是可绑定或可达的证明”。
+【事实·高；推断·中】代次作用范围：Path Generation、Service Epoch、tombstone 只在一个 Service Epoch、一个 Epoch 内有效，身份上限 1024；快照 revision 与 Path 代次分离。代码自述“不跨进程/服务生命周期持久化，不得用作认证或持久授权”。消息层不在证据包内，无法判断代次变化是否丢弃仍有效的投递事实——这是明确证据缺口。LanPathGenerationRegistry.java L7–19、L47–73、L84–89；LanPathLifecycle.java L119–122；LanPathIdentity.java L6–16。
+【事实·高】Hotspot 只证到“Tether 广播接口名集合”：注册表只解析 TETHER_STATE_CHANGED 的 activeArray，缺 extra 时原子替换为空集；不能证明 AP 可绑定、宿主可监听、入站可达、Tether 与 LocalOnlyHotspot 的语义、广播遗漏后的恢复。LanHotspotInterfaceRegistry.java L10–26；测试 L14–42；摘录 L1187、L12686–12689。
+【事实·高】Ethernet 等非 Wi-Fi 正式 Network 不在本包 LAN 路径模型内：枚举只接受“Wi-Fi 且非 VPN”的 Network；Cellular/VPN 只用于排除候选接口；Ethernet 被 continue 跳过；事件订阅仅 TRANSPORT_WIFI。与目标“Wi-Fi 与 Ethernet 并存”存在直接缺口（若上游另有处理，本包无法证明，属证据缺口）。LanPathReconcileSnapshot.java L84–97；LanNetworkPath.java L112–120；摘录 L5386–5391。
+【事实·高】测试只证明装配逻辑与内存语义：6 个测试文件全为 JVM/Robolectric 单元测试，依赖假 Reader、ShadowNetwork 与字符串接缝；无仪器化测试、真机或抓包、能耗测量。MANIFEST 亦自认不能证明 Socket 路由、回程对称、消息连续性、OEM 与后台行为、真机验收、近零能耗。
+总体置信度：代码级判断置信度高；运行时/设备是否成立置信度低；能耗为【待验证】。
+
+2 证据清单
+已审阅（内容行数按抓取原文）
+
+证据路径	类别	行数	用途
+MANIFEST.md	清单	—	边界、证明范围
+source/NetworkSnapshotProvider.java	实现	352	默认网络快照与完整性
+source/LanNetworkPath.java	实现	147	路径值对象、候选枚举、VPN 排除
+source/LanPathReconcileSnapshot.java	实现	204	完整 LAN 快照、歧义、失败关闭
+source/LanPathSet.java	实现	140	路径集合选择、候选准入
+source/LanPathValidator.java	实现	41	路径完整性判据
+source/LanPathLifecycle.java	实现	138	完整计划协调与提交点
+source/LanPathGenerationRegistry.java	实现	94	代次、Epoch、tombstone、上限
+source/LanPathIdentity.java	实现	59	路径身份
+source/LanChatListenerPathPlan.java	实现	103	监听路径计划投影
+source/LanNetworkEventFilter.java	实现	139	事件过滤与去重
+source/LanHotspotInterfaceRegistry.java	实现	30	Tether 接口注册表
+source/TrackingService.network-path-excerpts.txt	摘录	925 摘录行（原 12,958 行）	调用路径、资源撤销、后台行为
+tests/NetworkSnapshotProviderTest.java	单元测试	171（尾部截断）	快照装配语义
+tests/LanPathReconcileSnapshotTest.java	单元测试	271	枚举/歧义/失败关闭
+tests/LanPathLifecycleTest.java	单元测试	136	代次与退役
+tests/LanNetworkEventFilterTest.java	单元测试	310（第 4 用例起截断）	过滤幂等性
+tests/LanHotspotInterfaceRegistryTest.java	单元测试	43	Tether 集合解析
+tests/LanPathCandidateAdmissionTest.java	单元测试	40	同子网候选排除
+重要缺失（证据缺口）
+LanPathVersion 实现（被生命周期、代次注册表、测试、摘录引用，未提供）；LanTransferPathSet、LanTransferPathSelector、LanTransferTcpListener、LanTransferDiscovery、LanChatListenerInstance 及运行时/租约实现；任何 Socket 绑定与收发代码；消息/ACK/Inbox/Outbox 与持久化；serviceEpoch 的来源与稳定性；lanHotspotStateReceiver 的注册细节（action、导出性、是否系统广播）与 Manifest 权限、前台服务类型；测试辅助类 ShadowNetworkFactory；全部仪器化、真机、抓包、能耗数据。
+
+3 审计发现
+F-01（高）Ethernet 及非 Wi-Fi 正式 Network 不进入 LAN 路径枚举与 Wi-Fi 事件链
+证据：LanPathReconcileSnapshot.java L84–97；LanNetworkPath.java L112–120（要求 WIFI 且非 VPN）；摘录 L5386–5391、L12809–12847。
+【事实】枚举只处理 Wi-Fi 与 Cellular/VPN 排除，其余 Network 直接 continue；Ethernet 不产生 ANDROID_NETWORK 路径，只能以“未代表本地候选”的形式出现，失去 Network 绑定与 scope 语义。
+影响：F-01 与“Wi-Fi 与 Ethernet 并存”目标冲突；在 Ethernet 为默认网络时，路径集合与事件都可能漏掉它。
+证据等级：源码存在＋单元测试（无 Ethernet 用例）。置信度：高（限本包范围）。
+
+F-02（高）候选准入不构成路由证明
+证据：LanPathSet.java L59–84；LanPathValidator.java L18–25；LanChatListenerPathPlan.java L9–13、L84–100；摘录 L3020–3022（注释承认源地址绑定不等于 Network.bindSocket）。
+【事实】候选准入只检查静态事实；随后 Listener 计划将其与 Network 路径同等生成绑定计划；本包无绑定执行、绑定结果或收发验证代码。
+影响：热点宿主等场景在“准入”与“可路由”之间机制断裂，不能据此声称宿主可达或回程对称。
+证据等级：源码存在。置信度：高。
+
+F-03（中高）代次与 tombstone 限于 Service Epoch 且有 1024 上限
+证据：LanPathGenerationRegistry.java L7–19、L34–65、L84–89；LanPathIdentity.java L6–16；LanPathLifecycle.java L96–101；LAN_PATH 上限异常信息。
+【事实】比较条件为“epoch＋身份＋代次”；身份＝类别＋Network 对象＋接口名；旧身份以 tombstone 保留到 Epoch 结束；达到上限后新计划被拒绝（最后计划保留）。
+【推断】Network 对象随每次连接/重连变化（平台行为，属推断），长寿命服务在同一 Epoch 内累积身份，可能长期停在旧计划；Epoch 重启清零，故实际风险待定。若消息层以路径代次作为幂等键，跨 Epoch 会冲突（消息层不在证据包）。
+证据等级：源码存在＋测试（内存语义）；长期与跨层行为待验证。置信度：高（代码）/中（风险）。
+
+F-04（中）快照全有或全无，失败保留旧计划，调用方不可见
+证据：LanPathReconcileSnapshot.java L84–132；测试 incompleteNetworkSnapshotFailsClosedBeforeLocalInterfaceEnumeration、incompleteWifiLinkPropertiesCannotPublishOtherValidPaths。
+【事实】任一 Network 为 null、capabilities 为 null、Wi-Fi 缺 LinkProperties 或无可用 IPv4，整体抛 IOException，不发布部分集合。
+影响：可用性与收敛速度的权衡；某设备长期不完整时，指纹与生命周期计划停在上次完整值（调用方代码不全，属缺口）。证据等级：源码＋测试。置信度：高（行为）/待验证（发生率）。
+
+F-05（中）多个未代表候选＋非空计划时，候选被静默清空
+证据：LanPathSet.java L73–77。
+【事实】eligibleCandidates.size()>1 时：selected 为空抛“ambiguous AP path”，否则 clear() 丢弃全部候选，无日志或返回值告知。
+影响：STA+AP 或多未代表接口场景下，候选被无声排除，可观测性差；无对应测试。证据等级：源码存在。置信度：高。
+
+F-06（中）Hotspot 注册表证明范围远小于“宿主可达”
+证据：LanHotspotInterfaceRegistry.java L10–26；测试 L14–42；摘录 L1187、L12686–12689。
+【事实】只保存 activeArray 解析出的接口名（trim、去空），缺 extra 时原子替换为空集；不可变 snapshot()；不区分 Wi-Fi AP、USB（rndis0）、蓝牙 Tether；不含 Network、地址或角色；注册了广播并注销，但注册代码本身不可见。
+【推断】android.net.conn.TETHER_STATE_CHANGED 与 activeArray 属平台内部/受保护广播，第三方可见性与 OEM 一致性需验证；LocalOnlyHotspot 与 Tether 无映射证据；未见漏广播的恢复逻辑，除非 Epoch/服务重启触发全量快照（未证实）。
+证据等级：源码存在＋单元测试；设备行为待验证。置信度：高（范围）/中（平台含义）。
+
+F-07（中）两套选择权威并存，结果可能不一致
+证据：摘录 L2922–2953（selectWifiLanNetwork 自称“单权威”，多个非默认 Wi-Fi 时抛 IOException）vs LanPathReconcileSnapshot.java L144–149（同样拓扑仅设 ambiguous=true，仍返回含多条路径的完整快照）；摘录 L2999–3025。
+【事实】同一系统内“legacy 选择器”与“reconcile 快照”对同一拓扑可给出不一致语义（抛异常/延迟 vs 歧义但完整）。
+影响：调用方混用两条路径时行为不可预测。证据等级：源码存在＋调用路径可见（部分）。置信度：高。
+
+F-08（低中）retire() 返回下一代相同代次，isCurrent() 不检查是否在计划内
+证据：LanPathGenerationRegistry.java L47–65（retire 委托 advance，返回 +1 代次）、L68–73（只比较代次）；LanPathLifecycle.java L107–117（丢弃返回值，retiredVersions 存旧版本）。
+【事实】退役返回的版本等于未来化身将得到的版本；isCurrent 不验证身份是否仍在当前计划内。生命周期当前丢弃该返回值，本包内未见误用。
+影响：未来调用方若把 retire() 返回值当“退役 token”，或把 isCurrent 当“路径仍存在”，判断会相反。证据等级：源码存在。置信度：高（语义）/低（实际影响）。
+
+F-09（中低，能耗/策略）onTaskRemoved 使用精确闹钟与 JobScheduler 拉活
+证据：摘录 L12721–12769。
+【事实】任务被划掉时用 RTC_WAKEUP 的 setExactAndAllowWhileIdle 启动前台服务，并调度 JobScheduler（ID 10087，KeepAliveJobService）。
+影响：Doze 下产生系统级唤醒；Android 12+ 精确闹钟需权限；后台启动受系统与 OEM 限制；与“事件驱动、低能耗”存在潜在冲突。权限与成功率待验证。证据等级：源码存在。置信度：高（行为）/待验证（可行性与功耗）。
+
+F-10（中低）回调注销失败后注册被保留，可能超过服务生命周期
+证据：摘录 L12885–12951（退避 1s/5s/30s/2min/10min，之后保留句柄直到进程退出或下次注册重试）；L12791–12806；L12697–12719。
+【事实】连续五次注销失败后回调仍保持注册；静态回调持弱引用并检查 serviceDestroyed，不阻止服务回收。
+影响：可能有界地残留回调与唤醒；用资源换“最终清理”。证据等级：源码存在。置信度：高（代码）/待验证（失败率）。
+
+F-11（低中）事件过滤器的乐观成员判定与有界状态表
+证据：LanNetworkEventFilter.java（onAvailable 先写入 TRUE 并由注释说明依赖后续 capabilities 纠正；32 条上限的逐出）；已读测试中的幂等用例。
+【事实】重复 available/lost 幂等；LinkProperties 只在 IPv4 地址、路由、接口变化时触发；超过 32 条按最旧逐出。
+影响：乐观判定或逐出可能多触发一次协调（reconcile 会按当前 capabilities 重分类，不产生错误状态）。证据等级：源码存在＋部分测试。置信度：高（代码）/中（运行画像）。
+
+F-12（低）/31、/32 Android 路径可准入但无广播地址；候选要求 /1–/30
+证据：LanPathValidator.java L15、L22；LanPathReconcileSnapshot.java 的 computeBroadcastAddress（前缀 >30 返回 null）。
+影响：非常规前缀链路上路径无广播地址，相关处理不在证据包内。证据等级：源码存在。置信度：高（代码）。
+
+F-13（低）wifiFingerprint 使用字符串哨兵 UNAVAILABLE/NO_WIFI
+证据：LanPathReconcileSnapshot.java L154–158；测试 api22MultipleWifiNetworksRemainAmbiguousWithoutGuessing、apOnlySnapshotIsCompleteAndDoesNotInventWifiFingerprint；摘录 L3157–3160 另一套指纹判定。
+影响：只用字符串比较而不读 hasAmbiguousWifiSelection() 会把哨兵与真实指纹混淆；两套指纹协议未统一。证据等级：源码存在＋测试（哨兵被固化）。置信度：中。
+
+F-14（中）Listener 计划存在一致性窗口
+证据：LanChatListenerPathPlan.java L30–65（有首选 Network/身份但不在集合时抛 IllegalArgumentException；否则回退首个 ANDROID_NETWORK 路径或首条路径）。
+【事实】计划只能由已验证集合构建，但“快照→计划”之间 Network 变化时只能抛异常；异常处理不在本包。
+影响：异常向上时是否重试或保留旧监听待验证。证据等级：源码存在。置信度：高（代码）/待验证（影响）。
+
+F-15（中）初始快照失败只记录日志
+证据：摘录 L1192–1203；L3156–3170；L1765–1800。
+【事实】启动捕获失败不终止服务，只记日志依赖后续事件或发送前校验纠正。
+影响：若系统持续不完整，初始计划可能长期为空且无用户可见提示。证据等级：调用路径可见（部分）。置信度：中。
+
+4 调用路径与生命周期分析（仅限摘录支持部分）
+启动：注册默认网络回调、Wi-Fi NetworkRequest 回调、Tether 广播接收器，抓取初始 LanPathReconcileSnapshot 并协调（L1170–1205）。注册失败即抛异常并保留可重试句柄（L5380–5400，部分）。
+事件：DefaultNetworkCallback 对 available/lost/capabilities/link properties 全部转成“请求协调＋延迟刷新”（L12809–12847）；WifiLanNetworkCallback 先经 LanNetworkEventFilter 过滤（L12849–12882）。
+协调：requestLanPathReconcile 100 ms 防抖，执行器拒绝后最多 2 次、每次 250 ms（注释声明不用周期轮询、不新增线程，L1765–1800）；抓取一次完整快照（L2990–2993）→ LanPathSet → 生命周期原子发布。
+回收：退役版本对应关闭 TCP 监听、配对控制宿主、发现对象（L3260–3296，部分可见）；服务销毁时先撤销全部路径拥有的租约再拆 Socket（L3280–3296，部分）；注销广播与网络回调（L12686–12700、L12791–12806）。
+关闭：onDestroy 释放组播锁、移除刷新回调、转交或重试注销（L12670–12719，部分）。
+状态写入点：LanPathLifecycle.currentSnapshot（唯一原子提交点）；TrackingService.wifiLanFingerprint（L1198 初始成功、L3161–3170 发送前校验）；lanChatListenerRuntime 租约与 Socket 代次（L3173–3177）。路径集合提交单一，但“主 Wi-Fi 指纹”“监听与 Socket 状态”各自维护，跨状态一致性依赖调用约定，本包证据不保证。
+
+未能确认：reconcileLanPathSnapshot 实现与返回值语义；Lease 对象；Socket 绑定调用及成败处理；发现结果的路径归属；重试耗尽后的用户可见状态。
+
+5 测试充分性
+测试	证明了什么	未证明什么
+NetworkSnapshotProviderTest（6 用例）	假 Reader 下传输判定、完整性、API≤22 不借用他接口 IP、发布条件	真实 ConnectivityManager 行为；运行时实例一致性；服务内调用
+LanPathReconcileSnapshotTest（7 用例）	一次枚举、调用计数、歧义处理、候选与 Network 同集合、失败关闭、对象共享	真实网络变化与回调时序；Socket 绑定与路由；LanTransferPathSet 行为
+LanPathLifecycleTest（7 用例）	快照变化不推进代次、退役一次、重现推进、空计划退役全部、独立代次、重复身份拒绝	并发与线程；进程重建；Epoch 来源；与消息层交互
+LanNetworkEventFilterTest（至少 4 用例）	字符串快照去重、IPv6-only 变化不触发、available/lost 幂等、capabilities 翻转	真实 LinkProperties；路由变化的端到端效果；截断后的用例
+LanHotspotInterfaceRegistryTest（2 用例）	只接受该 action、原子替换、不可变、缺 extra 失败关闭	广播是否送达；AP 接口真实存在与可绑定；LOHS
+LanPathCandidateAdmissionTest（1 用例）	同子网未代表接口不会成为第二条路径	多候选、跨子网、绑定与路由、STA+AP
+结论：证据等级普遍停在“源码存在＋测试得到证明”，少量“调用路径可见（部分）”；无任何“机制闭环得到证明”或“真机证据得到证明”。只断言实现细节的测试示例：LanNetworkEventFilterTest 的字符串接缝断言、LanPathReconcileSnapshotTest 的 assertSame 对象同一性、LanHotspotInterfaceRegistryTest 的集合解析。
+未覆盖场景：Ethernet、VPN 覆盖层、LOHS、Tether 广播丢失与注册、监听绑定失败与回退、入站与回程对称、多 Network 并发与乱序、计划生成期 Network 丢失、服务销毁竞态、权限、Doze、OEM、能耗、真机。
+
+6 Hotspot 与路由证明缺口
+宿主端：本包只证明 Tether 广播可解析出接口名集合【事实】，缺：
+
+广播对应用可见性（action 是否受保护、是否需权限、extra 是否私有、OEM 差异）→【待验证·中】；
+AP 接口有可用 IPv4 且满足候选准入 → 部分可推演，缺设备证据【待验证·中】；
+应用可将 Socket 绑定到该接口且出站确经该接口 → 无绑定代码/结果【事实·缺口】；
+入站监听可收、AP 未隔离客户端、组播广播可送达 → 完全无证据【待验证·高】；
+回程对称（响应回到同一接口/路径并被会话接受）→ 无证据；
+遗漏恢复（广播丢失、接口变化、热点重启后重同步）→ 本包未见。
+客户端侧：以 Wi-Fi Network 枚举为路径已有单元级证据（apOnlySnapshotIsComplete…、oneCaptureFeeds…），同样缺绑定、收发与回程证据。
+
+判断：现有证据不能证明热点宿主与客户端之间的双向发现、连接和返回路径对称性【事实】，与 MANIFEST 边界声明一致。
+
+7 能耗与资源评估
+实测证据：无。无任何耗电、唤醒、CPU、流量、时长数据【事实·高】。
+基于代码的推断：网络事实走成对回调；协调有 100 ms 防抖、有界重试（L1765–1800）；可见摘录中无周期性轮询网络，但 TrackingService 共 12,958 行，其余部分未见，不能断言全文件无周期任务【推断·中】。
+确实存在的定时器（有触发条件与边界）：默认回调后 800/1200/1500 ms 延迟刷新（L12817–12845）；注销退避 1s/5s/30s/2min/10min（L12885–12951）；onTaskRemoved 的精确闹钟与 JobScheduler（L12744–12768）。
+资源所有权：可见“路径/代次→资源”的撤销遍历与关闭（L3260–3296 部分、L3280–3296 部分）；监听与 Socket 的实际数量、组播锁获取路径不可见（只见释放 L12692 与“上报线程拥有 WifiLock”的注释 L12690–12694）【待验证·中】。
+有界性：事件过滤器 32 条；代次注册表 1024，但 tombstone 只在 Epoch 结束时释放。
+未知：近零能耗完全无法判断，不得声称已证明低能耗。需要仪器化/真机能耗与唤醒采样、定时器与前台服务全量清单、组播锁与 WifiLock 获取/释放配对证据。
+8 架构建议
+S-01 拒绝：把“候选已入 LanPathSet”或“已生成 Listener 计划”当作可路由或对外承诺依据。
+现状：候选准入是静态充足性判定，Listener 计划是拟绑定集合。缺陷：F-02 证明链断裂。替代/边界：对外表述与验收条件改为“计划存在”，可路由须等绑定结果与收发证据；不新增传输系统。调用路径/竞态：LanPathSet.select→LanChatListenerPathPlan.from→绑定（缺证据）。测试：等绑定代码纳入后，断言未绑定候选不得被声明为可用路径。资源：无直接影响。
+
+S-02 有条件采纳：候选接口取得“绑定并可收发”证据后才从准入集升级为可承载路径，在现有 Path 上增加绑定结果字段，不新增概念。
+现状：候选与 Network 路径同集合，无绑定结果字段（Lease 概念在服务中存在但无证据）。缺陷：F-02、F-14。替代：为 LOCAL_INTERFACE_CANDIDATE 定义“准入→已绑定→可收发→已撤销”状态，或保持集合内但监听计划标“待绑定”，绑定失败即撤销。调用路径/竞态：capture→select→LanChatListenerPathPlan.from→绑定；竞态在“计划生成到绑定之间”路径失效，需与撤销同处一次代次校验。测试：注入绑定失败，验证不建监听、不进入可收发；绑定期间退役的竞态。资源：复杂度小幅增加，资源更保守，能耗中性。
+
+S-03 有条件采纳：LAN 路径资格从“Wi-Fi 且非 VPN”提升为可枚举的正式 Network 谓词（显式含 Ethernet，显式排除 Cellular/VPN，明确 Wi-Fi Direct、Tether 侧等类别）。
+现状：isWifiLanNetwork 决定枚举对象，事件只订阅 Wi-Fi。缺陷：F-01，与产品目标不一致。替代：谓词化允许列表并同步事件订阅（默认网络＋相关 transport）；wifiFingerprint 泛化为 LAN 指纹并保留歧义状态。影响：LanPathReconcileSnapshot.capture 的过滤与首选选择、LanNetworkEventFilter 成员语义、LanChatListenerPathPlan 首选选择；多网络并存概率上升，需守“每对端一条活动路径”上限（证据包未含，待验证）。测试：Ethernet、双正式网络、Ethernet+Wi-Fi 同子网/不同子网、VPN 覆盖 Wi-Fi 的歧义用例。资源：增加或复用 NetworkCallback，成本很小；路径与监听数可能增加，需上限保护。
+
+S-04 暂缓：合并或删除 Path、PathVersion、Generation、Lease、Socket 代次等概念。
+现状：Path 是本地事实值对象，PathVersion 是 epoch＋身份＋代次，Lease 是监听资源所有权（未提供），Socket 代次是实例有效性，revision 与代次分离。缺陷：F-03、F-08、F-13 表明存在语义重叠感，但不是职责重复。替代：不合并，先补 LanPathVersion/Lease 证据再评估。影响：合并触及所有协调、撤销、监听路径，风险高；若必须，需旧/新状态机差分测试。资源：中性，复杂度短期上升。
+
+S-05 暂缓（并立规约）：禁止把路径代次或 wifiFingerprint 用作跨进程、跨 Epoch 的持久幂等键。
+现状：代码自述代次不持久，Epoch 属服务生命周期（名称亦表明）。缺陷：F-03 若误用会丢弃或混淆有效投递事实。替代/边界：消息去重与 ACK 使用会话级 ID 与显式 Epoch 名，路径代次只用于运行时资源所有权。影响：涉及消息层（未提供）与持久化，需补证据评审。测试：进程重建、Epoch 变化、旧 ACK 重放。资源：无。
+
+S-06 采纳：保持“完整快照或失败”与“单一提交点”，并补足可观测性（静默分支必须可见）。
+现状：不完整抛异常；F-05 多候选静默清空；F-15 初始失败只记日志。缺陷：正确性策略正确但运维信号不足，诊断无法区分“无候选”“多候选被丢弃”“快照不完整”。替代：在路径集合或诊断事件中携带拒绝原因与候选计数，不新增概念层。调用路径/竞态：LanPathSet.select 返回值、capture 异常类型细化、调用方日志。测试：多候选且有/无 Network 路径的拒绝原因断言；不完整快照异常类型。资源：仅日志成本。
+
+S-07 采纳（低成本）：消除 retire() 返回语义的误用可能。
+现状：F-08。替代：retire 不返回版本或返回旧版本，并让 isCurrent 以“当前计划包含该身份”为条件之一。影响与竞态：生命周期与代次注册表，不影响现有使用方。测试：退役后旧版本返回 false、保留代次 token 返回 false、身份重现后返回 true。资源：无。
+
+S-08 暂缓：为长寿命服务调整 tombstone 上限或 Epoch 轮换。
+现状：F-03 每 Epoch 1024 上限，满则失败关闭。缺陷：长时间运行且频繁重连的服务可能触顶。替代（待验证）：先测量 Epoch 时长与身份产生速率；必要时采用“有界保留＋受控 Epoch 轮换”。影响：轮换会影响所有代次使用者（监听、发现、消息），应做成受控事件而非静默重启。测试：模拟频繁重连/漫游的身份增长及触顶后恢复。资源：不增加常态资源，需要压测。
+
+文档建议：任务书开放问题第 4 条（哪些调用方消费各路径种类、收发与 ACK 是否保持同一 Network 归属）是最优先缺口：本包中所有“已绑定、可路由”表述都缺证据。
+
+9 未解决问题（需补证据）
+LanPathVersion 完整实现。
+监听运行时与租约：LanChatListenerRuntime、LanChatListenerInstance、revokeLanChatListenerLease，“计划”与“实际绑定”的对应。
+Socket 绑定执行与结果（Network.bindSocket/源地址绑定、失败语义、绑定后验证）及收发所用路径。
+LanTransferPathSet、LanTransferPathSelector、LanTransferTcpListener、LanTransferDiscovery、LanTransferPairingControlHost。
+Ethernet 与 Wi-Fi Direct 是否有本包之外的路径定义或谓词，是否刻意排除。
+Tether 广播注册细节（action、导出性、权限）、Manifest、前台服务类型、SCHEDULE_EXACT_ALARM。
+serviceEpoch 来源与生命周期、onDestroy 调用条件、进程重建。
+消息层 ACK/Inbox/Outbox 持久化键是否含路径代次或指纹，跨 Epoch 去重与重放规则。
+被截断摘录区段（约 3280–3455、5280–5368）与 LanNetworkEventFilterTest 截断用例全文。
+仪器化测试、真机抓包、能耗与唤醒数据；热点宿主端与客户端对称性实验。
+10 最终置信度声明
+已验证事实（限证据包）：F-01–F-08 所述代码结构与单元测试行为；LanPathLifecycle 的原子提交、快照/代次分离；LanPathSet 候选准入与多候选静默清空；事件过滤器幂等与 IPv4 限定；Tether 注册表仅为接口名集合；代次注册表 Epoch、tombstone 与 1024 上限；全部测试为单元/Robolectric 级，未覆盖路由与设备。
+推断（未验证）：Network 对象随重连变化导致身份累积；候选绑定在部分 OEM 上失败或成功；Tether 广播可见性与 extra 稳定性；后台拉活受系统限制；消息层若依赖路径代次将在跨 Epoch 时冲突。
+未知与证据缺口：任何 Socket 实际路由与回程对称；热点宿主端能否真正可达；监听与 Socket 的运行时数量与持有；组播锁与 WifiLock 获取路径；服务与消息层对代次、指纹的使用；能耗与唤醒实测；近零能耗不可评估。
+不作结论：依赖被截断摘录区段或 TrackingService 未提供部分的调用行为；任何 OEM 或版本特定结论。
+结论分级：采纳 S-06、S-07；有条件采纳 S-02、S-03；暂缓 S-04、S-05、S-08；拒绝 S-01。
+最重要的未知：本证据包不能回答“候选接口或热点宿主路径是否真正可收发”，也不能回答“Ethernet 是否被产品范围覆盖”，这两项决定第一阶段对外承诺边界。
+（报告完。如显示仍被截断，可回复“继续”，我将从第 3 节审计发现起分段重发。）
+
+
+
+google
+L3-B01 独立审计报告：Android 局域网 Network / Path 基础
+1. 总体结论
+基于对 MANIFEST.md 所列证据包当前文件（11 个独立 Java 源文件、1 份 TrackingService.java 摘录及 6 个单元测试文件）的独立审查，关于本子系统的核心判断如下（明确区分已证明、推断与未知）：
+
+不可变快照模型已实现，但跨系统调用捕获不具原子性，且发布边界缺少序号防过期机制（高置信度，已证明）
+
+NetworkSnapshotProvider.Snapshot、LanNetworkPath、LanPathSet、LanPathReconcileSnapshot、LanPathLifecycle.Snapshot 与 LanChatListenerPathPlan 在构造完成后均具备字段与集合层面的不可变性。
+然而，LanPathReconcileSnapshot.capture() 对 getAllNetworks()、getNetworkCapabilities()、getLinkProperties()、getActiveNetwork() 与 NetworkInterface.getNetworkInterfaces() 执行多次顺序非原子系统读取；同时 TrackingService 在 lanPathReconcileLock 锁外捕获快照（如 1196、5318），而 reconcileLanPathSnapshot()（3381–3416）没有任何 captureSequence 或单调版本校验（对比 NetworkSnapshotProvider.shouldPublishNetworkSnapshot()），存在后发起或慢执行的旧快照覆盖新拓扑并错误退役当前有效路径的风险。
+多接口枚举、分类与并存准入存在明确缺陷，对 Ethernet、IPv6-only Wi-Fi 及多未代表接口处理不安全（高置信度，已证明）
+
+LanPathReconcileSnapshot.capture() 仅将 WIFI && !VPN 视为 LAN 路径、将 CELLULAR || VPN 放入 excludedInterfaces，而将 TRANSPORT_ETHERNET 等其他 Network 类型直接跳过（96–99），导致 Ethernet 既不被视为 ANDROID_NETWORK，也不被排除，从而混入本地接口候选枚举。
+任何缺少可用 RFC 1918 IPv4 的 Wi-Fi（如纯 IPv6 Wi-Fi）或缺少 interfaceName 的 Cellular/VPN 网络，都会使 incomplete = true 并整批抛出 IOException（103–131），阻塞健康路径（含热点 AP）的捕获。
+在 LanPathSet.select() 中，当存在超过 1 个未被排除且不与已选子网重叠的本地候选接口（例如 ap0 与 rndis0/eth0/p2p0 共存）时：若无已选 Wi-Fi 则整批抛异常，若有已选 Wi-Fi 则直接 eligibleCandidates.clear()（65–69），静默丢弃热点 AP 路径；且全包代码中从未读取 LanHotspotInterfaceRegistry.snapshot() 用于消歧。
+Path 生命周期与代次（Generation）模型在本地单线状态机内自洽，但存在墓碑无界增长与 AP 重建代次未更新两类漏洞（高置信度，已证明）
+
+LanPathLifecycle.reconcileCompletePlan() 通过 snapshotFingerprint 实现等快照幂等，仅对移除的 LanPathIdentity 调用 retire()；但 LanPathGenerationRegistry 永不回收已退役 ANDROID_NETWORK 墓碑，到达 MAX_TRACKED_PATHS = 1024 后将永久抛出 IllegalStateException（LanPathGenerationRegistry.java:18, 80–86），导致长生命周期服务在 1024 次网络切换后 LAN 协调永久卡死。
+LOCAL_INTERFACE_CANDIDATE 的 LanPathIdentity 不含任何内核句柄或实例标识（network == null），若 AP 接口在防抖窗口（100ms）内重启或因广播丢失而在两次完整快照间重建，旧 LanPathVersion 不会被退役。
+Socket 绑定、真实路由、Hotspot 双向连通性、消息投递连续性及真机/近零能耗均未得到证明（高置信度，已证明存在证据缺口）
+
+现有 6 个单元测试全部在 JVM/Robolectric 下运行，使用内存 FakeReader 或 ShadowNetwork，测试覆盖止步于快照组装、事件过滤和内存状态机，未提供任何真实 Socket 绑定、内核路由验证、Hotspot 宿主/客户端双向发现与返回路径对称性、ACK/Inbox/Outbox 连续性或真机/能耗测量证据。
+2. 证据清单
+2.1 实际审阅的文件
+文件路径	类型	状态与备注
+MANIFEST.md	清单说明	完整审阅
+01-network-path/source/NetworkSnapshotProvider.java	实现源码	完整审阅（353 行）
+01-network-path/source/LanNetworkPath.java	实现源码	完整审阅（148 行）
+01-network-path/source/LanPathReconcileSnapshot.java	实现源码	完整审阅（205 行）
+01-network-path/source/LanPathSet.java	实现源码	完整审阅（141 行）
+01-network-path/source/LanPathValidator.java	实现源码	完整审阅（42 行）
+01-network-path/source/LanPathLifecycle.java	实现源码	完整审阅（139 行）
+01-network-path/source/LanPathGenerationRegistry.java	实现源码	完整审阅（95 行）
+01-network-path/source/LanPathIdentity.java	实现源码	完整审阅（60 行）
+01-network-path/source/LanChatListenerPathPlan.java	实现源码	完整审阅（104 行）
+01-network-path/source/LanNetworkEventFilter.java	实现源码	完整审阅（140 行）
+01-network-path/source/LanHotspotInterfaceRegistry.java	实现源码	完整审阅（31 行）
+01-network-path/source/TrackingService.network-path-excerpts.txt	摘录源码	原文件 12,958 行；含 9 段摘录（925 行）。注：读取工具在第 3419–3443 行区间存在一次约 24 行的工具输出截断，其余片段均已完整读取
+01-network-path/tests/NetworkSnapshotProviderTest.java	单元测试	读取第 1–156 行（第 157–171 行私有 helper 尾部被读取工具截断）
+01-network-path/tests/LanPathReconcileSnapshotTest.java	单元测试	完整审阅（271 行）
+01-network-path/tests/LanPathLifecycleTest.java	单元测试	完整审阅（136 行）
+01-network-path/tests/LanNetworkEventFilterTest.java	单元测试	读取第 1–145 行（第 146–310 行被读取工具截断）
+01-network-path/tests/LanHotspotInterfaceRegistryTest.java	单元测试	完整审阅（43 行）
+01-network-path/tests/LanPathCandidateAdmissionTest.java	单元测试	完整审阅（40 行）
+2.2 重要缺失材料（证据包边界之外）
+被直接引用的缺失类定义：
+LanPathVersion（被 LanPathLifecycle、LanPathGenerationRegistry、TrackingService 直接引用）
+LanTransferPathSet（被 LanPathReconcileSnapshotTest.java:125 引用）
+LanTransferPathSelector（被 TrackingService.network-path-excerpts.txt:3012, 3023 引用）
+LanDispatchGate、LanChatListenerRuntime、LanChatListenerInstance、LanTransferTcpListener、LanTransferPairingControlHost、LanTransferDiscovery、LanPathOwner（均被 TrackingService 摘录引用）
+KeepAliveJobService、ShadowNetworkFactory
+TrackingService.java 未摘录的关键调用路径：
+requestLanPathReconcile（1801 行之后）的调度、防抖执行器与快照捕获/重入实现；
+buildNetworkSnapshot()、buildWifiLanFingerprint()、triggerRescueListener()、reconcileLanChatSecondaryListeners()、wakeAbsentPrimaryListenerAfterPathEvent()、revokeLanChatListenerLease()、revokeLanChatListenerResource()、revokeRetiredLanPathOwnerTokens()、cleanupRetiredLanPathResources()；
+onDestroy() 第 12670 行之前对线程池、Socket 与 lanPathReconcileFuture 的销毁逻辑；
+MulticastLock、WakeLock、WifiLock 的获取点及释放逻辑；
+Socket 绑定（Network.bindSocket / DatagramSocket / ServerSocket）、UDP 广播/组播发送、消息收发与 ACK/Inbox/Outbox 处理实现。
+运行与实测材料缺失：无 Android 真机集成测试结果、OEM 热点测试记录、抓包/路由表验证或功耗/唤醒遥测数据。
+3. 审计发现
+发现 F-01（严重程度：高）
+证据文件与行号：
+01-network-path/source/TrackingService.network-path-excerpts.txt: 1196–1198, 3381–3416, 5318–5320
+01-network-path/source/LanPathReconcileSnapshot.java: 78–156
+对照：01-network-path/source/NetworkSnapshotProvider.java: 192–195
+观察到的事实（已证明）：
+在 TrackingService 启动路径（1196）和热点广播回调路径（5318）中，captureLanPathReconcileSnapshot(cm) 均在 synchronized (lanPathReconcileLock) 之外调用；随后进入 reconcileLanPathSnapshot(snapshot, reason)（3382）才获取 lanPathReconcileLock 并调用 lanPathLifecycle.reconcileCompletePlan(paths.paths())（3396）。
+LanPathReconcileSnapshot 不包含任何单调捕获序号（captureSequence）或时钟/事件版本；reconcileLanPathSnapshot() 也不做与 NetworkSnapshotProvider.shouldPublishNetworkSnapshot() 等价的过期拒绝校验。
+此外，LanPathReconcileSnapshot.capture()（78–150）内部通过多次独立 IPC/系统调用依次读取 allNetworks()、capabilities()、linkProperties()、activeNetwork() 及 localInterfaceCandidates()。
+影响：
+若后台线程 A（如服务启动或早期热点刷新）捕获了较旧的 snapshot_1，在进入 lanPathReconcileLock 前被线程 B 抢先提交了更新的 snapshot_2，线程 A 仍会将过期的 snapshot_1 提交为当前完整计划：不仅会错误撤销/退役 snapshot_2 新建的有效路径，还会错误重新准入已消失的旧路径（为其分配新代次）。
+捕获期并发拓扑变化也可能导致 ConnectivityManager 与 NetworkInterface.getNetworkInterfaces() 看到跨时刻撕裂的接口地址。
+置信度：高（调度器体 1801+ 是否持锁捕获属未知，但 1196 与 5318 锁外捕获及 LanPathReconcileSnapshot 无序号属已证明）。
+发现 F-02（严重程度：高）
+证据文件与行号：
+01-network-path/source/LanPathSet.java: 52–75, 89–99
+01-network-path/source/LanHotspotInterfaceRegistry.java: 11–31
+01-network-path/source/TrackingService.network-path-excerpts.txt: 5309, 5336
+观察到的事实（已证明）：
+LanPathSet.select() 对通过校验且不被 excludedInterfaces/已选接口/已选子网覆盖的 localCandidates 收集到 eligibleCandidates 后（52–63）：当 eligibleCandidates.size() > 1 时，若 selected 为空则抛 IOException 拒绝全部路径；若 selected 非空则执行 eligibleCandidates.clear()（65–69），静默丢弃全部未代表候选接口。
+LanHotspotInterfaceRegistry 仅在 TrackingService 第 5309 与 5336 行被写入，整个证据包中没有任何代码读取 lanHotspotInterfaceRegistry.snapshot()。
+反之，当 selected 为空（Wi-Fi STA 未连接）且仅有 1 个非热点本地候选接口（例如模拟器 radio0、未以 Network 排除的以太网 eth0 或 USB tethering rndis0）处于 UP 且带 RFC 1918 IPv4 时，LanPathSet.select() 会直接将其作为唯一路径准入，LanChatListenerPathPlan 进而将其设为 primary()（LanChatListenerPathPlan.java:59）。
+影响：
+在 STA+AP 共存时，只要设备上同时存在第二个未代表接口（如 USB 共享网络 rndis0、蓝牙 bt-pan、Ethernet eth0、P2P 接口或虚拟网卡），热点 AP 路径会被无声清除，且无任何异常或降级告警。
+在纯 AP 模式下存在任意第二个满足条件的本地接口时，热点发现直接失效；而无热点时孤立的 radio0/rndis0 等非 LAN 接口又可能被误当作 AP 准入。
+置信度：高（已证明）。
+发现 F-03（严重程度：高）
+证据文件与行号：
+01-network-path/source/LanPathReconcileSnapshot.java: 96–131
+01-network-path/source/LanNetworkPath.java: 68–113
+观察到的事实（已证明）：
+LanPathReconcileSnapshot.capture() 第 96–99 行仅处理 wifi（TRANSPORT_WIFI && !TRANSPORT_VPN）和 excludedTransport（TRANSPORT_CELLULAR || TRANSPORT_VPN），其余传输类型（如 TRANSPORT_ETHERNET、TRANSPORT_BLUETOOTH、TRANSPORT_USB）直接 continue。
+第 102–109 行要求所有 CELLULAR / VPN 网络必须具备非空 LinkProperties.getInterfaceName()，否则置 incomplete = true。
+第 116–127 行要求每一个 wifi 网络都必须拥有至少一个满足 LanNetworkPath.isUsableLanIpv4()（即 Inet4Address.isSiteLocalAddress()，仅限 RFC 1918 私网段）的 LinkAddress，否则 foundIpv4 == false 导致 incomplete = true。
+只要任一网络置 incomplete = true，第 130–131 行便整批抛出 IOException("Incomplete Network topology; refusing partial LAN Path Set")。
+影响：
+Ethernet 误分类/冲突：TRANSPORT_ETHERNET 未加入 ANDROID_NETWORK（丧失 Network.bindSocket 能力），也未加入 excludedInterfaces，其物理接口会被 enumerateLocalInterfaceCandidates() 当作未代表本地候选（与 AP 候选竞争并触发 F-02）。
+单网络缺陷连坐全盘：若设备连接着纯 IPv6 Wi-Fi、使用 169.254.x.x 或公网/CGNAT IPv4 的 Wi-Fi、或者后台 Cellular/VPN 在切换瞬间 interfaceName 暂空，整个快照捕获失败，连带阻断完全正常的热点 AP 或第二张 Wi-Fi 网卡的路径协调。
+置信度：高（已证明）。
+发现 F-04（严重程度：高）
+证据文件与行号：
+01-network-path/source/TrackingService.network-path-excerpts.txt: 3156–3170, 5299–5353
+01-network-path/source/LanHotspotInterfaceRegistry.java: 15–26
+01-network-path/source/LanPathSet.java: 59–61, 89–99
+观察到的事实（已证明）：
+TrackingService.registerLanHotspotStateReceiver() 注册了 WIFI_AP_STATE_CHANGED 和 TETHER_STATE_CHANGED 两个广播，并在 onReceive 中立即触发 executeMaintenance("hotspot-path-refresh", ...)，但：LanHotspotInterfaceRegistry.updateFromTetherState() 对 WIFI_AP_STATE_CHANGED 直接返回 false（LanHotspotInterfaceRegistry.java:16）；对 TETHER_STATE_CHANGED 仅记录 activeArray，无法区分 Wi-Fi AP 与 USB/BT tethering，也完全不覆盖 WifiManager.startLocalOnlyHotspot（LocalOnlyHotspotCallback）。
+注册广播失败时（5346–5352）仅记录日志，无任何回退观察机制；广播到达后若热点接口尚未完成 DHCP/IPv4 地址配置（ip 尚未就绪），captureLanPathReconcileSnapshot 捕获不到该接口，且没有后续延迟重查或 TetheringManager 回调来补救。发送侧校验（3157–3169）也只检查 buildWifiLanFingerprint(cm)，不检查本地热点接口变化。
+若设备同时开启 STA 与热点 AP，且两者子网重叠（例如 STA 连入上游手机热点 192.168.43.x/24，本机热点 AP 也分配了 192.168.43.1/24），LanPathSet.overlapsSelectedSubnet()（89–99）会将 AP 判定为重复接口并静默丢弃。
+影响：
+广播丢失、OEM 限制或“广播早于 AP IP 分配到达”时，热点路径长期缺失无法自愈；LocalOnlyHotspot 场景下缺乏触发入口；STA+AP 同网段碰撞时 AP 路径被错误屏蔽。
+置信度：高（已证明；具体 OEM 时序差异范围属推断/依赖真机验证）。
+发现 F-05（程度：中高）
+证据文件与行号：
+01-network-path/source/LanPathIdentity.java: 18–33
+01-network-path/source/LanPathLifecycle.java: 87–90, 106–114
+01-network-path/source/TrackingService.network-path-excerpts.txt: 1769
+观察到的事实（已证明）：
+对于 ANDROID_NETWORK，LanPathIdentity 包含系统分配的 Network 对象（每次重连通常获得新 netId）；而对于 LOCAL_INTERFACE_CANDIDATE，network 恒为 null，其身份仅由 (LOCAL_INTERFACE_CANDIDATE, null, interfaceName) 构成。
+若某个 AP 接口（如 ap0）在关闭后迅速重新开启（例如在 100ms 防抖窗口内、或因遗漏广播导致期间未执行一次空过渡的 reconcile），两次快照均包含 "ap0"，LanPathLifecycle 即使发现 IP/子网已变更，也仅视为快照变更（snapshotOnlyChange），保留原 pathGeneration 而不退役旧 LanPathVersion。
+影响：
+持有旧 AP 实例 LanPathVersion 的监听或传输资源在接口实际上已重建（甚至地址变更）后仍通过 isCurrent() 校验，无法保证物理链路生命周期与逻辑代次严格对齐。
+置信度：高（逻辑已证明；实际发生概率取决于防抖与广播时序，属推断）。
+
+
+
+claude-sonnet-5.6
+L3-B01 独立审计报告：Android 局域网 Network / Path 基础
+审计方式：只做静态审查。我没有运行测试、编译或真机验证，没有修改代码，没有访问 Git 历史或其他仓库，也没有做网络搜索。证据文件仅原样下载到沙箱临时目录 /tmp 用于编号和检索。任务书禁止改代码，所以本次没有生成网站，也没有运行 npm run build。
+
+引用约定
+
+简写的 .java 文件名指 01-network-path/source/ 或 tests/ 下的同名文件。
+TS:n 指 source/TrackingService.network-path-excerpts.txt 中标注的原文件行号。
+【已证明】表示可由给出的代码直接推出；【推断】表示依赖 Android 平台知识或未提供的代码；【未知】表示证据不足。
+平台知识来自我的背景知识，本次未核实，不属于包内证据。
+1. 总体结论
+Path 模型和生命周期的基本结构可见。 路径对象不可变，LanPathLifecycle 用单一同步方法提交，退役的代次不会复用。置信度：高。
+“完整快照、失败即保留旧计划”的策略有严重副作用。 一些合法拓扑会让整次采集持续抛异常，例如某个 Wi-Fi 没有私网 IPv4，或同一接口有两个私网 IPv4。此时已消失的路径也不会退役。置信度：函数级行为高，真实设备出现频率未知。
+候选接口处理有缺陷。 Ethernet 会被当作“未表示接口”。出现第二个候选时，已准入的热点路径会被静默退役。置信度：高。
+提交边界没有过期快照防护。 置信度：机制缺失高，实际能否交错触发中等。
+热点双向发现、连接、返回路径对称性、实际 Socket 路由和近零能耗，均未得到证明。 置信度：高。
+2. 证据清单
+已审阅（18 个证据文件加 MANIFEST.md、任务书）
