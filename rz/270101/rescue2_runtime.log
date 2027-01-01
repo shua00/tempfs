@@ -119,3 +119,187 @@ Traceback (most recent call last):
   File "C:\Users\Administrator\Desktop\rebackmyphone3-main\270101\rebackmyphone3-integration-device-finder-mainline\lan_p2p_network_paths.py", line 410, in send_datagram_on_path
     raise PathMetadataUnavailable("socket and verified local Path are required")
 lan_p2p_network_paths.PathMetadataUnavailable: socket and verified local Path are required
+2027-01-01 13:38:39,489 INFO [MainThread] rescue2_startup build_dirty=unavailable build_identity_status=unavailable build_time_gmt8=unavailable build_version=20261126-1445 component=RS config_fingerprint=c87ee521cf84c1f5 environment=Windows git_commit=unavailable local_ip=192.168.1.178 log_path=C:\Users\Administrator\Desktop ebackmyphone3-main\270101 ebackmyphone3-integration-device-finder-mainline escue2_runtime.log pid=5836 protocol_version=2 runtime_instance_id=c46e5889244e4960b254b07db9a88093
+2027-01-01 13:38:39,520 INFO [rescue2-http-receiver] http_log_receiver_started advertised_ip=192.168.1.178 bind=0.0.0.0 port=9090
+2027-01-01 13:38:39,911 INFO [rescue2-udp-listener] chat_recovery_worker_started schema_ready=True
+2027-01-01 13:38:39,911 INFO [rescue2-udp-listener] udp_listener_bound bind=0.0.0.0 port=8889 socket_fd=1072
+2027-01-01 13:38:39,927 INFO [rescue2-udp-listener] udp_listener_started beacon_sent=0 bind=0.0.0.0 local_ips=172.20.112.1,192.168.1.178 port=8889 subnet_broadcasts=
+2027-01-01 13:38:43,779 INFO [MainThread] lan_scan_started local_ip_count=2 local_ips=172.20.112.1,192.168.1.178 network_count=2 scan_id=9192efad82cd
+2027-01-01 13:38:43,873 INFO [MainThread] lan_probe_batch_complete candidate_count=76 failed_count=0 scan_id=9192efad82cd sent_count=76 target_port=8888
+2027-01-01 13:38:56,885 INFO [MainThread] lan_scan_completed device_ids=Redmi_4X_17cc,ZTE_A2023BH_a631,Redmi_Note_8_9bbf discovered_count=3 duration_ms=13105 scan_id=9192efad82cd
+2027-01-01 13:38:59,183 INFO [MainThread] udp_tx_start attempts=1 broadcast=False command_type=FIND_ME_UPLOAD_LOG port=8888 target=192.168.1.42
+2027-01-01 13:38:59,183 INFO [MainThread] udp_tx_complete attempts=1 command_type=FIND_ME_UPLOAD_LOG port=8888 sent=1 target=192.168.1.42
+2027-01-01 13:38:59,292 INFO [MainThread] udp_tx_start attempts=1 broadcast=False command_type=FIND_ME_UPLOAD_LOG port=8888 target=192.168.1.137
+2027-01-01 13:38:59,292 INFO [MainThread] udp_tx_complete attempts=1 command_type=FIND_ME_UPLOAD_LOG port=8888 sent=1 target=192.168.1.137
+2027-01-01 13:38:59,402 INFO [MainThread] udp_tx_start attempts=1 broadcast=False command_type=FIND_ME_UPLOAD_LOG port=8888 target=192.168.1.77
+2027-01-01 13:38:59,402 INFO [MainThread] udp_tx_complete attempts=1 command_type=FIND_ME_UPLOAD_LOG port=8888 sent=1 target=192.168.1.77
+2027-01-01 13:40:01,603 INFO [rescue2-udp-listener] udp_v2_packet_received bytes=412 packet_type=peer.hello source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:40:01,603 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=True peer_id=ZTE_A2023BH_a631 source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:40:01,603 INFO [rescue2-udp-listener] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:40:01,712 ERROR [lan-p2p-rescue2-peer] peer_hello_ack_send_failed error_type=PathMetadataUnavailable peer_id=ZTE_A2023BH_a631 source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:40:01,712 ERROR [lan-p2p-rescue2-peer] traceback event=peer_hello_ack_send_failed
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\rebackmyphone3-main\270101\rebackmyphone3-integration-device-finder-mainline\rescue2.py", line 1014, in _handle_authenticated_v2_packet
+    send_datagram_on_path(sock, encode_packet(reply, RESCUE_SECRET), addr, ingress_path)
+  File "C:\Users\Administrator\Desktop\rebackmyphone3-main\270101\rebackmyphone3-integration-device-finder-mainline\lan_p2p_network_paths.py", line 410, in send_datagram_on_path
+    raise PathMetadataUnavailable("socket and verified local Path are required")
+lan_p2p_network_paths.PathMetadataUnavailable: socket and verified local Path are required
+2027-01-01 13:40:01,744 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_a631 source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:40:01,822 ERROR [lan-p2p-rescue2-peer] peer_hello_ack_send_failed error_type=PathMetadataUnavailable peer_id=ZTE_A2023BH_a631 source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:40:01,822 ERROR [lan-p2p-rescue2-peer] traceback event=peer_hello_ack_send_failed
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\rebackmyphone3-main\270101\rebackmyphone3-integration-device-finder-mainline\rescue2.py", line 1014, in _handle_authenticated_v2_packet
+    send_datagram_on_path(sock, encode_packet(reply, RESCUE_SECRET), addr, ingress_path)
+  File "C:\Users\Administrator\Desktop\rebackmyphone3-main\270101\rebackmyphone3-integration-device-finder-mainline\lan_p2p_network_paths.py", line 410, in send_datagram_on_path
+    raise PathMetadataUnavailable("socket and verified local Path are required")
+lan_p2p_network_paths.PathMetadataUnavailable: socket and verified local Path are required
+2027-01-01 13:40:20,631 INFO [rescue2-udp-listener] udp_v2_packet_received bytes=412 packet_type=peer.hello source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:40:20,631 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=True peer_id=ZTE_A2023BH_a631 source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:40:20,646 INFO [rescue2-udp-listener] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:40:20,740 ERROR [lan-p2p-rescue2-peer] peer_hello_ack_send_failed error_type=PathMetadataUnavailable peer_id=ZTE_A2023BH_a631 source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:40:20,740 ERROR [lan-p2p-rescue2-peer] traceback event=peer_hello_ack_send_failed
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\rebackmyphone3-main\270101\rebackmyphone3-integration-device-finder-mainline\rescue2.py", line 1014, in _handle_authenticated_v2_packet
+    send_datagram_on_path(sock, encode_packet(reply, RESCUE_SECRET), addr, ingress_path)
+  File "C:\Users\Administrator\Desktop\rebackmyphone3-main\270101\rebackmyphone3-integration-device-finder-mainline\lan_p2p_network_paths.py", line 410, in send_datagram_on_path
+    raise PathMetadataUnavailable("socket and verified local Path are required")
+lan_p2p_network_paths.PathMetadataUnavailable: socket and verified local Path are required
+2027-01-01 13:40:20,740 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_a631 source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:40:20,818 ERROR [lan-p2p-rescue2-peer] peer_hello_ack_send_failed error_type=PathMetadataUnavailable peer_id=ZTE_A2023BH_a631 source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:40:20,818 ERROR [lan-p2p-rescue2-peer] traceback event=peer_hello_ack_send_failed
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\rebackmyphone3-main\270101\rebackmyphone3-integration-device-finder-mainline\rescue2.py", line 1014, in _handle_authenticated_v2_packet
+    send_datagram_on_path(sock, encode_packet(reply, RESCUE_SECRET), addr, ingress_path)
+  File "C:\Users\Administrator\Desktop\rebackmyphone3-main\270101\rebackmyphone3-integration-device-finder-mainline\lan_p2p_network_paths.py", line 410, in send_datagram_on_path
+    raise PathMetadataUnavailable("socket and verified local Path are required")
+lan_p2p_network_paths.PathMetadataUnavailable: socket and verified local Path are required
+2027-01-01 13:40:31,714 INFO [rescue2-udp-listener] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:40:31,714 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_a631 source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:40:31,792 ERROR [lan-p2p-rescue2-peer] peer_hello_ack_send_failed error_type=PathMetadataUnavailable peer_id=ZTE_A2023BH_a631 source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:40:31,807 ERROR [lan-p2p-rescue2-peer] traceback event=peer_hello_ack_send_failed
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\rebackmyphone3-main\270101\rebackmyphone3-integration-device-finder-mainline\rescue2.py", line 1014, in _handle_authenticated_v2_packet
+    send_datagram_on_path(sock, encode_packet(reply, RESCUE_SECRET), addr, ingress_path)
+  File "C:\Users\Administrator\Desktop\rebackmyphone3-main\270101\rebackmyphone3-integration-device-finder-mainline\lan_p2p_network_paths.py", line 410, in send_datagram_on_path
+    raise PathMetadataUnavailable("socket and verified local Path are required")
+lan_p2p_network_paths.PathMetadataUnavailable: socket and verified local Path are required
+2027-01-01 13:40:42,354 INFO [rescue2-udp-listener] udp_v2_packet_received bytes=372 packet_type=peer.hello source_ip=192.168.1.77 source_port=8888
+2027-01-01 13:40:42,354 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=Redmi_Note_8_9bbf source_ip=192.168.1.77 source_port=8888
+2027-01-01 13:40:42,427 ERROR [lan-p2p-rescue2-peer] peer_hello_ack_send_failed error_type=PathMetadataUnavailable peer_id=Redmi_Note_8_9bbf source_ip=192.168.1.77 source_port=8888
+2027-01-01 13:40:42,427 ERROR [lan-p2p-rescue2-peer] traceback event=peer_hello_ack_send_failed
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\rebackmyphone3-main\270101\rebackmyphone3-integration-device-finder-mainline\rescue2.py", line 1014, in _handle_authenticated_v2_packet
+    send_datagram_on_path(sock, encode_packet(reply, RESCUE_SECRET), addr, ingress_path)
+  File "C:\Users\Administrator\Desktop\rebackmyphone3-main\270101\rebackmyphone3-integration-device-finder-mainline\lan_p2p_network_paths.py", line 410, in send_datagram_on_path
+    raise PathMetadataUnavailable("socket and verified local Path are required")
+lan_p2p_network_paths.PathMetadataUnavailable: socket and verified local Path are required
+2027-01-01 13:41:04,270 INFO [rescue2-udp-listener] udp_v2_packet_received bytes=413 packet_type=peer.hello source_ip=192.168.1.77 source_port=8888
+2027-01-01 13:41:04,270 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=True peer_id=Redmi_Note_8_9bbf source_ip=192.168.1.77 source_port=8888
+2027-01-01 13:41:04,270 INFO [rescue2-udp-listener] udp_v2_packet_received bytes=412 packet_type=peer.hello source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:41:04,270 INFO [rescue2-udp-listener] udp_v2_packet_received bytes=372 packet_type=peer.hello source_ip=192.168.1.77 source_port=8888
+2027-01-01 13:41:04,286 INFO [rescue2-udp-listener] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:41:04,370 ERROR [lan-p2p-rescue2-peer] peer_hello_ack_send_failed error_type=PathMetadataUnavailable peer_id=Redmi_Note_8_9bbf source_ip=192.168.1.77 source_port=8888
+2027-01-01 13:41:04,370 ERROR [lan-p2p-rescue2-peer] traceback event=peer_hello_ack_send_failed
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\rebackmyphone3-main\270101\rebackmyphone3-integration-device-finder-mainline\rescue2.py", line 1014, in _handle_authenticated_v2_packet
+    send_datagram_on_path(sock, encode_packet(reply, RESCUE_SECRET), addr, ingress_path)
+  File "C:\Users\Administrator\Desktop\rebackmyphone3-main\270101\rebackmyphone3-integration-device-finder-mainline\lan_p2p_network_paths.py", line 410, in send_datagram_on_path
+    raise PathMetadataUnavailable("socket and verified local Path are required")
+lan_p2p_network_paths.PathMetadataUnavailable: socket and verified local Path are required
+2027-01-01 13:41:04,370 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=True peer_id=ZTE_A2023BH_a631 source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:41:04,448 ERROR [lan-p2p-rescue2-peer] peer_hello_ack_send_failed error_type=PathMetadataUnavailable peer_id=ZTE_A2023BH_a631 source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:41:04,464 ERROR [lan-p2p-rescue2-peer] traceback event=peer_hello_ack_send_failed
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\rebackmyphone3-main\270101\rebackmyphone3-integration-device-finder-mainline\rescue2.py", line 1014, in _handle_authenticated_v2_packet
+    send_datagram_on_path(sock, encode_packet(reply, RESCUE_SECRET), addr, ingress_path)
+  File "C:\Users\Administrator\Desktop\rebackmyphone3-main\270101\rebackmyphone3-integration-device-finder-mainline\lan_p2p_network_paths.py", line 410, in send_datagram_on_path
+    raise PathMetadataUnavailable("socket and verified local Path are required")
+lan_p2p_network_paths.PathMetadataUnavailable: socket and verified local Path are required
+2027-01-01 13:41:04,464 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=Redmi_Note_8_9bbf source_ip=192.168.1.77 source_port=8888
+2027-01-01 13:41:04,527 ERROR [lan-p2p-rescue2-peer] peer_hello_ack_send_failed error_type=PathMetadataUnavailable peer_id=Redmi_Note_8_9bbf source_ip=192.168.1.77 source_port=8888
+2027-01-01 13:41:04,527 ERROR [lan-p2p-rescue2-peer] traceback event=peer_hello_ack_send_failed
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\rebackmyphone3-main\270101\rebackmyphone3-integration-device-finder-mainline\rescue2.py", line 1014, in _handle_authenticated_v2_packet
+    send_datagram_on_path(sock, encode_packet(reply, RESCUE_SECRET), addr, ingress_path)
+  File "C:\Users\Administrator\Desktop\rebackmyphone3-main\270101\rebackmyphone3-integration-device-finder-mainline\lan_p2p_network_paths.py", line 410, in send_datagram_on_path
+    raise PathMetadataUnavailable("socket and verified local Path are required")
+lan_p2p_network_paths.PathMetadataUnavailable: socket and verified local Path are required
+2027-01-01 13:41:04,543 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_a631 source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:41:04,627 ERROR [lan-p2p-rescue2-peer] peer_hello_ack_send_failed error_type=PathMetadataUnavailable peer_id=ZTE_A2023BH_a631 source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:41:04,627 ERROR [lan-p2p-rescue2-peer] traceback event=peer_hello_ack_send_failed
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\rebackmyphone3-main\270101\rebackmyphone3-integration-device-finder-mainline\rescue2.py", line 1014, in _handle_authenticated_v2_packet
+    send_datagram_on_path(sock, encode_packet(reply, RESCUE_SECRET), addr, ingress_path)
+  File "C:\Users\Administrator\Desktop\rebackmyphone3-main\270101\rebackmyphone3-integration-device-finder-mainline\lan_p2p_network_paths.py", line 410, in send_datagram_on_path
+    raise PathMetadataUnavailable("socket and verified local Path are required")
+lan_p2p_network_paths.PathMetadataUnavailable: socket and verified local Path are required
+2027-01-01 13:41:15,629 INFO [rescue2-udp-listener] udp_v2_packet_received bytes=412 packet_type=peer.hello source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:41:15,629 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=True peer_id=ZTE_A2023BH_a631 source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:41:15,645 INFO [rescue2-udp-listener] udp_v2_packet_received bytes=412 packet_type=peer.hello source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:41:15,723 ERROR [lan-p2p-rescue2-peer] peer_hello_ack_send_failed error_type=PathMetadataUnavailable peer_id=ZTE_A2023BH_a631 source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:41:15,723 ERROR [lan-p2p-rescue2-peer] traceback event=peer_hello_ack_send_failed
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\rebackmyphone3-main\270101\rebackmyphone3-integration-device-finder-mainline\rescue2.py", line 1014, in _handle_authenticated_v2_packet
+    send_datagram_on_path(sock, encode_packet(reply, RESCUE_SECRET), addr, ingress_path)
+  File "C:\Users\Administrator\Desktop\rebackmyphone3-main\270101\rebackmyphone3-integration-device-finder-mainline\lan_p2p_network_paths.py", line 410, in send_datagram_on_path
+    raise PathMetadataUnavailable("socket and verified local Path are required")
+lan_p2p_network_paths.PathMetadataUnavailable: socket and verified local Path are required
+2027-01-01 13:41:15,723 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=True peer_id=ZTE_A2023BH_a631 source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:41:15,803 ERROR [lan-p2p-rescue2-peer] peer_hello_ack_send_failed error_type=PathMetadataUnavailable peer_id=ZTE_A2023BH_a631 source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:41:15,803 ERROR [lan-p2p-rescue2-peer] traceback event=peer_hello_ack_send_failed
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\rebackmyphone3-main\270101\rebackmyphone3-integration-device-finder-mainline\rescue2.py", line 1014, in _handle_authenticated_v2_packet
+    send_datagram_on_path(sock, encode_packet(reply, RESCUE_SECRET), addr, ingress_path)
+  File "C:\Users\Administrator\Desktop\rebackmyphone3-main\270101\rebackmyphone3-integration-device-finder-mainline\lan_p2p_network_paths.py", line 410, in send_datagram_on_path
+    raise PathMetadataUnavailable("socket and verified local Path are required")
+lan_p2p_network_paths.PathMetadataUnavailable: socket and verified local Path are required
+2027-01-01 13:41:15,850 INFO [rescue2-udp-listener] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:41:15,850 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_a631 source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:41:15,929 ERROR [lan-p2p-rescue2-peer] peer_hello_ack_send_failed error_type=PathMetadataUnavailable peer_id=ZTE_A2023BH_a631 source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:41:15,929 ERROR [lan-p2p-rescue2-peer] traceback event=peer_hello_ack_send_failed
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\rebackmyphone3-main\270101\rebackmyphone3-integration-device-finder-mainline\rescue2.py", line 1014, in _handle_authenticated_v2_packet
+    send_datagram_on_path(sock, encode_packet(reply, RESCUE_SECRET), addr, ingress_path)
+  File "C:\Users\Administrator\Desktop\rebackmyphone3-main\270101\rebackmyphone3-integration-device-finder-mainline\lan_p2p_network_paths.py", line 410, in send_datagram_on_path
+    raise PathMetadataUnavailable("socket and verified local Path are required")
+lan_p2p_network_paths.PathMetadataUnavailable: socket and verified local Path are required
+2027-01-01 13:42:27,488 INFO [rescue2-udp-listener] udp_v2_packet_received bytes=412 packet_type=peer.hello source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:42:27,488 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=True peer_id=ZTE_A2023BH_a631 source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:42:27,503 INFO [rescue2-udp-listener] udp_v2_packet_received bytes=412 packet_type=peer.hello source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:42:27,537 INFO [rescue2-udp-listener] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:42:27,573 ERROR [lan-p2p-rescue2-peer] peer_hello_ack_send_failed error_type=PathMetadataUnavailable peer_id=ZTE_A2023BH_a631 source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:42:27,573 ERROR [lan-p2p-rescue2-peer] traceback event=peer_hello_ack_send_failed
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\rebackmyphone3-main\270101\rebackmyphone3-integration-device-finder-mainline\rescue2.py", line 1014, in _handle_authenticated_v2_packet
+    send_datagram_on_path(sock, encode_packet(reply, RESCUE_SECRET), addr, ingress_path)
+  File "C:\Users\Administrator\Desktop\rebackmyphone3-main\270101\rebackmyphone3-integration-device-finder-mainline\lan_p2p_network_paths.py", line 410, in send_datagram_on_path
+    raise PathMetadataUnavailable("socket and verified local Path are required")
+lan_p2p_network_paths.PathMetadataUnavailable: socket and verified local Path are required
+2027-01-01 13:42:27,573 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=True peer_id=ZTE_A2023BH_a631 source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:42:27,660 ERROR [lan-p2p-rescue2-peer] peer_hello_ack_send_failed error_type=PathMetadataUnavailable peer_id=ZTE_A2023BH_a631 source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:42:27,660 ERROR [lan-p2p-rescue2-peer] traceback event=peer_hello_ack_send_failed
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\rebackmyphone3-main\270101\rebackmyphone3-integration-device-finder-mainline\rescue2.py", line 1014, in _handle_authenticated_v2_packet
+    send_datagram_on_path(sock, encode_packet(reply, RESCUE_SECRET), addr, ingress_path)
+  File "C:\Users\Administrator\Desktop\rebackmyphone3-main\270101\rebackmyphone3-integration-device-finder-mainline\lan_p2p_network_paths.py", line 410, in send_datagram_on_path
+    raise PathMetadataUnavailable("socket and verified local Path are required")
+lan_p2p_network_paths.PathMetadataUnavailable: socket and verified local Path are required
+2027-01-01 13:42:27,660 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_a631 source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:42:27,760 ERROR [lan-p2p-rescue2-peer] peer_hello_ack_send_failed error_type=PathMetadataUnavailable peer_id=ZTE_A2023BH_a631 source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:42:27,760 ERROR [lan-p2p-rescue2-peer] traceback event=peer_hello_ack_send_failed
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\rebackmyphone3-main\270101\rebackmyphone3-integration-device-finder-mainline\rescue2.py", line 1014, in _handle_authenticated_v2_packet
+    send_datagram_on_path(sock, encode_packet(reply, RESCUE_SECRET), addr, ingress_path)
+  File "C:\Users\Administrator\Desktop\rebackmyphone3-main\270101\rebackmyphone3-integration-device-finder-mainline\lan_p2p_network_paths.py", line 410, in send_datagram_on_path
+    raise PathMetadataUnavailable("socket and verified local Path are required")
+lan_p2p_network_paths.PathMetadataUnavailable: socket and verified local Path are required
+2027-01-01 13:43:28,147 INFO [rescue2-udp-listener] udp_v2_packet_received bytes=371 packet_type=peer.hello source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:43:28,147 INFO [lan-p2p-rescue2-peer] peer_hello_received challenge_only=False peer_id=ZTE_A2023BH_a631 source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:43:28,268 ERROR [lan-p2p-rescue2-peer] peer_hello_ack_send_failed error_type=PathMetadataUnavailable peer_id=ZTE_A2023BH_a631 source_ip=192.168.1.137 source_port=8888
+2027-01-01 13:43:28,268 ERROR [lan-p2p-rescue2-peer] traceback event=peer_hello_ack_send_failed
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\rebackmyphone3-main\270101\rebackmyphone3-integration-device-finder-mainline\rescue2.py", line 1014, in _handle_authenticated_v2_packet
+    send_datagram_on_path(sock, encode_packet(reply, RESCUE_SECRET), addr, ingress_path)
+  File "C:\Users\Administrator\Desktop\rebackmyphone3-main\270101\rebackmyphone3-integration-device-finder-mainline\lan_p2p_network_paths.py", line 410, in send_datagram_on_path
+    raise PathMetadataUnavailable("socket and verified local Path are required")
+lan_p2p_network_paths.PathMetadataUnavailable: socket and verified local Path are required
