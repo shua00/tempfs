@@ -1,0 +1,1166 @@
+12-30 16:02:54 | MAIN | 权限引导 Activity 创建，pid=17322
+12-30 16:02:57 | MAIN | 系统权限结果回调 requestCode=100 resultCount=5
+12-30 16:03:30 | LIFECYCLE | event=SERVICE_CREATE pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 foregroundStarted=true
+12-30 16:03:30 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=1 flags=0 action=null
+12-30 16:03:30 | WAKE_SOURCE | 🚩 当前服务启动源: 未知原因唤醒/冷启动
+12-30 16:03:30 | SERVICE | 🔄 STICKY/无Action重启，触发兜底自愈
+12-30 16:03:30 | SERVICE | 🚀 后台启动初始化开始
+12-30 16:03:30 | SERVICE | ===== 启动自检 =====
+12-30 16:03:30 | LIFECYCLE | event=STARTUP_SELF_CHECK pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 build=20261229-0842-V2520
+12-30 16:03:30 | SERVICE | [TS] 版本: 20261229-0842-V2520 (协议 v2)
+12-30 16:03:30 | SERVICE | 设备: ZTE ZTE A2023BH | Android 11 (API 30) | ROM: MyOS11.5.8_A2023BH_ZSS
+12-30 16:03:30 | SERVICE | device_id: ZTE_A2023BH_a631
+12-30 16:03:30 | SERVICE | 安全补丁: 2022-10-01
+12-30 16:03:30 | SERVICE | 低内存设备: 否
+12-30 16:03:30 | SERVICE | 权限: LOC=✅, BG_LOC=✅, SMS=✅, OVERLAY=✅, ADMIN=❌
+12-30 16:03:30 | SERVICE | 电池: 白名单=✅ | 充电中=✅ | 电量=100% | 温度=36.0°C
+12-30 16:03:30 | SERVICE | 定位 provider: GPS=on, NETWORK=on
+12-30 16:03:30 | SERVICE | 网络: WIFI | SSID=JRDPTSYXM-5G | IP=192.168.1.223
+12-30 16:03:30 | SERVICE | 老人模式: 🕶️ 无痕
+12-30 16:03:30 | SERVICE | ===================
+12-30 16:03:30 | SERVICE | 🔧 图标状态: 隐藏
+12-30 16:03:30 | LOCATION | 📡 已请求 NETWORK provider（单次）
+12-30 16:03:30 | LOCATION | 📡 已请求 GPS_PROVIDER（单次）
+12-30 16:03:30 | NETWORK | ✅ 网络可用/发生切换，刷新默认网络信息
+12-30 16:03:30 | SERVICE | LAN_LISTENER_STATE=STARTING detail=path-plan:service startup
+12-30 16:03:30 | LOCATION | provider 状态: GPS=on, NETWORK=on | 全部: [passive, network, gps] | 模式=coarse
+12-30 16:03:30 | UDP | 🔓 MulticastLock 已获取
+12-30 16:03:30 | SERVICE | LAN_LISTENER_STATE=READY detail=path-plan:hotspot/tethering event: android.net.wifi.WIFI_AP_STATE_CHANGED
+12-30 16:03:30 | UDP | ✅ 监听已绑定 8888
+12-30 16:03:30 | JOB | ✅ 周期任务注册成功，间隔15分钟，jobId=10086
+12-30 16:03:30 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-30 16:03:30 | SERVICE | 后台启动初始化完成 elapsedMs=109
+12-30 16:03:30 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-30 16:03:30 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=2 flags=0 action=ACTION_JOB_WAKE_UP
+12-30 16:03:30 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-30 16:03:30 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-30 16:03:30 | JOB | 💓 JobScheduler 保底唤醒 (已运行 0 分钟)
+12-30 16:03:30 | LOCATION | 📍 单次定位成功: provider=network, acc=15.0m
+12-30 16:03:30 | LOCATION | 📍 lat=39.00085, lng=115.951448, acc=15.0m, provider=network
+12-30 16:03:30 | REPORT | 准备上报. 网络:WIFI | SSID:JRDPTSYXM-5G | IP:192.168.1.223 | 电量:100%
+12-30 16:03:30 | CHAT | E4_DIAG primary UDP receive source=192.168.1.223:8888 bytes=413 path=462|wlan0|[192.168.1.223/24, fe80::f890:ebff:fecf:3684/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0] generation=1
+12-30 16:03:30 | CHAT | P2P peer.hello TX challenge=de6d3275 status=sent attempted=4 sent=4 mode=broadcast expectedPeer=any broadcast=192.168.1.255 ports=4 path=462|wlan0|[192.168.1.223/24, fe80::f890:ebff:fecf:3684/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0] generation=1
+12-30 16:03:31 | CHAT | E4_DIAG primary UDP receive source=192.168.1.178:8889 bytes=316 path=462|wlan0|[192.168.1.223/24, fe80::f890:ebff:fecf:3684/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0] generation=1
+12-30 16:03:31 | CHAT | P2P peer route verified challenge=de6d3275 peer=rescue2-e863f19023bb48eaad95b2b0ca20d100 endpoint=192.168.1.178:8889 path=462|wlan0|[192.168.1.223/24, fe80::f890:ebff:fecf:3684/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0] generation=1 compatibilityMarker=committed
+12-30 16:03:31 | CHAT | E4_DIAG primary UDP receive source=192.168.1.178:8889 bytes=389 path=462|wlan0|[192.168.1.223/24, fe80::f890:ebff:fecf:3684/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0] generation=1
+12-30 16:03:31 | CHAT | P2P peer.hello RX peer=rescue2-e863f19023bb48eaad95b2b0ca20d100 source=192.168.1.178:8889 path=462|wlan0|[192.168.1.223/24, fe80::f890:ebff:fecf:3684/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0]
+12-30 16:03:31 | CHAT | P2P peer.ack TX peer=rescue2-e863f19023bb48eaad95b2b0ca20d100 target=192.168.1.178:8889 ingressRole=UNICAST replyPath=462|wlan0|[192.168.1.223/24, fe80::f890:ebff:fecf:3684/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0]
+12-30 16:03:31 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:03:31 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:03:31 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=false
+12-30 16:03:31 | LIFECYCLE | event=TASK_REMOVED pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 rootAction=android.intent.action.MAIN
+12-30 16:03:31 | SERVICE | ⚠️ 任务栈已被划掉，触发无痕防杀自救...
+12-30 16:03:31 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:03:32 | WIFI | 📡 扫描: 10 个热点
+12-30 16:03:32 | WIFI | 📡 扫描完成: 10 个热点
+12-30 16:03:32 | SERVICE | 🔧 图标状态: 隐藏
+12-30 16:03:32 | REPORT | ✅ 上报成功 lat=39.00085 lng=115.95145 acc=15m age=2s src=network (耗时 864ms)
+12-30 16:03:33 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=3 flags=0 action=null
+12-30 16:03:33 | WAKE_SOURCE | 🚩 当前服务启动源: 未知原因唤醒/冷启动
+12-30 16:03:33 | SERVICE | 🔄 STICKY/无Action重启，触发兜底自愈
+12-30 16:03:33 | JOB | ⏰ JobService 收到系统调度，jobId=10087
+12-30 16:03:33 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10087
+12-30 16:03:33 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=4 flags=0 action=ACTION_JOB_WAKE_UP
+12-30 16:03:33 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-30 16:03:33 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-30 16:03:33 | JOB | 💓 JobScheduler 保底唤醒 (已运行 0 分钟)
+12-30 16:03:36 | ACCESSIBILITY | ♿ 无障碍连接成功，已拉起 TrackingService
+12-30 16:03:36 | ACCESSIBILITY | 🐕 看门狗已启动（30分钟周期）
+12-30 16:03:36 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=5 flags=0 action=ACTION_WAKE_BY_ACCESSIBILITY
+12-30 16:03:36 | WAKE_SOURCE | 🚩 当前服务启动源: ♿ [无障碍服务] 强力注入拉活
+12-30 16:03:36 | SERVICE | 📥 onStartCommand action=ACTION_WAKE_BY_ACCESSIBILITY
+12-30 16:03:36 | ACCESSIBILITY | ♿ 无障碍唤醒，执行自愈 (已运行 0 分钟)
+12-30 16:06:33 | ALARM | ⏰ 内存级周期计时器触发上报
+12-30 16:06:33 | REPORT | 准备上报. 网络:WIFI | SSID:JRDPTSYXM-5G | IP:192.168.1.223 | 电量:100%
+12-30 16:06:34 | WIFI | 📡 扫描: 8 个热点
+12-30 16:06:34 | WIFI | 📡 扫描完成: 8 个热点
+12-30 16:06:36 | SERVICE | 🔧 图标状态: 隐藏
+12-30 16:06:36 | REPORT | ✅ 上报成功 lat=39.00079 lng=115.95136 acc=30m age=5s src=network (耗时 1111ms)
+12-30 16:08:30 | LOCATION | 📍 lat=39.000795, lng=115.951363, acc=30.0m, provider=network
+12-30 16:09:36 | ALARM | ⏰ 内存级周期计时器触发上报
+12-30 16:09:36 | REPORT | 准备上报. 网络:WIFI | SSID:JRDPTSYXM-5G | IP:192.168.1.223 | 电量:100%
+12-30 16:09:37 | WIFI | 📡 扫描: 10 个热点
+12-30 16:09:37 | WIFI | 📡 扫描完成: 10 个热点
+12-30 16:09:39 | SERVICE | 🔧 图标状态: 隐藏
+12-30 16:09:39 | REPORT | ✅ 上报成功 lat=39.00085 lng=115.95145 acc=15m age=8s src=network (耗时 1609ms)
+12-30 16:11:52 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:11:52 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:13:51 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:13:51 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:14:05 | LOCATION | 📍 lat=39.000795, lng=115.951365, acc=30.0m, provider=network
+12-30 16:18:53 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-30 16:18:53 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-30 16:18:53 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=6 flags=0 action=ACTION_JOB_WAKE_UP
+12-30 16:18:53 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-30 16:18:53 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-30 16:18:53 | JOB | 💓 JobScheduler 保底唤醒 (已运行 15 分钟)
+12-30 16:18:54 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:18:54 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:19:05 | LOCATION | 📍 lat=39.000813, lng=115.95137, acc=30.0m, provider=network
+12-30 16:19:12 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=7 flags=0 action=ACTION_KEEP_ALIVE
+12-30 16:19:12 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-30 16:19:12 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-30 16:19:12 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 15 分钟)
+12-30 16:19:12 | MEMORY | 💾 内存占用: 2MB / 256MB
+12-30 16:19:12 | STORAGE | 💾 可用空间: 3106MB / 234035MB
+12-30 16:19:12 | TRAFFIC | 📶 累计流量: RX=4KB, TX=10KB
+12-30 16:19:32 | SENSOR | 检测到运动，触发强制上报
+12-30 16:19:32 | REPORT | 准备上报. 网络:WIFI | SSID:JRDPTSYXM-5G | IP:192.168.1.223 | 电量:100%
+12-30 16:19:33 | WIFI | 📡 扫描: 10 个热点
+12-30 16:19:33 | WIFI | 📡 扫描完成: 10 个热点
+12-30 16:19:35 | SERVICE | 🔧 图标状态: 隐藏
+12-30 16:19:35 | REPORT | ✅ 上报成功 lat=39.00081 lng=115.95137 acc=30m age=29s src=network (耗时 968ms)
+12-30 16:19:35 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:19:35 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:20:19 | NETWORK | ℹ️ 网络链路变化，重新检查当前默认网络
+12-30 16:20:19 | NETWORK | ✅ 网络可用/发生切换，刷新默认网络信息
+12-30 16:20:19 | SERVICE | LAN_LISTENER_STATE=UNAVAILABLE_NO_PATH detail=path-plan:[default network lost, Wi-Fi lost, default network available/switch, default network capabilities changed, default network link properties changed]
+12-30 16:20:19 | UDP | 主动重启 LAN UDP listener generation=1 reason=all-lan-paths-retired: [default network lost, Wi-Fi lost, default network available/switch, default network capabilities changed, default network link properties changed]
+12-30 16:20:19 | NETWORK | Wi-Fi LAN socket generation advanced generation=2 reason=[default network lost, Wi-Fi lost, default network available/switch, default network capabilities changed, default network link properties changed]
+12-30 16:20:19 | CHAT | LAN P2P peer 路由已失效，等待重新发现: Wi-Fi LAN path changed: [default network lost, Wi-Fi lost, default network available/switch, default network capabilities changed, default network link properties changed]
+12-30 16:20:19 | NETWORK | 旧 UDP listener 代际已失效，立即重建 Wi-Fi LAN socket oldGeneration=0 newGeneration=2
+12-30 16:20:20 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 16:25:05 | LOCATION | 📍 lat=39.002293, lng=115.95245, acc=30.0m, provider=network
+12-30 16:29:10 | SERVICE | LAN_LISTENER_STATE=STARTING detail=path-plan:[Wi-Fi available, Wi-Fi link properties changed]
+12-30 16:29:10 | NETWORK | Wi-Fi LAN socket generation advanced generation=3 reason=[Wi-Fi available, Wi-Fi link properties changed]
+12-30 16:29:10 | CHAT | LAN P2P peer 路由已失效，等待重新发现: Wi-Fi LAN path changed: [Wi-Fi available, Wi-Fi link properties changed]
+12-30 16:29:10 | UDP | 🔓 MulticastLock 已获取
+12-30 16:29:10 | SERVICE | LAN_LISTENER_STATE=READY detail=primary-ingress-lease-ready
+12-30 16:29:10 | UDP | ✅ 监听已绑定 8888
+12-30 16:29:11 | NETWORK | ✅ 网络可用/发生切换，刷新默认网络信息
+12-30 16:29:11 | CHAT | P2P peer.hello TX challenge=9ff98d08 status=sent attempted=4 sent=4 mode=broadcast expectedPeer=any broadcast=192.168.1.255 ports=4 path=463|wlan0|[192.168.1.223/24, fe80::f890:ebff:fecf:3684/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0] generation=1
+12-30 16:29:11 | CHAT | E4_DIAG primary UDP receive source=192.168.1.223:8888 bytes=413 path=463|wlan0|[192.168.1.223/24, fe80::f890:ebff:fecf:3684/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0] generation=1
+12-30 16:29:12 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:29:12 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:29:12 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:29:13 | CHAT | P2P peer.challenge timeout challenge=9ff98d08 mode=broadcast expectedPeer=any expectedEndpoint=any path=463|wlan0|[192.168.1.223/24, fe80::f890:ebff:fecf:3684/64]|[0.0.0.0/0 -> 192.168.1.1 wlan0 mtu 0, 192.168.1.0/24 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0] generation=1
+12-30 16:29:25 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:29:25 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:29:37 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:29:37 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:30:46 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:30:46 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:30:48 | LOCATION | 📍 lat=39.000725, lng=115.951376, acc=30.0m, provider=network
+12-30 16:30:49 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:30:49 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:30:52 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:30:52 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:30:58 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:30:58 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:31:13 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:31:13 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:31:16 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:31:16 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:31:41 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:31:41 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:31:44 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:31:44 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:31:49 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:31:49 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:31:55 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:31:55 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:31:58 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:31:58 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:32:04 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:32:04 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:32:07 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:32:07 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:32:20 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:32:20 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:33:31 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-30 16:33:31 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-30 16:33:31 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=8 flags=0 action=ACTION_JOB_WAKE_UP
+12-30 16:33:31 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-30 16:33:31 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-30 16:33:31 | JOB | 💓 JobScheduler 保底唤醒 (已运行 30 分钟)
+12-30 16:33:47 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:33:47 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:34:23 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=9 flags=0 action=ACTION_KEEP_ALIVE
+12-30 16:34:23 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-30 16:34:23 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-30 16:34:23 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 30 分钟)
+12-30 16:34:23 | MEMORY | 💾 内存占用: 3MB / 256MB
+12-30 16:34:23 | STORAGE | 💾 可用空间: 3093MB / 234035MB
+12-30 16:34:23 | TRAFFIC | 📶 累计流量: RX=6KB, TX=14KB
+12-30 16:35:14 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:35:15 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:36:53 | LOCATION | 📍 lat=39.000802, lng=115.951396, acc=30.0m, provider=network
+12-30 16:42:22 | LOCATION | 📍 lat=39.000802, lng=115.951396, acc=30.0m, provider=network
+12-30 16:47:49 | LOCATION | 📍 lat=39.000802, lng=115.951396, acc=30.0m, provider=network
+12-30 16:50:12 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=10 flags=0 action=ACTION_KEEP_ALIVE
+12-30 16:50:12 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-30 16:50:12 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-30 16:50:12 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 46 分钟)
+12-30 16:50:12 | MEMORY | 💾 内存占用: 3MB / 256MB
+12-30 16:50:12 | STORAGE | 💾 可用空间: 3093MB / 234035MB
+12-30 16:50:12 | TRAFFIC | 📶 累计流量: RX=6KB, TX=14KB
+12-30 16:50:12 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=11 flags=0 action=ACTION_ALARM_TRIGGER
+12-30 16:50:12 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [上报闹钟] 定时任务主动唤醒
+12-30 16:50:12 | SERVICE | 📥 onStartCommand action=ACTION_ALARM_TRIGGER
+12-30 16:50:12 | ALARM | ⏰ 定时上报闹钟被唤醒 (偏差 37359ms)
+12-30 16:50:12 | SERVICE | ⚠️ 自愈: 距上次成功上报 30 分钟，强制触发一次
+12-30 16:50:12 | REPORT | ⏭ 去重窗口抑制本次上报，已补排下一轮定时任务，防止周期链断裂
+12-30 16:50:12 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-30 16:50:12 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-30 16:50:12 | REPORT | 准备上报. 网络:WIFI | SSID:JRDPTSYXM-5G | IP:192.168.1.223 | 电量:95%
+12-30 16:50:12 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=12 flags=0 action=ACTION_JOB_WAKE_UP
+12-30 16:50:12 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-30 16:50:12 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-30 16:50:12 | JOB | 💓 JobScheduler 保底唤醒 (已运行 46 分钟)
+12-30 16:50:12 | SERVICE | ⚠️ 自愈: 距上次成功上报 30 分钟，强制触发一次
+12-30 16:50:12 | REPORT | ⏭ 去重窗口抑制本次上报，已补排下一轮定时任务，防止周期链断裂
+12-30 16:50:14 | WIFI | 📡 扫描: 7 个热点
+12-30 16:50:14 | WIFI | 📡 扫描完成: 7 个热点
+12-30 16:50:22 | REPORT | ❌ 上报异常: timeout
+12-30 16:50:22 | REPORT | 📥 离线排队一条上报（队列 1KB，共 1 条）
+12-30 16:53:06 | LOCATION | 📍 lat=39.000745, lng=115.951456, acc=15.0m, provider=network
+12-30 16:55:48 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:55:48 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:55:49 | SERVICE | 🔧 图标状态: 隐藏
+12-30 16:55:49 | REPORT | 📤 离线队列补发: 成功 1 条，清理损坏 0 条，精确移除 1 条，剩余 0 条
+12-30 16:56:30 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:56:30 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:56:33 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:56:33 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:56:39 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:56:39 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:56:42 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:56:42 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:57:12 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:57:12 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:57:25 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:57:25 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:57:28 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:57:28 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:58:01 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:58:01 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:58:04 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:58:04 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:58:16 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:58:16 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:58:22 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:58:22 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:58:28 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:58:28 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:58:31 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:58:31 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:58:40 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:58:40 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:58:46 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:58:46 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:58:47 | LOCATION | 📍 lat=39.001, lng=115.951401, acc=30.0m, provider=network
+12-30 16:58:49 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:58:49 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:58:52 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:58:52 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:58:55 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:58:55 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:59:01 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:59:01 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:59:04 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:59:04 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:59:11 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:59:11 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:59:19 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:59:19 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:59:25 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:59:25 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:59:37 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:59:37 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:59:40 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:59:41 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:59:44 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:59:44 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:59:47 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:59:47 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 16:59:53 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 16:59:53 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:00:08 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:00:08 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:00:11 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:00:11 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:00:17 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:00:17 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:00:20 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:00:20 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:00:29 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:00:29 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:00:35 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:00:35 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:00:38 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:00:38 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:00:41 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:00:41 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:00:48 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:00:48 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:00:51 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:00:51 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:00:54 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:00:54 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:01:03 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:01:03 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:01:15 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:01:15 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:01:21 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:01:21 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:01:40 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:01:40 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:01:49 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:01:49 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:01:52 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:01:52 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:01:58 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:01:58 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:02:04 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:02:04 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:02:10 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:02:10 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:02:13 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:02:13 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:02:37 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:02:37 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:02:52 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:02:52 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:02:55 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:02:55 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:02:58 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:02:58 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:03:01 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:03:01 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:03:22 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:03:22 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:03:30 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-30 17:03:30 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-30 17:03:30 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=13 flags=0 action=ACTION_JOB_WAKE_UP
+12-30 17:03:30 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-30 17:03:30 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-30 17:03:30 | JOB | 💓 JobScheduler 保底唤醒 (已运行 60 分钟)
+12-30 17:03:34 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:03:34 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:03:37 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:03:37 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:03:46 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:03:46 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:03:47 | LOCATION | 📍 lat=39.000745, lng=115.951456, acc=15.0m, provider=network
+12-30 17:03:49 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:03:49 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:04:41 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:04:41 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:04:44 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:04:44 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:05:12 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=14 flags=0 action=ACTION_KEEP_ALIVE
+12-30 17:05:12 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-30 17:05:12 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-30 17:05:12 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 61 分钟)
+12-30 17:05:12 | MEMORY | 💾 内存占用: 2MB / 256MB
+12-30 17:05:12 | STORAGE | 💾 可用空间: 3052MB / 234035MB
+12-30 17:05:12 | TRAFFIC | 📶 累计流量: RX=8KB, TX=18KB
+12-30 17:05:20 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:05:20 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:06:57 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:06:57 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:07:02 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:07:02 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:07:03 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:07:03 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:09:11 | LOCATION | 📍 lat=39.000767, lng=115.951377, acc=30.0m, provider=network
+12-30 17:14:38 | LOCATION | 📍 lat=39.000781, lng=115.951361, acc=30.0m, provider=network
+12-30 17:16:33 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:16:33 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:18:46 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-30 17:18:46 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-30 17:18:46 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=15 flags=0 action=ACTION_JOB_WAKE_UP
+12-30 17:18:46 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-30 17:18:46 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-30 17:18:46 | JOB | 💓 JobScheduler 保底唤醒 (已运行 75 分钟)
+12-30 17:20:06 | LOCATION | 📍 lat=39.00118, lng=115.951376, acc=30.0m, provider=network
+12-30 17:20:51 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=16 flags=0 action=ACTION_KEEP_ALIVE
+12-30 17:20:51 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-30 17:20:51 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-30 17:20:51 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 77 分钟)
+12-30 17:20:51 | MEMORY | 💾 内存占用: 3MB / 256MB
+12-30 17:20:51 | STORAGE | 💾 可用空间: 3049MB / 234035MB
+12-30 17:20:51 | TRAFFIC | 📶 累计流量: RX=8KB, TX=18KB
+12-30 17:20:51 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=17 flags=0 action=ACTION_ALARM_TRIGGER
+12-30 17:20:51 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [上报闹钟] 定时任务主动唤醒
+12-30 17:20:51 | SERVICE | 📥 onStartCommand action=ACTION_ALARM_TRIGGER
+12-30 17:20:51 | ALARM | ⏰ 定时上报闹钟被唤醒 (偏差 28742ms)
+12-30 17:20:51 | REPORT | 准备上报. 网络:WIFI | SSID:JRDPTSYXM-5G | IP:192.168.1.223 | 电量:86%
+12-30 17:20:52 | WIFI | 📡 扫描: 8 个热点
+12-30 17:20:52 | WIFI | 📡 扫描完成: 8 个热点
+12-30 17:20:53 | SERVICE | 🔧 图标状态: 隐藏
+12-30 17:20:53 | REPORT | ✅ 上报成功 lat=39.00118 lng=115.95138 acc=30m age=46s src=network (耗时 1237ms)
+12-30 17:26:08 | LOCATION | 📍 lat=39.000779, lng=115.951378, acc=30.0m, provider=network
+12-30 17:29:11 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:29:11 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:31:19 | LOCATION | 📍 lat=39.000779, lng=115.951378, acc=30.0m, provider=network
+12-30 17:34:40 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-30 17:34:40 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-30 17:34:40 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=18 flags=0 action=ACTION_JOB_WAKE_UP
+12-30 17:34:40 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-30 17:34:40 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-30 17:34:40 | JOB | 💓 JobScheduler 保底唤醒 (已运行 91 分钟)
+12-30 17:36:47 | LOCATION | 📍 lat=39.000779, lng=115.951378, acc=30.0m, provider=network
+12-30 17:38:12 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=19 flags=0 action=ACTION_KEEP_ALIVE
+12-30 17:38:12 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-30 17:38:12 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-30 17:38:12 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 94 分钟)
+12-30 17:38:12 | MEMORY | 💾 内存占用: 3MB / 256MB
+12-30 17:38:12 | STORAGE | 💾 可用空间: 3070MB / 234035MB
+12-30 17:38:12 | TRAFFIC | 📶 累计流量: RX=9KB, TX=21KB
+12-30 17:43:01 | LOCATION | 📍 lat=39.00085, lng=115.951448, acc=15.0m, provider=network
+12-30 17:45:29 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:45:29 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:46:21 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:46:21 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:46:41 | SMS | 🔔 收到短信，已尝试拉起 TrackingService
+12-30 17:46:41 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=20 flags=0 action=ACTION_WAKE_BY_COMPONENT_SELF_HEAL
+12-30 17:46:41 | WAKE_SOURCE | 🚩 当前服务启动源: 🔄 [组件自救] 侧滑销毁瞬间就地复活
+12-30 17:46:41 | SERVICE | 📥 onStartCommand action=ACTION_WAKE_BY_COMPONENT_SELF_HEAL
+12-30 17:46:41 | SERVICE | 🔄 组件自救唤醒，执行后台自愈
+12-30 17:46:41 | SMS | 📩 收到短信 from=1069095599, body=【中国农业银行】亲，您所签约的缴费业务委托代扣一中实验餐费项目于12月30日17...
+12-30 17:46:41 | SMS | 非指令短信，忽略
+12-30 17:49:10 | LOCATION | 📍 lat=39.00097, lng=115.951433, acc=30.0m, provider=network
+12-30 17:49:12 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-30 17:49:12 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-30 17:49:12 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=21 flags=0 action=ACTION_JOB_WAKE_UP
+12-30 17:49:12 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-30 17:49:12 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-30 17:49:12 | JOB | 💓 JobScheduler 保底唤醒 (已运行 105 分钟)
+12-30 17:49:59 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:49:59 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:50:43 | SENSOR | 检测到运动，触发强制上报
+12-30 17:50:43 | REPORT | 准备上报. 网络:WIFI | SSID:JRDPTSYXM-5G | IP:192.168.1.223 | 电量:81%
+12-30 17:50:45 | WIFI | 📡 扫描: 8 个热点
+12-30 17:50:45 | WIFI | 📡 扫描完成: 8 个热点
+12-30 17:50:46 | SERVICE | 🔧 图标状态: 隐藏
+12-30 17:50:46 | REPORT | ✅ 上报成功 lat=39.00073 lng=115.95139 acc=30m age=11s src=network (耗时 916ms)
+12-30 17:54:00 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 17:54:00 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 17:54:12 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=22 flags=0 action=ACTION_KEEP_ALIVE
+12-30 17:54:12 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-30 17:54:12 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-30 17:54:12 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 110 分钟)
+12-30 17:54:12 | MEMORY | 💾 内存占用: 2MB / 256MB
+12-30 17:54:12 | STORAGE | 💾 可用空间: 3056MB / 234035MB
+12-30 17:54:12 | TRAFFIC | 📶 累计流量: RX=10KB, TX=23KB
+12-30 17:54:53 | LOCATION | 📍 lat=39.00085, lng=115.951448, acc=15.0m, provider=network
+12-30 18:00:53 | LOCATION | 📍 lat=39.000863, lng=115.95141, acc=15.0m, provider=network
+12-30 18:04:17 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-30 18:04:17 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-30 18:04:17 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=23 flags=0 action=ACTION_JOB_WAKE_UP
+12-30 18:04:17 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-30 18:04:17 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-30 18:04:17 | JOB | 💓 JobScheduler 保底唤醒 (已运行 120 分钟)
+12-30 18:06:00 | LOCATION | 📍 lat=39.000863, lng=115.95141, acc=15.0m, provider=network
+12-30 18:07:34 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 18:07:34 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 18:08:10 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 18:08:10 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 18:08:25 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 18:08:25 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 18:08:34 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 18:08:34 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 18:08:47 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 18:08:47 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 18:09:46 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=24 flags=0 action=ACTION_KEEP_ALIVE
+12-30 18:09:46 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-30 18:09:46 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-30 18:09:46 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 126 分钟)
+12-30 18:09:46 | MEMORY | 💾 内存占用: 3MB / 256MB
+12-30 18:09:46 | STORAGE | 💾 可用空间: 3048MB / 234035MB
+12-30 18:09:46 | TRAFFIC | 📶 累计流量: RX=10KB, TX=23KB
+12-30 18:12:32 | LOCATION | 📍 lat=39.000786, lng=115.951377, acc=30.0m, provider=network
+12-30 18:14:25 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 18:14:25 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 18:14:28 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 18:14:28 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 18:14:37 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 18:14:37 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 18:14:43 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 18:14:43 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 18:15:01 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 18:15:01 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 18:15:07 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 18:15:07 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 18:15:13 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 18:15:13 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 18:15:19 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 18:15:19 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 18:15:22 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 18:15:22 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 18:15:46 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 18:15:46 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 18:15:49 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 18:15:49 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 18:16:25 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 18:16:25 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 18:16:40 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 18:16:40 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 18:17:54 | LOCATION | 📍 lat=39.000771, lng=115.951358, acc=30.0m, provider=network
+12-30 18:19:32 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-30 18:19:32 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-30 18:19:32 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=25 flags=0 action=ACTION_JOB_WAKE_UP
+12-30 18:19:32 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-30 18:19:32 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-30 18:19:32 | JOB | 💓 JobScheduler 保底唤醒 (已运行 136 分钟)
+12-30 18:21:56 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=26 flags=0 action=ACTION_ALARM_TRIGGER
+12-30 18:21:56 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [上报闹钟] 定时任务主动唤醒
+12-30 18:21:56 | SERVICE | 📥 onStartCommand action=ACTION_ALARM_TRIGGER
+12-30 18:21:56 | ALARM | ⏰ 定时上报闹钟被唤醒 (偏差 70557ms)
+12-30 18:21:56 | REPORT | 准备上报. 网络:WIFI | SSID:JRDPTSYXM-5G | IP:192.168.1.223 | 电量:77%
+12-30 18:21:58 | WIFI | 📡 扫描: 11 个热点
+12-30 18:21:58 | WIFI | 📡 扫描完成: 11 个热点
+12-30 18:22:06 | REPORT | ❌ 上报异常: timeout
+12-30 18:22:06 | REPORT | 📥 离线排队一条上报（队列 1KB，共 1 条）
+12-30 18:24:40 | LOCATION | 📍 lat=39.000857, lng=115.951423, acc=15.0m, provider=network
+12-30 18:24:48 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=27 flags=0 action=ACTION_KEEP_ALIVE
+12-30 18:24:48 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-30 18:24:48 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-30 18:24:48 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 141 分钟)
+12-30 18:24:48 | MEMORY | 💾 内存占用: 2MB / 256MB
+12-30 18:24:48 | STORAGE | 💾 可用空间: 2993MB / 234035MB
+12-30 18:24:48 | TRAFFIC | 📶 累计流量: RX=11KB, TX=25KB
+12-30 18:24:48 | SERVICE | ⚠️ 自愈: 距上次成功上报 34 分钟，强制触发一次
+12-30 18:24:48 | REPORT | 准备上报. 网络:WIFI | SSID:JRDPTSYXM-5G | IP:192.168.1.223 | 电量:77%
+12-30 18:24:49 | WIFI | 📡 扫描: 11 个热点
+12-30 18:24:49 | WIFI | 📡 扫描完成: 11 个热点
+12-30 18:24:50 | SERVICE | 🔧 图标状态: 隐藏
+12-30 18:24:50 | REPORT | ✅ 上报成功 lat=39.00086 lng=115.95142 acc=15m age=10s src=network (耗时 790ms)
+12-30 18:26:22 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 18:26:22 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 18:26:23 | SERVICE | 🔧 图标状态: 隐藏
+12-30 18:26:23 | REPORT | 📤 离线队列补发: 成功 1 条，清理损坏 0 条，精确移除 1 条，剩余 0 条
+12-30 18:26:25 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 18:26:25 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 18:26:28 | SERVICE | ⚠️ onTrimMemory level=15, importance=FOREGROUND_SERVICE
+12-30 18:26:43 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 18:26:43 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 18:29:36 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 18:29:36 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 18:30:08 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 18:30:08 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 18:30:14 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 18:30:14 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 18:30:17 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 18:30:17 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 18:30:26 | LOCATION | 📍 lat=39.000701, lng=115.951368, acc=30.0m, provider=network
+12-30 18:34:11 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-30 18:34:11 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-30 18:34:11 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=28 flags=0 action=ACTION_JOB_WAKE_UP
+12-30 18:34:11 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-30 18:34:11 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-30 18:34:11 | JOB | 💓 JobScheduler 保底唤醒 (已运行 150 分钟)
+12-30 18:34:50 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 18:34:50 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 18:35:17 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 18:35:17 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 18:35:26 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 18:35:26 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 18:35:33 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 18:35:33 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 18:35:47 | NETWORK | 网络状态更新: WIFI | IP=192.168.1.223 | 前缀=192.168.1.223/24
+12-30 18:35:47 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 18:36:41 | NETWORK | ℹ️ 网络链路变化，重新检查当前默认网络
+12-30 18:36:41 | NETWORK | ✅ 网络可用/发生切换，刷新默认网络信息
+12-30 18:36:41 | SERVICE | LAN_LISTENER_STATE=UNAVAILABLE_NO_PATH detail=path-plan:[default network lost, Wi-Fi lost, default network capabilities changed]
+12-30 18:36:41 | UDP | 主动重启 LAN UDP listener generation=4 reason=all-lan-paths-retired: [default network lost, Wi-Fi lost, default network capabilities changed]
+12-30 18:36:41 | NETWORK | 旧 UDP listener 代际已失效，立即重建 Wi-Fi LAN socket oldGeneration=3 newGeneration=4
+12-30 18:36:41 | NETWORK | Wi-Fi LAN socket generation advanced generation=5 reason=[default network lost, Wi-Fi lost, default network capabilities changed]
+12-30 18:36:41 | CHAT | LAN P2P peer 路由已失效，等待重新发现: Wi-Fi LAN path changed: [default network lost, Wi-Fi lost, default network capabilities changed]
+12-30 18:36:42 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 18:39:49 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=29 flags=0 action=ACTION_KEEP_ALIVE
+12-30 18:39:49 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-30 18:39:49 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-30 18:39:49 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 156 分钟)
+12-30 18:39:49 | MEMORY | 💾 内存占用: 2MB / 256MB
+12-30 18:39:49 | STORAGE | 💾 可用空间: 2995MB / 234035MB
+12-30 18:39:49 | TRAFFIC | 📶 累计流量: RX=13KB, TX=31KB
+12-30 18:39:49 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-30 18:40:24 | SERVICE | LAN_LISTENER_STATE=STARTING detail=path-plan:[Wi-Fi available, Wi-Fi link properties changed]
+12-30 18:40:24 | NETWORK | Wi-Fi LAN socket generation advanced generation=6 reason=[Wi-Fi available, Wi-Fi link properties changed]
+12-30 18:40:24 | CHAT | LAN P2P peer 路由已失效，等待重新发现: Wi-Fi LAN path changed: [Wi-Fi available, Wi-Fi link properties changed]
+12-30 18:40:24 | UDP | 🔓 MulticastLock 已获取
+12-30 18:40:24 | SERVICE | LAN_LISTENER_STATE=READY detail=primary-ingress-lease-ready
+12-30 18:40:24 | UDP | ✅ 监听已绑定 8888
+12-30 18:40:25 | CHAT | E4_DIAG primary UDP receive source=10.10.42.15:8888 bytes=413 path=464|wlan0|[10.10.42.15/20, fe80::944e:8ff:fedf:bbd8/64]|[0.0.0.0/0 -> 10.10.32.1 wlan0 mtu 0, 10.10.32.0/20 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0] generation=1
+12-30 18:40:25 | CHAT | P2P peer.hello TX challenge=c4a61eb8 status=sent attempted=4 sent=4 mode=broadcast expectedPeer=any broadcast=10.10.47.255 ports=4 path=464|wlan0|[10.10.42.15/20, fe80::944e:8ff:fedf:bbd8/64]|[0.0.0.0/0 -> 10.10.32.1 wlan0 mtu 0, 10.10.32.0/20 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0] generation=1
+12-30 18:40:28 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 18:40:31 | CHAT | P2P peer.challenge timeout challenge=c4a61eb8 mode=broadcast expectedPeer=any expectedEndpoint=any path=464|wlan0|[10.10.42.15/20, fe80::944e:8ff:fedf:bbd8/64]|[0.0.0.0/0 -> 10.10.32.1 wlan0 mtu 0, 10.10.32.0/20 -> 0.0.0.0 wlan0 mtu 0, fe80::/64 -> :: wlan0 mtu 0] generation=1
+12-30 18:40:39 | NETWORK | ✅ 网络可用/发生切换，刷新默认网络信息
+12-30 18:40:40 | NETWORK | 网络状态更新: WIFI | IP=10.10.42.15 | 前缀=10.10.42.15/20
+12-30 18:40:40 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 18:40:45 | LOCATION | 📍 lat=39.000771, lng=115.951362, acc=30.0m, provider=network
+12-30 18:40:54 | NETWORK | 网络状态更新: WIFI | IP=10.10.42.15 | 前缀=10.10.42.15/20
+12-30 18:40:54 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 18:44:11 | NETWORK | ✅ 网络可用/发生切换，刷新默认网络信息
+12-30 18:44:11 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 18:44:12 | NETWORK | ✅ 网络可用/发生切换，刷新默认网络信息
+12-30 18:44:13 | NETWORK | 网络状态更新: WIFI | IP=10.10.42.15 | 前缀=10.10.42.15/20
+12-30 18:44:13 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 18:45:46 | LOCATION | 📍 lat=39.000823, lng=115.953718, acc=30.0m, provider=network
+12-30 18:48:46 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-30 18:48:46 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-30 18:48:46 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=30 flags=0 action=ACTION_JOB_WAKE_UP
+12-30 18:48:46 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-30 18:48:46 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-30 18:48:46 | JOB | 💓 JobScheduler 保底唤醒 (已运行 165 分钟)
+12-30 18:50:46 | LOCATION | 📍 lat=39.000823, lng=115.953718, acc=30.0m, provider=network
+12-30 18:54:50 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=31 flags=0 action=ACTION_KEEP_ALIVE
+12-30 18:54:50 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-30 18:54:50 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-30 18:54:50 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 171 分钟)
+12-30 18:54:50 | MEMORY | 💾 内存占用: 3MB / 256MB
+12-30 18:54:50 | STORAGE | 💾 可用空间: 2933MB / 234035MB
+12-30 18:54:50 | TRAFFIC | 📶 累计流量: RX=14KB, TX=33KB
+12-30 18:54:50 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=32 flags=0 action=ACTION_ALARM_TRIGGER
+12-30 18:54:50 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [上报闹钟] 定时任务主动唤醒
+12-30 18:54:50 | SERVICE | 📥 onStartCommand action=ACTION_ALARM_TRIGGER
+12-30 18:54:50 | ALARM | ⏰ 定时上报闹钟被唤醒 (偏差 26ms)
+12-30 18:54:50 | REPORT | 准备上报. 网络:WIFI | SSID:JRDJSZZJ | IP:10.10.42.15 | 电量:70%
+12-30 18:54:51 | WIFI | 📡 扫描: 0 个热点
+12-30 18:54:51 | WIFI | 📡 扫描完成: 0 个热点（可能后台限制或附近无热点）
+12-30 18:54:53 | SERVICE | 🔧 图标状态: 隐藏
+12-30 18:54:53 | REPORT | ✅ 上报成功 lat=39.00082 lng=115.95372 acc=30m age=6s src=network (耗时 1417ms)
+12-30 18:55:46 | LOCATION | 📍 lat=39.000823, lng=115.953718, acc=30.0m, provider=network
+12-30 18:59:48 | NETWORK | 网络状态更新: WIFI | IP=10.10.42.15 | 前缀=10.10.42.15/20
+12-30 18:59:48 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 19:00:52 | LOCATION | 📍 lat=39.000823, lng=115.953718, acc=30.0m, provider=network
+12-30 19:03:30 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-30 19:03:30 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-30 19:03:30 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=33 flags=0 action=ACTION_JOB_WAKE_UP
+12-30 19:03:30 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-30 19:03:30 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-30 19:03:30 | JOB | 💓 JobScheduler 保底唤醒 (已运行 180 分钟)
+12-30 19:04:58 | NETWORK | 网络状态更新: WIFI | IP=10.10.42.15 | 前缀=10.10.42.15/20
+12-30 19:04:58 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 19:05:16 | NETWORK | 网络状态更新: WIFI | IP=10.10.42.15 | 前缀=10.10.42.15/20
+12-30 19:05:16 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 19:06:05 | LOCATION | 📍 lat=39.001046, lng=115.95371, acc=100.0m, provider=network
+12-30 19:06:31 | NETWORK | 网络状态更新: WIFI | IP=10.10.42.15 | 前缀=10.10.42.15/20
+12-30 19:06:31 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 19:06:42 | NETWORK | 网络状态更新: WIFI | IP=10.10.42.15 | 前缀=10.10.42.15/20
+12-30 19:06:42 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 19:08:03 | NETWORK | 网络状态更新: WIFI | IP=10.10.42.15 | 前缀=10.10.42.15/20
+12-30 19:08:03 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 19:09:22 | NETWORK | 网络状态更新: WIFI | IP=10.10.42.15 | 前缀=10.10.42.15/20
+12-30 19:09:22 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 19:09:50 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=34 flags=0 action=ACTION_KEEP_ALIVE
+12-30 19:09:50 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-30 19:09:50 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-30 19:09:50 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 186 分钟)
+12-30 19:09:50 | MEMORY | 💾 内存占用: 3MB / 256MB
+12-30 19:09:50 | STORAGE | 💾 可用空间: 2909MB / 234035MB
+12-30 19:09:50 | TRAFFIC | 📶 累计流量: RX=15KB, TX=34KB
+12-30 19:11:11 | NETWORK | 网络状态更新: WIFI | IP=10.10.42.15 | 前缀=10.10.42.15/20
+12-30 19:11:11 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 19:11:21 | LOCATION | 📍 lat=39.001046, lng=115.95371, acc=100.0m, provider=network
+12-30 19:16:22 | LOCATION | 📍 lat=39.001046, lng=115.95371, acc=100.0m, provider=network
+12-30 19:18:30 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-30 19:18:30 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-30 19:18:30 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=35 flags=0 action=ACTION_JOB_WAKE_UP
+12-30 19:18:30 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-30 19:18:30 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-30 19:18:30 | JOB | 💓 JobScheduler 保底唤醒 (已运行 195 分钟)
+12-30 19:20:48 | NETWORK | 网络状态更新: WIFI | IP=10.10.42.15 | 前缀=10.10.42.15/20
+12-30 19:20:48 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 19:21:10 | SERVICE | ⚠️ onTrimMemory level=10, importance=FOREGROUND_SERVICE
+12-30 19:21:42 | LOCATION | 📍 lat=39.001046, lng=115.95371, acc=100.0m, provider=network
+12-30 19:25:14 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=36 flags=0 action=ACTION_KEEP_ALIVE
+12-30 19:25:14 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-30 19:25:14 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-30 19:25:14 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 201 分钟)
+12-30 19:25:14 | MEMORY | 💾 内存占用: 3MB / 256MB
+12-30 19:25:14 | STORAGE | 💾 可用空间: 2877MB / 234035MB
+12-30 19:25:14 | TRAFFIC | 📶 累计流量: RX=15KB, TX=34KB
+12-30 19:25:14 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=37 flags=0 action=ACTION_ALARM_TRIGGER
+12-30 19:25:14 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [上报闹钟] 定时任务主动唤醒
+12-30 19:25:14 | SERVICE | 📥 onStartCommand action=ACTION_ALARM_TRIGGER
+12-30 19:25:14 | ALARM | ⏰ 定时上报闹钟被唤醒 (偏差 21025ms)
+12-30 19:25:14 | SERVICE | ⚠️ 自愈: 距上次成功上报 30 分钟，强制触发一次
+12-30 19:25:14 | REPORT | ⏭ 去重窗口抑制本次上报，已补排下一轮定时任务，防止周期链断裂
+12-30 19:25:14 | REPORT | 准备上报. 网络:WIFI | SSID:JRDJSZZJ | IP:10.10.42.15 | 电量:61%
+12-30 19:25:15 | WIFI | 📡 扫描: 0 个热点
+12-30 19:25:15 | WIFI | 📡 扫描完成: 0 个热点（可能后台限制或附近无热点）
+12-30 19:25:18 | SERVICE | 🔧 图标状态: 隐藏
+12-30 19:25:18 | REPORT | ✅ 上报成功 lat=39.00105 lng=115.95371 acc=100m age=36s src=network (耗时 2666ms)
+12-30 19:27:22 | NETWORK | 网络状态更新: WIFI | IP=10.10.42.15 | 前缀=10.10.42.15/20
+12-30 19:27:22 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 19:29:06 | LOCATION | 📍 lat=39.001046, lng=115.95371, acc=100.0m, provider=network
+12-30 19:34:14 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-30 19:34:14 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-30 19:34:14 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=38 flags=0 action=ACTION_JOB_WAKE_UP
+12-30 19:34:14 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-30 19:34:14 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-30 19:34:14 | JOB | 💓 JobScheduler 保底唤醒 (已运行 210 分钟)
+12-30 19:35:20 | NETWORK | 网络状态更新: WIFI | IP=10.10.42.15 | 前缀=10.10.42.15/20
+12-30 19:35:20 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 19:35:51 | LOCATION | 📍 lat=39.001046, lng=115.95371, acc=100.0m, provider=network
+12-30 19:39:54 | NETWORK | 网络状态更新: WIFI | IP=10.10.42.15 | 前缀=10.10.42.15/20
+12-30 19:39:54 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 19:40:18 | NETWORK | 网络状态更新: WIFI | IP=10.10.42.15 | 前缀=10.10.42.15/20
+12-30 19:40:18 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 19:40:30 | NETWORK | 网络状态更新: WIFI | IP=10.10.42.15 | 前缀=10.10.42.15/20
+12-30 19:40:30 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 19:40:38 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=39 flags=0 action=ACTION_KEEP_ALIVE
+12-30 19:40:38 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-30 19:40:38 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-30 19:40:38 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 217 分钟)
+12-30 19:40:38 | MEMORY | 💾 内存占用: 2MB / 256MB
+12-30 19:40:38 | STORAGE | 💾 可用空间: 2870MB / 234035MB
+12-30 19:40:38 | TRAFFIC | 📶 累计流量: RX=16KB, TX=36KB
+12-30 19:40:50 | NETWORK | 网络状态更新: WIFI | IP=10.10.42.15 | 前缀=10.10.42.15/20
+12-30 19:40:50 | CHAT | LAN Outbox eligibility candidates=0 eligible=0 cap=9 freshRoutes=0 probeDuePeers=0 globalDiscoveryDue=true
+12-30 19:44:23 | NETWORK | ℹ️ 网络链路变化，重新检查当前默认网络
+12-30 19:44:23 | NETWORK | ✅ 网络可用/发生切换，刷新默认网络信息
+12-30 19:44:23 | SERVICE | LAN_LISTENER_STATE=UNAVAILABLE_NO_PATH detail=path-plan:[default network lost, Wi-Fi lost, default network capabilities changed]
+12-30 19:44:23 | UDP | 主动重启 LAN UDP listener generation=7 reason=all-lan-paths-retired: [default network lost, Wi-Fi lost, default network capabilities changed]
+12-30 19:44:23 | NETWORK | Wi-Fi LAN socket generation advanced generation=8 reason=[default network lost, Wi-Fi lost, default network capabilities changed]
+12-30 19:44:23 | CHAT | LAN P2P peer 路由已失效，等待重新发现: Wi-Fi LAN path changed: [default network lost, Wi-Fi lost, default network capabilities changed]
+12-30 19:44:23 | NETWORK | 旧 UDP listener 代际已失效，立即重建 Wi-Fi LAN socket oldGeneration=6 newGeneration=8
+12-30 19:44:24 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 19:44:54 | LOCATION | 📍 lat=39.0009, lng=115.952214, acc=470.0m, provider=network
+12-30 19:48:32 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-30 19:48:32 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-30 19:48:32 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=40 flags=0 action=ACTION_JOB_WAKE_UP
+12-30 19:48:32 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-30 19:48:32 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-30 19:48:32 | JOB | 💓 JobScheduler 保底唤醒 (已运行 225 分钟)
+12-30 19:48:32 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-30 19:50:27 | LOCATION | 📍 lat=39.0009, lng=115.952214, acc=470.0m, provider=network
+12-30 19:51:19 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 19:51:48 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 19:54:00 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 19:54:15 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 19:55:18 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=41 flags=0 action=ACTION_ALARM_TRIGGER
+12-30 19:55:18 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [上报闹钟] 定时任务主动唤醒
+12-30 19:55:18 | SERVICE | 📥 onStartCommand action=ACTION_ALARM_TRIGGER
+12-30 19:55:18 | ALARM | ⏰ 定时上报闹钟被唤醒 (偏差 15ms)
+12-30 19:55:18 | REPORT | 准备上报. 网络:MOBILE | SSID:JRDJSZZJ | IP:10.10.14.1 | 电量:56%
+12-30 19:55:19 | WIFI | 📡 扫描: 0 个热点
+12-30 19:55:19 | WIFI | 📡 扫描完成: 0 个热点（可能后台限制或附近无热点）
+12-30 19:55:27 | REPORT | ❌ 上报异常: timeout
+12-30 19:55:27 | REPORT | 📥 离线排队一条上报（队列 1KB，共 1 条）
+12-30 19:56:14 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=42 flags=0 action=ACTION_KEEP_ALIVE
+12-30 19:56:14 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-30 19:56:14 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-30 19:56:14 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 232 分钟)
+12-30 19:56:14 | MEMORY | 💾 内存占用: 3MB / 256MB
+12-30 19:56:14 | STORAGE | 💾 可用空间: 2859MB / 234035MB
+12-30 19:56:14 | TRAFFIC | 📶 累计流量: RX=17KB, TX=38KB
+12-30 19:56:14 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-30 19:56:14 | SERVICE | ⚠️ 自愈: 距上次成功上报 30 分钟，强制触发一次
+12-30 19:56:14 | REPORT | 准备上报. 网络:MOBILE | SSID:JRDJSZZJ | IP:10.10.14.1 | 电量:56%
+12-30 19:56:15 | WIFI | 📡 扫描: 0 个热点
+12-30 19:56:15 | WIFI | 📡 扫描完成: 0 个热点（可能后台限制或附近无热点）
+12-30 19:56:16 | SERVICE | 🔧 图标状态: 隐藏
+12-30 19:56:16 | REPORT | ✅ 上报成功 lat=39.00090 lng=115.95221 acc=470m age=101s src=network (耗时 1207ms)
+12-30 19:56:35 | LOCATION | 📍 lat=39.0009, lng=115.952214, acc=470.0m, provider=network
+12-30 20:00:00 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:00:32 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:00:34 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:00:35 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:01:36 | SERVICE | ⚠️ onTrimMemory level=10, importance=FOREGROUND_SERVICE
+12-30 20:01:37 | LOCATION | 📍 lat=39.001387, lng=115.95236, acc=510.0m, provider=network
+12-30 20:03:37 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-30 20:03:37 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-30 20:03:37 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=43 flags=0 action=ACTION_JOB_WAKE_UP
+12-30 20:03:37 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-30 20:03:37 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-30 20:03:37 | JOB | 💓 JobScheduler 保底唤醒 (已运行 240 分钟)
+12-30 20:03:37 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-30 20:03:42 | SERVICE | ⚠️ onTrimMemory level=10, importance=FOREGROUND_SERVICE
+12-30 20:06:06 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:06:18 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:06:28 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:06:30 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:07:12 | LOCATION | 📍 lat=39.000567, lng=115.942919, acc=1070.0m, provider=network
+12-30 20:08:14 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:08:34 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:08:53 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:09:08 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:11:14 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=44 flags=0 action=ACTION_KEEP_ALIVE
+12-30 20:11:14 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-30 20:11:14 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-30 20:11:14 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 247 分钟)
+12-30 20:11:14 | MEMORY | 💾 内存占用: 3MB / 256MB
+12-30 20:11:14 | STORAGE | 💾 可用空间: 2835MB / 234035MB
+12-30 20:11:14 | TRAFFIC | 📶 累计流量: RX=18KB, TX=40KB
+12-30 20:11:14 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-30 20:12:55 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:12:56 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:12:56 | LOCATION | 📍 lat=39.001478, lng=115.951089, acc=410.0m, provider=network
+12-30 20:15:27 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:16:07 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:16:18 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:16:20 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:16:22 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:18:44 | LOCATION | 📍 lat=39.000567, lng=115.942919, acc=1070.0m, provider=network
+12-30 20:18:51 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-30 20:18:51 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-30 20:18:51 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=45 flags=0 action=ACTION_JOB_WAKE_UP
+12-30 20:18:51 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-30 20:18:51 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-30 20:18:51 | JOB | 💓 JobScheduler 保底唤醒 (已运行 255 分钟)
+12-30 20:18:51 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-30 20:19:16 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:19:18 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:19:20 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:19:25 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:19:46 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:19:50 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:19:52 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:19:55 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:23:51 | LOCATION | 📍 lat=39.00011, lng=115.936424, acc=590.0m, provider=network
+12-30 20:24:21 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:24:28 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:26:16 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=46 flags=0 action=ACTION_KEEP_ALIVE
+12-30 20:26:16 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-30 20:26:16 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-30 20:26:16 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 262 分钟)
+12-30 20:26:16 | MEMORY | 💾 内存占用: 3MB / 256MB
+12-30 20:26:16 | STORAGE | 💾 可用空间: 2714MB / 234035MB
+12-30 20:26:16 | TRAFFIC | 📶 累计流量: RX=18KB, TX=40KB
+12-30 20:26:16 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-30 20:26:16 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=47 flags=0 action=ACTION_ALARM_TRIGGER
+12-30 20:26:16 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [上报闹钟] 定时任务主动唤醒
+12-30 20:26:16 | SERVICE | 📥 onStartCommand action=ACTION_ALARM_TRIGGER
+12-30 20:26:16 | ALARM | ⏰ 定时上报闹钟被唤醒 (偏差 52ms)
+12-30 20:26:16 | SERVICE | ⚠️ 自愈: 距上次成功上报 30 分钟，强制触发一次
+12-30 20:26:16 | REPORT | ⏭ 去重窗口抑制本次上报，已补排下一轮定时任务，防止周期链断裂
+12-30 20:26:16 | REPORT | 准备上报. 网络:MOBILE | SSID:JRDJSZZJ | IP:10.10.14.1 | 电量:46%
+12-30 20:26:17 | WIFI | 📡 扫描: 0 个热点
+12-30 20:26:17 | WIFI | 📡 扫描完成: 0 个热点（可能后台限制或附近无热点）
+12-30 20:26:19 | SERVICE | 🔧 图标状态: 隐藏
+12-30 20:26:19 | REPORT | ✅ 上报成功 lat=39.00011 lng=115.93642 acc=590m age=29s src=network (耗时 1478ms)
+12-30 20:29:39 | LOCATION | 📍 lat=39.001621, lng=115.952543, acc=500.0m, provider=network
+12-30 20:33:30 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-30 20:33:30 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-30 20:33:30 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=48 flags=0 action=ACTION_JOB_WAKE_UP
+12-30 20:33:30 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-30 20:33:30 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-30 20:33:30 | JOB | 💓 JobScheduler 保底唤醒 (已运行 270 分钟)
+12-30 20:33:30 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-30 20:34:58 | LOCATION | 📍 lat=39.000567, lng=115.942919, acc=1070.0m, provider=network
+12-30 20:40:38 | LOCATION | 📍 lat=39.000567, lng=115.942919, acc=1070.0m, provider=network
+12-30 20:41:16 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=49 flags=0 action=ACTION_KEEP_ALIVE
+12-30 20:41:16 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-30 20:41:16 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-30 20:41:16 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 277 分钟)
+12-30 20:41:16 | MEMORY | 💾 内存占用: 3MB / 256MB
+12-30 20:41:16 | STORAGE | 💾 可用空间: 2689MB / 234035MB
+12-30 20:41:16 | TRAFFIC | 📶 累计流量: RX=19KB, TX=42KB
+12-30 20:41:16 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-30 20:46:25 | LOCATION | 📍 lat=39.000567, lng=115.942919, acc=1070.0m, provider=network
+12-30 20:48:30 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-30 20:48:30 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-30 20:48:30 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=50 flags=0 action=ACTION_JOB_WAKE_UP
+12-30 20:48:30 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-30 20:48:30 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-30 20:48:30 | JOB | 💓 JobScheduler 保底唤醒 (已运行 285 分钟)
+12-30 20:48:30 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-30 20:50:40 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:50:51 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:51:02 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:51:08 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:52:24 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:52:27 | LOCATION | 📍 lat=39.000847, lng=115.957428, acc=570.0m, provider=network
+12-30 20:52:30 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:52:43 | NETWORK | ✅ 网络可用/发生切换，刷新默认网络信息
+12-30 20:52:43 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:52:45 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:52:46 | SERVICE | 🔧 图标状态: 隐藏
+12-30 20:52:46 | REPORT | 📤 离线队列补发: 成功 1 条，清理损坏 0 条，精确移除 1 条，剩余 0 条
+12-30 20:55:28 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:55:50 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:55:56 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:55:59 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 20:56:49 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=51 flags=0 action=ACTION_KEEP_ALIVE
+12-30 20:56:49 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-30 20:56:49 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-30 20:56:49 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 293 分钟)
+12-30 20:56:49 | MEMORY | 💾 内存占用: 3MB / 256MB
+12-30 20:56:49 | STORAGE | 💾 可用空间: 2668MB / 234035MB
+12-30 20:56:49 | TRAFFIC | 📶 累计流量: RX=21KB, TX=44KB
+12-30 20:56:49 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-30 20:56:49 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=52 flags=0 action=ACTION_ALARM_TRIGGER
+12-30 20:56:49 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [上报闹钟] 定时任务主动唤醒
+12-30 20:56:49 | SERVICE | 📥 onStartCommand action=ACTION_ALARM_TRIGGER
+12-30 20:56:49 | ALARM | ⏰ 定时上报闹钟被唤醒 (偏差 29748ms)
+12-30 20:56:49 | REPORT | 准备上报. 网络:MOBILE | SSID:JRDJSZZJ | IP:10.10.14.1 | 电量:35%
+12-30 20:56:50 | WIFI | 📡 扫描: 0 个热点
+12-30 20:56:50 | WIFI | 📡 扫描完成: 0 个热点（可能后台限制或附近无热点）
+12-30 20:56:51 | SERVICE | 🔧 图标状态: 隐藏
+12-30 20:56:51 | REPORT | ✅ 上报成功 lat=39.00139 lng=115.95236 acc=510m age=24s src=network (耗时 1088ms)
+12-30 20:56:58 | SERVICE | ⚠️ onTrimMemory level=15, importance=FOREGROUND_SERVICE
+12-30 20:57:27 | LOCATION | 📍 lat=39.001387, lng=115.95236, acc=510.0m, provider=network
+12-30 21:02:50 | LOCATION | 📍 lat=39.001387, lng=115.95236, acc=510.0m, provider=network
+12-30 21:03:46 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-30 21:03:46 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-30 21:03:46 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=53 flags=0 action=ACTION_JOB_WAKE_UP
+12-30 21:03:46 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-30 21:03:46 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-30 21:03:46 | JOB | 💓 JobScheduler 保底唤醒 (已运行 300 分钟)
+12-30 21:03:46 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-30 21:10:52 | LOCATION | 📍 lat=39.001387, lng=115.95236, acc=510.0m, provider=network
+12-30 21:12:12 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=54 flags=0 action=ACTION_KEEP_ALIVE
+12-30 21:12:12 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-30 21:12:12 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-30 21:12:12 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 308 分钟)
+12-30 21:12:12 | MEMORY | 💾 内存占用: 3MB / 256MB
+12-30 21:12:12 | STORAGE | 💾 可用空间: 2646MB / 234035MB
+12-30 21:12:12 | TRAFFIC | 📶 累计流量: RX=22KB, TX=46KB
+12-30 21:12:12 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-30 21:16:18 | LOCATION | 📍 lat=39.001387, lng=115.95236, acc=510.0m, provider=network
+12-30 21:18:30 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-30 21:18:30 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-30 21:18:30 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=55 flags=0 action=ACTION_JOB_WAKE_UP
+12-30 21:18:30 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-30 21:18:30 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-30 21:18:30 | JOB | 💓 JobScheduler 保底唤醒 (已运行 315 分钟)
+12-30 21:18:30 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-30 21:21:18 | LOCATION | 📍 lat=39.001387, lng=115.95236, acc=510.0m, provider=network
+12-30 21:26:18 | LOCATION | 📍 lat=39.001387, lng=115.95236, acc=510.0m, provider=network
+12-30 21:27:12 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=56 flags=0 action=ACTION_ALARM_TRIGGER
+12-30 21:27:12 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [上报闹钟] 定时任务主动唤醒
+12-30 21:27:12 | SERVICE | 📥 onStartCommand action=ACTION_ALARM_TRIGGER
+12-30 21:27:12 | ALARM | ⏰ 定时上报闹钟被唤醒 (偏差 21299ms)
+12-30 21:27:12 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=57 flags=0 action=ACTION_KEEP_ALIVE
+12-30 21:27:12 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-30 21:27:12 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-30 21:27:12 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 323 分钟)
+12-30 21:27:12 | MEMORY | 💾 内存占用: 3MB / 256MB
+12-30 21:27:12 | STORAGE | 💾 可用空间: 2561MB / 234035MB
+12-30 21:27:12 | TRAFFIC | 📶 累计流量: RX=22KB, TX=46KB
+12-30 21:27:12 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-30 21:27:12 | SERVICE | ⚠️ 自愈: 距上次成功上报 30 分钟，强制触发一次
+12-30 21:27:12 | REPORT | ⏭ 去重窗口抑制本次上报，已补排下一轮定时任务，防止周期链断裂
+12-30 21:27:12 | REPORT | 准备上报. 网络:MOBILE | SSID:JRDJSZZJ | IP:10.10.14.1 | 电量:25%
+12-30 21:27:13 | WIFI | 📡 扫描: 0 个热点
+12-30 21:27:13 | WIFI | 📡 扫描完成: 0 个热点（可能后台限制或附近无热点）
+12-30 21:27:22 | REPORT | ❌ 上报异常: timeout
+12-30 21:27:22 | REPORT | 📥 离线排队一条上报（队列 1KB，共 1 条）
+12-30 21:34:41 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-30 21:34:41 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-30 21:34:41 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=58 flags=0 action=ACTION_JOB_WAKE_UP
+12-30 21:34:41 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-30 21:34:41 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-30 21:34:41 | JOB | 💓 JobScheduler 保底唤醒 (已运行 331 分钟)
+12-30 21:34:41 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-30 21:34:41 | SERVICE | ⚠️ 自愈: 距上次成功上报 37 分钟，强制触发一次
+12-30 21:34:41 | REPORT | 准备上报. 网络:MOBILE | SSID:JRDJSZZJ | IP:10.10.14.1 | 电量:25%
+12-30 21:34:42 | WIFI | 📡 扫描: 0 个热点
+12-30 21:34:42 | WIFI | 📡 扫描完成: 0 个热点（可能后台限制或附近无热点）
+12-30 21:34:43 | SERVICE | 🔧 图标状态: 隐藏
+12-30 21:34:43 | REPORT | ✅ 上报成功 lat=39.00139 lng=115.95236 acc=510m age=384s src=network (耗时 1024ms)
+12-30 21:34:46 | LOCATION | 📍 lat=39.001387, lng=115.95236, acc=510.0m, provider=network
+12-30 21:37:40 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 21:38:15 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 21:38:17 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 21:43:28 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 21:43:34 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 21:43:41 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 21:43:41 | LOCATION | 📍 lat=39.001387, lng=115.95236, acc=510.0m, provider=network
+12-30 21:43:43 | NETWORK | 网络状态更新: MOBILE | IP=10.8.172.26 | 前缀=10.8.172.26/30
+12-30 21:43:46 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=59 flags=0 action=ACTION_KEEP_ALIVE
+12-30 21:43:46 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-30 21:43:46 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-30 21:43:46 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 340 分钟)
+12-30 21:43:46 | MEMORY | 💾 内存占用: 3MB / 256MB
+12-30 21:43:46 | STORAGE | 💾 可用空间: 2550MB / 234035MB
+12-30 21:43:46 | TRAFFIC | 📶 累计流量: RX=24KB, TX=49KB
+12-30 21:43:46 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-30 21:49:40 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-30 21:49:40 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-30 21:49:40 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=60 flags=0 action=ACTION_JOB_WAKE_UP
+12-30 21:49:40 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-30 21:49:40 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-30 21:49:40 | JOB | 💓 JobScheduler 保底唤醒 (已运行 346 分钟)
+12-30 21:49:40 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-30 21:54:29 | LOCATION | 📍 lat=39.001387, lng=115.95236, acc=510.0m, provider=network
+12-30 21:59:52 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=61 flags=0 action=ACTION_KEEP_ALIVE
+12-30 21:59:52 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-30 21:59:52 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-30 21:59:52 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 356 分钟)
+12-30 21:59:52 | MEMORY | 💾 内存占用: 3MB / 256MB
+12-30 21:59:52 | STORAGE | 💾 可用空间: 2548MB / 234035MB
+12-30 21:59:52 | TRAFFIC | 📶 累计流量: RX=24KB, TX=49KB
+12-30 21:59:52 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-30 22:00:00 | LOCATION | 📍 lat=39.001387, lng=115.95236, acc=510.0m, provider=network
+12-30 22:03:30 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=62 flags=0 action=ACTION_HEARTBEAT
+12-30 22:03:30 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [长心跳] 6小时保底业务唤醒
+12-30 22:03:30 | SERVICE | 📥 onStartCommand action=ACTION_HEARTBEAT
+12-30 22:03:30 | ALARM | 💓 6小时心跳被唤醒 (偏差 80ms)
+12-30 22:03:30 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-30 22:03:30 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-30 22:03:30 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=63 flags=0 action=ACTION_JOB_WAKE_UP
+12-30 22:03:30 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-30 22:03:30 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-30 22:03:30 | JOB | 💓 JobScheduler 保底唤醒 (已运行 360 分钟)
+12-30 22:03:30 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-30 22:05:01 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=64 flags=0 action=ACTION_ALARM_TRIGGER
+12-30 22:05:01 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [上报闹钟] 定时任务主动唤醒
+12-30 22:05:01 | SERVICE | 📥 onStartCommand action=ACTION_ALARM_TRIGGER
+12-30 22:05:01 | ALARM | ⏰ 定时上报闹钟被唤醒 (偏差 17690ms)
+12-30 22:05:01 | REPORT | 准备上报. 网络:MOBILE | SSID:JRDJSZZJ | IP:10.10.14.1 | 电量:22%
+12-30 22:05:02 | WIFI | 📡 扫描: 0 个热点
+12-30 22:05:02 | WIFI | 📡 扫描完成: 0 个热点（可能后台限制或附近无热点）
+12-30 22:05:10 | REPORT | ❌ 上报异常: timeout
+12-30 22:05:10 | REPORT | 📥 离线排队一条上报（队列 2KB，共 2 条）
+12-30 22:07:11 | LOCATION | 📍 lat=39.000567, lng=115.942919, acc=1070.0m, provider=network
+12-30 22:13:10 | LOCATION | 📍 lat=39.001387, lng=115.95236, acc=510.0m, provider=network
+12-30 22:13:30 | SERVICE | ⚠️ onTrimMemory level=10, importance=FOREGROUND_SERVICE
+12-30 22:15:12 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=65 flags=0 action=ACTION_KEEP_ALIVE
+12-30 22:15:12 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-30 22:15:12 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-30 22:15:12 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 371 分钟)
+12-30 22:15:12 | MEMORY | 💾 内存占用: 2MB / 256MB
+12-30 22:15:12 | STORAGE | 💾 可用空间: 2524MB / 234035MB
+12-30 22:15:12 | TRAFFIC | 📶 累计流量: RX=25KB, TX=51KB
+12-30 22:15:12 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-30 22:15:12 | SERVICE | ⚠️ 自愈: 距上次成功上报 40 分钟，强制触发一次
+12-30 22:15:12 | REPORT | 准备上报. 网络:MOBILE | SSID:JRDJSZZJ | IP:10.10.14.1 | 电量:20%
+12-30 22:15:13 | WIFI | 📡 扫描: 0 个热点
+12-30 22:15:13 | WIFI | 📡 扫描完成: 0 个热点（可能后台限制或附近无热点）
+12-30 22:15:23 | REPORT | ❌ 上报异常: timeout
+12-30 22:15:23 | REPORT | 📥 离线排队一条上报（队列 3KB，共 3 条）
+12-30 22:18:51 | LOCATION | 📍 lat=39.001387, lng=115.95236, acc=510.0m, provider=network
+12-30 22:19:01 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-30 22:19:01 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-30 22:19:01 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=66 flags=0 action=ACTION_JOB_WAKE_UP
+12-30 22:19:01 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-30 22:19:01 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-30 22:19:01 | JOB | 💓 JobScheduler 保底唤醒 (已运行 375 分钟)
+12-30 22:19:01 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-30 22:19:01 | SERVICE | ⚠️ 自愈: 距上次成功上报 44 分钟，强制触发一次
+12-30 22:19:01 | REPORT | 准备上报. 网络:MOBILE | SSID:JRDJSZZJ | IP:10.10.14.1 | 电量:27%
+12-30 22:19:02 | WIFI | 📡 扫描: 0 个热点
+12-30 22:19:02 | WIFI | 📡 扫描完成: 0 个热点（可能后台限制或附近无热点）
+12-30 22:19:11 | SERVICE | 🔧 图标状态: 隐藏
+12-30 22:19:11 | REPORT | ✅ 上报成功 lat=39.00139 lng=115.95236 acc=510m age=20s src=network (耗时 9584ms)
+12-30 22:23:53 | LOCATION | 📍 lat=39.001387, lng=115.95236, acc=510.0m, provider=network
+12-30 22:29:36 | LOCATION | 📍 lat=39.001387, lng=115.95236, acc=510.0m, provider=network
+12-30 22:30:46 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=67 flags=0 action=ACTION_KEEP_ALIVE
+12-30 22:30:46 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-30 22:30:46 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-30 22:30:46 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 387 分钟)
+12-30 22:30:46 | MEMORY | 💾 内存占用: 3MB / 256MB
+12-30 22:30:46 | STORAGE | 💾 可用空间: 2505MB / 234035MB
+12-30 22:30:46 | TRAFFIC | 📶 累计流量: RX=26KB, TX=57KB
+12-30 22:30:46 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-30 22:34:12 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-30 22:34:12 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-30 22:34:12 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=68 flags=0 action=ACTION_JOB_WAKE_UP
+12-30 22:34:12 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-30 22:34:12 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-30 22:34:12 | JOB | 💓 JobScheduler 保底唤醒 (已运行 390 分钟)
+12-30 22:34:12 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-30 22:34:36 | LOCATION | 📍 lat=39.001387, lng=115.95236, acc=510.0m, provider=network
+12-30 22:39:36 | LOCATION | 📍 lat=39.001387, lng=115.95236, acc=510.0m, provider=network
+12-30 22:45:16 | LOCATION | 📍 lat=39.001313, lng=115.952191, acc=600.0m, provider=network
+12-30 22:46:12 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=69 flags=0 action=ACTION_KEEP_ALIVE
+12-30 22:46:12 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-30 22:46:12 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-30 22:46:12 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 402 分钟)
+12-30 22:46:12 | MEMORY | 💾 内存占用: 3MB / 256MB
+12-30 22:46:12 | STORAGE | 💾 可用空间: 2681MB / 234035MB
+12-30 22:46:12 | TRAFFIC | 📶 累计流量: RX=26KB, TX=57KB
+12-30 22:46:12 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-30 22:48:46 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-30 22:48:46 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-30 22:48:46 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=70 flags=0 action=ACTION_JOB_WAKE_UP
+12-30 22:48:46 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-30 22:48:46 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-30 22:48:46 | JOB | 💓 JobScheduler 保底唤醒 (已运行 405 分钟)
+12-30 22:48:46 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-30 22:49:11 | ALARM | ⏰ 内存级周期计时器触发上报
+12-30 22:49:11 | REPORT | 准备上报. 网络:MOBILE | SSID:JRDJSZZJ | IP:10.10.14.1 | 电量:65%
+12-30 22:49:12 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=71 flags=0 action=ACTION_ALARM_TRIGGER
+12-30 22:49:12 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [上报闹钟] 定时任务主动唤醒
+12-30 22:49:12 | SERVICE | 📥 onStartCommand action=ACTION_ALARM_TRIGGER
+12-30 22:49:13 | WIFI | 📡 扫描: 0 个热点
+12-30 22:49:13 | WIFI | 📡 扫描完成: 0 个热点（可能后台限制或附近无热点）
+12-30 22:49:15 | SERVICE | 🔧 图标状态: 隐藏
+12-30 22:49:15 | REPORT | ✅ 上报成功 lat=39.00131 lng=115.95219 acc=600m age=59s src=network (耗时 2540ms)
+12-30 22:50:16 | LOCATION | 📍 lat=39.001313, lng=115.952191, acc=600.0m, provider=network
+12-30 22:55:16 | LOCATION | 📍 lat=39.001313, lng=115.952191, acc=600.0m, provider=network
+12-30 23:00:16 | LOCATION | 📍 lat=39.001313, lng=115.952191, acc=600.0m, provider=network
+12-30 23:01:12 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=72 flags=0 action=ACTION_KEEP_ALIVE
+12-30 23:01:12 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-30 23:01:12 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-30 23:01:12 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 417 分钟)
+12-30 23:01:12 | MEMORY | 💾 内存占用: 2MB / 256MB
+12-30 23:01:12 | STORAGE | 💾 可用空间: 2675MB / 234035MB
+12-30 23:01:12 | TRAFFIC | 📶 累计流量: RX=28KB, TX=59KB
+12-30 23:01:12 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-30 23:04:40 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-30 23:04:40 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-30 23:04:40 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=73 flags=0 action=ACTION_JOB_WAKE_UP
+12-30 23:04:40 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-30 23:04:40 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-30 23:04:40 | JOB | 💓 JobScheduler 保底唤醒 (已运行 421 分钟)
+12-30 23:04:40 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-30 23:05:16 | LOCATION | 📍 lat=39.001313, lng=115.952191, acc=600.0m, provider=network
+12-30 23:10:16 | LOCATION | 📍 lat=39.001313, lng=115.952191, acc=600.0m, provider=network
+12-30 23:15:16 | LOCATION | 📍 lat=39.001313, lng=115.952191, acc=600.0m, provider=network
+12-30 23:16:12 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=74 flags=0 action=ACTION_KEEP_ALIVE
+12-30 23:16:12 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-30 23:16:12 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-30 23:16:12 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 432 分钟)
+12-30 23:16:12 | MEMORY | 💾 内存占用: 3MB / 256MB
+12-30 23:16:12 | STORAGE | 💾 可用空间: 2670MB / 234035MB
+12-30 23:16:12 | TRAFFIC | 📶 累计流量: RX=28KB, TX=59KB
+12-30 23:16:12 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-30 23:18:30 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-30 23:18:30 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-30 23:18:30 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=75 flags=0 action=ACTION_JOB_WAKE_UP
+12-30 23:18:30 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-30 23:18:30 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-30 23:18:30 | JOB | 💓 JobScheduler 保底唤醒 (已运行 435 分钟)
+12-30 23:18:30 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-30 23:19:15 | ALARM | ⏰ 内存级周期计时器触发上报
+12-30 23:19:15 | REPORT | 准备上报. 网络:MOBILE | SSID:JRDJSZZJ | IP:10.10.14.1 | 电量:100%
+12-30 23:19:17 | WIFI | 📡 扫描: 0 个热点
+12-30 23:19:17 | WIFI | 📡 扫描完成: 0 个热点（可能后台限制或附近无热点）
+12-30 23:19:24 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=76 flags=0 action=ACTION_ALARM_TRIGGER
+12-30 23:19:24 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [上报闹钟] 定时任务主动唤醒
+12-30 23:19:24 | SERVICE | 📥 onStartCommand action=ACTION_ALARM_TRIGGER
+12-30 23:19:24 | ALARM | ⏰ 定时上报闹钟被唤醒 (偏差 8672ms)
+12-30 23:19:24 | REPORT | ⏭ 已有上报任务在执行或排队，跳过重复触发
+12-30 23:19:25 | REPORT | ❌ 上报异常: timeout
+12-30 23:19:25 | REPORT | 📥 离线排队一条上报（队列 4KB，共 4 条）
+12-30 23:20:16 | LOCATION | 📍 lat=39.001313, lng=115.952191, acc=600.0m, provider=network
+12-30 23:25:16 | LOCATION | 📍 lat=39.001313, lng=115.952191, acc=600.0m, provider=network
+12-30 23:30:16 | LOCATION | 📍 lat=39.001313, lng=115.952191, acc=600.0m, provider=network
+12-30 23:31:12 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=77 flags=0 action=ACTION_KEEP_ALIVE
+12-30 23:31:12 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-30 23:31:12 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-30 23:31:12 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 447 分钟)
+12-30 23:31:12 | MEMORY | 💾 内存占用: 3MB / 256MB
+12-30 23:31:12 | STORAGE | 💾 可用空间: 2629MB / 234035MB
+12-30 23:31:12 | TRAFFIC | 📶 累计流量: RX=28KB, TX=61KB
+12-30 23:31:12 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-30 23:31:12 | SERVICE | ⚠️ 自愈: 距上次成功上报 41 分钟，强制触发一次
+12-30 23:31:12 | REPORT | 准备上报. 网络:MOBILE | SSID:JRDJSZZJ | IP:10.10.14.1 | 电量:100%
+12-30 23:31:14 | WIFI | 📡 扫描: 0 个热点
+12-30 23:31:14 | WIFI | 📡 扫描完成: 0 个热点（可能后台限制或附近无热点）
+12-30 23:31:15 | SERVICE | 🔧 图标状态: 隐藏
+12-30 23:31:15 | REPORT | ✅ 上报成功 lat=39.00131 lng=115.95219 acc=600m age=58s src=network (耗时 1157ms)
+12-30 23:33:46 | JOB | ⏰ JobService 收到系统调度，jobId=10086
+12-30 23:33:46 | JOB | ✅ 已提交 TrackingService 启动请求，jobId=10086
+12-30 23:33:46 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=78 flags=0 action=ACTION_JOB_WAKE_UP
+12-30 23:33:46 | WAKE_SOURCE | 🚩 当前服务启动源: ⏰ [JobScheduler] 定期保底拉活
+12-30 23:33:46 | SERVICE | 📥 onStartCommand action=ACTION_JOB_WAKE_UP
+12-30 23:33:46 | JOB | 💓 JobScheduler 保底唤醒 (已运行 450 分钟)
+12-30 23:33:46 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
+12-30 23:35:16 | LOCATION | 📍 lat=39.001313, lng=115.952191, acc=600.0m, provider=network
+12-30 23:40:17 | LOCATION | 📍 lat=39.001313, lng=115.952191, acc=600.0m, provider=network
+12-30 23:45:42 | LOCATION | 📍 lat=39.004503, lng=115.939234, acc=470.0m, provider=network
+12-30 23:46:12 | LIFECYCLE | event=SERVICE_START pid=17322 processSession=05e7f4c4-a790-43ee-99cf-b0c216ebfdde processStartWallMs=1798617810454 serviceInstance=d18f58a0-7ef9-4028-97ec-b95e60cdcb67 serviceCreateElapsedMs=1619330402 startId=79 flags=0 action=ACTION_KEEP_ALIVE
+12-30 23:46:12 | WAKE_SOURCE | 🚩 当前服务启动源: 💓 [Alarm保活闹钟] 15分钟心跳复活
+12-30 23:46:12 | SERVICE | 📥 onStartCommand action=ACTION_KEEP_ALIVE
+12-30 23:46:12 | ALARM | 💓 15分钟保活心跳被唤醒 (已运行 462 分钟)
+12-30 23:46:12 | MEMORY | 💾 内存占用: 2MB / 256MB
+12-30 23:46:12 | STORAGE | 💾 可用空间: 4461MB / 234035MB
+12-30 23:46:12 | TRAFFIC | 📶 累计流量: RX=29KB, TX=63KB
+12-30 23:46:12 | SERVICE | ⚠️ 自愈: UDP 监听已死，重新拉起
